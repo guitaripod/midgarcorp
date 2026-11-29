@@ -125,7 +125,7 @@ const features = [
   },
   {
     title: 'Your posts stay',
-    body: 'Your own posts, retweets of them and the conversations you replied in are never hidden. Profiles, threads and search are never filtered: you went looking.',
+    body: 'Your own posts, retweets of them and the conversations you replied in are never hidden. The model never filters profiles, threads or search: you went looking.',
     glyph: '◉',
   },
   {
@@ -147,6 +147,11 @@ const features = [
     title: 'Measured, not guessed',
     body: 'Tested on 1,049 real posts from one feed, the default model takes out about three in four rage posts and hides about one good post in 31. A good post hidden counts as the worse mistake, because you never see it, and every change to the prompt is scored on both before it ships.',
     glyph: '≋',
+  },
+  {
+    title: 'AI reply bots, gone',
+    body: 'Put hide = true under [ai_replies] in config.toml and the accounts on the Blocked for AI Reply list, reviewed by people and open to appeal, leave threads with the replies that answer them, and leave Home, search and your notifications too, in the browser, the terminal and the iPhone app. On x.com they are taken out before the page draws, so nothing flashes or leaves a gap. A post you open stays.',
+    glyph: '⌀',
   },
 ];
 
@@ -229,7 +234,7 @@ const faq = [
   },
   {
     q: 'Does anything leave my computer?',
-    a: 'No. The extension hands posts to unrager on localhost, and unrager hands them to your model. There’s no account and no telemetry. The background server that setup installs never reads your X login and never talks to X, and it refuses requests from web pages, so a site you visit can’t use it.',
+    a: 'No. The extension hands posts to unrager on localhost, and unrager hands them to your model. There’s no account and no telemetry. The background server that setup installs never reads your X login and never talks to X, and it refuses requests from web pages, so a site you visit can’t use it. If you hide AI reply bots, unrager downloads that public list every 30 minutes, and the request says nothing about you.',
   },
   {
     q: 'What if my model is off, or slow?',
@@ -269,7 +274,11 @@ const faq = [
   },
   {
     q: 'Does it filter replies, search and profiles too?',
-    a: 'No, only your Home timeline, For you and Following. When you open a profile, a thread or a search, you went looking, so you see all of it.',
+    a: 'The model only judges your Home timeline, For you and Following. When you open a profile, a thread or a search, you went looking, so you see all of it, apart from AI reply bots if you hide them.',
+  },
+  {
+    q: 'Can it hide AI reply bots?',
+    a: 'Yes. Put hide = true under [ai_replies] in config.toml and unrager leaves out the accounts on the Blocked for AI Reply list (blockedforaireply.com), which people review and anyone listed by mistake can appeal. Their replies leave threads along with the replies answering them, and their posts leave Home, search and the notifications only they are in, in the extension, the terminal client and the iPhone app. On x.com they are taken out of X’s own responses before the page draws. A post you open and profiles stay whole. It is off by default because the list is someone else’s call.',
   },
   {
     q: 'Does it cost anything?',
