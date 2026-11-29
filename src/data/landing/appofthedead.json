@@ -72,7 +72,7 @@
   "faq": [
     {
       "q": "How much does App of the Dead cost?",
-      "a": "The full Judaism path is free forever, with no account and no time limit. Premium unlocks all 21 other paths and unlimited Oracle chat: $19.99/year or $2.99/month in the US."
+      "a": "The full Judaism path is free forever, with no account and no time limit. Premium unlocks all 21 other paths and unlimited Oracle chat: $9.99/year or $1.99/month in the US, or $19.99 once for life."
     },
     {
       "q": "Is there a one-time purchase instead of a subscription?",
@@ -122,7 +122,7 @@
     ]
   },
   "ctaLine": "Start the free Judaism path today and explore humanity's greatest mystery.",
-  "pricingNote": "Free to start (full Judaism path, no account); Premium unlocks all paths and unlimited Oracle chat at $19.99/year or $2.99/month, with a one-time lifetime option and single-tradition purchases also available.",
+  "pricingNote": "Free to start (full Judaism path, no account); Premium unlocks all paths and unlimited Oracle chat at $9.99/year or $1.99/month, with a one-time lifetime option at $19.99 and single-tradition purchases also available.",
   "pricing": {
     "heading": "The Judaism path is free. Premium opens every other one.",
     "free": {
@@ -136,7 +136,7 @@
     },
     "premium": {
       "title": "Premium",
-      "price": "$2.99/mo · $19.99/yr",
+      "price": "$1.99/mo · $9.99/yr · $19.99 once",
       "items": [
         "All 21 other paths, and every future path",
         "Unlimited Oracle chat with the deity guides"
@@ -145,22 +145,22 @@
     "tiers": [
       {
         "name": "Monthly",
-        "price": "$2.99",
-        "amount": 2.99,
+        "price": "$1.99",
+        "amount": 1.99,
         "period": "P1M",
         "note": "per month, auto-renewing"
       },
       {
         "name": "Annual",
-        "price": "$19.99",
-        "amount": 19.99,
+        "price": "$9.99",
+        "amount": 9.99,
         "period": "P1Y",
         "note": "per year, auto-renewing"
       },
       {
         "name": "Ultimate",
-        "price": "$89.99",
-        "amount": 89.99,
+        "price": "$19.99",
+        "amount": 19.99,
         "note": "once, never renews"
       }
     ],
