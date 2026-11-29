@@ -70,7 +70,7 @@
     },
     "premium": {
       "title": "Dream Eater Plus",
-      "price": "$1.99/mo · $9.99/yr · $19.99 once",
+      "price": "$1.99/mo · $9.99/yr · $39.99 once",
       "items": [
         "Unlimited readings",
         "Dream art in six styles",
@@ -95,8 +95,8 @@
       },
       {
         "name": "Lifetime",
-        "price": "$19.99",
-        "amount": 19.99,
+        "price": "$39.99",
+        "amount": 39.99,
         "note": "once, never renews"
       }
     ],
@@ -153,5 +153,5 @@
   "trustNote": "When you ask for a reading, the dream text goes to our server and on to Google's Gemini model to write it, and our server keeps no dream text afterward. Art is made from a short scene summary, never your raw words. Everything else stays on your iPhone. There is no account and no telemetry setting, because there is no telemetry.",
   "hideAbout": true,
   "ctaLine": "Catch tonight's dream before it fades.",
-  "pricingNote": "The journal is free forever with three free readings a week. Plus is $1.99 a month, $9.99 a year, or $19.99 once."
+  "pricingNote": "The journal is free forever with three free readings a week. Plus is $1.99 a month, $9.99 a year, or $39.99 once."
 }
