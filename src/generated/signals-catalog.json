@@ -12,7 +12,7 @@
     "placement": ["settings", "entry", "onboarding", "launch", "paywall", "feature", "limit", "moment"],
     "period": ["day", "week", "month"],
     "outcome": ["started", "purchased", "pending", "cancelled", "failed"],
-    "funnel_step": ["sample_played", "add_music_opened", "library_filled", "import_succeeded", "import_failed", "trial_started", "picker_cancelled", "wifi_transfer_opened", "import_nothing_found", "import_unsupported", "import_archive", "import_already_present", "second_look_offered", "second_look_started"],
+    "funnel_step": ["sample_played", "add_music_opened", "library_filled", "import_succeeded", "import_failed", "trial_started", "picker_cancelled", "wifi_transfer_opened", "import_nothing_found", "import_unsupported", "import_archive", "import_already_present", "second_look_offered", "second_look_started", "cheaper_plan_offered"],
     "crash_kind": ["crash", "hang", "memory", "watchdog"],
     "fault_domain": ["purchase", "restore", "network", "ai", "import", "sync", "playback", "storage"],
     "fault_code": ["offline", "timeout", "server", "refused", "quota", "payment", "not_found", "unsupported", "corrupt", "full", "denied", "unknown"],
