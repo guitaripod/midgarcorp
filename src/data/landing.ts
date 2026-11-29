@@ -176,7 +176,7 @@ export function getLandingApp(slug: string): LandingApp | undefined {
   return landingApps.find((a) => a.slug === slug);
 }
 
-const SCREENSHOT_REV = '15';
+const SCREENSHOT_REV = '16';
 
 /// Cache-busts a committed screenshot the way OG_REV does the card artwork.
 ///
