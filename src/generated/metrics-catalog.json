@@ -177,7 +177,7 @@
       "matters": 0.25,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Each install counts once per day per placement.",
+      "caveat": "Each install counts once per day per placement; builds made before 2026-11-30 count every showing, so an install that reopens the purchase screen weighs more until it updates.",
       "kind": "sql",
       "sql": "SELECT day AS period, app, dim, SUM(count) AS value FROM daily WHERE event = 'paywall.view' AND day BETWEEN :since AND :until GROUP BY day, app, dim"
     },
@@ -228,7 +228,7 @@
       "matters": 0.3,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "Views are once per install per day per placement, so this is purchases per paywall day rather than per showing.",
+      "caveat": "Views are once per install per day per placement, so this is purchases per paywall day rather than per showing; builds made before 2026-11-30 count every showing, which reads lower.",
       "kind": "ratio",
       "ratio": [
         "paywall_purchases",
