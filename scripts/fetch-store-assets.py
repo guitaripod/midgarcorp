@@ -57,6 +57,10 @@ APPS = [
     {"slug": "livingdex", "trackId": 6787688416, "shortName": "Living Dex", "color": "#22C55E", "status": "live"},
 ]
 
+ICON_HELD_UNTIL = {
+    "tailscode": "2026-12-14",
+}
+
 # Per-slug fallbacks for in-review apps iTunes does not serve yet.
 REVIEW_FALLBACK = {
     "psybeam": {
@@ -380,6 +384,11 @@ def process_app(app):
     icon_src = fact.get("icon")
     if not icon_src and slug in REVIEW_FALLBACK:
         icon_src = find_repo_icon(REVIEW_FALLBACK[slug]["repoIcon"])
+    held_until = ICON_HELD_UNTIL.get(slug)
+    if held_until and time.strftime("%Y-%m-%d") <= held_until and os.path.exists(icon_png):
+        print(f"  icon: kept the committed one until {held_until}, while the store still serves the icon its next release replaces")
+        fact["iconLocal"] = f"/screenshots/{slug}/icon.webp"
+        icon_src = None
     if icon_src:
         try:
             if icon_src.startswith("http"):
