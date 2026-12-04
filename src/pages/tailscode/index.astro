@@ -187,6 +187,15 @@ const modelsBullets = [
   'A party of six favourite models and their effort levels, one tap or one swipe of the model pill away.',
 ];
 
+/// The desk's model switcher: what the popover and All models do that the phone's sheet does not.
+const switcherBullets = [
+  'Every model your machines run is listed once. Return takes it, Shift-Return files it in the party of six.',
+  'A model several of your servers offer runs on the one you picked it on, or the one you use it on most. Tab turns to the next, and a card’s menu settles it.',
+  'What runs now sits on top with its effort ladder, so a level is one click. All models reads a model before you take it: its context, its levels, every server that runs it and what a pick does to the chat.',
+];
+const switcherAvailability =
+  'On Linux the switcher is in tailscode-git today and in the next release; on the Mac it arrives with the next App Store version. On iPhone and iPad a held party card says which server runs it.';
+
 /// What Hermes and the schedules ask of the machine.
 const agentsAvailability =
   'Hermes and ACP agents need claude-bridge 1.17 or later; schedules run on claude-bridge 1.17 or omp-bridge 0.10.';
@@ -753,6 +762,29 @@ const siblings = siblingApps(landingApps, 'tailscode');
       <ul class="points cols3">
         {modelsBullets.map((b) => <li>{b}</li>)}
       </ul>
+
+      <div id="switcher" class="sub">
+        <h3 class="display small">On the desk, type to switch.</h3>
+        <p class="lead">
+          Open the model pill on the Mac or on Linux and start typing. The model you want is one
+          Return away, on the server you mean, without leaving the conversation.
+        </p>
+        <figure class="wide">
+          <RimFigure
+            {...fig('mac-switcher')}
+            alt="Tailscode on the Mac: the model switcher open over a conversation, a search field on top, the model that runs now with its effort ladder, six party cards that each name their server, and the recent models below"
+            sizes="(min-width: 1152px) 960px, 96vw"
+          />
+          <figcaption>
+            <strong>The model switcher, on the Mac</strong>
+            search, what runs now, six favourites and where each one runs.
+          </figcaption>
+        </figure>
+        <ul class="points cols3">
+          {switcherBullets.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="fine">{switcherAvailability}</p>
+      </div>
 
       <div id="any-agent" class="sub">
         <div class="split">
