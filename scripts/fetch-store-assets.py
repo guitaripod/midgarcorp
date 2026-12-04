@@ -57,9 +57,7 @@ APPS = [
     {"slug": "livingdex", "trackId": 6787688416, "shortName": "Living Dex", "color": "#22C55E", "status": "live"},
 ]
 
-ICON_HELD_UNTIL = {
-    "tailscode": "2026-12-14",
-}
+ICON_HELD_UNTIL = {}
 
 # Per-slug fallbacks for in-review apps iTunes does not serve yet.
 REVIEW_FALLBACK = {
