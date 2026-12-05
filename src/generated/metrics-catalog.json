@@ -367,9 +367,9 @@
       "matters": 0.3,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Chat requests only; image generations are not counted here.",
+      "caveat": "Chat requests only; image generations are not counted here. Users mako marked as test (a test install or a founder tool) are left out, marked from their first request after 2026-12-05.",
       "kind": "sql",
-      "sql": "SELECT date(c.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), c.app_id) AS app, c.alias AS dim, COUNT(*) AS value FROM chat_requests c LEFT JOIN apps a ON a.app_id = c.app_id WHERE date(c.created_at) BETWEEN :since AND :until GROUP BY period, app, dim"
+      "sql": "SELECT date(c.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), c.app_id) AS app, c.alias AS dim, COUNT(*) AS value FROM chat_requests c LEFT JOIN apps a ON a.app_id = c.app_id LEFT JOIN users tu ON tu.id = c.user_id WHERE date(c.created_at) BETWEEN :since AND :until AND COALESCE(tu.test, 0) = 0 GROUP BY period, app, dim"
     },
     {
       "id": "ai_images",
@@ -384,9 +384,9 @@
       "matters": 0.3,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "ok made an image; declined is the model or moderation refusing the request; failed is anything else, a provider outage or billing stop first of all. Before 2026-11-02 mako filed a failed Gemini call under its no-image text, so those rows are told apart by the HTTP error or parse failure they carry.",
+      "caveat": "ok made an image; declined is the model or moderation refusing the request; failed is anything else, a provider outage or billing stop first of all. Before 2026-11-02 mako filed a failed Gemini call under its no-image text, so those rows are told apart by the HTTP error or parse failure they carry. Users mako marked as test (a test install or a founder tool) are left out, marked from their first request after 2026-12-05.",
       "kind": "sql",
-      "sql": "SELECT date(u.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), u.app_id) AS app,\n  CASE WHEN u.error IS NULL THEN 'ok'\n    WHEN u.error LIKE '%moderation%' OR u.error LIKE '%content_policy%' THEN 'declined'\n    WHEN u.error LIKE '%No images returned by Gemini%' AND u.error NOT LIKE '%Gemini API error%' AND u.error NOT LIKE '%Failed to parse%' THEN 'declined'\n    ELSE 'failed' END AS dim,\n  COUNT(*) AS value\nFROM usage_records u LEFT JOIN apps a ON a.app_id = u.app_id WHERE date(u.created_at) BETWEEN :since AND :until GROUP BY period, app, dim"
+      "sql": "SELECT date(u.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), u.app_id) AS app,\n  CASE WHEN u.error IS NULL THEN 'ok'\n    WHEN u.error LIKE '%moderation%' OR u.error LIKE '%content_policy%' THEN 'declined'\n    WHEN u.error LIKE '%No images returned by Gemini%' AND u.error NOT LIKE '%Gemini API error%' AND u.error NOT LIKE '%Failed to parse%' THEN 'declined'\n    ELSE 'failed' END AS dim,\n  COUNT(*) AS value\nFROM usage_records u LEFT JOIN apps a ON a.app_id = u.app_id LEFT JOIN users tu ON tu.id = u.user_id WHERE date(u.created_at) BETWEEN :since AND :until AND COALESCE(tu.test, 0) = 0 GROUP BY period, app, dim"
     },
     {
       "id": "crashed_installs",
