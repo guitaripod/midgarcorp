@@ -147,6 +147,26 @@ const privacyUrl = privacyUrlFor(app.slug);
 const duo = duoCombo('solarbeam');
 
 const showsRating = app.ratingCount >= 5;
+
+/// Whether the App Store already carries `version` or later, read from the live store facts the build fetched,
+/// so a feature waiting in review is announced as coming rather than as here.
+const storeHas = (version: string) => {
+  const parts = (v: string) => v.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const [have, want] = [parts(app.version ?? '0'), parts(version)];
+  for (let i = 0; i < Math.max(have.length, want.length); i++) {
+    if ((have[i] ?? 0) !== (want[i] ?? 0)) return (have[i] ?? 0) > (want[i] ?? 0);
+  }
+  return true;
+};
+const toursLive = storeHas('6.3.0');
+
+/// The guided tour reel: three takes of the app's tours, slowed while recorded and played back at life speed,
+/// each in its device's frame from the frames CLI, laid side by side on a transparent canvas. Narrow screens get
+/// the iPhone alone.
+const tourReel = {
+  wide: { w: 1600, h: 840, poster: screenshotUrl('/screenshots/solarbeam/tour-reel.webp') },
+  phone: { w: 600, h: 1236, poster: screenshotUrl('/screenshots/solarbeam/tour-phone.webp') },
+};
 const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 const siblings = siblingApps(landingApps, 'solarbeam');
 ---
@@ -220,10 +240,83 @@ const siblings = siblingApps(landingApps, 'solarbeam');
             </p>
           )
         }
-        <p class="hero-note">
-          <span class="readout">New in 6.0</span>
-          The Planetarium on Apple TV: ten spheres of pictures around a sun, drawn live in Metal.
-        </p>
+        {
+          toursLive ? (
+            <p class="hero-note">
+              <span class="readout">New in 6.3</span>
+              A guided tour of every Picture of the Day: the camera flies to each place worth a closer
+              look while a guide tells you what you are seeing. <a href="#guided-tour">Watch one</a>
+            </p>
+          ) : (
+            <p class="hero-note">
+              <span class="readout">New in 6.0</span>
+              The Planetarium on Apple TV: ten spheres of pictures around a sun, drawn live in Metal.
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <section id="guided-tour" class="scene tour bleed" aria-labelledby="tour-title">
+      <div class="scene-inner">
+        <div class="tour-head">
+          <div>
+            <p class="kicker">Guided tours · {toursLive ? 'New in 6.3' : 'Coming in 6.3'}</p>
+            <h2 id="tour-title" class="display scene-title">Every picture, <em>guided</em>.</h2>
+          </div>
+          <p class="scene-lede">
+            Press play on a Picture of the Day and a guide takes you through it. The camera glides to
+            each place worth a closer look, gold brackets lock on, and a few lines tell you what you
+            are seeing and why it matters. Each tour is written once for its picture and kept for
+            everyone, in your language.
+          </p>
+        </div>
+
+        <figure class="tour-reel">
+          <video
+            data-tour-reel
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster={tourReel.wide.poster}
+            width={tourReel.wide.w}
+            height={tourReel.wide.h}
+            aria-label="Guided tours playing in Solar Beam: the Eagle Nebula's pillars on iPhone, Rho Ophiuchi on iPad and Jupiter's clouds on a second iPhone, each camera gliding to a stop while its words rise"
+          >
+            <source
+              media="(max-width: 639px)"
+              src="/screenshots/solarbeam/tour-phone.mov"
+              type='video/mp4; codecs="hvc1"'
+            />
+            <source
+              media="(max-width: 639px)"
+              src="/screenshots/solarbeam/tour-phone.webm"
+              type="video/webm"
+            />
+            <source src="/screenshots/solarbeam/tour-reel.mov" type='video/mp4; codecs="hvc1"' />
+            <source src="/screenshots/solarbeam/tour-reel.webm" type="video/webm" />
+          </video>
+          <figcaption>
+            <span class="reel-wide">Recorded in the app: three pictures, three tours, playing as they do.</span>
+            <span class="reel-narrow">Recorded in the app: the Eagle Nebula’s tour, playing as it does.</span>
+          </figcaption>
+        </figure>
+
+        <ul class="tour-facts">
+          <li>
+            <span class="readout">3 to 5 stops</span>
+            About a minute a picture. Pause on any stop, or swipe on.
+          </li>
+          <li>
+            <span class="readout">Every day since 1995</span>
+            The two newest tours are free. Premium opens every other day in the archive.
+          </li>
+          <li>
+            <span class="readout">Every screen</span>
+            iPhone, iPad, Mac, Apple TV and Vision Pro, with the object’s other years at the end.
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -713,6 +806,22 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </BaseLayout>
 
+<script is:inline>
+  (function () {
+    const reel = document.querySelector('[data-tour-reel]');
+    if (!reel) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !still.matches) reel.play().catch(() => {});
+        else reel.pause();
+      },
+      { threshold: 0.25 }
+    );
+    watch.observe(reel);
+  })();
+</script>
+
 <script is:inline define:vars={{ launchIso }}>
   (function () {
     const days = document.querySelector('[data-webb-days]');
@@ -994,6 +1103,78 @@ const siblings = siblingApps(landingApps, 'solarbeam');
       radial-gradient(40% 50% at 15% 30%, rgb(139 92 246 / 0.16), transparent 70%),
       radial-gradient(35% 40% at 85% 20%, rgb(56 189 248 / 0.1), transparent 70%),
       linear-gradient(180deg, #05060f 0%, var(--void) 100%);
+  }
+
+  .tour {
+    background:
+      radial-gradient(55% 45% at 50% 60%, rgb(245 176 65 / 0.12), transparent 70%),
+      radial-gradient(40% 40% at 12% 20%, rgb(56 189 248 / 0.08), transparent 70%),
+      linear-gradient(180deg, var(--void) 0%, #05060f 100%);
+  }
+
+  .tour-head {
+    display: grid;
+    gap: 1.25rem 3rem;
+    align-items: end;
+  }
+
+  .tour-reel {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    margin-inline: auto;
+    width: min(100%, 18rem);
+  }
+
+  .reel-wide {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .tour-reel {
+      width: min(100%, 72rem);
+    }
+
+    .reel-wide {
+      display: inline;
+    }
+
+    .reel-narrow {
+      display: none;
+    }
+  }
+
+  .tour-reel video {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.65));
+  }
+
+  .tour-reel figcaption {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--dim);
+  }
+
+  .tour-facts {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--dust);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .tour-facts .readout {
+    display: block;
+    color: var(--sun);
+    margin-bottom: 0.45rem;
+  }
+
+  .hero-note a {
+    color: #ffd79a;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .planetarium-head {
@@ -1609,6 +1790,10 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   @media (min-width: 768px) {
+    .tour-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .feature {
       grid-template-columns: 1.1fr 0.9fr;
     }
@@ -1641,7 +1826,8 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   @media (min-width: 1024px) {
-    .planetarium-head {
+    .planetarium-head,
+    .tour-head {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
