@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AppIcon from '@components/landing/AppIcon.astro';
+import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
+import { landingApps, type LandingApp } from '@data/landing';
+
+/// Where the code on Solar Beam's Apple TV paywall leads an iPhone camera. The app's own
+/// address opens its paywall on the phone; the Smart App Banner carries the same address for
+/// a phone that has the app, and the App Store badge serves one that does not. The path sits
+/// under /solar-beam/, which the site's apple-app-site-association already reserves for
+/// Solar Beam, so the code can open the app directly once it claims the domain.
+export const prerender = true;
+
+const app = landingApps.find((a) => a.slug === 'solarbeam') as LandingApp;
+const accent = app.content.accentColor || app.primaryColor;
+const appLink = 'solarbeam://premium/tv';
+
+const steps = [
+  {
+    title: 'Open Solar Beam here',
+    body: 'Its Premium page opens on this iPhone. No Solar Beam yet? Get it free from the App Store first, then come back to this page.',
+  },
+  {
+    title: 'Choose a plan',
+    body: 'Annual, monthly or lifetime, confirmed with Face ID or Touch ID instead of a password typed with the remote.',
+  },
+  {
+    title: 'Look up',
+    body: 'Your Apple TV unlocks by itself a moment later, with every other iPhone, iPad, Mac and Vision Pro on the same Apple Account, and your family with Family Sharing.',
+  },
+];
+---
+
+<BaseLayout
+  title="Unlock Solar Beam on your Apple TV"
+  description="Buy Solar Beam Premium on your iPhone and your Apple TV unlocks by itself."
+  noindex
+  searchable={false}
+  appStoreId={app.trackId > 0 ? app.trackId : undefined}
+  appArgument={appLink}
+>
+  <div class="mx-auto max-w-xl pb-16" style={`--accent:${accent}`}>
+    <header class="flex items-center gap-4 pb-8 pt-10 sm:pt-14">
+      {
+        app.iconLocal && (
+          <AppIcon
+            src={app.iconLocal}
+            width={64}
+            height={64}
+            displayWidths={[56, 64]}
+            priority
+            class="h-14 w-14 shrink-0 rounded-[0.9rem] border border-paper-border object-cover dark:border-term-border sm:h-16 sm:w-16"
+          />
+        )
+      }
+      <div>
+        <p class="accent-text text-xs font-bold uppercase tracking-[0.16em]">Solar Beam Premium</p>
+        <h1
+          class="text-2xl font-bold tracking-tight text-paper-text dark:text-term-text sm:text-3xl"
+        >
+          Unlock your Apple TV
+        </h1>
+      </div>
+    </header>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <a
+        href={appLink}
+        class="accent-fill inline-flex items-center rounded-sm px-5 py-3 text-base font-bold transition-transform hover:scale-[1.02] focus-visible:scale-[1.02]"
+      >
+        Open Solar Beam
+      </a>
+      <AppStoreBadge href={app.appStoreUrl} platform="ios" />
+    </div>
+
+    <ol class="mt-10 space-y-4">
+      {
+        steps.map((step, index) => (
+          <li class="term-frame flex gap-4 p-5">
+            <span class="accent-text text-lg font-bold" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h2 class="mb-1 text-base font-bold text-paper-text dark:text-term-text">
+                {step.title}
+              </h2>
+              <p class="text-sm leading-relaxed text-paper-muted dark:text-term-muted">
+                {step.body}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-8 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
+      Use the Apple Account your Apple TV is signed in to. If it has not unlocked after a minute,
+      choose Restore Purchases in Solar Beam's settings on the Apple TV.
+      <a href="/solarbeam/" class="underline hover:text-paper-green dark:hover:text-term-green">
+        More about Solar Beam
+      </a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .accent-text {
+    color: color-mix(in srgb, var(--accent), #000 42%);
+  }
+  :global(.dark) .accent-text {
+    color: var(--accent);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .accent-fill {
+    background-color: var(--accent);
+    color: #111;
+  }
+</style>

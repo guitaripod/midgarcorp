@@ -13,6 +13,7 @@ export interface Props {
   noindex?: boolean;
   markdown?: string;
   appStoreId?: number;
+  appArgument?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -28,6 +29,7 @@ const {
   noindex = false,
   markdown,
   appStoreId,
+  appArgument,
 } = Astro.props;
 
 const ogImage = new URL(image, Astro.site);
@@ -60,7 +62,16 @@ const faviconDataUri =
 <meta name="description" content={description} />
 <meta name="author" content="guitaripod" />
 <meta name="robots" content={robots} />
-{appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
+{
+  appStoreId && (
+    <meta
+      name="apple-itunes-app"
+      content={
+        appArgument ? `app-id=${appStoreId}, app-argument=${appArgument}` : `app-id=${appStoreId}`
+      }
+    />
+  )
+}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={article ? 'article' : 'website'} />
