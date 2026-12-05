@@ -14,10 +14,7 @@
       "stars": 6,
       "commitCount": 40,
       "releaseCount": 2,
-      "releaseDates": [
-        "2023-02-13T18:47:07Z",
-        "2023-02-21T14:10:14Z"
-      ],
+      "releaseDates": ["2023-02-13T18:47:07Z", "2023-02-21T14:10:14Z"],
       "githubUrl": "https://github.com/guitaripod/apod-cli",
       "homepageUrl": null,
       "topics": [],
@@ -130,9 +127,7 @@
       "stars": 0,
       "commitCount": 11,
       "releaseCount": 1,
-      "releaseDates": [
-        "2024-12-18T16:46:51Z"
-      ],
+      "releaseDates": ["2024-12-18T16:46:51Z"],
       "githubUrl": "https://github.com/guitaripod/chatgpt-gtk4",
       "homepageUrl": null,
       "topics": [],
@@ -169,9 +164,7 @@
       "stars": 0,
       "commitCount": 12,
       "releaseCount": 1,
-      "releaseDates": [
-        "2026-03-09T20:12:41Z"
-      ],
+      "releaseDates": ["2026-03-09T20:12:41Z"],
       "githubUrl": "https://github.com/guitaripod/circadia",
       "homepageUrl": null,
       "topics": [],
@@ -350,17 +343,10 @@
       "stars": 3,
       "commitCount": 512,
       "releaseCount": 1,
-      "releaseDates": [
-        "2026-11-28T08:56:59Z"
-      ],
+      "releaseDates": ["2026-11-28T08:56:59Z"],
       "githubUrl": "https://github.com/guitaripod/Crucible",
       "homepageUrl": null,
-      "topics": [
-        "linux",
-        "swift",
-        "uikit",
-        "xtool"
-      ],
+      "topics": ["linux", "swift", "uikit", "xtool"],
       "latestVersion": "2.16.0",
       "latestReleaseDate": "2026-11-28T08:56:59Z",
       "latestReleaseUrl": "https://github.com/guitaripod/Crucible/releases/tag/linux-2.16.0",
@@ -399,10 +385,7 @@
       "stars": 1,
       "commitCount": 11,
       "releaseCount": 2,
-      "releaseDates": [
-        "2026-09-24T23:12:45Z",
-        "2026-10-03T09:47:54Z"
-      ],
+      "releaseDates": ["2026-09-24T23:12:45Z", "2026-10-03T09:47:54Z"],
       "githubUrl": "https://github.com/guitaripod/delegate",
       "homepageUrl": null,
       "topics": [],
@@ -444,10 +427,7 @@
       "stars": 2,
       "commitCount": 16,
       "releaseCount": 2,
-      "releaseDates": [
-        "2026-07-13T09:09:20Z",
-        "2026-10-14T16:16:30Z"
-      ],
+      "releaseDates": ["2026-07-13T09:09:20Z", "2026-10-14T16:16:30Z"],
       "githubUrl": "https://github.com/guitaripod/emojipick",
       "homepageUrl": null,
       "topics": [
@@ -503,10 +483,7 @@
       "stars": 0,
       "commitCount": 16,
       "releaseCount": 2,
-      "releaseDates": [
-        "2026-03-21T13:51:35Z",
-        "2026-04-04T07:55:03Z"
-      ],
+      "releaseDates": ["2026-03-21T13:51:35Z", "2026-04-04T07:55:03Z"],
       "githubUrl": "https://github.com/guitaripod/emusync",
       "homepageUrl": null,
       "topics": [],
@@ -541,8 +518,8 @@
       "language": "Rust",
       "description": "A lossless music player with gapless playback, a real equalizer and Last.fm scrobbling — a native GTK4/libadwaita desktop app.",
       "stars": 7,
-      "commitCount": 289,
-      "releaseCount": 42,
+      "commitCount": 308,
+      "releaseCount": 43,
       "releaseDates": [
         "2026-07-10T13:46:58Z",
         "2026-07-10T13:57:33Z",
@@ -585,7 +562,8 @@
         "2026-10-31T20:50:42Z",
         "2026-11-03T16:04:47Z",
         "2026-11-06T14:37:17Z",
-        "2026-11-21T18:02:37Z"
+        "2026-11-21T18:02:37Z",
+        "2026-12-05T10:02:48Z"
       ],
       "githubUrl": "https://github.com/guitaripod/flaccy",
       "homepageUrl": null,
@@ -610,11 +588,11 @@
         "self-hosted",
         "subsonic"
       ],
-      "latestVersion": "1.29.0",
-      "latestReleaseDate": "2026-11-21T18:02:37Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v1.29.0",
+      "latestVersion": "2.2.0",
+      "latestReleaseDate": "2026-12-05T10:02:48Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v2.2.0",
       "hasLinuxBinary": true,
-      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v1.29.0/flaccy-linux-x86_64.tar.gz",
+      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v2.2.0/flaccy-linux-x86_64.tar.gz",
       "note": "GTK4 / libadwaita",
       "install": {
         "primary": {
@@ -653,11 +631,7 @@
       "stars": 0,
       "commitCount": 19,
       "releaseCount": 3,
-      "releaseDates": [
-        "2024-11-24T07:41:36Z",
-        "2024-11-25T06:13:18Z",
-        "2025-04-03T09:14:26Z"
-      ],
+      "releaseDates": ["2024-11-24T07:41:36Z", "2024-11-25T06:13:18Z", "2025-04-03T09:14:26Z"],
       "githubUrl": "https://github.com/guitaripod/fluxxxer",
       "homepageUrl": null,
       "topics": [],
@@ -749,16 +723,10 @@
       "stars": 2,
       "commitCount": 24,
       "releaseCount": 1,
-      "releaseDates": [
-        "2025-07-18T09:30:56Z"
-      ],
+      "releaseDates": ["2025-07-18T09:30:56Z"],
       "githubUrl": "https://github.com/guitaripod/gh-export",
       "homepageUrl": null,
-      "topics": [
-        "exporter",
-        "github",
-        "rust"
-      ],
+      "topics": ["exporter", "github", "rust"],
       "latestVersion": "1.0.0",
       "latestReleaseDate": "2025-07-18T09:30:56Z",
       "latestReleaseUrl": "https://github.com/guitaripod/gh-export/releases/tag/1.0.0",
@@ -797,22 +765,10 @@
       "stars": 0,
       "commitCount": 25,
       "releaseCount": 3,
-      "releaseDates": [
-        "2026-10-16T21:03:40Z",
-        "2026-10-18T09:32:26Z",
-        "2026-10-18T10:31:09Z"
-      ],
+      "releaseDates": ["2026-10-16T21:03:40Z", "2026-10-18T09:32:26Z", "2026-10-18T10:31:09Z"],
       "githubUrl": "https://github.com/guitaripod/gpulens",
       "homepageUrl": null,
-      "topics": [
-        "gpu",
-        "llm",
-        "monitoring",
-        "nvidia",
-        "ratatui",
-        "rust",
-        "tui"
-      ],
+      "topics": ["gpu", "llm", "monitoring", "nvidia", "ratatui", "rust", "tui"],
       "latestVersion": "0.1.2",
       "latestReleaseDate": "2026-10-18T10:31:09Z",
       "latestReleaseUrl": "https://github.com/guitaripod/gpulens/releases/tag/0.1.2",
@@ -846,18 +802,10 @@
       "stars": 1,
       "commitCount": 18,
       "releaseCount": 1,
-      "releaseDates": [
-        "2025-08-17T12:24:57Z"
-      ],
+      "releaseDates": ["2025-08-17T12:24:57Z"],
       "githubUrl": "https://github.com/guitaripod/image-collage",
       "homepageUrl": null,
-      "topics": [
-        "cli",
-        "collage",
-        "image",
-        "rust",
-        "tui"
-      ],
+      "topics": ["cli", "collage", "image", "rust", "tui"],
       "latestVersion": "1.0.0",
       "latestReleaseDate": "2025-08-17T12:24:57Z",
       "latestReleaseUrl": "https://github.com/guitaripod/image-collage/releases/tag/1.0.0",
@@ -953,12 +901,7 @@
       ],
       "githubUrl": "https://github.com/guitaripod/MoodLint",
       "homepageUrl": null,
-      "topics": [
-        "github-actions",
-        "go",
-        "linting",
-        "tidy"
-      ],
+      "topics": ["github-actions", "go", "linting", "tidy"],
       "latestVersion": "0.0.3",
       "latestReleaseDate": "2023-09-03T12:15:10Z",
       "latestReleaseUrl": "https://github.com/guitaripod/MoodLint/releases/tag/v0.0.3",
@@ -1049,19 +992,10 @@
       "stars": 3,
       "commitCount": 56,
       "releaseCount": 3,
-      "releaseDates": [
-        "2025-04-01T16:05:19Z",
-        "2025-04-01T16:13:58Z",
-        "2025-07-01T21:22:33Z"
-      ],
+      "releaseDates": ["2025-04-01T16:05:19Z", "2025-04-01T16:13:58Z", "2025-07-01T21:22:33Z"],
       "githubUrl": "https://github.com/guitaripod/Pomme",
       "homepageUrl": "https://guitaripod.github.io/Pomme/",
-      "topics": [
-        "appstore",
-        "appstoreconnect",
-        "cli",
-        "go"
-      ],
+      "topics": ["appstore", "appstoreconnect", "cli", "go"],
       "latestVersion": "2.0.0",
       "latestReleaseDate": "2025-07-01T21:22:33Z",
       "latestReleaseUrl": "https://github.com/guitaripod/Pomme/releases/tag/2.0.0",
@@ -1105,9 +1039,7 @@
       "stars": 0,
       "commitCount": 21,
       "releaseCount": 1,
-      "releaseDates": [
-        "2026-11-07T12:03:54Z"
-      ],
+      "releaseDates": ["2026-11-07T12:03:54Z"],
       "githubUrl": "https://github.com/guitaripod/prebake",
       "homepageUrl": "https://midgarcorp.cc/linux/",
       "topics": [
@@ -1176,14 +1108,7 @@
       ],
       "githubUrl": "https://github.com/guitaripod/rc-tui",
       "homepageUrl": null,
-      "topics": [
-        "dashboard",
-        "ratatui",
-        "revenuecat",
-        "rust",
-        "terminal",
-        "tui"
-      ],
+      "topics": ["dashboard", "ratatui", "revenuecat", "rust", "terminal", "tui"],
       "latestVersion": "0.5.0",
       "latestReleaseDate": "2026-11-06T12:03:20Z",
       "latestReleaseUrl": "https://github.com/guitaripod/rc-tui/releases/tag/0.5.0",
@@ -1217,10 +1142,7 @@
       "stars": 2,
       "commitCount": 12,
       "releaseCount": 2,
-      "releaseDates": [
-        "2026-08-09T13:26:08Z",
-        "2026-08-09T18:05:38Z"
-      ],
+      "releaseDates": ["2026-08-09T13:26:08Z", "2026-08-09T18:05:38Z"],
       "githubUrl": "https://github.com/guitaripod/recview",
       "homepageUrl": "https://midgarcorp.cc/recview/",
       "topics": [
@@ -1272,10 +1194,7 @@
       "stars": 5,
       "commitCount": 19,
       "releaseCount": 2,
-      "releaseDates": [
-        "2026-07-26T22:19:58Z",
-        "2026-07-27T10:34:30Z"
-      ],
+      "releaseDates": ["2026-07-26T22:19:58Z", "2026-07-27T10:34:30Z"],
       "githubUrl": "https://github.com/guitaripod/remoteplay-display",
       "homepageUrl": null,
       "topics": [
@@ -1321,10 +1240,7 @@
       "stars": 0,
       "commitCount": 7,
       "releaseCount": 2,
-      "releaseDates": [
-        "2024-03-09T15:35:48Z",
-        "2024-03-09T15:52:29Z"
-      ],
+      "releaseDates": ["2024-03-09T15:35:48Z", "2024-03-09T15:52:29Z"],
       "githubUrl": "https://github.com/guitaripod/reposort",
       "homepageUrl": null,
       "topics": [],
@@ -1378,14 +1294,7 @@
       ],
       "githubUrl": "https://github.com/guitaripod/songlink-cli",
       "homepageUrl": null,
-      "topics": [
-        "cli",
-        "go",
-        "linux",
-        "macos",
-        "music",
-        "windows"
-      ],
+      "topics": ["cli", "go", "linux", "macos", "music", "windows"],
       "latestVersion": "3.2.2",
       "latestReleaseDate": "2026-06-09T13:26:42Z",
       "latestReleaseUrl": "https://github.com/guitaripod/songlink-cli/releases/tag/3.2.2",
@@ -1424,10 +1333,7 @@
       "stars": 3,
       "commitCount": 5,
       "releaseCount": 2,
-      "releaseDates": [
-        "2022-09-04T12:07:50Z",
-        "2022-09-09T21:20:10Z"
-      ],
+      "releaseDates": ["2022-09-04T12:07:50Z", "2022-09-09T21:20:10Z"],
       "githubUrl": "https://github.com/guitaripod/songlink-cli-rust",
       "homepageUrl": null,
       "topics": [],
@@ -1617,10 +1523,7 @@
       "stars": 0,
       "commitCount": 22,
       "releaseCount": 2,
-      "releaseDates": [
-        "2025-08-04T22:16:04Z",
-        "2025-08-05T20:34:15Z"
-      ],
+      "releaseDates": ["2025-08-04T22:16:04Z", "2025-08-05T20:34:15Z"],
       "githubUrl": "https://github.com/guitaripod/ThemeSwitch",
       "homepageUrl": null,
       "topics": [],
@@ -1657,11 +1560,7 @@
       "stars": 0,
       "commitCount": 12,
       "releaseCount": 3,
-      "releaseDates": [
-        "2026-07-11T08:19:38Z",
-        "2026-07-16T09:28:50Z",
-        "2026-08-16T19:17:57Z"
-      ],
+      "releaseDates": ["2026-07-11T08:19:38Z", "2026-07-16T09:28:50Z", "2026-08-16T19:17:57Z"],
       "githubUrl": "https://github.com/guitaripod/tokenmaxxing",
       "homepageUrl": null,
       "topics": [],
@@ -1698,10 +1597,7 @@
       "stars": 0,
       "commitCount": 9,
       "releaseCount": 2,
-      "releaseDates": [
-        "2026-08-18T16:33:43Z",
-        "2026-08-18T17:14:07Z"
-      ],
+      "releaseDates": ["2026-08-18T16:33:43Z", "2026-08-18T17:14:07Z"],
       "githubUrl": "https://github.com/guitaripod/tonight",
       "homepageUrl": null,
       "topics": [
@@ -1874,13 +1770,7 @@
       ],
       "githubUrl": "https://github.com/guitaripod/Weavex",
       "homepageUrl": null,
-      "topics": [
-        "llm",
-        "ollama",
-        "rust",
-        "search",
-        "web"
-      ],
+      "topics": ["llm", "ollama", "rust", "search", "web"],
       "latestVersion": "1.1.0",
       "latestReleaseDate": "2025-09-27T09:10:00Z",
       "latestReleaseUrl": "https://github.com/guitaripod/Weavex/releases/tag/1.1.0",
