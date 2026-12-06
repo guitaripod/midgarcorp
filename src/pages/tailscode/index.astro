@@ -227,7 +227,7 @@ const moneyBullets = [
 const terminalPoints = [
   {
     head: 'The shell is the machine’s',
-    body: 'The bridge holds your login shell, so it outlasts the app: close the window, come back, and the shell is where you left it with its recent output.',
+    body: 'The server holds your login shell, so it outlasts the app: close the window, come back, and the shell is where you left it with its recent output.',
   },
   {
     head: 'One engine, drawn natively',
@@ -272,7 +272,7 @@ const checks = [
   },
   {
     cmd: 'git clone ' + (githubUrl ?? '').replace('https://', ''),
-    note: 'the app, the engine and both bridges are GPL-3.0. Read what it sends.',
+    note: 'the app, the engine and the server are GPL-3.0. Read what it sends.',
   },
 ];
 
@@ -551,7 +551,9 @@ const siblings = siblingApps(landingApps, 'tailscode');
             >iPhone · iPad · Mac · Linux</text
           >
           <text class="node-name" x="562" y="134" text-anchor="middle">Your machine</text>
-          <text class="node-note" x="562" y="158" text-anchor="middle">a bridge · your agent</text>
+          <text class="node-note" x="562" y="158" text-anchor="middle"
+            >tailscode-server · your agents</text
+          >
           <line class="beam" x1="228" y1="142" x2="452" y2="142"></line>
           <text class="beam-name" x="340" y="128" text-anchor="middle">your tailnet</text>
           <text class="node-note" x="340" y="166" text-anchor="middle"
@@ -578,7 +580,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
       <ul class="cards three">
         {
           [
-            ['No relay', 'no Tailscode server sits between you and the machine'],
+            ['No relay', 'nothing of mine sits between you and the machine'],
             ['No sign-in', 'nothing to sign up for, nothing to leak'],
             ['Your code stays home', 'chats and code never reach me'],
           ].map(([head, body]) => (
@@ -609,8 +611,8 @@ const siblings = siblingApps(landingApps, 'tailscode');
           </h2>
           <span class="blade" aria-hidden="true"></span>
           <p class="lead">
-            For Claude Code, one line on the computer you code on installs the bridge and ends with
-            a QR code. Scan it, confirm, and the app has your machine.
+            One line on the computer you code on installs one server for every agent and ends with a
+            QR code. Scan it, confirm, and the app has your machine.
           </p>
           <ol class="steps">
             {
@@ -634,7 +636,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
         <figure class="device device-phone solo">
           <RimFigure
             {...phoneShots.setup}
-            alt="Tailscode on iPhone: set-up, the bridge's one-line installer and the QR code to scan, with the tailnet already checked"
+            alt="Tailscode on iPhone: set-up, the server's one-line installer and the QR code to scan, with the tailnet already checked"
             sizes="(min-width: 1024px) 300px, 60vw"
           />
           <figcaption>
@@ -791,7 +793,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             <h3 class="display small">Hermes, and any agent. Nothing new to install.</h3>
             <p class="lead">
               Hermes and every other agent that speaks the Agent Client Protocol run on the machine
-              you already connected. The bridge finds them, proves each with a real session, and
+              you already connected. The server finds them, proves each with a real session, and
               puts them in the model pill.
             </p>
             <ul class="points">
@@ -954,7 +956,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
         <span class="blade" aria-hidden="true"></span>
         <p class="lead">
           When you want the shell itself, it is there: your machine’s own login shell, kept by the
-          bridge and drawn natively on the phone, the iPad, the Mac and Linux.
+          server and drawn natively on the phone, the iPad, the Mac and Linux.
         </p>
 
         <div class="lineup">

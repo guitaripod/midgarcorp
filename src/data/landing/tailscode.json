@@ -166,7 +166,7 @@
     },
     {
       "q": "Does it work without Tailscale?",
-      "a": "It is built around Tailscale: set-up checks your tailnet, and the bridges admit a device signed into the same Tailscale account without a password. A server reachable some other private way (a LAN, another VPN) works with the server's password, but then the privacy claim rests on that route rather than on ours."
+      "a": "It is built around Tailscale: set-up checks your tailnet, and the server admits a device signed into the same Tailscale account without a password. A server reachable some other private way (a LAN, another VPN) works with the server's password, but then the privacy claim rests on that route rather than on ours."
     },
     {
       "q": "Which coding agents does it support?",
@@ -223,7 +223,7 @@
       "Leave it on. Watch them work. — Every agent and helper, live and full screen. Hold to approve.",
       "Any model. Even your own GPU. — A cloud model or a local one on your machine, per chat.",
       "Look in on any agent — What it's doing now, its last steps and its helpers.",
-      "One line. Then scan. — Claude Code's bridge installs with one command. No sign-in.",
+      "One line. Then scan. — One server for every agent installs with one command. No sign-in.",
       "Steer it mid-run — Queue the next message, or stop the turn on the server.",
       "Ask your machines anything — Not only code: ask what's eating the GPU.",
       "Switch models, keep the thread — The next model gets a short brief of the chat and carries on.",
