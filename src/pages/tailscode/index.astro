@@ -197,8 +197,7 @@ const switcherAvailability =
   'On Linux the switcher is in tailscode-git today and in the next release; on the Mac it arrives with the next App Store version. On iPhone and iPad a held party card says which server runs it.';
 
 /// What Hermes and the schedules ask of the machine.
-const agentsAvailability =
-  'Hermes, ACP agents and schedules need tailscode-server 1.17 or later.';
+const agentsAvailability = 'Hermes, ACP agents and schedules need tailscode-server 1.17 or later.';
 
 const anyAgentBullets = [
   'Hermes, Gemini CLI, Codex, goose, Kimi, Qwen Code, Copilot and the rest of the ACP registry, through the tailscode-server already on your machine. Nothing new to install, pair or open.',
@@ -593,10 +592,10 @@ const siblings = siblingApps(landingApps, 'tailscode');
       <p class="fine footnotes">
         The honest footnotes: Tailscale itself may relay encrypted packets when two devices cannot
         reach each other directly, and Tailscode adds no hop of its own. Your agent still talks to
-        its own model provider. And a tailscode-server that holds an Apple push key sends Lock Screen
-        updates through Apple's push service, carrying the conversation's title, its phase and tool
-        counts. The App Store apps also keep a random Midgar ID for your Pro purchase and send
-        anonymous More Apps counts, none of it near your chats or code. Read the
+        its own model provider. And a tailscode-server that holds an Apple push key sends Lock
+        Screen updates through Apple's push service, carrying the conversation's title, its phase
+        and tool counts. The App Store apps also keep a random Midgar ID for your Pro purchase and
+        send anonymous More Apps counts, none of it near your chats or code. Read the
         <a href="/tailscode/privacy/">privacy policy</a>.
       </p>
     </section>
