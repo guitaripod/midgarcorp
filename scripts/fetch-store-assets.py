@@ -104,7 +104,7 @@ PINNED_SCREENSHOTS = {"solarbeam", "tailscode", "pixiepocket"}
 # version of every platform (its screenshots, description and keywords) instead of
 # the version the storefront serves today. Empty once each remade version is live, so
 # the pages show what the shipped app does.
-NEWEST_VERSION: set[str] = set()
+NEWEST_VERSION: set[str] = {"psybeam"}
 # Store screenshots the web page leaves out, by slug and filename label. Master of
 # Inventory's store paywall art still reads "Start 7 days free" after 3.1.0 dropped the
 # trial, and no landing page shows a trial (decision D22).
@@ -456,6 +456,14 @@ def keep_pinned_screenshots(fact, slug, existing):
         print(f"  kept {sum(len(v) for v in kept.values())} committed screenshots for pinned {slug}")
 
 
+def keep_og_shot(fact, slug, existing):
+    """Keeps a hand-picked share-card phone (`ogShot`): store panels carry their own caption and bezel, so the card
+    uses a separately framed screen that a re-fetch knows nothing about."""
+    kept = existing.get(slug, {}).get("ogShot")
+    if kept and "ogShot" not in fact:
+        fact["ogShot"] = kept
+
+
 def main():
     global TOKEN
     for var in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY_PATH"):
@@ -481,6 +489,7 @@ def main():
             continue
         keep_pinned_description(f, app["slug"], existing)
         keep_pinned_screenshots(f, app["slug"], existing)
+        keep_og_shot(f, app["slug"], existing)
         facts.append(f)
     merged = dict(existing)
     for f in facts:
