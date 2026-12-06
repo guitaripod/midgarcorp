@@ -93,7 +93,7 @@
     },
     {
       "title": "Any agent, three desks",
-      "body": "opencode directly, Claude Code through claude-bridge, Oh My Pi through omp-bridge, and through claude-bridge every agent that speaks the Agent Client Protocol: Hermes, Gemini CLI, Codex, goose and the rest of the ACP registry. Programmatic UIKit on iPhone and iPad, AppKit on the Mac, GTK4 on Linux, all Swift 6 and all open source.",
+      "body": "One small open-source server, tailscode-server, runs every agent on the machine: Claude Code, opencode, Oh My Pi and every agent that speaks the Agent Client Protocol, Hermes, Gemini CLI, Codex, goose and the rest of the ACP registry. Programmatic UIKit on iPhone and iPad, AppKit on the Mac, GTK4 on Linux, all Swift 6 and all open source.",
       "glyph": "◐"
     },
     {
@@ -105,7 +105,7 @@
   "howItWorks": [
     {
       "step": "Run one command",
-      "body": "On the computer you code on, run claude-bridge's one-line installer: it downloads a prebuilt program (no Swift or git), starts it as a service and ends with a QR code. opencode has a one-line installer too, and Oh My Pi runs through omp-bridge. All three are open source. Hermes, Gemini CLI and any other ACP agent run through claude-bridge too: the app finds them on the machine and adds them to the model pill."
+      "body": "On the computer you code on, run tailscode-server's one-line installer: it downloads a prebuilt program (no Swift or git), starts it as a service and ends with a QR code. That one server runs the agents already on the machine, Claude Code, opencode and Oh My Pi, and installs none of them. Hermes, Gemini CLI and any other ACP agent run through it too: the app finds them on the machine and adds them to the model pill."
     },
     {
       "step": "Join the same tailnet",
@@ -158,11 +158,11 @@
     },
     {
       "q": "What do I need?",
-      "a": "A computer you code on, running opencode, Claude Code through claude-bridge, or Oh My Pi through omp-bridge; Tailscale (free for personal use) on that machine and on your phone; and the app. Set-up is one command on the computer and a QR code to scan, and the app verifies each step as you go. No server yet? Tap 'Try the demo' on the first screen to explore the main screens with sample conversations, no tailnet needed."
+      "a": "A computer you code on with a coding agent on it (Claude Code, opencode, Oh My Pi or any ACP agent) and tailscode-server, the one small open-source server that runs them all; Tailscale (free for personal use) on that machine and on your phone; and the app. Set-up is one command on the computer and a QR code to scan, and the app verifies each step as you go. No server yet? Tap 'Try the demo' on the first screen to explore the main screens with sample conversations, no tailnet needed."
     },
     {
       "q": "Is my code sent anywhere?",
-      "a": "Not by Tailscode. Prompts, answers, diffs and files travel between your devices and your machines over your own Tailscale network, and never reach us. There is no Tailscode server between them and nothing to sign in to. The App Store apps do keep a random Midgar ID, report your Pro purchase to our ledger and send anonymous More Apps counts; none of it is used for tracking, and the Linux app and the direct Mac build collect nothing. The privacy policy lists every row, and the source is public. Your agent still talks to its own model provider the way it always did; that part is between you and them. One optional exception: if your claude-bridge holds an Apple push key, Lock Screen updates ride Apple's push service and carry the conversation's title, its phase and tool counts."
+      "a": "Not by Tailscode. Prompts, answers, diffs and files travel between your devices and your machines over your own Tailscale network, and never reach me. tailscode-server runs on your own computer, nothing of mine sits between your devices and it, and there is nothing to sign in to. The App Store apps do keep a random Midgar ID, report your Pro purchase to my ledger and send anonymous More Apps counts; none of it is used for tracking, and the Linux app and the direct Mac build collect nothing. The privacy policy lists every row, and the source is public. Your agent still talks to its own model provider the way it always did; that part is between you and them. One optional exception: if your tailscode-server holds an Apple push key, Lock Screen updates ride Apple's push service and carry the conversation's title, its phase and tool counts."
     },
     {
       "q": "Does it work without Tailscale?",
@@ -170,15 +170,15 @@
     },
     {
       "q": "Which coding agents does it support?",
-      "a": "opencode natively, 1.x or 2, with any provider you've configured in it; Claude Code through claude-bridge; and Oh My Pi through omp-bridge. The bridges are open-source Swift servers that expose a terminal agent as structured streaming sessions backed by your own subscriptions. Oh My Pi brings its whole provider catalog: Ollama Cloud, OpenCode Go, OpenRouter, Anthropic, xAI, DeepSeek and your local ollama. Through claude-bridge it also runs any agent that speaks the Agent Client Protocol — Hermes, Gemini CLI, Codex, goose, Kimi CLI, Qwen Code, GitHub Copilot and the rest of the ACP registry: the bridge finds the ones already on your machine, installs others from the registry with one tap, and can give an agent a brain from the model server your machine already runs (llama-swap, ollama, LM Studio, vLLM)."
+      "a": "Claude Code, opencode with any provider you've configured in it, and Oh My Pi, all through tailscode-server: one open-source Swift server on your machine that exposes each terminal agent as structured streaming sessions backed by your own subscriptions. Oh My Pi brings its whole provider catalog: Ollama Cloud, OpenCode Go, OpenRouter, Anthropic, xAI, DeepSeek and your local ollama. The same server runs any agent that speaks the Agent Client Protocol, Hermes, Gemini CLI, Codex, goose, Kimi CLI, Qwen Code, GitHub Copilot and the rest of the ACP registry: it finds the ones already on your machine, installs others from the registry with one tap, and can give an agent a brain from the model server your machine already runs (llama-swap, ollama, LM Studio, vLLM)."
     },
     {
       "q": "Does Tailscode work with Hermes Agent?",
-      "a": "Yes. Hermes runs through claude-bridge on the computer where it lives: install the bridge with its one-line installer (1.17 or newer), open that machine in Tailscode, and add Hermes from its Agents section. If Hermes has no model set up yet, one tap points it at the model server the machine already runs (llama-swap, ollama, LM Studio, vLLM), or you paste an OpenRouter, Anthropic, DeepSeek or xAI key that stays on the machine. Hermes keeps its own memory, skills and settings in ~/.hermes; Tailscode only sets its model. It then sits in the model pill beside Claude Code, with its tool calls, plan and answers drawn like any other chat, and it can run on a schedule. Live on Linux today; the iPhone, iPad and Mac get it in Tailscode 1.82."
+      "a": "Yes. Hermes runs through tailscode-server on the computer where it lives: install the server with its one-line installer, open that machine in Tailscode, and add Hermes from its Agents section. If Hermes has no model set up yet, one tap points it at the model server the machine already runs (llama-swap, ollama, LM Studio, vLLM), or you paste an OpenRouter, Anthropic, DeepSeek or xAI key that stays on the machine. Hermes keeps its own memory, skills and settings in ~/.hermes; Tailscode only sets its model. It then sits in the model pill beside Claude Code, with its tool calls, plan and answers drawn like any other chat, and it can run on a schedule."
     },
     {
       "q": "Can my machine ask something on a schedule?",
-      "a": "Yes. Hold Send (or press ⌥⏎ on the desktops) and pick a time, or type one: “weekdays 7:30”, “every 2 hours”, “fri 17:00”. The schedule lives on the machine, so it runs whether or not your phone or computer is on, with any agent and model. Repeats keep one conversation that remembers the last run and stay quiet when nothing changed; a failure always speaks, and a run the machine was off for is said, not hidden. Works with claude-bridge and omp-bridge."
+      "a": "Yes. Hold Send (or press ⌥⏎ on the desktops) and pick a time, or type one: “weekdays 7:30”, “every 2 hours”, “fri 17:00”. The schedule lives on the machine, so it runs whether or not your phone or computer is on, with any agent and model. Repeats keep one conversation that remembers the last run and stay quiet when nothing changed; a failure always speaks, and a run the machine was off for is said, not hidden. The schedules are kept by tailscode-server."
     },
     {
       "q": "Can I see every agent at once?",
@@ -198,7 +198,7 @@
     },
     {
       "q": "How does the Lock Screen update when the app is closed?",
-      "a": "Two optional ways. claude-bridge can push Live Activity updates over Apple's push service. And when a turn ends while the app is closed, iOS holds a background request that the server answers only when the turn ends or stops for you (claude-bridge 1.13+, omp-bridge 0.7+, opencode 2), then posts the notification; that wait runs straight over your tailnet, not through Midgar or Apple. Background App Refresh off, or a force-quit, silences it, and Settings says so."
+      "a": "Two optional ways. tailscode-server can push Live Activity updates over Apple's push service. And when a turn ends while the app is closed, iOS holds a background request that the server answers only when the turn ends or stops for you, then posts the notification; that wait runs straight over your tailnet, not through Midgar or Apple. Background App Refresh off, or a force-quit, silences it, and Settings says so."
     },
     {
       "q": "What does Pro add?",
@@ -214,7 +214,7 @@
     },
     {
       "q": "Is it really open source?",
-      "a": "All of it, under GPL-3.0: the iPhone app, both desktop clients, the engine (CodingAgentKit, a Swift 6 package that also runs on Linux), and both bridges (claude-bridge, omp-bridge). Build it yourself or grab it from the App Store."
+      "a": "All of it, under GPL-3.0: the iPhone app, both desktop clients, the engine (CodingAgentKit, a Swift 6 package that also runs on Linux), and the server (tailscode-server). Build it yourself or grab it from the App Store."
     }
   ],
   "screenshotCaptions": {

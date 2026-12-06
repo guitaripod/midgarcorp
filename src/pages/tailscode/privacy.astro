@@ -111,8 +111,8 @@ const sections: Section[] = [
   {
     title: 'Push notifications and Live Activities',
     paragraphs: [
-      'Live Activity push tokens are sent only to the server that runs the conversation, and only claude-bridge uses them. If that server holds an Apple push key, it sends Lock Screen updates through Apple’s push notification service (APNs). The updates carry the conversation’s title, its phase, a status line that can name the tool now running, the tool count, the start and end times, the card’s state name and, once the turn has settled, the number of background tasks still running. Nothing about this passes through Midgar.',
-      'The app also registers its APNs device token and your notification rules with each of your claude-bridge servers, so they can send alerts. When a turn ends while the app is closed, the alert comes from your own server: as an APNs push if it holds an Apple push key, or from a background request that the app leaves waiting on your server over your tailnet. Midgar is not involved in either.',
+      'Live Activity push tokens are sent only to the server that runs the conversation, and only tailscode-server uses them. If that server holds an Apple push key, it sends Lock Screen updates through Apple’s push notification service (APNs). The updates carry the conversation’s title, its phase, a status line that can name the tool now running, the tool count, the start and end times, the card’s state name and, once the turn has settled, the number of background tasks still running. Nothing about this passes through Midgar.',
+      'The app also registers its APNs device token and your notification rules with each of your tailscode-server machines, so they can send alerts. When a turn ends while the app is closed, the alert comes from your own server: as an APNs push if it holds an Apple push key, or from a background request that the app leaves waiting on your server over your tailnet. Midgar is not involved in either.',
     ],
   },
   {

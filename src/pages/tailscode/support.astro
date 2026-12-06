@@ -13,14 +13,14 @@ const guides = [
     blurb: 'The app itself — setup, architecture, and building from source.',
   },
   {
-    name: 'claude-bridge',
-    href: 'https://github.com/guitaripod/claude-bridge',
-    blurb: 'The open-source companion server that connects Tailscode to Claude Code.',
+    name: 'tailscode-server',
+    href: 'https://github.com/guitaripod/tailscode-server',
+    blurb: 'The one open-source server that runs every coding agent on your machine for Tailscode.',
   },
   {
     name: 'opencode',
     href: 'https://opencode.ai',
-    blurb: 'Run opencode serve and connect Tailscode directly to it.',
+    blurb: 'One of the agents tailscode-server runs; install it and it shows up in the app.',
   },
   {
     name: 'Tailscale',
@@ -36,7 +36,7 @@ const questions = [
   },
   {
     q: 'What do I need to use it for real?',
-    a: 'A machine on your Tailscale network running an agent server: opencode serve, claude-bridge in front of Claude Code, or omp-bridge in front of Oh My Pi. All three are open source and take minutes to set up.',
+    a: 'A machine on your Tailscale network with a coding agent on it (Claude Code, opencode or Oh My Pi) and tailscode-server, the one open-source server that runs them all. It installs with one command and takes minutes to set up.',
   },
   {
     q: 'Which devices does it run on?',
@@ -82,7 +82,7 @@ const questions = [
           </h2>
           <p class="mb-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
             Bug reports, feature requests, and setup problems all belong on the issue tracker.
-            Include your iOS version and which agent server you use (opencode or claude-bridge).
+            Include your iOS version and which agent you use and your tailscode-server version.
           </p>
           <a
             href="https://github.com/guitaripod/Tailscode/issues"

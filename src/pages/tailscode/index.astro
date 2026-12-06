@@ -179,7 +179,7 @@ const mastersPoints = [
     body: 'Checks run on the machine’s own clock and stay quiet while they pass; a guard that starts failing is news. The bench says which devices are really there.',
   },
 ];
-const mastersAvailability = 'Masters is in beta and needs claude-bridge 1.38 or later.';
+const mastersAvailability = 'Masters is in beta and needs tailscode-server 1.38 or later.';
 
 const modelsBullets = [
   'Whatever your agent can run, from cloud models to a local model served by Ollama or llama.cpp on your own machine, picked per chat with its reasoning effort.',
@@ -198,10 +198,10 @@ const switcherAvailability =
 
 /// What Hermes and the schedules ask of the machine.
 const agentsAvailability =
-  'Hermes and ACP agents need claude-bridge 1.17 or later; schedules run on claude-bridge 1.17 or omp-bridge 0.10.';
+  'Hermes, ACP agents and schedules need tailscode-server 1.17 or later.';
 
 const anyAgentBullets = [
-  'Hermes, Gemini CLI, Codex, goose, Kimi, Qwen Code, Copilot and the rest of the ACP registry, through the claude-bridge already on your machine. Nothing new to install, pair or open.',
+  'Hermes, Gemini CLI, Codex, goose, Kimi, Qwen Code, Copilot and the rest of the ACP registry, through the tailscode-server already on your machine. Nothing new to install, pair or open.',
   'Ready means it answered: the machine opens a real session in each agent before calling it ready, and says in its own words what is missing when it is not.',
   'No model of its own? Give it one tap of the GPU you already run: llama-swap, ollama, LM Studio and vLLM are found and offered first. Keys stay on the machine.',
 ];
@@ -243,7 +243,7 @@ const terminalPoints = [
     body: 'On the desktops a new split opens its chat in the folder the shell is standing in.',
   },
 ];
-const terminalAvailability = 'The terminal needs claude-bridge 1.38 or omp-bridge 0.19.';
+const terminalAvailability = 'The terminal needs tailscode-server 1.38 or later.';
 
 /// What the demo machine's shell shows once the three commands have run, as the screenshots show it.
 const tty = [
@@ -593,7 +593,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
       <p class="fine footnotes">
         The honest footnotes: Tailscale itself may relay encrypted packets when two devices cannot
         reach each other directly, and Tailscode adds no hop of its own. Your agent still talks to
-        its own model provider. And a claude-bridge that holds an Apple push key sends Lock Screen
+        its own model provider. And a tailscode-server that holds an Apple push key sends Lock Screen
         updates through Apple's push service, carrying the conversation's title, its phase and tool
         counts. The App Store apps also keep a random Midgar ID for your Pro purchase and send
         anonymous More Apps counts, none of it near your chats or code. Read the
