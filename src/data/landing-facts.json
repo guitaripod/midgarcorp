@@ -12,7 +12,7 @@
             "src": "/screenshots/dreameater/iphone-1.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Say It"
+            "label": "Could It Mean"
           },
           {
             "src": "/screenshots/dreameater/iphone-2.webp",
@@ -24,7 +24,7 @@
             "src": "/screenshots/dreameater/iphone-3.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Reading That Asks"
+            "label": "Say It"
           },
           {
             "src": "/screenshots/dreameater/iphone-4.webp",
@@ -62,7 +62,7 @@
             "src": "/screenshots/dreameater/ipad-1.webp",
             "w": 1600,
             "h": 2133,
-            "label": "Say It"
+            "label": "Could It Mean"
           },
           {
             "src": "/screenshots/dreameater/ipad-2.webp",
@@ -74,7 +74,7 @@
             "src": "/screenshots/dreameater/ipad-3.webp",
             "w": 1600,
             "h": 2133,
-            "label": "Reading That Asks"
+            "label": "Say It"
           },
           {
             "src": "/screenshots/dreameater/ipad-4.webp",
@@ -110,8 +110,8 @@
       },
       "name": "Dream Eater: Dream Journal",
       "appStoreUrl": "https://apps.apple.com/us/app/dream-eater-dream-journal/id6661019277",
-      "description": "You wake at 3 a.m. with a dream still vivid. Say it out loud or type it, and Dream Eater keeps it safe, with the real moon and sky of that night beside it.\n\nTHE JOURNAL IS FREE, FOREVER\nVoice capture that works offline and turns your words into text on your iPhone. Drafts that survive a crash. A calendar, search, tags, favorites, export. No account, no sign-up, nothing standing between you and the half-remembered.\n\nA READING IN YOUR OWN WORDS\nAsk for a reading and get a reflection, not a verdict. It quotes your dream back to you, asks open questions, and names the tradition when one reads an image a certain way (Jungian, Gestalt, folk). It never claims a symbol has one fixed meaning, and it never claims to know what will happen.\n\nTHE MOON AND THE SKY\nEvery dream is stamped with the moon phase and the Moon's sign from that night, computed on your iPhone. Add your birth details if you like, and see your chart and what is passing through it. Astrology here is a reflective lens, not evidence about your life, and it is optional.\n\nPATTERNS THAT ARE TRUE\nSee your streak, your tones and feelings, the themes that keep coming back, and when you dream. If you ask whether the moon matters, the app tells you honestly how many nights it takes to say anything, and shows what chance alone would give you.\n\nART MADE FROM YOUR DREAM\nTurn a dream into a picture in one of six styles, from soft dreamscape to ink wash to collage. Save it, or share a card with the dream's title and the moon.\n\nBUILT FOR THE MIDDLE OF THE NIGHT\nA Record button on the Lock Screen and in Control Center, a moon widget, a Bedside theme that keeps the light low. Large text, VoiceOver and Reduce Motion are supported throughout.\n\nPRIVATE BY DESIGN\nYour dreams, recordings, transcripts, tags and birth details stay on your device. When you ask for a reading, the dream text goes to our server and on to Google's Gemini model to write it, and our server keeps no dream text afterward. You choose whether readings are on, and you can delete everything from Settings.\n\nFREE, PLUS, OR PAY AS YOU GO\nThree readings a week are free. Plus unlocks unlimited readings, dream art in six styles, follow-up questions and your sky. Subscribe monthly or yearly, or skip subscriptions and buy credits that never expire.\n\nDream Eater is for reflection and entertainment. It is not medical, psychological or therapeutic advice. If you are struggling, support is one tap away in Settings, Help, Crisis resources.\n\nAvailable in English, German, Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, and Simplified and Traditional Chinese.\n\nPlus is an auto-renewing subscription, monthly or annual. The price is shown in the app before you subscribe. Payment is charged to your Apple Account at confirmation, and the subscription renews automatically unless canceled at least 24 hours before the end of the period. Manage or cancel in Settings, Apple Account, Subscriptions. A lifetime purchase is also available.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://midgarcorp.cc/legal/dream-eater/privacy/",
-      "releaseNotes": "Buying Plus, the lifetime option and credit packs is rebuilt.\nWhen a credit pack is paid and still waiting on our server, a notice now says it is processing and that you do not need to buy again.\nA purchase that needs approval, such as Ask to Buy, unlocks on its own once it is approved.\nYour subscription, lifetime purchase and credits carry over.\n\nAnonymous usage counts: with no identifier, the app counts the first time you use it each day, week and month. Midgar publishes the totals at midgarcorp.cc/open.\n\nSubscribing is simpler: the yearly plan no longer starts with a free trial, so Plus unlocks the moment you subscribe.\n\nAfter you read a reading, Plus may show what it adds, a few times at most, and the Plus screen says what you can count on: it opens the moment you pay, you can cancel any time, and your journal stays free.",
+      "description": "You wake at 3 a.m. with a dream still vivid. Say it out loud or type it, and Dream Eater keeps it safe, with the real moon and sky of that night beside it.\n\nTHE JOURNAL IS FREE, FOREVER\nVoice capture that works offline and turns your words into text on your iPhone. Drafts that survive a crash. A calendar, search, tags, favorites, export. No account, no sign-up, nothing standing between you and the half-remembered.\n\nA READING IN YOUR OWN WORDS\nAsk for a reading and get a reflection, not a verdict. It quotes your dream back to you, asks open questions, and names the tradition when one reads an image a certain way (Jungian, Gestalt, folk). It never claims a symbol has one fixed meaning, and it never claims to know what will happen.\n\nTHE MOON AND THE SKY\nEvery dream is stamped with the moon phase and the Moon's sign from that night, computed on your iPhone. Add your birth details if you like, and see your chart and what is passing through it. Astrology here is a reflective lens, not evidence about your life, and it is optional.\n\nPATTERNS THAT ARE TRUE\nSee your streak, your tones and feelings, the themes that keep coming back, and when you dream. If you ask whether the moon matters, the app tells you honestly how many nights it takes to say anything, and shows what chance alone would give you. Once a month has eight logged nights, ask for a letter about it: a short reflection on the month, written from your own counts, tags and feelings. It is included with Plus, or costs 3 credits.\n\nART MADE FROM YOUR DREAM\nTurn a dream into a picture in one of six styles, from soft dreamscape to ink wash to collage. Save it, or share a card with the dream's title and the moon.\n\nBUILT FOR THE MIDDLE OF THE NIGHT\nA Record button on the Lock Screen and in Control Center, a moon widget, a Bedside theme that keeps the light low. Large text, VoiceOver and Reduce Motion are supported throughout.\n\nPRIVATE BY DESIGN\nYour dreams, recordings, transcripts, tags and birth details stay on your device. When you ask for a reading, the dream text goes to my server and on to Google's Gemini model to write it, and my server keeps no dream text afterward. You choose whether readings are on, and you can delete everything from Settings. A month's letter is written by Anthropic's Claude model from the month's counts, your tags and feelings and one line from each reading. The dreams themselves are never sent, and nothing is sent before you agree.\n\nFREE, PLUS, OR PAY AS YOU GO\nThree readings a week are free. Plus unlocks unlimited readings, dream art in six styles, follow-up questions and your sky. Subscribe monthly or yearly, or skip subscriptions and buy credits that never expire.\n\nDream Eater is for reflection and entertainment. It is not medical, psychological or therapeutic advice. If you are struggling, support is one tap away in Settings, Help, Crisis resources.\n\nAvailable in English, Danish, Finnish, French, German, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Spanish, Swedish, and Simplified and Traditional Chinese.\n\nPlus is an auto-renewing subscription, monthly or annual. The price is shown in the app before you subscribe. Payment is charged to your Apple Account at confirmation, and the subscription renews automatically unless canceled at least 24 hours before the end of the period. Manage or cancel in Settings, Apple Account, Subscriptions. A lifetime purchase is also available.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://midgarcorp.cc/legal/dream-eater/privacy/",
+      "releaseNotes": "Made for iPhone Duo: each screen keeps its own actions at the foot of the side bar, the wide display lays out in two columns, and switching displays flows instead of snapping.\n\nA new Plus screen that hangs your own dreams in a nebula of light.\n\nReadings, letters and lens cards now stay in your language throughout, including titles, tradition notes and questions, and the feelings you pick from the list are named in the reading's language.",
       "category": "Lifestyle",
       "genres": [
         "Lifestyle",
@@ -120,22 +120,27 @@
       "price": "Free",
       "rating": 5,
       "ratingCount": 2,
-      "version": "2.0.2",
+      "version": "2.2.0",
       "releaseDate": "2024-09-18T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-03T01:10:58Z",
+      "currentVersionReleaseDate": "2026-12-06T01:12:01Z",
       "minimumOsVersion": "26.0",
       "contentRating": "12+",
       "languages": [
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
         "ZH",
         "ES",
+        "SV",
         "ZH"
       ],
       "supportedDevices": [
@@ -268,13 +273,15 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.DreamEater",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/cd/42/b4cd427a-fde6-051f-9aa7-15f195f2ad8a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": "https://midgarcorp.cc/dreameater",
-      "supportUrl": "https://x.com/prblemslver",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/83/d3/2b/83d32bfb-a8bb-e26b-a711-b1d286e68449/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/dreameater/",
+      "supportUrl": "https://midgarcorp.cc/dreameater/support/",
       "keywords": "interpretation,interpreter,decoder,dictionary,symbols,lucid,nightmare,sleep,lunar,astrology,sky,ai",
       "iconLocal": "/screenshots/dreameater/icon.webp",
       "platforms": [
@@ -368,8 +375,8 @@
       },
       "name": "Psywave: AI Playlist Maker",
       "appStoreUrl": "https://apps.apple.com/us/app/psywave-ai-playlist-maker/id6727000827",
-      "description": "Turn any photo or mood into a real playlist in seconds — then play it in Apple Music with one tap.\n\nPsywave is an AI playlist maker for people who hear a moment before they can name it. Pick a photo — a sunset drive, a rainy window, a party — or type a vibe like \"neon city at 2 a.m.\" or \"Sunday coffee, slow and warm\", and Psywave builds a playlist of real songs that fit.\n\nPHOTOS BECOME PLAYLISTS\nPsywave reads the light, colors and mood of your picture and scores it with real tracks. Share a photo to Psywave straight from the Photos app, or ask Siri: \"Make a playlist in Psywave.\"\n\nFAMILIAR HITS OR DEEP CUTS\nChoose how adventurous each playlist is: crowd-pleasers, a mix, or the underrated album tracks you haven't heard yet. Playlists include artists from your own country when they fit, and come back titled in your language.\n\nONE TAP INTO APPLE MUSIC\nEvery song is matched to the Apple Music catalog, so what you see is what plays. Preview any track, remove what you don't like, add ten more, then import the whole playlist.\n\nSHARE THE VIBE\nShare a link anyone can open: every song links to Apple Music, with search links for whatever app your friends use. Each playlist also gets a story-ready card with a scannable code. Using another service? Export a track list you can import there.\n\nPSYWAVE PRO\n• Unlimited playlists\n• Longer playlists, up to 50 songs\n• Only songs new to you: skip what's already in your library\n• Grow any of your own Apple Music playlists with songs that fit\n\nStart with 3 free playlists. Psywave Pro is a monthly or annual subscription, or buy credit packs and pay only for what you make. Credits never expire, and if Apple Music has almost none of a playlist's songs in your country, the credit comes back automatically.\n\nImporting playlists requires an Apple Music subscription.\n\nPrivacy policy: https://midgarcorp.cc/legal/psywave/privacy\nTerms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-      "releaseNotes": "A maintenance update. The App Store page is now also available in Arabic, Indonesian, Russian, Thai, Turkish and Vietnamese.",
+      "description": "Turn any photo or mood into a real playlist in seconds, then play it in Apple Music with one tap.\n\nPsywave is an AI playlist maker for people who hear a moment before they can name it. Pick a photo, like a sunset drive, a rainy window or a party, or type a vibe like \"neon city at 2 a.m.\" or \"Sunday coffee, slow and warm\", and Psywave builds a playlist of real songs that fit.\n\nPHOTOS BECOME PLAYLISTS\nPsywave reads the light, colors and mood of your picture and scores it with real tracks. Share a photo to Psywave straight from the Photos app, or ask Siri: \"Make a playlist in Psywave.\"\n\nFAMILIAR HITS OR DEEP CUTS\nChoose how adventurous each playlist is: crowd-pleasers, a mix, or the underrated album tracks you haven't heard yet. Playlists include artists from your own country when they fit, and come back titled in your language.\n\nONE TAP INTO APPLE MUSIC\nEvery song is matched to the Apple Music catalog, so what you see is what plays. Preview any track, remove what you don't like, add ten more, then import the whole playlist.\n\nSHARE THE VIBE\nShare a link anyone can open: every song links to Apple Music, with search links for whatever app your friends use. Each playlist also gets a story-ready card with a scannable code. Using another service? Export a track list you can import there.\n\nPSYWAVE PRO\n• Unlimited playlists\n• Longer playlists, up to 50 songs\n• Only songs new to you: skip what's already in your library\n• Grow any of your own Apple Music playlists with songs that fit\n• A listening letter about the playlists you've saved, with the next one to make\n\nStart with 3 free playlists. Psywave Pro is a monthly or annual subscription, or buy credit packs and pay only for what you make. Credits never expire, and if Apple Music has almost none of a playlist's songs in your country, the credit comes back automatically.\n\nImporting playlists requires an Apple Music subscription.\n\nPrivacy policy: https://midgarcorp.cc/legal/psywave/privacy\nTerms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "releaseNotes": "Made for iPhone Duo: every screen gets its own rooms and one-press actions at the foot of the side bar, a finished result shows full screen, the result header sits beside its genre chart on the wide display, and switching displays flows instead of snapping.\n\nA new paywall and credit store that fan out your newest playlists' covers over waves.\n\nFixed: the history's new-playlist button opens the keyboard, and a playlist card's mood and date are no longer cut short.",
       "category": "Music",
       "genres": [
         "Music",
@@ -378,22 +385,27 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.4.7",
+      "version": "1.6.0",
       "releaseDate": "2024-10-02T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-02T18:34:23Z",
+      "currentVersionReleaseDate": "2026-12-05T18:06:31Z",
       "minimumOsVersion": "17.0",
       "contentRating": "4+",
       "languages": [
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
         "ZH",
         "ES",
+        "SV",
         "ZH"
       ],
       "supportedDevices": [
@@ -526,13 +538,15 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.psywave",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/73/3d/1f733d4e-fa7d-4ef8-7344-c0fd361ef046/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": null,
-      "supportUrl": "https://mako.midgarcorp.cc/support/psywave",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9d/a1/e9/9da1e954-89d7-a5ea-93e6-355874e7d23a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/psywave/",
+      "supportUrl": "https://midgarcorp.cc/psywave/support/",
       "keywords": "generator,creator,vibe,music,song,dj,mix,picture,soundtrack,discovery,workout,study,focus,party,gym",
       "iconLocal": "/screenshots/psywave/icon.webp",
       "platforms": [
@@ -552,32 +566,38 @@
             "src": "/screenshots/doublekick/iphone-1.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Doublekick"
+            "label": "Menu"
           },
           {
             "src": "/screenshots/doublekick/iphone-2.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Doublekick"
+            "label": "Dish"
           },
           {
             "src": "/screenshots/doublekick/iphone-3.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Doublekick"
+            "label": "Server"
           },
           {
             "src": "/screenshots/doublekick/iphone-4.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Doublekick"
+            "label": "Ask"
+          },
+          {
+            "src": "/screenshots/doublekick/iphone-5.webp",
+            "w": 1290,
+            "h": 2803,
+            "label": "Order"
           }
         ]
       },
       "name": "Double Kick: Menu Translator",
       "appStoreUrl": "https://apps.apple.com/us/app/double-kick-menu-translator/id6736581403",
-      "description": "Standing in front of a menu you can't read? Point your camera and know exactly what to order.\n\nDouble Kick turns any foreign-language menu into a guide you actually understand. Not a word-for-word translation that leaves you guessing, but the real story behind every dish and drink: what's in it, how it's made, what it tastes like, and what it costs in your own currency. Snap one photo and decide with confidence.\n\nKNOW WHAT YOU'RE ORDERING\n- Read and translate menus in any language from a single photo\n- Understand ingredients, preparation, and flavor before you commit\n- See prices converted to your home currency, instantly\n\nA REAL FOOD & DRINK EXPERT\n- Explore regional specialties and global cuisines in plain language\n- Decode spirits, cocktails, and wine lists that simple translators skip\n- Learn the dishes behind the names, not just the words\n\nBUILT FOR TRAVELERS\n- Works on menus from street stalls to fine-dining tasting menus\n- Keeps your menu history on your device for every trip\n- Tracks your taste preferences across cuisines and trips\n\nPRIVATE BY DESIGN\n- No account required, no ads, no tracking\n- We don't sell your data. The menu photo you scan is sent securely to an AI service to be translated, and your menu history stays on your device\n\nNO SUBSCRIPTION\nFree to download, with no ads and no account. Menu scans run on credit packs — 20, 60 or 150 scans — that you buy once and top up only when you need more. Nothing renews, and there is nothing to cancel.\n\nThe next time the menu is in a language you don't speak, you won't order blind. You'll order exactly what you want.\n\nPhotograph a menu and see for yourself.",
-      "releaseNotes": "A maintenance update. The App Store page is now also available in Arabic, Indonesian, Russian, Thai, Turkish and Vietnamese.",
+      "description": "Point your camera at a menu in any language and know, dish by dish, what it is, what it costs at home, and whether you can eat it.\n\nDouble Kick reads the whole menu, food and drinks together, and explains every item the way a well-travelled friend would: what it is, how it is made and what it tastes like. Tell it your allergies and diet once, and every dish gets a clear mark.\n\nKNOW WHAT YOU CAN EAT\n- No sign, Ask first or Avoid on every dish, checked against your allergies and diet\n- The 14 major allergens, plus vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol\n- Spots what dishes usually hide, like fish sauce in a Thai salad, dashi in a Japanese soup or oyster sauce in a stir-fry\n- Set how much heat you enjoy and hot dishes are flagged\n- Your allergies and diet never leave your phone: the checks happen on the device\n\nSHOW THE STAFF\n- A card in the menu's own language says what you are allergic to and asks about the dish you point at, with answers the staff can tap\n- An order card says \"one of this, please\" with the dish name exactly as printed, plus requests like less spicy, no coriander or no ice\n- Both read aloud in the local language\n\nUNDERSTAND EVERY DISH\n- Japanese, Thai, Korean, Chinese, Vietnamese and almost any other language, handwritten boards included\n- What each dish is, its main ingredients and how it tastes\n- Prices converted to your home currency\n- Ask about the menu: what is local, what is mild, what is good to share\n\nBUILT FOR TRAVEL\n- Results arrive in seconds and fill in as you read\n- Every menu is kept on your phone for the whole trip, with favorites\n- Tip calculator for splitting the bill\n\nPRICES THAT MAKE SENSE\nThree free scans to start. Then scan packs from $0.99, or Lifetime Unlimited once for every menu on every trip. No subscription, no ads, no account.\n\nThe menu photo is read by an AI service and not kept. Double Kick is a guide, not a guarantee: kitchens differ, so always confirm allergies with the staff.",
+      "releaseNotes": "Made for iPhone Duo: each screen gets its own room on the wide display, with one-press actions at the foot of the side bar, and switching displays flows instead of snapping.\n\nA new Unlimited screen that shows your own latest scanned menus as a fan of cards in warm light.\n\nIcelandic staff and order cards: the meanings under each card and Order This now read in Icelandic when the menu is.\n\nFixed: a dish line now ends on its own sentence on wider screens.",
       "category": "Food & Drink",
       "genres": [
         "Food & Drink",
@@ -586,23 +606,34 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.1.10",
+      "version": "2.1.0",
       "releaseDate": "2024-12-12T08:00:00Z",
-      "currentVersionReleaseDate": "2026-11-02T18:32:08Z",
+      "currentVersionReleaseDate": "2026-12-05T18:03:55Z",
       "minimumOsVersion": "17.0",
       "contentRating": "4+",
       "languages": [
+        "AR",
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
+        "ID",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
+        "RU",
         "ZH",
         "ES",
-        "ZH"
+        "SV",
+        "TH",
+        "ZH",
+        "TR",
+        "VI"
       ],
       "supportedDevices": [
         "iPhone5s-iPhone5s",
@@ -734,14 +765,16 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.doublekick",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a7/83/0d/a7830d72-d60e-384c-bfc0-7d2f55279403/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": null,
-      "supportUrl": "https://x.com/guitaripod",
-      "keywords": "menu,scanner,food,translator,abroad,cuisine,restaurant,currency,cocktail,wine,dining,camera",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/89/c4/25/89c4257f-e1d1-057b-0222-b48e3c1118eb/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/doublekick/",
+      "supportUrl": "https://midgarcorp.cc/doublekick/support/",
+      "keywords": "food,restaurant,travel,halal,vegan,gluten,celiac,peanut,shellfish,dish,order,japanese,thai,korean",
       "iconLocal": "/screenshots/doublekick/icon.webp",
       "platforms": [
         "iPhone"
@@ -807,10 +840,10 @@
           }
         ]
       },
-      "name": "PixiePocket: AI Image Maker",
-      "appStoreUrl": "https://apps.apple.com/us/app/pixiepocket-ai-image-maker/id6751730339",
-      "description": "Turn any photo into something amazing with one tap: a pro headshot, a restored old photo, a 3D figurine, an anime portrait, a royal portrait of your pet. Standard runs on Google's Nano Banana 2.1 and Max on OpenAI's GPT Image 2.6.\n\nYour first edit starts your Pixie Week: 5 free edits a day for 7 days. No sign-up, no card, nothing to cancel.\n\nONE-TAP EDITS\n• Pro headshot: a studio portrait for LinkedIn and CVs that still looks like you\n• Headshot pack: four studio headshots in one go\n• Restore old photo: scratches out, color in\n• 3D figurine: you as a collectible figure, box and all\n• Natural retouch: better skin and light, no filter look\n• White background: clean cutouts for listings and profiles\n• Anime style, magazine cover, new outfit, new hairstyle and travel photo\n• Royal pet portrait: your pet as Renaissance nobility\n• Holiday card: a cozy festive portrait for your cards\n• Halloween costume: a spooky costume and makeup\n\nTHEN REFINE IT BY CHAT\nAsk for changes in plain words and each message edits your latest image: \"make the blazer navy\", \"put her in a bright office\". Or describe a brand-new picture from scratch.\n\nSHARE THE BEFORE AND AFTER\nSave results to Photos, or share a side-by-side before-and-after in one tap.\n\nTWO LEVELS OF QUALITY\n• Standard: fast and great for most edits, one edit per image\n• Max: our most detailed model for the shots that matter, five edits per image\nIf one model is busy or declines a request, another takes over. A request that fails never costs you an edit.\n\nEDITS, YOUR WAY\n• PixiePocket Plus: 60 edits every week, Standard or Max. A weekly subscription that renews until you cancel it in Settings; nothing is charged before you choose it.\n• Packs of 10, 40 or 120 edits: buy once, use whenever you like, never expire.\n\nPRIVATE BY DEFAULT\nYour images are yours alone: there is no public feed. Your prompts and photos are sent to Google Gemini and OpenAI to create your images; you approve this before your first creation and can withdraw consent anytime in Settings.\n\nStart anonymously, then sign in with Apple, Google or GitHub to keep your images in sync across iPhone and iPad.\n\nFOR EVERYONE\nWorks with VoiceOver, larger text sizes and Reduce Motion. Delete your account and everything in it anytime in Settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://midgarcorp.cc/legal/pixiepocket/privacy\n\nGoogle, Gemini and Nano Banana are trademarks of Google LLC. GPT Image is a trademark of OpenAI. This app is not endorsed by or affiliated with Google or OpenAI.",
-      "releaseNotes": "Fixes a crash when you share an image or tap Compare.\n• The share sheet now shows a preview of what you're sharing.\n• Press and hold a result to find Before & after in its menu.\n• The options shown under each request are easier to read.\n• Fixes the store after you start or end Plus: the button always matches the option you pick, and every tap goes through.",
+      "name": "PixiePocket: AI Photo Editor",
+      "appStoreUrl": "https://apps.apple.com/us/app/pixiepocket-ai-photo-editor/id6751730339",
+      "description": "Turn any photo into something amazing with one tap: a pro headshot, a restored old photo, a 3D figurine, an anime portrait, a royal portrait of your pet. Standard runs on Google's Nano Banana 2.1 and Max on OpenAI's GPT Image 2.5.\n\nYour first edit starts your Pixie Week: 1 free edit a day for 7 days. No sign-up, no card, nothing to cancel.\n\nNEW: HEIST POSTER\nStar in a hand-painted crime-caper poster, alone or with your partner in crime. Every panel keeps your faces, and the poster becomes a video to post anywhere.\n\nONE-TAP EDITS\n• Pro headshot: a studio portrait for LinkedIn and CVs that still looks like you\n• Headshot pack: four studio headshots in one go\n• Restore old photo: scratches out, color in\n• 3D figurine: you as a collectible figure, box and all\n• Natural retouch: better skin and light, no filter look\n• White background: clean cutouts for listings and profiles\n• Anime style, magazine cover, new outfit, new hairstyle and travel photo\n• Royal pet portrait: your pet as Renaissance nobility\n• Holiday card: a cozy festive portrait for your cards\n• Halloween costume: a spooky costume and makeup\n\nIDEAS FOR YOUR PHOTO\nPick a photo and Pixie suggests three edits that fit it: a new setting, a new style and a playful touch. Tap one to use it, or change the words first. Included in your Pixie Week and in Plus.\n\nTHEN REFINE IT BY CHAT\nAsk for changes in plain words and each message edits your latest image: \"make the blazer navy\", \"put her in a bright office\". Or describe a brand-new picture from scratch.\n\nSHARE THE BEFORE AND AFTER\nSave results to Photos, or share a side-by-side before-and-after in one tap.\n\nTWO LEVELS OF QUALITY\n• Standard: fast and great for most edits, one edit per image\n• Max: our most detailed model for the shots that matter, five edits per image\nIf one model is busy or declines a request, another takes over. A request that fails never costs you an edit.\n\nEDITS, YOUR WAY\n• PixiePocket Plus: 60 edits every week, Standard or Max, and ideas for the photos you pick. A weekly subscription that renews until you cancel it in Settings; nothing is charged before you choose it.\n• Packs of 10, 40 or 120 edits: buy once, use whenever you like, never expire.\n\nPRIVATE BY DEFAULT\nYour images are yours alone: there is no public feed. Your prompts and photos are sent to Google Gemini and OpenAI to create your images; you approve this before your first creation and can withdraw consent anytime in Settings. Photo ideas are a separate choice: only after you turn them on does a small copy of the photo you pick go to Anthropic's Claude, and Pixie's servers keep no copy of it.\n\nStart anonymously, then sign in with Apple, Google or GitHub to keep your images in sync across iPhone and iPad.\n\nFOR EVERYONE\nWorks with VoiceOver, larger text sizes and Reduce Motion. Delete your account and everything in it anytime in Settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://midgarcorp.cc/legal/pixiepocket/privacy\n\nGoogle, Gemini and Nano Banana are trademarks of Google LLC. GPT Image is a trademark of OpenAI. Claude is a trademark of Anthropic, PBC. This app is not endorsed by or affiliated with Google, OpenAI or Anthropic.",
+      "releaseNotes": "Movie Poster: a film poster that stars you.\n\n• Scenes are photographic film stills now, in fifteen genres from Spy Thriller and Wild West to Deep Space and Premiere Night\n• A new Blockbuster title lettering, and a billing block with your names and a release line, as cinemas print them\n• New posters start on the Hero layout: one wide scene over two\n\nPosters you made before keep their painted scenes, and a scene you reshoot takes the new look.\n\nFixes:\n\n• Tapping the sample photo, or an edit right after picking a photo, could fail with \"Too many requests\". It works now.\n• After an edit that failed at once, the phone kept pulsing as if a picture were still being made. It stops now.",
       "category": "Photo & Video",
       "genres": [
         "Photo & Video",
@@ -819,22 +852,27 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.8.1",
+      "version": "1.12.0",
       "releaseDate": "2025-09-19T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-03T19:50:41Z",
+      "currentVersionReleaseDate": "2026-12-06T00:37:07Z",
       "minimumOsVersion": "16.6",
-      "contentRating": "4+",
+      "contentRating": "17+",
       "languages": [
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
         "ZH",
         "ES",
+        "SV",
         "ZH"
       ],
       "supportedDevices": [
@@ -967,18 +1005,19 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.Pixie",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/67/5f/49/675f49f8-9296-af2f-0c6e-c3b4a268410e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": null,
-      "supportUrl": "https://x.com/guitaripod",
-      "keywords": "headshot,restore,colorize,old,figurine,figure,3d,retouch,selfie,portrait,hairstyle,anime,filter,pro",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e0/9d/00/e09d006b-ead8-ec5b-307a-babfb274fe3f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/pixiepocket/",
+      "supportUrl": "https://midgarcorp.cc/pixiepocket/support/",
+      "keywords": "heist,crime,gangster,movie,film,caper,headshot,restore,figurine,retouch,selfie,portrait,anime,3d,old",
       "iconLocal": "/screenshots/pixiepocket/icon.webp",
       "platforms": [
-        "iPhone",
-        "iPad"
+        "iPhone"
       ]
     },
     {
@@ -1101,10 +1140,10 @@
           }
         ]
       },
-      "name": "App of the Dead: Religions",
-      "appStoreUrl": "https://apps.apple.com/us/app/app-of-the-dead-religions/id6746733380",
+      "name": "App of the Dead: Mythology",
+      "appStoreUrl": "https://apps.apple.com/us/app/app-of-the-dead-mythology/id6746733380",
       "description": "Where will your soul go when you die? Find out in a two-minute mythology quiz, then explore the gods, judges and underworlds of 22 world religions and myths.\n\nTHE JUDGMENT\nNine questions, about two minutes. Thoth reads the record of your life, Charon asks for his coin, Odin asks how your story ends, and Anubis lays your heart on the scale against the feather of Ma'at. Then the verdict: where you would go by the rules of Egyptian, Greek, Norse, Aztec, Zoroastrian and Buddhist belief, from the Field of Reeds to Valhalla, Mictlan to the House of Song. Share your Soul Card and dare your friends to face it.\n\n22 AFTERLIVES, ONE APP\nApp of the Dead turns comparative religion into a game. Judaism, Christianity, Islam, Hinduism, Buddhism, Sikhism, the Egyptian Duat, the Greek underworld, Norse Hel and Valhalla, Aztec Mictlan, Zoroastrianism, Shinto, Taoism and more. Each tradition is a path of short story-card lessons on a map of its own, ending in a mastery test.\n\nLEARN THROUGH PLAY\nMultiple-choice, matching and true-or-false questions with instant feedback. XP, streaks, achievements, Game Center leaderboards, and a Daily Omen: one question a day from any tradition.\n\nTALK TO THE GODS\nAsk Anubis about the weighing of the heart, Odin about Valhalla, Hecate about the crossroads, Azrael about the grave. On iPhones with Apple Intelligence the Oracle answers instantly; on other iPhones it downloads once. Either way it runs entirely on your iPhone, so your questions never leave it.\n\nA FREE WEEK AFTER YOUR VERDICT\nFinish the Judgment and every path and every god opens for seven days, if you have not bought anything yet. Nothing to sign up for, nothing to cancel. The Judaism path stays free forever.\n\nGO PREMIUM\nPremium unlocks all 22 paths and unlimited Oracle conversations, yearly or monthly. Prefer to own it? Unlock a single path, or take Ultimate lifetime access.\n\nBuilt with care for every tradition: no ads, no account, VoiceOver and Dynamic Type support.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://midgarcorp.cc/legal/app-of-the-dead/privacy",
-      "releaseNotes": "• App of the Dead: Mythology is the app's new name on the App Store. Same Judgment, same 22 afterlives, same gods.\n• Ultimate, which opens every path and the Oracle for good, now costs much less, and so does Premium.\n• The Oracle keeps to the language you ask in more reliably, where it sometimes slipped into English.\n• Leaving the app while the Oracle downloads its model no longer freezes it for a moment.\n• The Midgar portal in Settings moves more smoothly and shows each app once.",
+      "releaseNotes": "Made for iPhone Duo: every screen uses the wide inner display, with Learn, Profile, Settings, the lesson, the Oracle and the book reader keeping their actions at the foot of the side bar, the quiz's Check and Continue within reach, and the paywall and the Judgment using both halves of a book pose. Switching between the cover and the inner display now flows instead of snapping.\n\nA new paywall: the soul your Judgment found and the paths you walk, laid out as gold plates in rising light.\n\nThe Oracle now answers in Finnish and Icelandic too, where Apple Intelligence does not speak the language. Lesson terms and The Eternal answer in the language you read in, and the Oracle's error screens are translated into every language.\n\nFixed: long lesson titles on a path map are no longer cut short, and the opening keeps its words clear of the screen edges on iOS 27.1.",
       "category": "Education",
       "genres": [
         "Education",
@@ -1115,9 +1154,9 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "2.0.4",
+      "version": "2.1.0",
       "releaseDate": "2025-09-23T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-27T22:59:37Z",
+      "currentVersionReleaseDate": "2026-12-05T18:09:28Z",
       "minimumOsVersion": "18.2",
       "contentRating": "12+",
       "languages": [
@@ -1274,8 +1313,7 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.aotd",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1f/ad/7a/1fad7a17-07d7-4efc-1f7d-ca7afee9a7dd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
-      "promotionalText": "A two-minute mythology quiz decides where your soul would go, by the gods of Egypt, Greece, the Norse and more. Then every path and every god are yours for a week.",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d1/d6/82/d1d682cf-f938-9018-1cec-bafa21a31f6e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/appofthedead/",
       "supportUrl": "https://midgarcorp.cc/appofthedead/support/",
       "keywords": "afterlife,greek,norse,egyptian,aztec,heaven,hell,underworld,judgment,soul,oracle,trivia,ai,chat",
@@ -1525,8 +1563,8 @@
       },
       "name": "Master of Flags: World Quiz",
       "appStoreUrl": "https://apps.apple.com/us/app/master-of-flags-world-quiz/id1484270248",
-      "description": "Master of Flags is FREE. No ads. No subscription. Ever.\n\nLearn every flag on Earth on a globe that becomes yours. Every country you get right is painted with its flag on your own 3D world. No banner ads, no \"weekly trial\", no account. Play free forever, and if you want more, Pro is a single one-time purchase.\n\nNEW IN 5.0: THE ATLAS\n• Your globe is the game: answer on it, turn it, zoom it, and watch each flag fly to its country and paint it\n• 250 countries to discover and 1,000 stamps to earn: Flag, Name, Capital and Place for every one\n• Find it on the globe: a new question that asks you to tap the country\n• Every country is a card to collect, from Bronze to holographic, with its full page behind it\n• 33 expeditions with one to three stars each: Nordic Crosses, Tricolour Trouble, The Silk Road, Island Hopper and more\n• Explorer ranks from Cadet to Grand Master of Flags\n• Nothing is lost: everything you learned before is painted onto your globe the first time you open 5.0\n\nPLAY FREE\n• Flag and capitals quiz across Europe, Asia, Africa, the Americas, Oceania and the world\n• Wrong answers teach: the right flag, its capital and what to look for\n• Daily Challenge: the same ten flags for everyone, once a day, with a shareable result picture\n• Daily streaks with streak freezes, and a 48-hour streak repair when life happens\n• Cards, the flag encyclopedia: the story behind each flag, what the colors and symbols mean, country shapes, neighbors, languages, currencies and a short history. Completely free, completely offline\n• Game Center: weekly points, region leaderboards and achievements\n\nON EVERY APPLE SCREEN\n• iPhone, iPad, Mac, Apple TV and Apple Watch, with widgets and the Lock Screen\n• Couch Mode on Apple TV: 2 to 4 players, one remote, no timers\n• Flash on Apple Watch, your streak on your watch face\n\nGO PRO: ONE PURCHASE, YOURS FOREVER\n• Every expedition (the first chapter is free)\n• Looks for your globe: Paper, Blueprint, Aurora and Gold\n• Your world as a poster to keep and share\n• Smart Review: real spaced repetition that brings back exactly the flags and capitals you miss, on the day you are about to forget them\n• Similar Flags: drill the lookalikes, such as Chad vs Romania, Indonesia vs Monaco and the Nordic crosses, plus packs built from your own mix-ups\n• Hard Mode: eight flags per round instead of three\n• Daily Archive: replay every Daily you missed\n• Statistics: accuracy, mastery and your toughest countries\n• 5 streak freezes per month instead of 1\n• Family Sharing: one purchase for your whole family\n• No subscription. No recurring anything. Buy it once.\n\nYour progress stays on your device. No analytics, no ads, no tracking. An anonymous ID and your purchase records are used only to restore and verify what you bought.\n\nA note to everyone who bought Master of Flags when it was a paid app: you are a founder. Everything Pro unlocks is yours automatically, free, forever. Thank you for seven years.",
-      "releaseNotes": "5.0 is the biggest update I have ever made: the game now happens on a globe that becomes yours.\n\n• The Atlas: a living 3D globe. Every country you get right is painted with its flag, and each flag flies to its country as you answer\n• Nothing is lost: the first time you open 5.0, everything you already knew is painted onto your globe\n• Find it on the globe: a new kind of question\n• 250 country cards to collect, from Bronze to holographic, each with four stamps: Flag, Name, Capital and Place\n• 33 expeditions with stars to earn, and Explorer ranks from Cadet to Grand Master of Flags\n• The Daily, Smart Review and Similar Flags are played on the globe too\n• Settings is rebuilt as a simple list, the way the Settings app works\n• A new icon, and an opening you can watch again from Settings\n• Pro now also includes every expedition, four Looks for your globe (Paper, Blueprint, Aurora and Gold) and a poster of your world to keep and share. If you already own Pro, all of it is yours\n\nStill free, still no ads, still no subscription.",
+      "description": "Master of Flags is FREE. No ads. No subscription. Ever.\n\nLearn every flag on Earth on a globe that becomes yours. Every country you get right is painted with its flag on your own 3D world. No banner ads, no \"weekly trial\", no account. Play free forever, and if you want more, Pro is a single one-time purchase.\n\nNEW IN 5.0: THE ATLAS\n• Your globe is the game: answer on it, turn it, zoom it, and watch each flag fly to its country and paint it\n• 250 countries to discover and 1,000 stamps to earn: Flag, Name, Capital and Place for every one\n• Find it on the globe: a new question that asks you to tap the country\n• Every country is a card to collect, from Bronze to holographic, with its full page behind it\n• 33 expeditions with one to three stars each: Nordic Crosses, Tricolour Trouble, The Silk Road, Island Hopper and more\n• Explorer ranks from Cadet to Grand Master of Flags\n• Nothing is lost: everything you learned before is painted onto your globe the first time you open 5.0\n\nPLAY FREE\n• Flag and capitals quiz in your home region\n• Wrong answers teach: the right flag, its capital and what to look for\n• Daily Challenge: the same ten flags for everyone, once a day, with a shareable result picture\n• Daily streaks with streak freezes, and a 48-hour streak repair when life happens\n• Cards, the flag encyclopedia: the story behind each flag, what the colors and symbols mean, country shapes, neighbors, languages, currencies and a short history. Completely free, completely offline\n• Game Center: weekly points, region leaderboards and achievements\n\nON EVERY APPLE SCREEN\n• iPhone, iPad, Mac, Apple TV and Apple Watch, with widgets and the Lock Screen\n• Couch Mode on Apple TV: 2 to 4 players, one remote, no timers\n• Flash on Apple Watch, your streak on your watch face\n\nGO PRO: ONE PURCHASE, YOURS FOREVER\n• Every region: Europe, Asia, Africa, the Americas, Oceania and the world\n• Every expedition (the first chapter is free)\n• Looks for your globe: Paper, Blueprint, Aurora and Gold\n• Your world as a poster to keep and share\n• Smart Review: real spaced repetition that brings back exactly the flags and capitals you miss, on the day you are about to forget them\n• Similar Flags: drill the lookalikes, such as Chad vs Romania, Indonesia vs Monaco and the Nordic crosses, plus packs built from your own mix-ups\n• Hard Mode: eight flags per round instead of three\n• Daily Archive: replay every Daily you missed\n• Statistics: accuracy, mastery and your toughest countries\n• 5 streak freezes per month instead of 1\n• Family Sharing: one purchase for your whole family\n• No subscription. No recurring anything. Buy it once.\n\nYour progress stays on your device. No ads, no tracking, no third-party analytics. Only anonymous usage counts and crash reports, never linked to you, which you can turn off in Settings. An anonymous ID and your purchase records are used only to restore and verify what you bought.\n\nAlready playing? Every region stays free for you, for good.\n\nA note to everyone who bought Master of Flags when it was a paid app: you are a founder. Everything Pro unlocks is yours automatically, free, forever. Thank you for seven years.",
+      "releaseNotes": "A new Pro screen: your own flags fanned out in the front flag's colours, with brass light behind the crown once you unlock it.\n\nSwitching between the iPhone Duo's displays now flows instead of snapping.",
       "category": "Education",
       "genres": [
         "Education",
@@ -1535,11 +1573,11 @@
         "Games"
       ],
       "price": "Free",
-      "rating": 4.6,
-      "ratingCount": 5,
-      "version": "5.0.0",
+      "rating": 4.5,
+      "ratingCount": 6,
+      "version": "5.1.4",
       "releaseDate": "2019-10-21T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-23T15:44:26Z",
+      "currentVersionReleaseDate": "2026-12-05T11:40:11Z",
       "minimumOsVersion": "18.0",
       "contentRating": "4+",
       "languages": [
@@ -1558,7 +1596,8 @@
         "ZH",
         "ES",
         "SV",
-        "ZH"
+        "ZH",
+        "TR"
       ],
       "supportedDevices": [
         "MacDesktop-MacDesktop",
@@ -1698,10 +1737,10 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.knowtheflag",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/06/1b/cc/061bccd8-7c27-cde5-beba-c9eb98238352/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/8a/b2/da8ab26a-c6c4-c049-3b32-db775821aa99/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/masterofflags/",
       "supportUrl": "https://midgarcorp.cc/masterofflags/support/",
-      "keywords": "flag,game,country,guess,trivia,kids,map,capital,globe,europe,africa,asia,america,offline,atlas,daily",
+      "keywords": "game,country,guess,trivia,kids,map,globe,europe,africa,asia,america,oceania,offline,atlas,daily,geo",
       "iconLocal": "/screenshots/masterofflags/icon.webp",
       "platforms": [
         "iPhone",
@@ -1773,8 +1812,8 @@
       },
       "name": "Master of Inventory: Warranty",
       "appStoreUrl": "https://apps.apple.com/us/app/master-of-inventory-warranty/id1523538855",
-      "description": "Disaster doesn't wait for you to find the receipt. Photograph, value, and receipt-back everything you own now — so an insurance claim, a warranty, or a return is one tap away, not a frantic search.\n\nMaster of Inventory turns your belongings into a documented record that actually holds up: every item with a photo, purchase price, date, and scanned receipt, plus warranty and return deadlines tracked for you — now with reminders before they expire.\n\nFree to start. Document up to 15 items with every core feature. Go Pro for unlimited items and insurance-ready exports — or grab the one-time Lifetime unlock. Bought this app back when it was paid up front? Pro is yours forever, free. Thank you for believing early.\n\nNEVER MISS A WARRANTY OR REFUND\n- Reminders before each warranty expires and before each return window closes\n- Warranty countdowns on every item at a glance\n- Keep receipts and coverage details together with each item\n\nBUILT FOR INSURANCE CLAIMS\n- Photograph each item with its purchase price and date\n- Attach scanned receipts as proof of ownership and value\n- Export a clear, defensible PDF report of what you own and what it's worth (Pro)\n- CSV spreadsheet export for your own records (Pro)\n\nCAPTURE IN SECONDS\n- Built-in document scanner for clean receipt copies\n- Snap item photos for complete records\n- Search and filter your whole catalog instantly\n\nPRIVATE BY DESIGN\n- No account. No sign-up. No company server.\n- Your inventory lives on your device and in your own iCloud\n- We can't see your data, sell your data, or lose your data\n\nWHO IT'S FOR\n- Homeowners and renters documenting belongings for insurance\n- Anyone tracking warranties, return windows, and purchase dates\n- Collectors cataloging valuables\n- People mid-move who need an inventory fast\n\nStart with the things that matter most — your most valuable items, your newest purchases, anything still under warranty — and build from there. Five minutes today can save a claim, a refund, and a lot of stress later.\n\nDocument what you own. Be ready before you need to be.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://mako.midgarcorp.cc/privacy/inventory",
-      "releaseNotes": "Master of Inventory 3.0: rebuilt around the two things that cost you money, warranties and return windows.\n• New Home: your protected value, what needs attention and your free-item progress at a glance.\n• Soon: a timeline of every warranty ending and return window closing.\n• Reminders before a warranty ends or a return window closes, at the time of day you choose.\n• Item details with coverage rings, multi-page receipts, serial numbers, locations and a record-strength meter.\n• Receipt scanning on your device: the price and date are read for you, and Live Text reads serial numbers.\n• Burst capture: photograph several items in a row now and fill in the details later.\n• Colour and icon categories, grid and list views, sorting, and select-many with bulk actions.\n• Search by name, brand, serial number, store or notes, plus Spotlight, Siri and Shortcuts actions.\n• One-tap claim pack with the receipt, photos and serial number, plus PDF report, CSV and full backups (Pro).\n• Optional Face ID lock for your inventory.\n• A redesigned Pro screen and welcome tour, a sidebar on iPad, and Finnish, Swedish, Norwegian, Danish and Dutch translations.",
+      "description": "Disaster doesn't wait for you to find the receipt. Photograph, value, and receipt-back everything you own now, so an insurance claim, a warranty, or a return is one tap away, not a frantic search.\n\nMaster of Inventory turns your belongings into a documented record that actually holds up: every item with a photo, purchase price, date, and scanned receipt, plus warranty and return deadlines tracked for you, now with reminders before they expire.\n\nFree to start. Document up to 15 items with every core feature. Go Pro for unlimited items and insurance-ready exports, or grab the one-time Lifetime unlock. Bought this app back when it was paid up front? Pro is yours forever, free. Thank you for believing early.\n\nNEVER MISS A WARRANTY OR REFUND\n- Reminders before each warranty expires and before each return window closes\n- Warranty countdowns on every item at a glance\n- Keep receipts and coverage details together with each item\n\nBUILT FOR INSURANCE CLAIMS\n- Photograph each item with its purchase price and date\n- Attach scanned receipts as proof of ownership and value\n- Export a clear, defensible PDF report of what you own and what it's worth (Pro)\n- CSV spreadsheet export for your own records (Pro)\n\nCAPTURE IN SECONDS\n- Built-in document scanner for clean receipt copies\n- List every item on a receipt and add the ones you tick (Pro)\n- Snap item photos for complete records\n- Search and filter your whole catalog instantly\n\nPRIVATE BY DESIGN\n- No account. No sign-up.\n- Your inventory lives on your device and in your own iCloud\n- Photos and receipts are read on your iPhone\n- Only when you ask Pro to list a receipt's items do its lines with a price go to Master of Inventory's AI, without card or loyalty numbers, and nothing is stored\n\nWHO IT'S FOR\n- Homeowners and renters documenting belongings for insurance\n- Anyone tracking warranties, return windows, and purchase dates\n- Collectors cataloging valuables\n- People mid-move who need an inventory fast\n\nStart with the things that matter most (your most valuable items, your newest purchases, anything still under warranty) and build from there. Five minutes today can save a claim, a refund, and a lot of stress later.\n\nDocument what you own. Be ready before you need to be.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://midgarcorp.cc/legal/master-of-inventory/privacy",
+      "releaseNotes": "Photograph a new item and Master of Inventory reads the photo on your iPhone, then offers its name, brand, model and category to fill in with one tap. That photo never leaves your phone.\n\nNew in Pro: list every item on a receipt. Scan a receipt with several purchases and Master of Inventory lists each one with its price. Tick the ones worth keeping and they are added together, each with the receipt, its date and store, and your warranty and return window. Only the receipt's lines with a price are sent to be listed, without card or loyalty numbers, and the photo stays on your iPhone.\n\nCamera and photo permission prompts now appear in Danish, Dutch, Finnish, Norwegian and Swedish, and the rest of the app in those languages is now complete.\n\nFixed: saving an item's photo to Photos no longer closes the app.",
       "category": "Utilities",
       "genres": [
         "Utilities",
@@ -1783,9 +1822,9 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "3.0.0",
+      "version": "3.2.0",
       "releaseDate": "2021-02-14T08:00:00Z",
-      "currentVersionReleaseDate": "2026-10-19T03:04:54Z",
+      "currentVersionReleaseDate": "2026-12-03T22:58:24Z",
       "minimumOsVersion": "18.0",
       "contentRating": "4+",
       "languages": [
@@ -1795,6 +1834,7 @@
         "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
@@ -1936,14 +1976,16 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.inventory",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0e/ab/da/0eabda95-f92b-4d2a-5f12-7f833d765c60/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": null,
-      "supportUrl": "https://twitter.com/ziademarcus",
-      "keywords": "tracker,insurance,claim,return,belongings,organizer,serial,catalog,moving,appliance,valuables,scan",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d8/7a/e5/d87ae52f-5aee-de3b-3d51-c1ee1e09c98d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/masterofinventory/",
+      "supportUrl": "https://midgarcorp.cc/masterofinventory/support/",
+      "keywords": "tracker,insurance,claim,return,belongings,receipt,serial,home,moving,appliance,valuables,scan",
       "iconLocal": "/screenshots/masterofinventory/icon.webp",
       "platforms": [
         "iPhone",
@@ -2145,7 +2187,7 @@
       "name": "Solar Beam: James Webb Images",
       "appStoreUrl": "https://apps.apple.com/us/app/solar-beam-james-webb-images/id6705124497",
       "description": "Solar Beam is the most beautiful way to explore the James Webb Space Telescope on every Apple device — plus NASA's daily space picture and near-Earth asteroids. Free to download.\n\nTHE JAMES WEBB GALLERY\nA curated gallery of Webb's most breathtaking images, each with its real caption, credit, distance, and sky position. Browse by collection or search for any target.\n\nWHERE IS WEBB\nA status dashboard for the telescope: days in space, its orbit 1.5 million km away at Lagrange Point 2, and the temperature gap between its sun-facing side and its supercooled instruments.\n\n4K WALLPAPERS\nSave any Webb image as a 4K wallpaper for iPhone, iPad, Mac, or Apple TV.\n\nPICTURE OF THE DAY\nNASA's daily image, with AI-generated facts on demand that make the science click.\n\nASTEROIDS\nTrack near-Earth objects and close approaches — always free, never gated.\n\nFREE, WITH OPTIONAL PREMIUM\nThe daily picture, the asteroid tracker and the telescope dashboard are free. Solar Beam Premium unlocks the complete Webb gallery, 4K wallpapers, Ambient Mode, the full archive and unlimited AI facts. One Premium unlock — subscription or lifetime — covers iPhone, iPad, Mac, Apple TV, and Vision Pro, with Family Sharing.\n\nImage credits: NASA, ESA, CSA, STScI. ESA/Webb imagery under CC BY 4.0.",
-      "releaseNotes": "A week of Premium, on us: come back to Solar Beam on another day and the archive back to 1995, the whole Webb library in 4K, Ambient Mode and unlimited AI facts are yours for seven days. Nothing to sign up for, nothing to cancel, nothing charged.",
+      "releaseNotes": "New: Solar Beam opens with a flight through the stars that slows as a picture glows out of the dark, at your screen's full frame rate. Your first launch arrives at the Cosmic Cliffs, and the first launch of each new day at the newest picture filling the screen, with Read the Story, Browse and Ambient Mode one tap away.\n\nNothing asks you to subscribe before you have opened a picture.\n\nGrids scroll more smoothly, with no blank tiles while pictures load.\n\nWebb image descriptions now read to the end — every caption used to be cut short.",
       "category": "Photo & Video",
       "genres": [
         "Photo & Video",
@@ -2154,22 +2196,27 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "5.2.0",
+      "version": "6.2.0",
       "releaseDate": "2024-09-29T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-03T00:42:17Z",
+      "currentVersionReleaseDate": "2026-12-01T16:59:01Z",
       "minimumOsVersion": "18.0",
       "contentRating": "4+",
       "languages": [
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
         "ZH",
         "ES",
+        "SV",
         "ZH"
       ],
       "supportedDevices": [
@@ -2303,21 +2350,19 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.solarbeam",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/95/d7/3e/95d73ecf-b69f-951a-2bf7-b7c76e4bee26/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/c8/f0/5ac8f08b-dfc4-0e93-2c65-b12a6a0dd7f7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/solarbeam/",
-      "supportUrl": "https://x.com/guitaripod",
+      "supportUrl": "https://midgarcorp.cc/solarbeam/support/",
       "keywords": "jwst,apod,telescope,nasa,space,photos,wallpaper,4k,galaxy,nebula,asteroid,hubble,screensaver,widget",
       "iconLocal": "/screenshots/solarbeam/icon.webp",
       "platforms": [
-        "iPhone",
-        "iPad",
-        "Mac",
-        "Apple TV",
-        "Vision Pro"
+        "iPhone"
       ]
     },
     {
@@ -2380,8 +2425,8 @@
           }
         ]
       },
-      "name": "Psybeam: AI Voice Translator",
-      "appStoreUrl": "https://apps.apple.com/us/app/psybeam-ai-voice-translator/id6777952645",
+      "name": "Psybeam: Live Interpreter",
+      "appStoreUrl": "https://apps.apple.com/us/app/psybeam-live-interpreter/id6777952645",
       "description": "Psybeam is a real-time AI voice translator for travel. Hold a button, speak, and the person in front of you hears it spoken aloud in their language. Hold the other button while they answer, and you hear them in yours. No typing, no reading, no app on their phone.\n\nIt is a live speech-to-speech interpreter in your pocket: it detects what was said, translates it as you speak and speaks it back in a natural voice that follows the speaker. Order food, ask directions, check into a hostel, talk to a pharmacist or a taxi driver, face to face, in seconds.\n\nWHY PSYBEAM\n• Voice to voice, live. Not a text translator with a speaker button: the translation is spoken as it happens.\n• One phone, one operator. You hold the phone and run both directions from two thumb buttons. The other person just listens, then speaks when it's their turn.\n• The translation faces them. Your words, in their language, rotate to face the person across from you. Their reply stays upright for you.\n• No account, no sign-up. It opens straight to talking.\n• No subscription, no trial trap. Start with free minutes, then buy a minute pack only when you need more. Minutes are spent by the second you speak. Never a recurring charge.\n• Free Phrase mode. On iOS 26, translate phrase by phrase entirely on your iPhone, offline and free, in the languages Apple supports. Switch to live voice whenever you want the real thing.\n• Your conversation stays on your device.\n\n22 LANGUAGES, SPOKEN BOTH WAYS\nEnglish, Spanish, French, German, Italian, Portuguese, Dutch, Russian, Polish, Turkish, Greek, Arabic, Hebrew, Hindi, Japanese, Korean, Chinese, Thai, Vietnamese, Indonesian, Finnish and Swedish. Any pair, either direction.\n\nHOW IT WORKS\n1. Pick your language and theirs, or let Psybeam suggest the local language from where you are as you cross a border.\n2. Hold your button and speak. Release, and it says it aloud in their language.\n3. Hold their button while they reply. You hear the answer in your language.\nThat's the whole app.\n\nBUILT FOR TRAVEL\nMarkets, restaurants, hotel and hostel desks, taxis, pharmacies, train stations, asking a local for help. Any moment when you and someone else don't share a language. Works with Voice Isolation for noisy streets and cafés.\n\nPRIVACY\nIn live voice, audio is streamed directly to our cloud translation provider only to translate it and is never routed through our servers. In Phrase mode, nothing leaves your phone. Your transcript never leaves your phone. You can withdraw cloud AI consent at any time in Settings.\n\niPhone, iOS 18 and later. Open it, hold a button, and have your first conversation across a language barrier in seconds.",
       "releaseNotes": "Phrase mode: a free translator that runs entirely on your iPhone, offline, in the languages Apple supports (iOS 26 and later). Tap the badge above the talk buttons to switch between Phrase mode and live voice.\n\nPsybeam is now a native iPad app, in every orientation and window size, and the Phrase mode download shows how far each model has come.\n\nLive voice now spends your minutes by the second you speak instead of a whole minute at a time, and it hangs up while nobody is talking.\n\nYou see how Psybeam works before it asks for anything: the cloud AI consent and the microphone prompt come with your first hold.\n\nMade for iPhone Duo: the conversation keeps its controls at the foot of the side bar, the transcript sits on the leading edge, and switching displays flows instead of snapping.\n\nA new credit store showing the two languages you interpret between over sound waves.\n\nDanish, Norwegian and Icelandic speakers are now prompted to speak in their own language.\n\nThe cloud-AI mark, the talk pads and the caption stay readable over the aurora, and each transcript row leads with the line you can read.",
       "category": "Travel",
@@ -2392,9 +2437,9 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.2.4",
+      "version": "1.3.0",
       "releaseDate": "2026-06-22T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-28T23:47:26Z",
+      "currentVersionReleaseDate": "2026-12-07T14:05:15Z",
       "minimumOsVersion": "18.0",
       "contentRating": "4+",
       "languages": [
@@ -2561,7 +2606,7 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.psybeam",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2e/8c/0b/2e8c0bb4-db2a-e06d-a773-650ca84902a6/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b5/1b/61/b51b6143-14ed-27a7-c199-a41893e4871b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
       "promotionalText": "",
       "marketingUrl": "https://midgarcorp.cc/psybeam/",
       "supportUrl": "https://midgarcorp.cc/psybeam/support/",
@@ -2686,10 +2731,10 @@
           }
         ]
       },
-      "name": "Helia: UV Index & Sun Safety",
-      "appStoreUrl": "https://apps.apple.com/us/app/helia-uv-index-sun-safety/id6785542220",
+      "name": "Helia: Sunscreen Reminder & UV",
+      "appStoreUrl": "https://apps.apple.com/us/app/helia-sunscreen-reminder-uv/id6785542220",
       "description": "Helia is the honest solar coach. Most sun apps either push you to maximize a tan or just show a raw UV number. Helia does neither. It treats sunlight like what it is — something to enjoy on a budget. The sunburn is the enemy, not the sun.\n\nHelia reads today's UV conditions for your exact location and your skin, then gives you one clear answer: roughly how long you can be in the sun before you should cover up, reapply, or head for shade. That answer — your sunburn budget — is free, forever. We never put safety behind a paywall.\n\nTHE FREE SAFETY CORE — for everyone\n• Hands-free tracking. Helia can notice when you head out into daylight, meter the session itself, and log it — no timers to start or stop.\n• Your sunburn budget. A personalized estimate of how long today's sun may take before your skin has had enough, based on the live UV index and your skin type.\n• The Answer. One glance tells you whether it's a cover-up day, a quick-session day, or a stay-out day — no decoding color charts.\n• Live UV index + forecast. See the UV climb and fall through the day so you can plan around the harshest hours.\n• Cloud- and rain-aware. Helia corrects the UV for the real sky, so an overcast day reads honestly — not as full sun.\n• Reapply & cover-up nudges. Gentle reminders to top up sunscreen or step into shade before you've used up your budget.\n• Honest by design. Helia rounds toward caution. When in doubt, it tells you to protect.\n\nPRO — the coaching layer (optional)\nPro turns Helia from an instrument into a coach, with guidance grounded in how sunlight affects the body across the day:\n• Morning-light timing. Helia suggests when a little outdoor light may help support your daily rhythm and energy — the circadian side of sunlight.\n• Your vitamin-D plan. A 12-month, season-aware calendar of what sunlight can realistically contribute at your latitude — including the honest winter months when it can't. The live estimate on Home stays free.\n• The Sun Atlas. Every session and every walked Sun Trail on one map — your sun, over time.\n• On-device science coach. Ask anything about sun, UV, vitamin D, and your body clock — answered privately on your phone, grounded in cited sources, never the cloud.\n• History & trends. Your sun, your budget used, and your patterns over weeks and seasons.\n\nWHY PEOPLE KEEP HELIA INSTALLED\nHelia isn't trying to get you a deeper tan or sell you fear. It's a quiet, trustworthy instrument that earns its home-screen spot.\n\nPRIVATE BY DESIGN\nHelia works for you, not on you. Your sun sessions, skin type, and location stay on your device wherever possible and are used to personalize your estimates — not to profile you. Precise location is used only to read your local sun and UV conditions. The coach runs entirely on your device.\n\nA NOTE ON HEALTH\nHelia provides general wellness estimates and guidance, not medical advice. Sunburn-budget and vitamin-D figures are estimates based on public UV data and the details you provide — they may differ from reality. Helia does not diagnose, treat, or prevent any condition. For anything concerning your skin or health, please consult a qualified clinician.\n\nGet the free sunburn budget today. Upgrade to Pro when you want the coaching.\n\nHelia Pro is available as an annual or monthly subscription, or a one-time lifetime purchase.\n• Annual — $9.99 / year\n• Monthly — $1.99 / month\n• Lifetime — $29.99 one-time (never renews)\nPrices may vary by region. Payment is charged to your Apple ID at confirmation of purchase. Subscriptions renew automatically unless turned off at least 24 hours before the period ends. Manage or cancel anytime in your App Store account settings.\nPrivacy Policy: https://mako.midgarcorp.cc/privacy/helia · Terms: https://mako.midgarcorp.cc/terms/helia",
-      "releaseNotes": "A maintenance update. The App Store page is now also available in Arabic, Indonesian, Russian, Thai, Turkish and Vietnamese.",
+      "releaseNotes": "A maintenance update: nothing changes on screen, and your plan, sessions and settings stay as they are.",
       "category": "Health & Fitness",
       "genres": [
         "Health & Fitness",
@@ -2698,22 +2743,27 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.3.10",
+      "version": "1.4.1",
       "releaseDate": "2026-07-21T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-02T18:39:02Z",
+      "currentVersionReleaseDate": "2026-12-06T19:49:48Z",
       "minimumOsVersion": "18.0",
       "contentRating": "17+",
       "languages": [
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
         "ZH",
         "ES",
+        "SV",
         "ZH"
       ],
       "supportedDevices": [
@@ -2846,14 +2896,16 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.helia",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/82/1f/91/821f9175-c659-9c20-2b57-fdfcdbdb629d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": "https://midgarcorp.cc/helia",
-      "supportUrl": "https://midgarcorp.cc/helia",
-      "keywords": "tanning,timer,daylight,spf,sunburn,circadian,forecast,exposure,skin,sunset,tracker,burn,beach,shade",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/71/82/ac/7182ac92-7b78-ad0e-e35f-49e0675ebe72/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/helia/",
+      "supportUrl": "https://midgarcorp.cc/helia/support/",
+      "keywords": "index,spf,sunburn,safety,forecast,tanning,skin,exposure,daylight,burn,beach,shade,meter,suncream,tan",
       "iconLocal": "/screenshots/helia/icon.webp",
       "platforms": [
         "iPhone"
@@ -2871,136 +2923,197 @@
             "src": "/screenshots/embr/iphone-1.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Hero"
+            "label": "Watch"
           },
           {
             "src": "/screenshots/embr/iphone-2.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Favorites"
+            "label": "Emotes"
           },
           {
             "src": "/screenshots/embr/iphone-3.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Top"
+            "label": "Chats"
           },
           {
             "src": "/screenshots/embr/iphone-4.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Chat"
+            "label": "Fullscreen"
           },
           {
             "src": "/screenshots/embr/iphone-5.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Audio"
+            "label": "Mentions"
           },
           {
             "src": "/screenshots/embr/iphone-6.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Categories"
+            "label": "Usercard"
           },
           {
             "src": "/screenshots/embr/iphone-7.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Search"
+            "label": "Favorites"
           },
           {
             "src": "/screenshots/embr/iphone-8.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Settings"
+            "label": "Audio"
           },
           {
             "src": "/screenshots/embr/iphone-9.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Onboarding"
+            "label": "Moderate"
+          },
+          {
+            "src": "/screenshots/embr/iphone-10.webp",
+            "w": 1290,
+            "h": 2803,
+            "label": "Supporter"
           }
         ],
         "ipad": [
           {
             "src": "/screenshots/embr/ipad-1.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Hero"
+            "h": 2133,
+            "label": "Watch"
           },
           {
             "src": "/screenshots/embr/ipad-2.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Favorites"
+            "h": 2133,
+            "label": "Sidebyside"
           },
           {
             "src": "/screenshots/embr/ipad-3.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Top"
+            "h": 2133,
+            "label": "Emotes"
           },
           {
             "src": "/screenshots/embr/ipad-4.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Chat"
+            "h": 2133,
+            "label": "Mentions"
           },
           {
             "src": "/screenshots/embr/ipad-5.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Audio"
+            "h": 2133,
+            "label": "Usercard"
           },
           {
             "src": "/screenshots/embr/ipad-6.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Categories"
+            "h": 2133,
+            "label": "Favorites"
           },
           {
             "src": "/screenshots/embr/ipad-7.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Search"
+            "h": 2133,
+            "label": "Audio"
           },
           {
             "src": "/screenshots/embr/ipad-8.webp",
             "w": 1600,
-            "h": 1200,
-            "label": "Settings"
+            "h": 2133,
+            "label": "Moderate"
+          },
+          {
+            "src": "/screenshots/embr/ipad-9.webp",
+            "w": 1600,
+            "h": 2133,
+            "label": "Supporter"
+          }
+        ],
+        "tv": [
+          {
+            "src": "/screenshots/embr/tv-1.webp",
+            "w": 1920,
+            "h": 1080,
+            "label": "Raid"
+          },
+          {
+            "src": "/screenshots/embr/tv-2.webp",
+            "w": 1920,
+            "h": 1080,
+            "label": "Ad Clock"
+          },
+          {
+            "src": "/screenshots/embr/tv-3.webp",
+            "w": 1920,
+            "h": 1080,
+            "label": "Hype Train"
+          },
+          {
+            "src": "/screenshots/embr/tv-4.webp",
+            "w": 1920,
+            "h": 1080,
+            "label": "Poll"
+          },
+          {
+            "src": "/screenshots/embr/tv-5.webp",
+            "w": 1920,
+            "h": 1080,
+            "label": "Moderation"
+          },
+          {
+            "src": "/screenshots/embr/tv-6.webp",
+            "w": 1920,
+            "h": 1080,
+            "label": "Offline Recap"
+          },
+          {
+            "src": "/screenshots/embr/tv-7.webp",
+            "w": 1920,
+            "h": 1080,
+            "label": "Ads Running"
           }
         ]
       },
       "name": "Embr — Live Streams",
       "appStoreUrl": "https://apps.apple.com/us/app/embr-live-streams/id6784940198",
-      "description": "Embr is a fast, native Twitch client built for iPhone — not a wrapped web view. Streams open in a real AVPlayer with picture-in-picture, background audio, and instant quality switching. Chat is rendered natively so it stays smooth even in the busiest channels. No bloat, no clutter, just watch and chat.\n\nBrowse without an account. Star the channels you love to keep them one tap away, and sign in with Twitch only when you want your follows and to join the conversation.\n\nWATCH\n• Native AVPlayer video — live streams, VODs, and clips\n• Picture-in-picture and background audio — keep watching while you use other apps\n• Audio-only mode for listening with the screen off\n• Quality selection, latency display, and landscape fullscreen\n• Double-tap to seek, and adjustable playback speed on VODs\n\nBROWSE & DISCOVER\n• Favorites — star any channel and see who's live at a glance, no account needed\n• Live channels and top categories at a glance\n• Search channels and categories instantly\n• A Following tab that surfaces who's live (when signed in)\n• Rich channel pages with everything you need to dive in\n\nREAL-TIME CHAT\n• Live chat over Twitch EventSub — fast and reliable\n• Animated emotes from Twitch, 7TV, BetterTTV, and FrankerFaceZ, all merged together\n• Badges, cheermotes, mentions, and threaded replies\n• Emote autocomplete and recent-message backfill so you're never lost\n• Search the chat, report or block messages, and hide users you'd rather not see\n• Moderator tools — delete, timeout, and ban — when you're a mod in the channel\n• VoiceOver reads every message aloud, emote names included\n\nMADE FOR iPhone\n• Light and dark themes, with chat readability and text-scale controls\n• Haptics, third-party emote toggles, and a blocked-users list\n• Built natively in UIKit for speed and a small footprint\n• Full guest browsing — an account is optional\n\nFREE, WITH AN OPTIONAL TIP JAR\nEvery feature is free for everyone. If Embr becomes how you watch, you can leave a tip in Settings. Tips unlock nothing; they just keep the app going.\n\nEmbr is open source.\n\n———\n\nEmbr is an independent, third-party app and is not affiliated with, endorsed by, sponsored by, or connected to Twitch Interactive, Inc. \"Twitch\" and all related names, marks, and logos are trademarks of their respective owners and are used here only to describe what the app connects to. You sign in with your own Twitch account through Twitch's official OAuth; Embr never sees your password. Use of Twitch is subject to Twitch's own Terms of Service.",
-      "releaseNotes": "A maintenance update. The App Store page is now also available in Arabic, Indonesian, Russian, Thai, Turkish and Vietnamese.",
+      "description": "Embr is a fast, native Twitch client built for iPhone and iPad — not a wrapped web view. Streams open in a real AVPlayer with picture-in-picture, background audio, and instant quality switching. Chat is rendered natively so it stays smooth even in the busiest channels. No bloat, no clutter, just watch and chat.\n\nBrowse without an account. Star the channels you love to keep them one tap away, and sign in with Twitch only when you want your follows and to join the conversation.\n\nWATCH\n• Native AVPlayer video — live streams, VODs, and clips\n• Picture-in-picture and background audio — keep watching while you use other apps\n• Audio-only mode for listening with the screen off\n• Quality selection, latency display, and landscape fullscreen with chat beside the stream\n• Double-tap to seek, and adjustable playback speed on VODs\n• Past broadcasts replay their chat in sync\n• A channel's clips play as a vertical feed: swipe to the next one, already loading\n\nREAL-TIME CHAT\n• Live chat over Twitch EventSub — fast and reliable\n• Animated emotes from Twitch, 7TV, BetterTTV, and FrankerFaceZ, all merged together, with an emote keyboard\n• A Chats tab that keeps several chats open without the video, with unread and mention counts — up to three side by side on iPad\n• Mentions: everything that mentions you or matches your highlights, from every open chat\n• User cards: tap a name for their account age and messages, then mention, highlight, block, or report\n• Badges, cheermotes, replies with swipe to reply, emote autocomplete, and recent-message backfill\n• Search the chat, mute words, and hide users you'd rather not see\n• VoiceOver reads every message aloud, emote names included\n\nFOR MODERATORS\n• Moderator Tools: allow or deny AutoMod's held messages, answer unban requests, and read the moderation log\n• Delete, time out, and ban from a user card in the channels you moderate\n\nBROWSE & DISCOVER\n• Favorites — star any channel and see who's live at a glance, no account needed\n• Favorites sync between your iPhone and iPad through iCloud\n• Live channels and top categories at a glance\n• Search channels and categories instantly\n• A Following tab that surfaces who's live (when signed in)\n\nMADE FOR iPhone AND iPad\n• Settings laid out like the Settings app, with search\n• Light and dark appearance, chat readability and text-scale controls\n• Full guest browsing — an account is optional\n\nEMBR STUDIO, FOR STREAMERS\n• Your own chat, the next ad break and every follow, sub, raid and hype train on one screen, on iPhone, iPad and Apple TV\n• Snooze or run ad breaks, post quick messages, change chat modes and turn on Shield Mode\n• Hype trains, polls, predictions and goals live over chat, and a recap after every stream\n• A sample stream shows it all before you sign in\n\nFREE TO WATCH\nWatching, chat and browsing never cost anything. Streamers can add Studio Pro (ad controls, alert sounds, stream recaps, moderator mode and quick messages) by the month, by the year or once, and every streamer gets a week of it from their first live stream in Studio. Make Embr yours as a Founding Member: a one-time purchase for themes, accent colors, chat fonts and app icons, which you can try on first. Everyone in Embr sees your flame badge, your name in your color and your founding number.\n\nEmbr is open source.\n\n———\n\nEmbr is an independent, third-party app and is not affiliated with, endorsed by, sponsored by, or connected to Twitch Interactive, Inc. \"Twitch\" and all related names, marks, and logos are trademarks of their respective owners and are used here only to describe what the app connects to. You sign in with your own Twitch account through Twitch's official OAuth; Embr never sees your password. Use of Twitch is subject to Twitch's own Terms of Service.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://midgarcorp.cc/legal/embr/privacy",
+      "releaseNotes": "Turning your iPhone sideways keeps the stream full screen again: it no longer turns back upright the moment full screen opens.\n\nPress and hold the favorites, videos or chat button over the video and its menu now opens right from the button, with the player's controls staying up while the menu is open.",
       "category": "Entertainment",
       "genres": [
         "Entertainment",
         "Social Networking"
       ],
       "price": "Free",
-      "rating": 2,
-      "ratingCount": 1,
-      "version": "1.2.0",
+      "rating": 3.5,
+      "ratingCount": 2,
+      "version": "1.6.1",
       "releaseDate": "2026-07-06T07:00:00Z",
-      "currentVersionReleaseDate": "2026-10-09T13:57:07Z",
+      "currentVersionReleaseDate": "2026-12-06T16:34:45Z",
       "minimumOsVersion": "18.0",
       "contentRating": "17+",
       "languages": [
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
         "ZH",
         "ES",
+        "SV",
         "ZH"
       ],
       "supportedDevices": [
@@ -3133,22 +3246,22 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.embr",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/70/2f/c7/702fc712-3d54-c495-34a7-bf639c1ce2ad/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": "https://midgarcorp.cc/embr",
-      "supportUrl": "https://x.com/guitaripod",
-      "keywords": "twitch,ttv,ffz,emotes,viewer,pip,audio,background,vod,clips,streamer,esports,gaming,watch,client",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/98/11/dd/9811dd7c-bd84-88f6-436c-1e4d46774f0e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/embr/",
+      "supportUrl": "https://midgarcorp.cc/embr/support/",
+      "keywords": "twitch,ttv,ffz,emotes,studio,pip,audio,background,vod,clips,streamer,esports,gaming,ads,client",
       "iconLocal": "/screenshots/embr/icon.webp",
       "platforms": [
         "iPhone",
-        "iPad"
+        "iPad",
+        "Apple TV"
       ],
-      "openSource": true,
-      "license": "GPL-3.0",
-      "githubUrl": "https://github.com/guitaripod/embr",
       "ogShot": {
         "src": "/screenshots/embr/web-watch.webp",
         "w": 735,
@@ -3390,34 +3503,39 @@
           }
         ]
       },
-      "name": "Tailscode: Coding Agent Remote",
-      "appStoreUrl": "https://apps.apple.com/us/app/tailscode-coding-agent-remote/id6791660932",
-      "description": "Your coding agents don't stop when you leave the desk, so neither should you. Tailscode puts every agent running on your own computers in your pocket: Claude Code, opencode and Oh My Pi, on any model they can run, including one on your own graphics card. Start a task from the couch, check on six at once from anywhere, and get a ping when the long one finishes. Your chats go straight to your machines over your own Tailscale network, never through a relay, with no sign-in. Free and open source.\n\nONE COMMAND TO SET UP\nFor Claude Code, one line on the computer you code on installs the bridge and ends with a QR code. Scan it, confirm, and the app has your machine; opencode has a one-line installer too. Want to look first? A built-in demo shows the main screens with no server at all.\n\nEVERY AGENT AT A GLANCE\n• Home is one ranked board: a sentence that says who needs you and what is working, then the chats waiting on you, working, pinned and recent.\n• The Agents board shows what needs you, what is working, what runs in the background and what finished in the last hour, with approve and answer on each card. Watch turns it into a full-screen wall of every agent.\n• Peek at any agent without opening its chat: its step, its last moves, its context.\n\nANY MODEL, EVEN YOUR OWN GPU\n• Whatever your agent can run, from cloud models to a local model served by Ollama or llama.cpp on your own machine, picked per chat with its reasoning effort.\n• Carry a conversation to another model: the next one gets a short brief of the chat and picks up the thread.\n• A party of six favourite models and their effort levels, one tap or one swipe of the model pill away.\n\nLONG RUNS, NO BABYSITTING\n• A Live Activity on your Lock Screen for a running conversation, one for each with Pro: what it is doing, for how long, and how many tools it has run.\n• Notifications say what happened: how long it took, what it changed and the first of what it said. Reply from the Lock Screen to start the next turn. An approval shows the exact command and asks for Face ID or your passcode; a question shows its options as buttons.\n• Queue the next message while a turn runs, edit it before it goes, or stop the turn on the server.\n\nA NATIVE TRANSCRIPT, NOT A TERMINAL\n• Megatron folds a turn's thinking and tool runs into one head you open to read, search and replay every step.\n• Diffs, commands and their real output inline; syntax-highlighted code with byte-exact copy.\n• Send screenshots and photos; every picture the agent hands back lands in a gallery.\n\nNOT ONLY CODE\nYour machines know things. Ask what is eating the GPU, research a question, tidy a folder, check a price: any agent, any model, from anywhere.\n\nKNOW WHAT IT COSTS\n• Every conversation priced, every month totalled across machines, by model, project and tool. Always an estimate, never a bill.\n• Plan limits and quotas per provider and account, with the pace and turns left, on Home and in widgets.\n\nYOURS, END TO END\n• Your chats travel point to point over your tailnet, never through a relay. No sign-in, no ads, no tracking, and your code and conversations never reach us.\n• iPhone, iPad and Mac, plus a Linux desktop app, all open source under GPL-3.0: the app, the engine and the bridges.\n\nFREE, WITH AN HONEST PRO\nThe free app is the complete core on one server: full chat, the Agents and Home boards, approvals, attachments, every model, a Live Activity at a time. Tailscode Pro is a one-time purchase, no subscription: unlimited servers in one list, concurrent Live Activities, iPhone and Mac on the same Apple Account, the delegate board, and a supporter heart.\n\nTailscode is independent open-source software, not affiliated with or endorsed by Anthropic, Tailscale Inc., the opencode project or Oh My Pi.\n\nPrivacy policy: https://midgarcorp.cc/tailscode/privacy\nSource code: https://github.com/guitaripod/Tailscode",
-      "releaseNotes": "New:\n• Try Tailscode Pro free for a week. When you reach for a second server or Delegate, start a week of every Pro feature. Nothing is charged and nothing renews. Afterwards, servers you added rest until you get Pro, and you choose which one stays connected; nothing is deleted.\n\nChanges:\n• A voice call (beta) ends when you leave the app or lock the screen.\n\nFixes:\n• Opening the app in the first minute after the iPhone restarts no longer freezes or closes it while Live Activities start.\n• Home, the chat list, Saved and Archived ask each server for its chats once, so a launch or a server coming back loads faster.\n• Very long conversations save with less stutter.\n• Primary buttons such as Save have clear white labels.\n• A chat whose topic moved picks up its new title even when the server renames it late.",
+      "name": "Tailscode: Claude Code Remote",
+      "appStoreUrl": "https://apps.apple.com/us/app/tailscode-claude-code-remote/id6791660932",
+      "description": "Your coding agents don't stop when you leave the desk, so neither should you. Tailscode puts every agent running on your own computers in your pocket: Claude Code, Codex, Hermes, opencode and Oh My Pi, plus any agent that speaks the Agent Client Protocol, on any model they can run, including one on your own graphics card. Start a task from the couch, check on six at once from anywhere, and get a ping when the long one finishes. Your chats go straight to your machines over your own Tailscale network, never through a relay, with no sign-in. Free and open source.\n\nONE COMMAND TO SET UP\nFor Claude Code, one line on the computer you code on installs the bridge and ends with a QR code. Scan it, confirm, and the app has your machine; opencode has a one-line installer too. Want to look first? A built-in demo shows the main screens with no server at all.\n\nHERMES AND ANY ACP AGENT\n• Hermes, Gemini CLI, Codex, goose and the rest of the ACP registry run through the bridge already on your machine, each proved with a real chat before it counts as ready.\n• Hermes with no model gets one in a tap from the model server your machine already runs. It sits in the model pill beside Claude.\n• Hold Send to ask later, or type when: weekdays 7:30. Your machine asks with your phone off, remembers the last run and stays quiet when nothing changed.\n\nEVERY AGENT AT A GLANCE\n• Home is one ranked board: a sentence that says who needs you and what is working, then the chats waiting on you, working, pinned and recent.\n• The Agents board shows what needs you, what is working, what runs in the background and what finished in the last hour, with approve and answer on each card. Watch turns it into a full-screen wall of every agent.\n\nANY MODEL, EVEN YOUR OWN GPU\n• Whatever your agent can run, from cloud models to a local model served by Ollama or llama.cpp on your own machine, picked per chat with its reasoning effort.\n• Carry a conversation to another model: the next one gets a short brief of the chat and picks up the thread.\n• A party of six favourite models and their effort levels, one tap or one swipe of the model pill away.\n\nLONG RUNS, NO BABYSITTING\n• A Live Activity on your Lock Screen for a running conversation, one for each with Pro: what it is doing, for how long, and how many tools it has run.\n• Notifications say how long a turn took and what it changed. Reply from the Lock Screen; an approval shows the exact command and asks for Face ID.\n• Queue the next message while a turn runs, edit it before it goes, or stop the turn on the server.\n\nA NATIVE TRANSCRIPT, NOT A TERMINAL\n• Megatron folds a turn's thinking and tool runs into one head you open to read, search and replay every step.\n• Diffs, commands and their real output inline; syntax-highlighted code with byte-exact copy.\n\nKNOW WHAT IT COSTS\n• Every conversation priced, every month totalled across machines, by model, project and tool. Always an estimate, never a bill.\n• Plan limits and quotas per provider and account, with the pace and turns left, on Home and in widgets.\n\nYOURS, END TO END\n• Your chats travel point to point over your tailnet, never through a relay. No sign-in, no ads, no tracking, and your code and conversations never reach us.\n• iPhone, iPad and Mac, plus a Linux desktop app, all open source under GPL-3.0: the app, the engine and the bridges.\n\nFREE, WITH AN HONEST PRO\nThe free app is the complete core on one server: full chat, the Agents and Home boards, approvals, attachments, every model, a Live Activity at a time. Tailscode Pro is a one-time purchase, no subscription: unlimited servers in one list, concurrent Live Activities, iPhone and Mac on the same Apple Account, and the delegate board.\n\nTailscode is independent open-source software, not affiliated with or endorsed by Anthropic, Nous Research, Tailscale Inc., the opencode project or Oh My Pi.\n\nPrivacy policy: https://midgarcorp.cc/tailscode/privacy\nSource code: https://github.com/guitaripod/Tailscode",
+      "releaseNotes": "A new icon, the media your agent names, and turns told in short.\n\nTailscode Pro's price goes up on December 15. If you have been meaning to unlock it, today's price holds until then, and Pro stays yours for good on iPhone, iPad and Mac.\n\nNew:\n• A new icon: a glass prompt over an aurora night, with dark, clear and tinted looks.\n• Pictures, videos and songs an agent names by their path now show in the chat. A video opens in the system player with Picture in Picture, a short clip loops like a moving picture, and a song plays in place, on the Lock Screen and through your headphones. With claude-bridge 1.40 or omp-bridge 0.22.\n• Megatron tells a turn in short: a title, one sentence and its stages, written by the model you run yourself, or outlined from the agent's own words when you have none. Each turn also says what it cost, in your currency.\n• Your model: one page that finds the language model you run on your own machines (Ollama, LM Studio, llama.cpp, vLLM and more), proves it with two sentences and keeps it for Megatron.\n• Find a chat by what it shipped: search matches the commits each chat made by subject, file, hash or title. With claude-bridge 1.42.\n• The repository panel shows whose each uncommitted change is, this chat's first and then each other chat's under its name, and Spotlight finds the chat behind a commit. With claude-bridge 1.43.\n• Paste and drop more than words: files from the Files app, several photos at once, images copied in Safari, and anything dragged onto a chat or Home.\n• Resume and Status? moved from the prompt box onto the chats: a chat's menu sends either, and marked chats get both in one press.\n• The terminal shows each letter the moment you type it instead of after a round trip.\n• Google Antigravity is a named agent on a machine, with its own sign-in first. With claude-bridge 1.41.\n• When a machine cannot be reached, Tailscode says which side of the tailnet is broken and offers the first fix.\n• Delegate shows a practice run before it names a price.\n• Anonymous usage counts and crash reports help fix what breaks. One switch in About turns them off.\n\nFixes:\n• The app no longer closes when you scroll back to a video or song that could not be played.\n• A tap on a Live Activity in the Dynamic Island opens its chat, and a waiting or quiet Live Activity no longer shows a black card.\n• Home holds every pinned and working chat, and RECENT loads more on its own as you scroll.\n• Chats scroll at the display's full rate while a turn streams, Home and the chat list stay smooth with thousands of chats, and long chats use less memory.\n• Prompt bubbles fit their words again, and a long turn's clock reads in hours.\n• Mark all as read no longer lights chats up again a second later, and the iPad has it too.",
       "category": "Developer Tools",
       "genres": [
         "Developer Tools",
         "Productivity"
       ],
       "price": "Free",
-      "rating": 5,
-      "ratingCount": 2,
+      "rating": 4.33,
+      "ratingCount": 3,
       "version": "1.85",
       "releaseDate": "2026-07-28T07:00:00Z",
-      "currentVersionReleaseDate": "2026-12-04T04:09:00Z",
+      "currentVersionReleaseDate": "2026-12-01T16:27:49Z",
       "minimumOsVersion": "18.0",
       "contentRating": "4+",
       "languages": [
+        "DA",
         "EN",
+        "FI",
         "FR",
         "DE",
+        "IS",
         "IT",
         "JA",
         "KO",
+        "NB",
         "PL",
         "PT",
         "ZH",
         "ES",
+        "SV",
         "ZH"
       ],
       "supportedDevices": [
@@ -3551,24 +3669,20 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.tailscode",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/24/1a/cf/241acf0c-98ad-a6a2-fe7a-8721c1b1898e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/5e/28/7f5e284e-fdf8-06b6-9454-e57e7aa615b4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/tailscode",
       "supportUrl": "https://midgarcorp.cc/tailscode/support",
-      "keywords": "ai,llm,local,ollama,gpu,tailscale,tailnet,vibe,ssh,terminal,cli,homelab,linux,mac,omp,parallel,dev",
+      "keywords": "coding,mobile,phone,ai,ssh,tmux,terminal,tailscale,gemini,vibe,cli,acp,approve,ollama,local,llm,gpu",
       "iconLocal": "/screenshots/tailscode/icon.webp",
       "platforms": [
-        "iPhone",
-        "iPad",
-        "Mac",
-        "Linux"
-      ],
-      "openSource": true,
-      "githubUrl": "https://github.com/guitaripod/Tailscode",
-      "license": "GPL-3.0"
+        "iPhone"
+      ]
     },
     {
       "slug": "livingdex",
@@ -3582,62 +3696,62 @@
             "src": "/screenshots/livingdex/iphone-1.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Point at anything alive: birds, plants, bugs and fungi, named in seconds"
+            "label": "Field"
           },
           {
             "src": "/screenshots/livingdex/iphone-2.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Pick a starter: every Dex begins with one real species"
+            "label": "Starter"
           },
           {
             "src": "/screenshots/livingdex/iphone-3.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Every catch is a card with a real rarity, from Common to Legendary"
+            "label": "Reveal"
           },
           {
             "src": "/screenshots/livingdex/iphone-4.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Build your Dex and sort your finds across the realms of life"
+            "label": "Caught"
           },
           {
             "src": "/screenshots/livingdex/iphone-5.webp",
             "w": 1290,
             "h": 2803,
-            "label": "The Nearby Dex: locked slots show what lives near you"
+            "label": "Nearby"
           },
           {
             "src": "/screenshots/livingdex/iphone-6.webp",
             "w": 1290,
             "h": 2803,
-            "label": "An illustrated Field Guide to the realms of life, free to read"
+            "label": "Guide"
           },
           {
             "src": "/screenshots/livingdex/iphone-7.webp",
             "w": 1290,
             "h": 2803,
-            "label": "A field entry with its call and conservation status"
+            "label": "Card"
           },
           {
             "src": "/screenshots/livingdex/iphone-8.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Share a catch as a collectible trading card"
+            "label": "Cards"
           },
           {
             "src": "/screenshots/livingdex/iphone-9.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Level up outdoors with streaks, XP and a growing collection"
+            "label": "Profile"
           }
         ]
       },
       "name": "Living Dex: Animal Identifier",
       "appStoreUrl": "https://apps.apple.com/us/app/living-dex-animal-identifier/id6787688416",
       "description": "Turn the real world into your personal collection. Point your camera at a bird, bug, plant or mushroom, or pick a photo, and Living Dex names it, rates how rare it is where you are, and adds it to your Dex.\n\nNothing alive in sight? Every Dex begins with a starter: choose one real species to open your collection, then go and find the rest.\n\nHOW IT WORKS\n• Spot something alive: a garden bird, a wildflower, a beetle, a toadstool\n• Tap to catch. Cloud AI names the species, then the name is checked against GBIF, the world's biodiversity database, so invented species never reach your Dex\n• Every catch becomes a card with a real rarity, from Common to Legendary\n\nWHAT YOU GET\n• Illustrated realms of life: animals, plants, fungi, protists and more, to sort and filter your Dex by\n• Real rarity: how often a species is recorded near you, plus conservation status for threatened species\n• A Nearby Dex: every species that lives around you, shown as locked slots painted with the realm's art, waiting to be found\n• An illustrated Field Guide that explains each realm and how identification works, free to read\n• Field entries that teach you something, and the sound of the call where a recording exists\n• Daily streaks, XP and levels that reward getting outside\n• Share any catch as a collectible trading card\n• Game Center leaderboard and achievements\n• No account needed\n\nFREE TO START\nEvery device starts with 30 free identifications. After that, go Pro for unlimited identifications or buy a credit pack. Browsing your Dex, the Nearby list, the Field Guide and field entries is always free.\n\nLiving Dex Pro is an auto-renewing subscription, monthly or annual. Payment is charged to your Apple Account at confirmation of purchase. It renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.\n\nIdentifications are AI-generated best guesses and can be wrong. Never eat, touch or handle a wild plant, fungus or animal based on this app.\n\nTerms of Use (EULA): https://midgarcorp.cc/legal/living-dex/terms/\nPrivacy Policy: https://midgarcorp.cc/legal/living-dex/privacy/",
-      "releaseNotes": "Settings has a new card to browse our other apps.\nLiving Dex Pro and credit packs have a rebuilt purchase flow. If a purchase needs approval, such as Ask to Buy, Living Dex tells you and unlocks Pro as soon as it is approved.\nWhen you run out of identifications, the credit store tells you how many more credits you need.\n\nAnonymous usage counts: with no identifier, the app counts the first time you use it each day, week and month. Midgar publishes the totals at midgarcorp.cc/open.\n\nSubscribing is simpler: the yearly plan no longer starts with a free trial, so Pro unlocks the moment you subscribe.\n\nOnce your Dex grows, Living Dex may show what Pro adds, a few times at most.",
+      "releaseNotes": "Made for iPhone Duo: every screen keeps its actions at the foot of the side bar, the Field's shutter sits above the tab bar, and the wide display fills with recent catches and a Field Guide chapter rail. Switching displays flows instead of snapping.\n\nA new paywall and credit store that fan out your five latest catches as trading cards, lit in their own colours.",
       "category": "Education",
       "genres": [
         "Education",
@@ -3646,13 +3760,28 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.1",
+      "version": "1.3.0",
       "releaseDate": "2026-10-15T07:00:00Z",
-      "currentVersionReleaseDate": "2026-11-03T00:52:18Z",
+      "currentVersionReleaseDate": "2026-12-05T18:03:56Z",
       "minimumOsVersion": "26.0",
       "contentRating": "4+",
       "languages": [
-        "EN"
+        "DA",
+        "EN",
+        "FI",
+        "FR",
+        "DE",
+        "IS",
+        "IT",
+        "JA",
+        "KO",
+        "NB",
+        "PL",
+        "PT",
+        "ZH",
+        "ES",
+        "SV",
+        "ZH"
       ],
       "supportedDevices": [
         "iPhone5s-iPhone5s",
@@ -3784,13 +3913,15 @@
         "iPadAir13M4Cellular-iPadAir13M4Cellular",
         "iPhone18Pro-iPhone18Pro",
         "iPhone18ProMax-iPhone18ProMax",
-        "iPhoneDuo-iPhoneDuo"
+        "iPhoneDuo-iPhoneDuo",
+        "iPadMiniA20Pro-iPadMiniA20Pro",
+        "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.livingdex",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/e7/42/f3e74243-d486-c74d-08f9-ea675176b9da/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
-      "marketingUrl": "https://mako.midgarcorp.cc/support/livingdex",
-      "supportUrl": "https://mako.midgarcorp.cc/support/livingdex",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ea/21/65/ea21650a-f395-c25b-6cb8-8f74ba6c9133/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/livingdex/",
+      "supportUrl": "https://midgarcorp.cc/livingdex/support/",
       "keywords": "bird,insect,tree,flower,mushroom,species,nature,wildlife,collect,rarity,streak,critter,wildflower",
       "iconLocal": "/screenshots/livingdex/icon.webp",
       "platforms": [
