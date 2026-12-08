@@ -1,6 +1,8 @@
 ---
 import type { OssProject } from '@data/oss';
-import { FRESHNESS_STYLE, ageLabel, freshness, languageColor } from '../lib/work';
+import { FRESHNESS_STYLE, ageLabel, freshness } from '../lib/work';
+import LanguageMix from './LanguageMix.astro';
+import { languageRows } from '@data/oss';
 
 export interface Props {
   project: OssProject;
@@ -27,11 +29,7 @@ const releases = project.releaseCount ?? 0;
       {project.name}
     </a>
     <span class="inline-flex items-center gap-1.5 text-xs text-paper-muted dark:text-term-faint">
-      <span
-        class="inline-block w-2 h-2 rounded-full"
-        style={`background:${languageColor(project.language)}`}
-        aria-hidden="true"></span>
-      {project.language}
+      <LanguageMix languages={languageRows(project)} size="sm" />
     </span>
     <span class="inline-flex items-center gap-1.5 text-xs" title="Last push to the repository">
       <span class={`inline-block w-1.5 h-1.5 rounded-full ${style.dot}`} aria-hidden="true"></span>

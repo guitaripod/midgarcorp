@@ -1,12 +1,7 @@
 ---
 import { LINUX_SHOWCASE, shotSrcset, type LinuxApp, linuxMax } from '@data/linux';
-import {
-  FORM_GLYPHS,
-  FRESHNESS_STYLE,
-  ageLabel,
-  freshness,
-  languageColor,
-} from '../lib/linux-insights';
+import { FORM_GLYPHS, FRESHNESS_STYLE, ageLabel, freshness } from '../lib/linux-insights';
+import LanguageMix from './LanguageMix.astro';
 import LinuxInstall from './LinuxInstall.astro';
 import WorkWeight from './WorkWeight.astro';
 
@@ -100,11 +95,7 @@ const linkClass =
         <span class={style.text}>updated {ageLabel(app.latestReleaseDate, now)}</span>
       </span>
       <span class="inline-flex items-center gap-1.5">
-        <span
-          class="w-2 h-2 rounded-full"
-          style={`background:${languageColor(app.language)}`}
-          aria-hidden="true"></span>
-        {app.language}
+        <LanguageMix languages={app.languages} />
       </span>
       {
         app.stars > 0 && (

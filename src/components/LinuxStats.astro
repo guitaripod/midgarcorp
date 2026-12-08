@@ -8,6 +8,8 @@ import {
   monthlyTotals,
   releasesSince,
 } from '../lib/linux-insights';
+import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
+import LangIcon from './LangIcon.astro';
 import ShareBar from './ShareBar.astro';
 import StatCell from './StatCell.astro';
 
@@ -36,7 +38,24 @@ const languages = languageShare(apps).map((language) => ({
   count: language.count,
   fraction: language.fraction,
   color: languageColor(language.key),
+  icon: LANG_ID_BY_LABEL[language.key],
 }));
+
+/// Tools written in more than one language: the ones that are not the card's lead language.
+const alsoLanguages = [...apps]
+  .flatMap((app) => app.languages.slice(1))
+  .reduce<{ label: string; icon: string; color: string; count: number }[]>((tally, language) => {
+    const row = tally.find((entry) => entry.label === language.label);
+    if (row) row.count += 1;
+    else
+      tally.push({
+        label: language.label,
+        icon: LANG_ID_BY_LABEL[language.label],
+        color: languageColor(language.label),
+        count: 1,
+      });
+    return tally;
+  }, []);
 const releaseCount = apps.reduce((sum, app) => sum + app.releaseCount, 0);
 const recentReleases = releasesSince(apps, 90, now);
 const months = monthlyTotals(apps, 12, now);
@@ -114,6 +133,19 @@ const bars = months.map((month, index) => ({
         items={languages}
         summary={languages.map((l) => `${l.count} ${l.label}`).join(', ')}
       />
+      {
+        alsoLanguages.length > 0 && (
+          <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.6875rem] text-paper-muted dark:text-term-muted">
+            <span class="text-paper-faint dark:text-term-faint">also</span>
+            {alsoLanguages.map((entry) => (
+              <span class="inline-flex items-center gap-1">
+                <LangIcon lang={entry.icon} class="w-2.5 h-2.5" style={`color:${entry.color}`} />
+                {entry.count} {entry.label}
+              </span>
+            ))}
+          </p>
+        )
+      }
     </StatCell>
   </dl>
 </div>

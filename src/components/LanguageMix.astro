@@ -1,0 +1,46 @@
+---
+import { languageColor } from '../lib/work';
+import LangIcon from './LangIcon.astro';
+
+export interface LanguageRow {
+  lang: string;
+  label: string;
+  share: number;
+}
+
+export interface Props {
+  languages: LanguageRow[];
+  size?: 'sm' | 'md';
+}
+
+const { languages, size = 'md' } = Astro.props;
+const [primary, ...others] = languages;
+const iconClass = size === 'sm' ? 'w-3.5 h-3.5 shrink-0' : 'w-4 h-4 shrink-0';
+const detail = (share: number) => `${Math.round(share * 100)}% of the repo`;
+---
+
+<span
+  class="inline-flex items-center gap-1.5"
+  title={`${primary.label} · ${detail(primary.share)}`}
+>
+  <LangIcon lang={primary.lang} class={iconClass} style={`color:${languageColor(primary.label)}`} />
+  <span>{primary.label}</span>
+  {
+    others.map((other) => (
+      <span
+        class="inline-flex items-center gap-1 opacity-80"
+        title={`also ${other.label} · ${detail(other.share)}`}
+      >
+        <span class="text-paper-faint dark:text-term-faint" aria-hidden="true">
+          +
+        </span>
+        <LangIcon
+          lang={other.lang}
+          class={iconClass}
+          style={`color:${languageColor(other.label)}`}
+        />
+        <span class="sr-only">also {other.label}</span>
+      </span>
+    ))
+  }
+</span>

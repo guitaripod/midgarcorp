@@ -16,14 +16,14 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 
 ## Deploy and data freshness
 - `.github/workflows/test.yml` deploys to Cloudflare Pages on push to master AND on a daily cron (plus `workflow_dispatch`), so new repos and apps appear without a commit. The same workflow runs `ct audit-store` daily.
-- `src/data/opensource.json`: `ct fetch-github` (needs `GITHUB_TOKEN`, else the file is kept). Refresh locally with `GITHUB_TOKEN=$(gh auth token) ./ct fetch-github`; the committed copy goes stale.
+- `src/data/opensource.json`: `ct fetch-github` (needs `GITHUB_TOKEN`, else the file is kept). Refresh locally with `GITHUB_TOKEN=$(gh auth token) ./ct fetch-github`; the committed copy goes stale. The fetch also reads each repo's language byte mix (one REST call per repo) into `languages`, so a project written in two languages names both.
 - `src/data/apps.json`: `ct fetch-appstore` every build. Taglines, colors and features come from `appEnhancements` in `internal/appstore/fetch.go`, keyed by track ID; add an entry when shipping a new app. `Platforms` override is used for `solar-beam`.
 - `src/data/landing-live.json`: `ct fetch-appstore` too, from the per-app iTunes lookup; `src/data/landing.ts` overlays it onto `landing-facts.json`.
 - `ct audit-store` fails on structural drift (platform class, category, price) between `landing-facts.json` and the live App Store.
 - `src/data/github-activity.json`: `scripts/fetch-github-activity.mjs` (in `ct prebuild`); live route `src/pages/api/activity.json.ts` uses the Pages `GITHUB_TOKEN` secret. No commit messages, branches or diff sizes on the board. Heatmap classes `.act-c0` to `.act-c4` stay outside `@layer` in `global.css`.
 - `src/data/open-stats.json`: `scripts/fetch-open-stats.mjs` (in `ct prebuild`) writes the body of `https://api.midgarcorp.cc/v1/ops/public/stats` for `/open`; it fails soft and keeps the committed file, and refuses a body of the wrong shape or one still marked as a sample. The committed file is a sample (`rules.note` starts with "SAMPLE DATA", and the page says so) until the first live fetch is committed. `src/generated/signals-catalog.json` and `metrics-catalog.json` are `midgar gen` copies (`site-signals-catalog`, `site-metrics-catalog`) of the registry catalogs, so `/open` builds without the monorepo; never edit them by hand.
 - Other prebuild-generated data: `app-work.json` (`scripts/fetch-app-work.mjs`, add a new app's repo to `APP_REPOS`), `webb-live.json`, `blackwall.json`, `screenshot-variants.json`, `duo-combos.json` (generated manifest). Fetchers fail soft and keep the committed file.
-- `linux-apps.json`: `node scripts/fetch-linux-releases.mjs` (uses `gh`); `.github/workflows/refresh-linux-apps.yml` runs weekly and opens a reviewable PR. `.github/workflows/refresh-store-assets.yml` (weekly, dormant until repo secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY` are set) opens a PR with the screenshot diff. Both need the repo setting Allow GitHub Actions to create and approve pull requests.
+- `linux-apps.json`: `node scripts/fetch-linux-releases.mjs` (uses `gh`); each row carries a `languages` mix read from the repo's byte counts, lead language first — the language the Linux build is written in, then any other over 8% of the code; `.github/workflows/refresh-linux-apps.yml` runs weekly and opens a reviewable PR. `.github/workflows/refresh-store-assets.yml` (weekly, dormant until repo secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY` are set) opens a PR with the screenshot diff. Both need the repo setting Allow GitHub Actions to create and approve pull requests.
 - Pages compute featured selections from data. Never hardcode project lists.
 
 ## Rules that break things
@@ -48,6 +48,7 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 ## Conventions
 - Rank everything with `workScore` in `src/lib/work.ts`; commits and releases decide the order, stars barely count.
 - New app landing page: add to `APPS` in `scripts/fetch-store-assets.py` and run it; author `src/data/landing/<slug>.json` (schema in `src/data/landing.ts`, or `scripts/content-workflow.js`); run `node scripts/generate-app-og.js <slug>`. The route appears once facts and copy exist.
+- Language marks are Simple Icons paths in `src/lib/lang-icons.ts`, rendered by `LanguageMix.astro` (mix) and `LangIcon.astro` (one mark); never hand-draw a logo, and never show a language bare when a mark exists.
 - New Linux tool: no page edit; use `FORCE_INCLUDE`, `EXCLUDE`, `OVERRIDES`, `SCOPES`, `THEMES` in `scripts/fetch-linux-releases.mjs` only for exceptions; add a `LINUX_SHOWCASE` screenshot to upgrade its tier.
 - Layout: use `.shell`, `.flow`, `CardGrid.astro` with container queries, never viewport breakpoints inside cards.
 - Design: token classes (`term.*`, `paper.*`) only, never raw `blue-*` or `gray-*`.
