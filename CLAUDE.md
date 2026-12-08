@@ -49,6 +49,7 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - Rank everything with `workScore` in `src/lib/work.ts`; commits and releases decide the order, stars barely count.
 - New app landing page: add to `APPS` in `scripts/fetch-store-assets.py` and run it; author `src/data/landing/<slug>.json` (schema in `src/data/landing.ts`, or `scripts/content-workflow.js`); run `node scripts/generate-app-og.js <slug>`. The route appears once facts and copy exist.
 - Language marks are Simple Icons paths in `src/lib/lang-icons.ts`, rendered by `LanguageMix.astro` (mix) and `LangIcon.astro` (one mark); never hand-draw a logo, and never show a language bare when a mark exists.
+- Language stats count each language once per app, lead or secondary, through `tallyLanguages`/`tallyWithRest` in `src/lib/languages.ts`: the bar fills, similar languages are not listed twice, and the legend stops at five plus "more".
 - New Linux tool: no page edit; use `FORCE_INCLUDE`, `EXCLUDE`, `OVERRIDES`, `SCOPES`, `THEMES` in `scripts/fetch-linux-releases.mjs` only for exceptions; add a `LINUX_SHOWCASE` screenshot to upgrade its tier.
 - Layout: use `.shell`, `.flow`, `CardGrid.astro` with container queries, never viewport breakpoints inside cards.
 - Design: token classes (`term.*`, `paper.*`) only, never raw `blue-*` or `gray-*`.

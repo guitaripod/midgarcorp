@@ -7,10 +7,10 @@ import PageSection from '@components/PageSection.astro';
 import ShareBar from '@components/ShareBar.astro';
 import StatCell from '@components/StatCell.astro';
 import { landingSlugs } from '@data/landing';
-import { OSS_LEADERS, OSS_NOW, ossProjects, ossSections, ossStats } from '@data/oss';
+import { OSS_LEADERS, OSS_NOW, languageRows, ossProjects, ossSections, ossStats } from '@data/oss';
 import { languageColor } from '../lib/work';
 import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
-import LangIcon from '@components/LangIcon.astro';
+import { tallyLanguages, tallyWithRest } from '../lib/languages';
 
 const now = OSS_NOW;
 const leaders = ossProjects.slice(0, OSS_LEADERS);
@@ -18,36 +18,16 @@ const mostShipped = [...ossProjects].sort(
   (a, b) => (b.releaseCount ?? 0) - (a.releaseCount ?? 0)
 )[0];
 const shippers = ossProjects.filter((project) => (project.releaseCount ?? 0) > 0).length;
-const languages = ossStats.languages
-  .map((language) => ({
-    label: language,
-    count: ossProjects.filter((project) => project.language === language).length,
-  }))
-  .sort((a, b) => b.count - a.count)
-  .slice(0, 6)
-  .map((entry) => ({
-    ...entry,
-    fraction: entry.count / ossProjects.length,
-    color: languageColor(entry.label),
-    icon: LANG_ID_BY_LABEL[entry.label],
-  }));
-
-/// Repos written in more than one language: the ones that are not the card's lead language.
-const alsoLanguages = ossProjects
-  .flatMap((project) => (project.languages ?? []).slice(1))
-  .reduce<{ label: string; icon?: string; color: string; count: number }[]>((tally, language) => {
-    const row = tally.find((entry) => entry.label === language.label);
-    if (row) row.count += 1;
-    else
-      tally.push({
-        label: language.label,
-        icon: LANG_ID_BY_LABEL[language.label],
-        color: languageColor(language.label),
-        count: 1,
-      });
-    return tally;
-  }, [])
-  .sort((a, b) => b.count - a.count);
+const languageTallies = tallyWithRest(
+  tallyLanguages(ossProjects.map((project) => languageRows(project))),
+  5
+);
+const languages = languageTallies.map((entry) => ({
+  ...entry,
+  ...(entry.label === 'more'
+    ? { barClass: 'bg-paper-border2 dark:bg-term-border2' }
+    : { color: languageColor(entry.label), icon: LANG_ID_BY_LABEL[entry.label] }),
+}));
 
 const pageTitle = 'Open Source | guitaripod';
 const pageDescription = `${ossStats.repos} shipped open-source projects with ${ossStats.commits.toLocaleString('en-US')} commits and ${ossStats.releases} releases — apps, AI agents, Linux tools, CLIs and Swift packages, ordered by the work behind them.`;
@@ -109,23 +89,6 @@ const plural = (count: number, noun: string): string => `${count} ${noun}${count
             items={languages}
             summary={languages.map((l) => `${l.count} ${l.label}`).join(', ')}
           />
-          {
-            alsoLanguages.length > 0 && (
-              <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.6875rem] text-paper-muted dark:text-term-muted">
-                <span class="text-paper-faint dark:text-term-faint">also</span>
-                {alsoLanguages.slice(0, 4).map((entry) => (
-                  <span class="inline-flex items-center gap-1">
-                    <LangIcon
-                      lang={entry.icon ?? ''}
-                      class="w-3 h-3 shrink-0"
-                      style={`color:${entry.color}`}
-                    />
-                    {entry.count} {entry.label}
-                  </span>
-                ))}
-              </p>
-            )
-          }
         </StatCell>
       </dl>
     </div>
