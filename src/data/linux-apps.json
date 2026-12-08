@@ -10,6 +10,13 @@
       "group": "bin",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "A command-line tool to browse the NASA Astronomy Picture of the Day archive.",
       "stars": 6,
       "commitCount": 40,
@@ -55,6 +62,18 @@
       "group": "bin",
       "lang": "python",
       "language": "Python",
+      "languages": [
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 0.863
+        },
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.137
+        }
+      ],
       "description": "Ranks open models on one NVIDIA RTX PRO 6000 Blackwell: speed and answer quality for everything llama-swap serves, built into one leaderboard you can follow.",
       "stars": 1,
       "commitCount": 166,
@@ -128,6 +147,13 @@
       "group": "desktop",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "Native GTK4 ChatGPT client using the official Go SDK",
       "stars": 0,
       "commitCount": 11,
@@ -167,6 +193,13 @@
       "group": "desktop",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Melanopic-aware color temperature daemon for KDE Plasma Wayland",
       "stars": 0,
       "commitCount": 12,
@@ -206,6 +239,13 @@
       "group": "desktop",
       "lang": "swift",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.979
+        }
+      ],
       "description": "Runs Claude Code headlessly and serves it as structured HTTP sessions with streaming, subagents, spend and git, as a systemd user service.",
       "stars": 1,
       "commitCount": 311,
@@ -353,6 +393,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Agent-native Apple TV remote",
       "stars": 0,
       "commitCount": 10,
@@ -406,6 +453,13 @@
       "group": "desktop",
       "lang": "swift",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.924
+        }
+      ],
       "description": "A Plex client in the Apple TV design, with Liquid Glass, HDR video through libmpv and a couch layout for the Steam Deck.",
       "stars": 3,
       "commitCount": 562,
@@ -455,6 +509,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Tiered task dispatcher: packets in, verified patches out",
       "stars": 0,
       "commitCount": 13,
@@ -500,6 +561,13 @@
       "group": "desktop",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "A fast emoji picker for KDE Plasma Wayland",
       "stars": 2,
       "commitCount": 16,
@@ -559,6 +627,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Cross-machine emulation save, mod, and shader cache sync over SSH",
       "stars": 0,
       "commitCount": 16,
@@ -599,6 +674,18 @@
       "group": "desktop",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.426
+        },
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.569
+        }
+      ],
       "description": "A lossless music player with gapless playback, a real equalizer and Last.fm scrobbling — a native GTK4/libadwaita desktop app.",
       "stars": 7,
       "commitCount": 323,
@@ -710,6 +797,13 @@
       "group": "desktop",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "a native gtk4 Linux image generator built with Go",
       "stars": 0,
       "commitCount": 19,
@@ -751,6 +845,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Search Google Flights from the terminal",
       "stars": 12,
       "commitCount": 49,
@@ -806,6 +907,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Export all GitHub repositories from a user account",
       "stars": 2,
       "commitCount": 24,
@@ -854,6 +962,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.992
+        }
+      ],
       "description": "GPU monitor, in plain language. NVIDIA Linux native TUI with an optional local-LLM helper.",
       "stars": 0,
       "commitCount": 28,
@@ -903,6 +1018,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Create 2x2 image collages in the terminal",
       "stars": 1,
       "commitCount": 18,
@@ -953,6 +1075,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Agent-native Instagram profile archive",
       "stars": 1,
       "commitCount": 22,
@@ -1001,6 +1130,13 @@
       "group": "bin",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "Validates the mood, prefix, and overall structure of your PR titles",
       "stars": 2,
       "commitCount": 16,
@@ -1049,6 +1185,13 @@
       "group": "desktop",
       "lang": "swift",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.996
+        }
+      ],
       "description": "Puts an Oh My Pi coding agent on your tailnet: the claude-bridge wire protocol over HTTP and SSE, as a systemd user service.",
       "stars": 2,
       "commitCount": 126,
@@ -1123,6 +1266,13 @@
       "group": "bin",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "App Store Connect CLI tool built with Go.",
       "stars": 3,
       "commitCount": 56,
@@ -1179,6 +1329,13 @@
       "group": "desktop",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Bakes Steam's Vulkan shader caches while you are away",
       "stars": 1,
       "commitCount": 24,
@@ -1240,6 +1397,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "RevenueCat overview in the terminal.",
       "stars": 0,
       "commitCount": 34,
@@ -1291,6 +1455,13 @@
       "group": "desktop",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "GPU-accelerated review window for screen recordings",
       "stars": 2,
       "commitCount": 14,
@@ -1346,6 +1517,13 @@
       "group": "desktop",
       "lang": "python",
       "language": "Python",
+      "languages": [
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 1
+        }
+      ],
       "description": "Routes Steam Remote Play sessions to a dummy HDMI",
       "stars": 5,
       "commitCount": 23,
@@ -1395,6 +1573,13 @@
       "group": "bin",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "A command-line tool written in Go that organizes repositories",
       "stars": 0,
       "commitCount": 7,
@@ -1435,6 +1620,13 @@
       "group": "bin",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "Convert music URLs & download tracks",
       "stars": 9,
       "commitCount": 63,
@@ -1498,6 +1690,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "A Song.link CLI app written in Rust. Paste a music service URL, the app generates a Song.link URL blazingly fast and copies it to your clipboard even more blazingly fast.",
       "stars": 3,
       "commitCount": 5,
@@ -1538,6 +1737,13 @@
       "group": "bin",
       "lang": "go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "description": "CLI client for speedrun.com",
       "stars": 1,
       "commitCount": 28,
@@ -1588,6 +1794,13 @@
       "group": "desktop",
       "lang": "swift",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "description": "Serves the folders you choose to the rest of your tailnet: a daemon and CLI with a per-machine ledger, resumable transfers, conflict copies and a 30-day trash.",
       "stars": 0,
       "commitCount": 22,
@@ -1634,9 +1847,16 @@
       "group": "desktop",
       "lang": "swift",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.985
+        }
+      ],
       "description": "Your AI agents, anywhere: a native GTK4 client for Claude Code, Oh My Pi and opencode running on your own machines, over your own tailnet.",
       "stars": 18,
-      "commitCount": 855,
+      "commitCount": 856,
       "releaseCount": 54,
       "releaseDates": [
         "2026-07-29T19:44:13Z",
@@ -1744,6 +1964,13 @@
       "group": "desktop",
       "lang": "cpp",
       "language": "C++",
+      "languages": [
+        {
+          "lang": "cpp",
+          "label": "C++",
+          "share": 1
+        }
+      ],
       "description": "Cross-platform system tray application for toggling dark/light mode",
       "stars": 0,
       "commitCount": 24,
@@ -1784,6 +2011,18 @@
       "group": "desktop",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.561
+        },
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.439
+        }
+      ],
       "description": "Usage dashboards for your LLM subscriptions: live quota, local history and a value-for-money readout, as a KDE tray app.",
       "stars": 0,
       "commitCount": 12,
@@ -1825,6 +2064,13 @@
       "group": "desktop",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.982
+        }
+      ],
       "description": "A decision engine for your Steam library: three questions, three cards, one game. Single binary, no account.",
       "stars": 0,
       "commitCount": 9,
@@ -1878,6 +2124,18 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.465
+        },
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.534
+        }
+      ],
       "description": "Takes the rage out of your x.com timeline with a model on your own computer: a terminal client, a CLI and a browser extension.",
       "stars": 15,
       "commitCount": 384,
@@ -1991,6 +2249,13 @@
       "group": "bin",
       "lang": "rust",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "description": "Autonomous research agent powered by local LLMs",
       "stars": 10,
       "commitCount": 49,

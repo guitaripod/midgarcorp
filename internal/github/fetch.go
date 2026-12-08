@@ -80,21 +80,22 @@ var categoryOverrides = map[string]string{
 }
 
 type Project struct {
-	ID           string   `json:"id"`
-	Name         string   `json:"name"`
-	Description  string   `json:"description"`
-	Language     string   `json:"language"`
-	Platforms    []string `json:"platforms"`
-	Stars        int      `json:"stars"`
-	GitHubURL    string   `json:"githubUrl"`
-	Category     string   `json:"category"`
-	Highlights   []string `json:"highlights"`
-	UpdatedAt    string   `json:"updatedAt"`
-	CreatedAt    string   `json:"createdAt"`
-	Topics       []string `json:"topics"`
-	CommitCount  int      `json:"commitCount"`
-	ReleaseCount int      `json:"releaseCount"`
-	HomepageURL  string   `json:"homepageUrl,omitempty"`
+	ID           string          `json:"id"`
+	Name         string          `json:"name"`
+	Description  string          `json:"description"`
+	Language     string          `json:"language"`
+	Languages    []LanguageShare `json:"languages,omitempty"`
+	Platforms    []string        `json:"platforms"`
+	Stars        int             `json:"stars"`
+	GitHubURL    string          `json:"githubUrl"`
+	Category     string          `json:"category"`
+	Highlights   []string        `json:"highlights"`
+	UpdatedAt    string          `json:"updatedAt"`
+	CreatedAt    string          `json:"createdAt"`
+	Topics       []string        `json:"topics"`
+	CommitCount  int             `json:"commitCount"`
+	ReleaseCount int             `json:"releaseCount"`
+	HomepageURL  string          `json:"homepageUrl,omitempty"`
 }
 
 type OpenSourceData struct {
@@ -180,6 +181,9 @@ func FetchData() error {
 
 	projects := curateProjects(repos)
 	warnDeadConfig(projects)
+
+	fillLanguages(token, projects)
+	fmt.Printf("✓ Read the language mix for %d projects\n", len(projects))
 
 	sort.Slice(projects, func(i, j int) bool {
 		if projects[i].Stars != projects[j].Stars {

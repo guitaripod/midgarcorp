@@ -1,3 +1,4 @@
+import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
 import { workScore } from '../lib/work';
 import { canonicalLink } from '../utils/site-url';
 import openSourceData from './opensource.json';
@@ -5,6 +6,14 @@ import openSourceData from './opensource.json';
 export type OssProject = (typeof openSourceData.projects)[number];
 
 export const OSS_NOW = new Date();
+
+/// The languages a repo is written in. Older data carries one; the fetcher fills in the mix.
+export function languageRows(
+  project: OssProject
+): { lang: string; label: string; share: number }[] {
+  if (project.languages?.length) return project.languages;
+  return [{ lang: LANG_ID_BY_LABEL[project.language] ?? '', label: project.language, share: 1 }];
+}
 
 export function ossScore(project: OssProject, now: Date = OSS_NOW): number {
   return workScore(

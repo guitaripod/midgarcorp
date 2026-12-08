@@ -1,12 +1,19 @@
 {
-  "lastUpdated": "2026-11-07T14:05:35+02:00",
-  "totalRepos": 182,
+  "lastUpdated": "2026-12-08T12:14:57+02:00",
+  "totalRepos": 192,
   "projects": [
     {
       "id": "omnichat",
       "name": "omnichat",
       "description": "3rd place T3 Cloneathon Champion",
       "language": "TypeScript",
+      "languages": [
+        {
+          "lang": "typescript",
+          "label": "TypeScript",
+          "share": 0.952
+        }
+      ],
       "platforms": [],
       "stars": 58,
       "githubUrl": "https://github.com/guitaripod/omnichat",
@@ -32,10 +39,58 @@
       "homepageUrl": "https://omnichat-7pu.pages.dev/"
     },
     {
+      "id": "tailscode",
+      "name": "Tailscode",
+      "description": "Claude Code, opencode, Oh My Pi and any ACP agent on your own machines.",
+      "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.966
+        }
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "stars": 18,
+      "githubUrl": "https://github.com/guitaripod/Tailscode",
+      "category": "Apps",
+      "highlights": [
+        "AI-powered",
+        "Ai-agents",
+        "Claude-code"
+      ],
+      "updatedAt": "2026-12-08T09:49:06Z",
+      "createdAt": "2026-07-06T22:42:43Z",
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "gtk4",
+        "ios",
+        "linux",
+        "opencode",
+        "swift",
+        "macos",
+        "tailscale",
+        "acp"
+      ],
+      "commitCount": 2415,
+      "releaseCount": 54,
+      "homepageUrl": "https://midgarcorp.cc/tailscode/"
+    },
+    {
       "id": "swollama",
       "name": "Swollama",
       "description": "A comprehensive Swift SDK for Ollama",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -65,61 +120,45 @@
       "id": "unrager",
       "name": "unrager",
       "description": "Take the rage out of your x.com timeline",
-      "language": "Rust",
+      "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.5
+        },
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.436
+        }
+      ],
       "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
+        "macOS"
       ],
       "stars": 15,
       "githubUrl": "https://github.com/guitaripod/unrager",
       "category": "AI \u0026 Agents",
       "highlights": [],
-      "updatedAt": "2026-11-07T10:39:17Z",
+      "updatedAt": "2026-12-07T16:47:34Z",
       "createdAt": "2026-04-12T07:37:15Z",
       "topics": [],
-      "commitCount": 741,
-      "releaseCount": 68,
+      "commitCount": 813,
+      "releaseCount": 70,
       "homepageUrl": "https://midgarcorp.cc/unrager/"
-    },
-    {
-      "id": "tailscode",
-      "name": "Tailscode",
-      "description": "Your AI agents, anywhere",
-      "language": "Swift",
-      "platforms": [
-        "macOS"
-      ],
-      "stars": 15,
-      "githubUrl": "https://github.com/guitaripod/Tailscode",
-      "category": "Apps",
-      "highlights": [
-        "AI-powered",
-        "Ai-agents",
-        "Claude-code"
-      ],
-      "updatedAt": "2026-11-07T07:56:17Z",
-      "createdAt": "2026-07-06T22:42:43Z",
-      "topics": [
-        "ai-agents",
-        "claude-code",
-        "gtk4",
-        "ios",
-        "linux",
-        "opencode",
-        "swift",
-        "macos",
-        "tailscale"
-      ],
-      "commitCount": 1692,
-      "releaseCount": 49,
-      "homepageUrl": "https://midgarcorp.cc/tailscode/"
     },
     {
       "id": "live-preview-demo",
       "name": "live-preview-demo",
       "description": "A demo project for Xcode's Live Preview",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -138,6 +177,13 @@
       "name": "OpenAIKit",
       "description": "A comprehensive Swift SDK for the OpenAI API.",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -162,10 +208,45 @@
       "homepageUrl": "https://guitaripod.github.io/OpenAIKit/"
     },
     {
+      "id": "flyr",
+      "name": "flyr",
+      "description": "Search Google Flights from the terminal",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "stars": 12,
+      "githubUrl": "https://github.com/guitaripod/flyr",
+      "category": "CLI Tools",
+      "highlights": [],
+      "updatedAt": "2026-09-26T19:46:27Z",
+      "createdAt": "2026-02-16T17:36:16Z",
+      "topics": [],
+      "commitCount": 49,
+      "releaseCount": 12,
+      "homepageUrl": "https://crates.io/crates/flyr-cli"
+    },
+    {
       "id": "geminikit",
       "name": "GeminiKit",
       "description": "A comprehensive Swift SDK for the Google Gemini API",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -181,31 +262,17 @@
       "homepageUrl": "https://guitaripod.github.io/GeminiKit/"
     },
     {
-      "id": "flyr",
-      "name": "flyr",
-      "description": "Search Google Flights from the terminal",
-      "language": "Rust",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "stars": 11,
-      "githubUrl": "https://github.com/guitaripod/flyr",
-      "category": "CLI Tools",
-      "highlights": [],
-      "updatedAt": "2026-09-26T19:46:27Z",
-      "createdAt": "2026-02-16T17:36:16Z",
-      "topics": [],
-      "commitCount": 49,
-      "releaseCount": 12,
-      "homepageUrl": "https://crates.io/crates/flyr-cli"
-    },
-    {
       "id": "weavex",
       "name": "Weavex",
       "description": "Autonomous research agent powered by local LLMs",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -232,10 +299,53 @@
       "releaseCount": 8
     },
     {
+      "id": "wwdc-sessions",
+      "name": "wwdc-sessions",
+      "description": "Agent-native knowledge base of Apple WWDC sessions (2014-2026, Tech Talks, Meet with Apple): clean transcripts, structured metadata, code, and sosumi.ai/DocC doc links. Generated from Apple's public feeds.",
+      "language": "Python",
+      "languages": [
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 1
+        }
+      ],
+      "platforms": [],
+      "stars": 9,
+      "githubUrl": "https://github.com/guitaripod/wwdc-sessions",
+      "category": "AI \u0026 Agents",
+      "highlights": [
+        "AI-powered",
+        "Agent-native",
+        "Ai-agents"
+      ],
+      "updatedAt": "2026-12-02T04:09:19Z",
+      "createdAt": "2026-06-09T08:14:49Z",
+      "topics": [
+        "agent-native",
+        "ai-agents",
+        "apple",
+        "llms-txt",
+        "mcp",
+        "swift",
+        "transcripts",
+        "wwdc"
+      ],
+      "commitCount": 100,
+      "releaseCount": 0
+    },
+    {
       "id": "songlink-cli",
       "name": "songlink-cli",
       "description": "Convert music URLs \u0026 download tracks",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -263,51 +373,49 @@
       "releaseCount": 13
     },
     {
-      "id": "wwdc-sessions",
-      "name": "wwdc-sessions",
-      "description": "Agent-native knowledge base of Apple WWDC sessions (2014-2026, Tech Talks, Meet with Apple): clean transcripts, structured metadata, code, and sosumi.ai/DocC doc links. Generated from Apple's public feeds.",
-      "language": "Python",
-      "platforms": [],
-      "stars": 8,
-      "githubUrl": "https://github.com/guitaripod/wwdc-sessions",
-      "category": "AI \u0026 Agents",
-      "highlights": [
-        "AI-powered",
-        "Agent-native",
-        "Ai-agents"
-      ],
-      "updatedAt": "2026-11-06T23:41:49Z",
-      "createdAt": "2026-06-09T08:14:49Z",
-      "topics": [
-        "agent-native",
-        "ai-agents",
-        "apple",
-        "llms-txt",
-        "mcp",
-        "swift",
-        "transcripts",
-        "wwdc"
-      ],
-      "commitCount": 88,
-      "releaseCount": 0
-    },
-    {
       "id": "flaccy",
       "name": "flaccy",
       "description": "A multi-platform music player",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.568
+        },
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.426
+        }
+      ],
       "platforms": [
         "macOS"
       ],
       "stars": 7,
       "githubUrl": "https://github.com/guitaripod/flaccy",
       "category": "Apps",
-      "highlights": [],
-      "updatedAt": "2026-11-07T02:45:01Z",
+      "highlights": [
+        "Autoeq",
+        "Equalizer",
+        "Flac"
+      ],
+      "updatedAt": "2026-12-05T19:44:06Z",
       "createdAt": "2026-04-01T16:40:33Z",
-      "topics": [],
-      "commitCount": 639,
-      "releaseCount": 48,
+      "topics": [
+        "autoeq",
+        "equalizer",
+        "flac",
+        "gapless",
+        "gstreamer",
+        "gtk4",
+        "ios",
+        "lastfm",
+        "libadwaita",
+        "linux"
+      ],
+      "commitCount": 1002,
+      "releaseCount": 53,
       "homepageUrl": "https://midgarcorp.cc/flaccy/"
     },
     {
@@ -315,6 +423,13 @@
       "name": "apod-cli",
       "description": "A command-line tool to browse the NASA Astronomy Picture of the Day archive.",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -335,6 +450,13 @@
       "name": "goscrapequotes",
       "description": "Backend service that provides quotes",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -355,6 +477,13 @@
       "name": "OpenAIImagesKit",
       "description": "Swift package for OpenAI's Images API",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -373,6 +502,13 @@
       "name": "remoteplay-display",
       "description": "Routes Steam Remote Play sessions to a dummy HDMI",
       "language": "Python",
+      "languages": [
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 1
+        }
+      ],
       "platforms": [],
       "stars": 5,
       "githubUrl": "https://github.com/guitaripod/remoteplay-display",
@@ -382,7 +518,7 @@
         "Kscreen",
         "Linux-gaming"
       ],
-      "updatedAt": "2026-10-29T21:33:22Z",
+      "updatedAt": "2026-12-07T10:18:35Z",
       "createdAt": "2026-07-26T22:17:02Z",
       "topics": [
         "kde",
@@ -394,7 +530,7 @@
         "steam-remote-play",
         "wayland"
       ],
-      "commitCount": 19,
+      "commitCount": 23,
       "releaseCount": 2
     },
     {
@@ -402,6 +538,13 @@
       "name": "xAIKit",
       "description": "A comprehensive Swift SDK for the xAI API",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -429,6 +572,13 @@
       "name": "DeepSeekKit",
       "description": "A comprehensive Swift SDK for the DeepSeek API",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -452,10 +602,53 @@
       "homepageUrl": "https://guitaripod.github.io/DeepSeekKit/"
     },
     {
+      "id": "crucible",
+      "name": "Crucible",
+      "description": "A native Plex client for Linux, iPhone, iPad and Apple TV",
+      "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.872
+        }
+      ],
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "stars": 3,
+      "githubUrl": "https://github.com/guitaripod/Crucible",
+      "category": "Apps",
+      "highlights": [
+        "Swift",
+        "Uikit",
+        "Xtool"
+      ],
+      "updatedAt": "2026-12-08T10:13:19Z",
+      "createdAt": "2026-03-07T11:40:17Z",
+      "topics": [
+        "swift",
+        "uikit",
+        "xtool",
+        "linux"
+      ],
+      "commitCount": 1503,
+      "releaseCount": 22,
+      "homepageUrl": "https://midgarcorp.cc/crucible/"
+    },
+    {
       "id": "pixie",
       "name": "pixie",
       "description": "Image Generation Platform",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.908
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -467,7 +660,7 @@
         "Android",
         "Backend"
       ],
-      "updatedAt": "2026-11-07T03:14:53Z",
+      "updatedAt": "2026-11-29T03:01:03Z",
       "createdAt": "2025-07-20T16:30:01Z",
       "topics": [
         "android",
@@ -481,15 +674,60 @@
         "rust",
         "swift"
       ],
-      "commitCount": 587,
+      "commitCount": 654,
       "releaseCount": 4,
       "homepageUrl": "https://midgarcorp.cc/pixiepocket/"
+    },
+    {
+      "id": "lastfm-rs",
+      "name": "lastfm-rs",
+      "description": "A blazing-fast Rust SDK for last.fm",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "stars": 3,
+      "githubUrl": "https://github.com/guitaripod/lastfm-rs",
+      "category": "SDKs \u0026 Libraries",
+      "highlights": [
+        "Cloudflare Workers",
+        "WASM",
+        "Cloudflare"
+      ],
+      "updatedAt": "2026-11-07T16:01:07Z",
+      "createdAt": "2025-07-07T08:08:04Z",
+      "topics": [
+        "cloudflare",
+        "lastfm",
+        "rust",
+        "sdk",
+        "wasm"
+      ],
+      "commitCount": 60,
+      "releaseCount": 6,
+      "homepageUrl": "https://guitaripod.github.io/lastfm-rs/"
     },
     {
       "id": "songlink-cli-rust",
       "name": "songlink-cli-rust",
       "description": "A Song.link CLI app written in Rust. Paste a music service URL, the app generates a Song.link URL blazingly fast and copies it to your clipboard even more blazingly fast.",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -510,6 +748,13 @@
       "name": "pokedex-llm-benchmark",
       "description": "Pokedex benchmark for LLMs",
       "language": "JavaScript",
+      "languages": [
+        {
+          "lang": "javascript",
+          "label": "JavaScript",
+          "share": 1
+        }
+      ],
       "platforms": [],
       "stars": 3,
       "githubUrl": "https://github.com/guitaripod/pokedex-llm-benchmark",
@@ -533,41 +778,17 @@
       "releaseCount": 4
     },
     {
-      "id": "lastfm-rs",
-      "name": "lastfm-rs",
-      "description": "A blazing-fast Rust SDK for last.fm",
-      "language": "Rust",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "stars": 3,
-      "githubUrl": "https://github.com/guitaripod/lastfm-rs",
-      "category": "SDKs \u0026 Libraries",
-      "highlights": [
-        "Cloudflare Workers",
-        "WASM",
-        "Cloudflare"
-      ],
-      "updatedAt": "2026-05-30T08:40:38Z",
-      "createdAt": "2025-07-07T08:08:04Z",
-      "topics": [
-        "cloudflare",
-        "lastfm",
-        "rust",
-        "sdk",
-        "wasm"
-      ],
-      "commitCount": 57,
-      "releaseCount": 6,
-      "homepageUrl": "https://guitaripod.github.io/lastfm-rs/"
-    },
-    {
       "id": "anthropickit",
       "name": "AnthropicKit",
       "description": "A comprehensive Swift SDK for the Anthropic API",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -595,6 +816,13 @@
       "name": "Pomme",
       "description": "App Store Connect CLI tool built with Go.",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -621,39 +849,61 @@
       "homepageUrl": "https://guitaripod.github.io/Pomme/"
     },
     {
-      "id": "crucible",
-      "name": "Crucible",
-      "description": "A native Plex client for iPhone, iPad and Apple TV, built entirely on Arch Linux.",
-      "language": "Swift",
-      "platforms": [
-        "macOS",
-        "Linux"
+      "id": "yoink",
+      "name": "yoink",
+      "description": "A YouTube thumbnail toolbar",
+      "language": "JavaScript",
+      "languages": [
+        {
+          "lang": "javascript",
+          "label": "JavaScript",
+          "share": 0.504
+        },
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 0.388
+        },
+        {
+          "lang": "html",
+          "label": "HTML",
+          "share": 0.108
+        }
       ],
+      "platforms": [],
       "stars": 2,
-      "githubUrl": "https://github.com/guitaripod/Crucible",
-      "category": "Apps",
+      "githubUrl": "https://github.com/guitaripod/yoink",
+      "category": "Other Projects",
       "highlights": [
-        "Swift",
-        "Uikit",
-        "Xtool"
+        "Chrome-extension",
+        "Manifest-v3",
+        "Native-messaging"
       ],
-      "updatedAt": "2026-11-07T11:57:28Z",
-      "createdAt": "2026-03-07T11:40:17Z",
+      "updatedAt": "2026-12-08T09:13:38Z",
+      "createdAt": "2026-07-20T12:48:19Z",
       "topics": [
-        "swift",
-        "uikit",
-        "xtool",
-        "linux"
+        "chrome-extension",
+        "manifest-v3",
+        "native-messaging",
+        "youtube",
+        "yt-dlp"
       ],
-      "commitCount": 508,
-      "releaseCount": 10,
-      "homepageUrl": "https://midgarcorp.cc/crucible/"
+      "commitCount": 16,
+      "releaseCount": 6,
+      "homepageUrl": "https://midgarcorp.cc/yoink/"
     },
     {
       "id": "omp-bridge",
       "name": "omp-bridge",
       "description": "Oh My Pi as structured HTTP sessions, on claude-bridge's wire protocol",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.996
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -661,17 +911,29 @@
       "githubUrl": "https://github.com/guitaripod/omp-bridge",
       "category": "AI \u0026 Agents",
       "highlights": [],
-      "updatedAt": "2026-11-07T08:34:31Z",
+      "updatedAt": "2026-12-05T06:28:54Z",
       "createdAt": "2026-08-25T09:58:50Z",
       "topics": [],
-      "commitCount": 79,
-      "releaseCount": 18
+      "commitCount": 126,
+      "releaseCount": 36
     },
     {
       "id": "psybeam",
       "name": "psybeam",
       "description": "Real-time voice-to-voice travel interpreter for iOS",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.796
+        },
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 0.175
+        }
+      ],
       "platforms": [
         "iOS"
       ],
@@ -679,18 +941,103 @@
       "githubUrl": "https://github.com/guitaripod/psybeam",
       "category": "Apps",
       "highlights": [],
-      "updatedAt": "2026-11-07T03:05:08Z",
+      "updatedAt": "2026-11-29T02:54:47Z",
       "createdAt": "2026-06-07T14:20:48Z",
       "topics": [],
-      "commitCount": 91,
+      "commitCount": 101,
       "releaseCount": 3,
       "homepageUrl": "https://midgarcorp.cc/psybeam/"
+    },
+    {
+      "id": "recview",
+      "name": "recview",
+      "description": "GPU-accelerated review window for screen recordings",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "stars": 2,
+      "githubUrl": "https://github.com/guitaripod/recview",
+      "category": "Apps",
+      "highlights": [
+        "Ffmpeg",
+        "Gtk4",
+        "Libadwaita"
+      ],
+      "updatedAt": "2026-11-16T11:14:25Z",
+      "createdAt": "2026-08-07T12:26:51Z",
+      "topics": [
+        "ffmpeg",
+        "gtk4",
+        "libadwaita",
+        "linux",
+        "mpv",
+        "rust",
+        "screen-recording",
+        "video-editing",
+        "wayland"
+      ],
+      "commitCount": 14,
+      "releaseCount": 2,
+      "homepageUrl": "https://midgarcorp.cc/recview/"
+    },
+    {
+      "id": "nasa-rs",
+      "name": "nasa-rs",
+      "description": "Rust SDK for the NASA API",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "stars": 2,
+      "githubUrl": "https://github.com/guitaripod/nasa-rs",
+      "category": "SDKs \u0026 Libraries",
+      "highlights": [
+        "NASA",
+        "Rust",
+        "SDK"
+      ],
+      "updatedAt": "2026-11-10T02:41:40Z",
+      "createdAt": "2025-07-08T13:17:55Z",
+      "topics": [
+        "nasa",
+        "rust",
+        "sdk"
+      ],
+      "commitCount": 74,
+      "releaseCount": 6,
+      "homepageUrl": "https://guitaripod.github.io/nasa-rs/"
     },
     {
       "id": "emojipick",
       "name": "emojipick",
       "description": "A fast emoji picker for KDE Plasma Wayland",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "Linux"
       ],
@@ -718,101 +1065,22 @@
       "releaseCount": 2
     },
     {
-      "id": "nasa-rs",
-      "name": "nasa-rs",
-      "description": "Rust SDK for the NASA API",
-      "language": "Rust",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "stars": 2,
-      "githubUrl": "https://github.com/guitaripod/nasa-rs",
-      "category": "SDKs \u0026 Libraries",
-      "highlights": [
-        "NASA",
-        "Rust",
-        "SDK"
-      ],
-      "updatedAt": "2026-10-31T02:45:51Z",
-      "createdAt": "2025-07-08T13:17:55Z",
-      "topics": [
-        "nasa",
-        "rust",
-        "sdk"
-      ],
-      "commitCount": 73,
-      "releaseCount": 6,
-      "homepageUrl": "https://guitaripod.github.io/nasa-rs/"
-    },
-    {
-      "id": "recview",
-      "name": "recview",
-      "description": "GPU-accelerated review window for screen recordings",
-      "language": "Rust",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "stars": 2,
-      "githubUrl": "https://github.com/guitaripod/recview",
-      "category": "Apps",
-      "highlights": [
-        "Ffmpeg",
-        "Gtk4",
-        "Libadwaita"
-      ],
-      "updatedAt": "2026-10-23T19:32:00Z",
-      "createdAt": "2026-08-07T12:26:51Z",
-      "topics": [
-        "ffmpeg",
-        "gtk4",
-        "libadwaita",
-        "linux",
-        "mpv",
-        "rust",
-        "screen-recording",
-        "video-editing",
-        "wayland"
-      ],
-      "commitCount": 12,
-      "releaseCount": 2,
-      "homepageUrl": "https://midgarcorp.cc/recview/"
-    },
-    {
-      "id": "yoink",
-      "name": "yoink",
-      "description": "A YouTube thumbnail toolbar",
-      "language": "Python",
-      "platforms": [],
-      "stars": 2,
-      "githubUrl": "https://github.com/guitaripod/yoink",
-      "category": "Other Projects",
-      "highlights": [
-        "Chrome-extension",
-        "Manifest-v3",
-        "Native-messaging"
-      ],
-      "updatedAt": "2026-08-11T13:09:51Z",
-      "createdAt": "2026-07-20T12:48:19Z",
-      "topics": [
-        "chrome-extension",
-        "manifest-v3",
-        "native-messaging",
-        "youtube",
-        "yt-dlp"
-      ],
-      "commitCount": 13,
-      "releaseCount": 6,
-      "homepageUrl": "https://midgarcorp.cc/yoink/"
-    },
-    {
       "id": "ps3catalog",
       "name": "ps3catalog",
       "description": "Browse the entire PS3 Games catalogue",
       "language": "JavaScript",
+      "languages": [
+        {
+          "lang": "javascript",
+          "label": "JavaScript",
+          "share": 0.59
+        },
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 0.352
+        }
+      ],
       "platforms": [],
       "stars": 2,
       "githubUrl": "https://github.com/guitaripod/ps3catalog",
@@ -829,6 +1097,13 @@
       "name": "scribe",
       "description": "Local AI-powered grammar checking browser extension",
       "language": "TypeScript",
+      "languages": [
+        {
+          "lang": "typescript",
+          "label": "TypeScript",
+          "share": 0.975
+        }
+      ],
       "platforms": [],
       "stars": 2,
       "githubUrl": "https://github.com/guitaripod/scribe",
@@ -847,6 +1122,23 @@
       "name": "emobanana",
       "description": "nano banana hackathon submission",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.503
+        },
+        {
+          "lang": "typescript",
+          "label": "TypeScript",
+          "share": 0.369
+        },
+        {
+          "lang": "html",
+          "label": "HTML",
+          "share": 0.087
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -882,6 +1174,13 @@
       "name": "gh-export",
       "description": "Export all GitHub repositories from a user account",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -910,6 +1209,13 @@
       "name": "master-of-haptics",
       "description": "Haptics demo, mainly meant to improve collaboration between devs and designers. Example usecase: Use this as a Testflight only showroom",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -928,6 +1234,18 @@
       "name": "contributions",
       "description": "visualize your all time github stats",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 0.68
+        },
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 0.32
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -948,6 +1266,13 @@
       "name": "MoodLint",
       "description": "Validates the mood, prefix, and overall structure of your PR titles",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -977,6 +1302,13 @@
       "name": "SwiftPokeKit",
       "description": "Swift APIs to interface with the PokéAPI",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -995,6 +1327,13 @@
       "name": "OmniChatKit",
       "description": "Work in progress",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -1009,28 +1348,226 @@
       "releaseCount": 0
     },
     {
-      "id": "claude-bridge",
-      "name": "claude-bridge",
-      "description": "Claude Code subscription as structured HTTP sessions",
+      "id": "tailscode-server",
+      "name": "tailscode-server",
+      "description": "The server Tailscode connects to any ACP agent as HTTP sessions with live streams",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.975
+        }
+      ],
       "platforms": [
         "macOS"
       ],
       "stars": 1,
-      "githubUrl": "https://github.com/guitaripod/claude-bridge",
-      "category": "AI \u0026 Agents",
-      "highlights": [],
-      "updatedAt": "2026-11-07T07:56:14Z",
+      "githubUrl": "https://github.com/guitaripod/tailscode-server",
+      "category": "Swift Projects",
+      "highlights": [
+        "AI-powered",
+        "Acp",
+        "Ai-agents"
+      ],
+      "updatedAt": "2026-12-08T04:55:33Z",
       "createdAt": "2026-07-07T16:01:00Z",
+      "topics": [
+        "acp",
+        "ai-agents",
+        "claude-code",
+        "oh-my-pi",
+        "opencode",
+        "swift",
+        "tailscale",
+        "tailscode"
+      ],
+      "commitCount": 311,
+      "releaseCount": 101,
+      "homepageUrl": "https://midgarcorp.cc/tailscode/"
+    },
+    {
+      "id": "blackwall",
+      "name": "blackwall",
+      "description": "Rank open models on one NVIDIA RTX PRO 6000 Blackwell",
+      "language": "HTML",
+      "languages": [
+        {
+          "lang": "html",
+          "label": "HTML",
+          "share": 0.702
+        },
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 0.257
+        }
+      ],
+      "platforms": [],
+      "stars": 1,
+      "githubUrl": "https://github.com/guitaripod/blackwall",
+      "category": "AI \u0026 Agents",
+      "highlights": [
+        "Benchmark",
+        "Leaderboard",
+        "Llama-cpp"
+      ],
+      "updatedAt": "2026-12-07T18:49:54Z",
+      "createdAt": "2026-09-11T08:17:01Z",
+      "topics": [
+        "benchmark",
+        "leaderboard",
+        "llama-cpp",
+        "llama-swap",
+        "llm",
+        "local-llm",
+        "sglang",
+        "vllm",
+        "blackwell",
+        "nvidia"
+      ],
+      "commitCount": 166,
+      "releaseCount": 23,
+      "homepageUrl": "https://midgarcorp.cc/blackwall/"
+    },
+    {
+      "id": "embr",
+      "name": "embr",
+      "description": "Native Apple platform Twitch client",
+      "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.987
+        }
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "stars": 1,
+      "githubUrl": "https://github.com/guitaripod/embr",
+      "category": "Apps",
+      "highlights": [],
+      "updatedAt": "2026-11-29T02:45:08Z",
+      "createdAt": "2026-05-31T06:34:54Z",
       "topics": [],
-      "commitCount": 204,
-      "releaseCount": 45
+      "commitCount": 309,
+      "releaseCount": 2,
+      "homepageUrl": "https://midgarcorp.cc/embr/"
+    },
+    {
+      "id": "swiftnav.nvim",
+      "name": "swiftnav.nvim",
+      "description": "Xcode-style navigation for Swift in Neovim",
+      "language": "Lua",
+      "languages": [
+        {
+          "lang": "lua",
+          "label": "Lua",
+          "share": 1
+        }
+      ],
+      "platforms": [],
+      "stars": 1,
+      "githubUrl": "https://github.com/guitaripod/swiftnav.nvim",
+      "category": "Other Projects",
+      "highlights": [
+        "Lsp",
+        "Neovim",
+        "Sourcekit"
+      ],
+      "updatedAt": "2026-11-27T12:47:26Z",
+      "createdAt": "2026-11-26T20:42:23Z",
+      "topics": [
+        "lsp",
+        "neovim",
+        "sourcekit",
+        "swift"
+      ],
+      "commitCount": 16,
+      "releaseCount": 6
+    },
+    {
+      "id": "livingdex",
+      "name": "livingdex",
+      "description": "Living Dex — a camera-first real-life Pokédex collection game for iOS 26 (UIKit + GRDB, Liquid Glass). Backed by mako.",
+      "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.937
+        }
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "stars": 1,
+      "githubUrl": "https://github.com/guitaripod/livingdex",
+      "category": "Apps",
+      "highlights": [],
+      "updatedAt": "2026-11-25T03:24:28Z",
+      "createdAt": "2026-07-05T12:12:37Z",
+      "topics": [],
+      "commitCount": 124,
+      "releaseCount": 0,
+      "homepageUrl": "https://midgarcorp.cc/livingdex/"
+    },
+    {
+      "id": "prebake",
+      "name": "prebake",
+      "description": "Bakes Steam's Vulkan shader caches while you are away",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "stars": 1,
+      "githubUrl": "https://github.com/guitaripod/prebake",
+      "category": "Rust Projects",
+      "highlights": [
+        "Daemon",
+        "Fossilize",
+        "Gaming"
+      ],
+      "updatedAt": "2026-11-19T00:37:30Z",
+      "createdAt": "2026-11-07T11:45:53Z",
+      "topics": [
+        "daemon",
+        "fossilize",
+        "gaming",
+        "linux",
+        "proton",
+        "rust",
+        "shader-cache",
+        "shaders",
+        "steam",
+        "systemd"
+      ],
+      "commitCount": 24,
+      "releaseCount": 1
     },
     {
       "id": "imago",
       "name": "imago",
       "description": "Agent-native Instagram profile archive",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1050,62 +1587,17 @@
       "homepageUrl": "https://midgarcorp.cc/imago/"
     },
     {
-      "id": "blackwall",
-      "name": "blackwall",
-      "description": "Rank open models on one NVIDIA RTX PRO 6000 Blackwell",
-      "language": "HTML",
-      "platforms": [],
-      "stars": 1,
-      "githubUrl": "https://github.com/guitaripod/blackwall",
-      "category": "AI \u0026 Agents",
-      "highlights": [
-        "Benchmark",
-        "Leaderboard",
-        "Llama-cpp"
-      ],
-      "updatedAt": "2026-10-31T07:23:22Z",
-      "createdAt": "2026-09-11T08:17:01Z",
-      "topics": [
-        "benchmark",
-        "leaderboard",
-        "llama-cpp",
-        "llama-swap",
-        "llm",
-        "local-llm",
-        "sglang",
-        "vllm",
-        "blackwell",
-        "nvidia"
-      ],
-      "commitCount": 145,
-      "releaseCount": 21,
-      "homepageUrl": "https://midgarcorp.cc/blackwall/"
-    },
-    {
-      "id": "delegate",
-      "name": "delegate",
-      "description": "Tiered task dispatcher: packets in, verified patches out",
-      "language": "Rust",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "stars": 1,
-      "githubUrl": "https://github.com/guitaripod/delegate",
-      "category": "AI \u0026 Agents",
-      "highlights": [],
-      "updatedAt": "2026-10-21T23:00:58Z",
-      "createdAt": "2026-09-04T20:00:12Z",
-      "topics": [],
-      "commitCount": 11,
-      "releaseCount": 2
-    },
-    {
       "id": "anvil",
       "name": "anvil",
       "description": "iOS qBittorrent client. UIKit, cross-compiled from Linux to iOS",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "iOS",
         "Linux"
@@ -1127,6 +1619,13 @@
       "name": "StarCraftKit",
       "description": "Swift SDK for StarCraft 2 Pro scene data",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -1146,6 +1645,18 @@
       "name": "sora-engine",
       "description": "AI-powered video generation platform powered by OpenAI's Sora API",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.547
+        },
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.402
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -1178,6 +1689,13 @@
       "name": "silphscope",
       "description": "native iOS client for ollama",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "iOS"
       ],
@@ -1198,6 +1716,13 @@
       "name": "minibanana",
       "description": "Flash Image 2.5 Preview wrapper web app",
       "language": "TypeScript",
+      "languages": [
+        {
+          "lang": "typescript",
+          "label": "TypeScript",
+          "share": 0.979
+        }
+      ],
       "platforms": [],
       "stars": 1,
       "githubUrl": "https://github.com/guitaripod/minibanana",
@@ -1224,6 +1749,13 @@
       "name": "image-collage",
       "description": "Create 2x2 image collages in the terminal",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1255,6 +1787,13 @@
       "name": "speedrun-cli",
       "description": "CLI client for speedrun.com",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1275,6 +1814,13 @@
       "name": "SpeedrunKit",
       "description": "A Swift SDK for the speedrun.com API",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -1294,6 +1840,13 @@
       "name": "VimTerminalKit",
       "description": "A Swift package that brings Vim-style navigation to your command-line applications.",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -1309,65 +1862,330 @@
       "homepageUrl": "https://guitaripod.github.io/VimTerminalKit/"
     },
     {
-      "id": "prebake",
-      "name": "prebake",
-      "description": "Bakes Steam's Vulkan shader caches while you are away, so games start without \"Processing Vulkan shaders\". Linux daemon.",
+      "id": "midgarcorp",
+      "name": "midgarcorp",
+      "description": "Personal website ",
+      "language": "Astro",
+      "languages": [
+        {
+          "lang": "astro",
+          "label": "Astro",
+          "share": 0.554
+        },
+        {
+          "lang": "typescript",
+          "label": "TypeScript",
+          "share": 0.165
+        },
+        {
+          "lang": "html",
+          "label": "HTML",
+          "share": 0.143
+        }
+      ],
+      "platforms": [],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/midgarcorp",
+      "category": "Other Projects",
+      "highlights": [],
+      "updatedAt": "2026-12-08T09:51:28Z",
+      "createdAt": "2025-06-05T17:16:02Z",
+      "topics": [],
+      "commitCount": 794,
+      "releaseCount": 1,
+      "homepageUrl": "https://midgarcorp.cc"
+    },
+    {
+      "id": "tailbox",
+      "name": "tailbox",
+      "description": "Dropbox-shaped file access over Tailscale for Linux and macOS",
+      "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/tailbox",
+      "category": "Swift Projects",
+      "highlights": [
+        "File-sharing",
+        "Linux",
+        "macOS"
+      ],
+      "updatedAt": "2026-12-08T09:36:44Z",
+      "createdAt": "2026-12-08T07:46:04Z",
+      "topics": [
+        "file-sharing",
+        "linux",
+        "macos",
+        "server",
+        "swift",
+        "tailscale"
+      ],
+      "commitCount": 22,
+      "releaseCount": 1
+    },
+    {
+      "id": "glint",
+      "name": "glint",
+      "description": "Fast screenshots for KDE Plasma Wayland",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.874
+        },
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 0.126
+        }
+      ],
+      "platforms": [
+        "Linux"
+      ],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/glint",
+      "category": "Rust Projects",
+      "highlights": [],
+      "updatedAt": "2026-12-08T06:56:52Z",
+      "createdAt": "2026-12-02T06:57:32Z",
+      "topics": [],
+      "commitCount": 17,
+      "releaseCount": 5
+    },
+    {
+      "id": "themeswitch",
+      "name": "ThemeSwitch",
+      "description": "Cross-platform system tray application for toggling dark/light mode",
+      "language": "C++",
+      "languages": [
+        {
+          "lang": "cpp",
+          "label": "C++",
+          "share": 0.989
+        }
+      ],
+      "platforms": [],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/ThemeSwitch",
+      "category": "Apps",
+      "highlights": [
+        "Cross-platform"
+      ],
+      "updatedAt": "2026-12-08T05:12:39Z",
+      "createdAt": "2025-08-04T22:09:07Z",
+      "topics": [],
+      "commitCount": 24,
+      "releaseCount": 2
+    },
+    {
+      "id": "codingagentkit",
+      "name": "CodingAgentKit",
+      "description": "Swift package for driving opencode, Claude Code and Oh My Pi over HTTP + SSE",
+      "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/CodingAgentKit",
+      "category": "Swift Packages",
+      "highlights": [],
+      "updatedAt": "2026-12-07T10:30:17Z",
+      "createdAt": "2026-07-06T17:43:06Z",
+      "topics": [],
+      "commitCount": 319,
+      "releaseCount": 73
+    },
+    {
+      "id": "kontu",
+      "name": "kontu",
+      "description": "Quality-gated Finnish house-hunting utility",
+      "language": "TypeScript",
+      "languages": [
+        {
+          "lang": "typescript",
+          "label": "TypeScript",
+          "share": 0.48
+        },
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.478
+        }
+      ],
+      "platforms": [],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/kontu",
+      "category": "CLI Tools",
+      "highlights": [],
+      "updatedAt": "2026-12-06T14:09:10Z",
+      "createdAt": "2026-06-25T05:24:15Z",
+      "topics": [],
+      "commitCount": 114,
+      "releaseCount": 1,
+      "homepageUrl": "https://kontu.guitaripod.workers.dev/kontu"
+    },
+    {
+      "id": "baton-pass",
+      "name": "baton-pass",
+      "description": "Hand a KDE Plasma desktop's mouse, keyboard and clipboard to the Mac beside it",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.99
+        }
+      ],
+      "platforms": [
+        "Linux"
+      ],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/baton-pass",
+      "category": "Rust Projects",
+      "highlights": [
+        "Kde",
+        "Kvm",
+        "macOS"
+      ],
+      "updatedAt": "2026-12-05T04:35:17Z",
+      "createdAt": "2026-11-14T15:49:57Z",
+      "topics": [
+        "kde",
+        "kvm",
+        "macos",
+        "rust",
+        "wayland"
+      ],
+      "commitCount": 48,
+      "releaseCount": 1
+    },
+    {
+      "id": "gpulens",
+      "name": "gpulens",
+      "description": "GPU monitor, in plain language. NVIDIA Linux native TUI with an optional local-LLM helper.",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.992
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
         "Windows"
       ],
       "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/prebake",
-      "category": "Rust Projects",
+      "githubUrl": "https://github.com/guitaripod/gpulens",
+      "category": "CLI Tools",
       "highlights": [
-        "Daemon",
-        "Fossilize",
-        "Gaming"
+        "Local LLMs",
+        "TUI",
+        "Gpu"
       ],
-      "updatedAt": "2026-11-07T12:03:22Z",
-      "createdAt": "2026-11-07T11:45:53Z",
+      "updatedAt": "2026-12-03T09:17:09Z",
+      "createdAt": "2026-10-16T20:57:48Z",
       "topics": [
-        "daemon",
-        "fossilize",
-        "gaming",
-        "linux",
-        "proton",
+        "gpu",
+        "llm",
+        "monitoring",
+        "nvidia",
+        "ratatui",
         "rust",
-        "shader-cache",
-        "shaders",
-        "steam",
-        "systemd"
+        "tui"
       ],
-      "commitCount": 19,
-      "releaseCount": 1,
-      "homepageUrl": "https://midgarcorp.cc/linux/"
+      "commitCount": 28,
+      "releaseCount": 3
     },
     {
-      "id": "livingdex",
-      "name": "livingdex",
-      "description": "Living Dex — a camera-first real-life Pokédex collection game for iOS 26 (UIKit + GRDB, Liquid Glass). Backed by mako.",
+      "id": "previewd",
+      "name": "previewd",
+      "description": "Run iOS app on a Mac's simulator and watch, inspect and touch it from anywhere.",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.953
+        }
+      ],
       "platforms": [
         "iOS"
       ],
       "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/livingdex",
+      "githubUrl": "https://github.com/guitaripod/previewd",
       "category": "Apps",
       "highlights": [],
-      "updatedAt": "2026-11-07T03:27:41Z",
-      "createdAt": "2026-07-05T12:12:37Z",
+      "updatedAt": "2026-12-02T15:53:01Z",
+      "createdAt": "2026-10-16T10:28:33Z",
       "topics": [],
-      "commitCount": 115,
-      "releaseCount": 0,
-      "homepageUrl": "https://midgarcorp.cc/livingdex/"
+      "commitCount": 16,
+      "releaseCount": 1
+    },
+    {
+      "id": "shotcaller",
+      "name": "shotcaller",
+      "description": "An LLM game master, DOOM-style overlays and an end-of-match map vote for IW4x",
+      "language": "Python",
+      "languages": [
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 1
+        }
+      ],
+      "platforms": [],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/shotcaller",
+      "category": "Other Projects",
+      "highlights": [
+        "AI-powered",
+        "Bot-warfare",
+        "Game-server"
+      ],
+      "updatedAt": "2026-11-30T02:41:08Z",
+      "createdAt": "2026-10-31T21:14:07Z",
+      "topics": [
+        "bot-warfare",
+        "game-server",
+        "gsc",
+        "iw4x",
+        "llm",
+        "modern-warfare-2"
+      ],
+      "commitCount": 37,
+      "releaseCount": 1
     },
     {
       "id": "payday",
       "name": "PayDay",
       "description": "EU e-invoicing app (Factur-X / EN 16931 / Peppol)",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.989
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -1375,75 +2193,79 @@
       "githubUrl": "https://github.com/guitaripod/PayDay",
       "category": "Apps",
       "highlights": [],
-      "updatedAt": "2026-11-07T03:21:18Z",
+      "updatedAt": "2026-11-29T03:10:49Z",
       "createdAt": "2026-06-13T16:53:00Z",
       "topics": [],
-      "commitCount": 108,
+      "commitCount": 124,
       "releaseCount": 2,
       "homepageUrl": "https://midgarcorp.cc/payday/"
     },
     {
-      "id": "appofthedead",
-      "name": "appofthedead",
-      "description": "Learn afterlife beliefs from around the world",
-      "language": "Swift",
+      "id": "kettle",
+      "name": "kettle",
+      "description": "A lean native Steam library client for Linux",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.983
+        }
+      ],
       "platforms": [
-        "macOS"
+        "macOS",
+        "Linux",
+        "Windows"
       ],
       "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/appofthedead",
-      "category": "Apps",
+      "githubUrl": "https://github.com/guitaripod/kettle",
+      "category": "Rust Projects",
       "highlights": [],
-      "updatedAt": "2026-11-07T02:55:39Z",
-      "createdAt": "2025-06-02T20:56:21Z",
+      "updatedAt": "2026-11-28T11:06:19Z",
+      "createdAt": "2026-11-28T08:16:16Z",
       "topics": [],
-      "commitCount": 321,
-      "releaseCount": 4,
-      "homepageUrl": "https://midgarcorp.cc/appofthedead/"
+      "commitCount": 9,
+      "releaseCount": 1
     },
     {
-      "id": "embr",
-      "name": "embr",
-      "description": "Native UIKit iOS Twitch client — EventSub chat, native AVPlayer HLS via Cloudflare Worker.",
-      "language": "Swift",
+      "id": "delegate",
+      "name": "delegate",
+      "description": "Tiered task dispatcher: packets in, verified patches out",
+      "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
-        "iOS"
+        "macOS",
+        "Linux",
+        "Windows"
       ],
       "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/embr",
-      "category": "Apps",
-      "highlights": [
-        "Cloudflare Workers"
-      ],
-      "updatedAt": "2026-11-07T02:53:18Z",
-      "createdAt": "2026-05-31T06:34:54Z",
-      "topics": [],
-      "commitCount": 183,
-      "releaseCount": 2,
-      "homepageUrl": "https://midgarcorp.cc/embr/"
-    },
-    {
-      "id": "midgarcorp",
-      "name": "midgarcorp",
-      "description": "Personal website ",
-      "language": "Astro",
-      "platforms": [],
-      "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/midgarcorp",
-      "category": "Other Projects",
+      "githubUrl": "https://github.com/guitaripod/delegate",
+      "category": "AI \u0026 Agents",
       "highlights": [],
-      "updatedAt": "2026-11-07T02:44:17Z",
-      "createdAt": "2025-06-05T17:16:02Z",
+      "updatedAt": "2026-11-28T09:09:06Z",
+      "createdAt": "2026-09-04T20:00:12Z",
       "topics": [],
-      "commitCount": 642,
-      "releaseCount": 1,
-      "homepageUrl": "https://midgarcorp.cc"
+      "commitCount": 13,
+      "releaseCount": 2
     },
     {
       "id": "mako",
       "name": "mako",
       "description": "Midgar's shared multi-tenant AI-credits backend",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.985
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1455,35 +2277,93 @@
       "highlights": [
         "AI-powered"
       ],
-      "updatedAt": "2026-11-07T02:37:10Z",
+      "updatedAt": "2026-11-28T02:32:56Z",
       "createdAt": "2026-07-05T05:23:36Z",
       "topics": [],
-      "commitCount": 253,
+      "commitCount": 271,
       "releaseCount": 0
     },
     {
-      "id": "codingagentkit",
-      "name": "CodingAgentKit",
-      "description": "Swift package for driving opencode, Claude Code and Oh My Pi over HTTP + SSE",
+      "id": "rawdog.ml.nvim",
+      "name": "rawdog.ml.nvim",
+      "description": "my neovim config, for Arch and macOS",
+      "language": "Lua",
+      "languages": [
+        {
+          "lang": "lua",
+          "label": "Lua",
+          "share": 1
+        }
+      ],
+      "platforms": [],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/rawdog.ml.nvim",
+      "category": "Other Projects",
+      "highlights": [],
+      "updatedAt": "2026-11-27T09:23:49Z",
+      "createdAt": "2024-11-16T13:16:19Z",
+      "topics": [],
+      "commitCount": 59,
+      "releaseCount": 1
+    },
+    {
+      "id": "appofthedead",
+      "name": "appofthedead",
+      "description": "Learn afterlife beliefs from around the world",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.977
+        }
+      ],
       "platforms": [
         "macOS"
       ],
       "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/CodingAgentKit",
-      "category": "Swift Packages",
+      "githubUrl": "https://github.com/guitaripod/appofthedead",
+      "category": "Apps",
       "highlights": [],
-      "updatedAt": "2026-11-06T17:35:07Z",
-      "createdAt": "2026-07-06T17:43:06Z",
+      "updatedAt": "2026-11-26T02:36:46Z",
+      "createdAt": "2025-06-02T20:56:21Z",
       "topics": [],
-      "commitCount": 248,
-      "releaseCount": 51
+      "commitCount": 354,
+      "releaseCount": 4,
+      "homepageUrl": "https://midgarcorp.cc/appofthedead/"
+    },
+    {
+      "id": "buildvm",
+      "name": "buildvm",
+      "description": "Agent-native iOS App Store builds from a stable-macOS VM",
+      "language": "Shell",
+      "platforms": [
+        "iOS"
+      ],
+      "stars": 0,
+      "githubUrl": "https://github.com/guitaripod/buildvm",
+      "category": "Other Projects",
+      "highlights": [
+        "AI-powered"
+      ],
+      "updatedAt": "2026-11-21T08:30:42Z",
+      "createdAt": "2026-07-03T18:38:33Z",
+      "topics": [],
+      "commitCount": 10,
+      "releaseCount": 2
     },
     {
       "id": "rc-tui",
       "name": "rc-tui",
       "description": "RevenueCat overview in the terminal.",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1511,42 +2391,22 @@
       "releaseCount": 6
     },
     {
-      "id": "gpulens",
-      "name": "gpulens",
-      "description": "GPU monitor, in plain language. NVIDIA Linux native TUI with an optional local-LLM helper.",
-      "language": "Rust",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/gpulens",
-      "category": "CLI Tools",
-      "highlights": [
-        "Local LLMs",
-        "TUI",
-        "Gpu"
-      ],
-      "updatedAt": "2026-11-04T18:19:54Z",
-      "createdAt": "2026-10-16T20:57:48Z",
-      "topics": [
-        "gpu",
-        "llm",
-        "monitoring",
-        "nvidia",
-        "ratatui",
-        "rust",
-        "tui"
-      ],
-      "commitCount": 25,
-      "releaseCount": 3
-    },
-    {
       "id": "tonight",
       "name": "tonight",
       "description": "A decision engine for your Steam library",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.805
+        },
+        {
+          "lang": "javascript",
+          "label": "JavaScript",
+          "share": 0.177
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1575,26 +2435,22 @@
       "releaseCount": 2
     },
     {
-      "id": "rawdog.ml.nvim",
-      "name": "rawdog.ml.nvim",
-      "description": "my neovim config, for Arch and macOS",
-      "language": "Lua",
-      "platforms": [],
-      "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/rawdog.ml.nvim",
-      "category": "Other Projects",
-      "highlights": [],
-      "updatedAt": "2026-10-30T03:57:22Z",
-      "createdAt": "2024-11-16T13:16:19Z",
-      "topics": [],
-      "commitCount": 47,
-      "releaseCount": 1
-    },
-    {
       "id": "tokenmaxxing",
       "name": "tokenmaxxing",
       "description": "Native LLM usage dashboards for KDE and macOS",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 0.561
+        },
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 0.439
+        }
+      ],
       "platforms": [
         "Linux"
       ],
@@ -1615,6 +2471,13 @@
       "name": "clicker",
       "description": "Agent-native Apple TV remote",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1644,30 +2507,17 @@
       "releaseCount": 6
     },
     {
-      "id": "buildvm",
-      "name": "buildvm",
-      "description": "Agent-native iOS App Store builds from a stable-macOS VM",
-      "language": "Shell",
-      "platforms": [
-        "iOS"
-      ],
-      "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/buildvm",
-      "category": "Other Projects",
-      "highlights": [
-        "AI-powered"
-      ],
-      "updatedAt": "2026-10-23T21:10:14Z",
-      "createdAt": "2026-07-03T18:38:33Z",
-      "topics": [],
-      "commitCount": 9,
-      "releaseCount": 2
-    },
-    {
       "id": "emusync",
       "name": "emusync",
       "description": "Cross-machine emulation save, mod, and shader cache sync over SSH",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1684,28 +2534,17 @@
       "releaseCount": 3
     },
     {
-      "id": "previewd",
-      "name": "previewd",
-      "description": "Run iOS app on a Mac's simulator and watch, inspect and touch it from anywhere.",
-      "language": "Swift",
-      "platforms": [
-        "iOS"
-      ],
-      "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/previewd",
-      "category": "Apps",
-      "highlights": [],
-      "updatedAt": "2026-10-21T23:01:00Z",
-      "createdAt": "2026-10-16T10:28:33Z",
-      "topics": [],
-      "commitCount": 11,
-      "releaseCount": 1
-    },
-    {
       "id": "twitch-chat-speed",
       "name": "twitch-chat-speed",
       "description": "Chromium extension that lets you choose how fast Twitch chat moves",
       "language": "JavaScript",
+      "languages": [
+        {
+          "lang": "javascript",
+          "label": "JavaScript",
+          "share": 0.942
+        }
+      ],
       "platforms": [],
       "stars": 0,
       "githubUrl": "https://github.com/guitaripod/twitch-chat-speed",
@@ -1722,6 +2561,18 @@
       "name": "grokipedia-redirect",
       "description": "Browser extension that redirects Wikipedia articles to Grokipedia",
       "language": "JavaScript",
+      "languages": [
+        {
+          "lang": "javascript",
+          "label": "JavaScript",
+          "share": 0.88
+        },
+        {
+          "lang": "html",
+          "label": "HTML",
+          "share": 0.12
+        }
+      ],
       "platforms": [],
       "stars": 0,
       "githubUrl": "https://github.com/guitaripod/grokipedia-redirect",
@@ -1749,6 +2600,13 @@
       "name": "datashard",
       "description": "Offline Cyberpunk 2077 text reader for iOS",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "iOS"
       ],
@@ -1767,6 +2625,13 @@
       "name": "cp2077-db",
       "description": "Every readable string in Cyberpunk 2077 as one SQLite dataset",
       "language": "Python",
+      "languages": [
+        {
+          "lang": "python",
+          "label": "Python",
+          "share": 1
+        }
+      ],
       "platforms": [],
       "stars": 0,
       "githubUrl": "https://github.com/guitaripod/cp2077-db",
@@ -1783,6 +2648,13 @@
       "name": "jc4-fov",
       "description": "Field of view mod for Just Cause 4",
       "language": "C",
+      "languages": [
+        {
+          "lang": "c",
+          "label": "C",
+          "share": 1
+        }
+      ],
       "platforms": [],
       "stars": 0,
       "githubUrl": "https://github.com/guitaripod/jc4-fov",
@@ -1800,6 +2672,13 @@
       "name": "cp2077-fov-always-120",
       "description": "Cyberpunk 2077 FOV 120 always mod",
       "language": "Lua",
+      "languages": [
+        {
+          "lang": "lua",
+          "label": "Lua",
+          "share": 1
+        }
+      ],
       "platforms": [],
       "stars": 0,
       "githubUrl": "https://github.com/guitaripod/cp2077-fov-always-120",
@@ -1817,6 +2696,13 @@
       "name": "circadia",
       "description": "Melanopic-aware color temperature daemon for KDE Plasma Wayland",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "Linux"
       ],
@@ -1831,49 +2717,17 @@
       "releaseCount": 1
     },
     {
-      "id": "kontu",
-      "name": "kontu",
-      "description": "Quality-gated Finnish house-hunting utility",
-      "language": "Rust",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/kontu",
-      "category": "CLI Tools",
-      "highlights": [],
-      "updatedAt": "2026-06-30T14:25:12Z",
-      "createdAt": "2026-06-25T05:24:15Z",
-      "topics": [],
-      "commitCount": 95,
-      "releaseCount": 1,
-      "homepageUrl": "https://kontu.guitaripod.workers.dev/kontu"
-    },
-    {
-      "id": "themeswitch",
-      "name": "ThemeSwitch",
-      "description": "Cross-platform system tray application for toggling dark/light mode",
-      "language": "C++",
-      "platforms": [],
-      "stars": 0,
-      "githubUrl": "https://github.com/guitaripod/ThemeSwitch",
-      "category": "Apps",
-      "highlights": [
-        "Cross-platform"
-      ],
-      "updatedAt": "2026-05-22T05:32:17Z",
-      "createdAt": "2025-08-04T22:09:07Z",
-      "topics": [],
-      "commitCount": 22,
-      "releaseCount": 2
-    },
-    {
       "id": "mediaforge",
       "name": "mediaforge",
       "description": "Personal media server with HLS streaming, transcoding, and TMDB metadata",
       "language": "Rust",
+      "languages": [
+        {
+          "lang": "rust",
+          "label": "Rust",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1894,6 +2748,13 @@
       "name": "btop-ios",
       "description": "Terminal-aesthetic system monitor for iOS.",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "iOS"
       ],
@@ -1912,6 +2773,13 @@
       "name": "MusicKitKat",
       "description": "Go SDK for Apple Music (WIP)",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1932,6 +2800,18 @@
       "name": "ffrelay",
       "description": "Web app for Final Fantasy Relay events",
       "language": "TypeScript",
+      "languages": [
+        {
+          "lang": "typescript",
+          "label": "TypeScript",
+          "share": 0.721
+        },
+        {
+          "lang": "astro",
+          "label": "Astro",
+          "share": 0.278
+        }
+      ],
       "platforms": [],
       "stars": 0,
       "githubUrl": "https://github.com/guitaripod/ffrelay",
@@ -1957,6 +2837,13 @@
       "name": "reposort",
       "description": "A command-line tool written in Go that organizes repositories",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -1977,6 +2864,13 @@
       "name": "Initialize",
       "description": "GitHub API Go backend",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -2007,6 +2901,13 @@
       "name": "CachedAsyncImage",
       "description": "SwiftUI's simple to use AsyncImage with cache",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -2025,6 +2926,13 @@
       "name": "LastFMKit",
       "description": "A comprehensive Swift SDK for last.fm",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS"
       ],
@@ -2052,6 +2960,13 @@
       "name": "fluxxxer",
       "description": "a native gtk4 Linux image generator built with Go",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -2072,6 +2987,13 @@
       "name": "chatgpt-gtk4",
       "description": "Native GTK4 ChatGPT client using the official Go SDK",
       "language": "Go",
+      "languages": [
+        {
+          "lang": "go",
+          "label": "Go",
+          "share": 1
+        }
+      ],
       "platforms": [
         "macOS",
         "Linux",
@@ -2092,6 +3014,13 @@
       "name": "legendstracker",
       "description": "Apex Legends Tracker iOS app",
       "language": "Swift",
+      "languages": [
+        {
+          "lang": "swift",
+          "label": "Swift",
+          "share": 1
+        }
+      ],
       "platforms": [
         "iOS"
       ],
