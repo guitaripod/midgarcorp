@@ -3,7 +3,32 @@ import { workScore } from '../lib/work';
 import { canonicalLink } from '../utils/site-url';
 import openSourceData from './opensource.json';
 
-export type OssProject = (typeof openSourceData.projects)[number];
+export interface OssLanguage {
+  lang: string;
+  label: string;
+  share: number;
+}
+
+export interface OssProject {
+  id: string;
+  name: string;
+  description: string;
+  language: string;
+  languages?: OssLanguage[];
+  platforms: string[];
+  stars: number;
+  githubUrl: string;
+  category: string;
+  highlights: string[];
+  updatedAt: string;
+  createdAt: string;
+  topics: string[];
+  commitCount: number;
+  releaseCount: number;
+  homepageUrl?: string;
+}
+
+const rawProjects = openSourceData.projects as OssProject[];
 
 export const OSS_NOW = new Date();
 
@@ -27,11 +52,13 @@ export function ossScore(project: OssProject, now: Date = OSS_NOW): number {
   );
 }
 
-export const ossProjects: OssProject[] = openSourceData.projects
-  .map((project) => ({
-    ...project,
-    ...(project.homepageUrl ? { homepageUrl: canonicalLink(project.homepageUrl) } : {}),
-  }))
+export const ossProjects: OssProject[] = rawProjects
+  .map(
+    (project): OssProject => ({
+      ...project,
+      ...(project.homepageUrl ? { homepageUrl: canonicalLink(project.homepageUrl) } : {}),
+    })
+  )
   .sort((a, b) => ossScore(b) - ossScore(a) || a.name.localeCompare(b.name));
 
 export const ossMax = {
