@@ -1,8 +1,6 @@
 ---
 import { ossMax, type OssProject } from '@data/oss';
 import { FRESHNESS_STYLE, ageLabel, barFraction, freshness, languageColor } from '../lib/work';
-import LanguageMix from './LanguageMix.astro';
-import { languageRows } from '@data/oss';
 
 export interface Props {
   project: OssProject;
@@ -58,7 +56,11 @@ const linkClass =
     </a>
   </h3>
   <p class="inline-flex items-center gap-1.5 text-xs text-paper-muted dark:text-term-faint mb-5">
-    <LanguageMix languages={languageRows(project)} size="sm" />
+    <span
+      class="inline-block w-2 h-2 rounded-full"
+      style={`background:${accent}`}
+      aria-hidden="true"></span>
+    {project.language}
     <span class="text-paper-faint dark:text-term-faint">·</span>
     {project.category}
   </p>

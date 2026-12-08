@@ -1,7 +1,12 @@
 ---
 import { LINUX_SHOWCASE, shotSrcset, type LinuxApp, linuxMax } from '@data/linux';
-import { FORM_GLYPHS, FRESHNESS_STYLE, ageLabel, freshness } from '../lib/linux-insights';
-import LanguageMix from './LanguageMix.astro';
+import {
+  FORM_GLYPHS,
+  FRESHNESS_STYLE,
+  ageLabel,
+  freshness,
+  languageColor,
+} from '../lib/linux-insights';
 import LinuxInstall from './LinuxInstall.astro';
 import WorkWeight from './WorkWeight.astro';
 
@@ -62,7 +67,11 @@ const linkClass =
         class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 text-xs text-paper-muted dark:text-term-faint"
       >
         <span class="inline-flex items-center gap-1.5">
-          <LanguageMix languages={app.languages} />
+          <span
+            class="inline-block w-2 h-2 rounded-full"
+            style={`background:${languageColor(app.language)}`}
+            aria-hidden="true"></span>
+          {app.language}
         </span>
         <span class="text-paper-faint dark:text-term-faint">·</span>
         <span class="inline-flex items-center gap-1.5" title={style.title}>

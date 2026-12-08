@@ -1,13 +1,10 @@
 ---
-import LangIcon from './LangIcon.astro';
-
 export interface ShareItem {
   label: string;
   count: number;
   fraction: number;
   color?: string;
   barClass?: string;
-  icon?: string;
 }
 
 export interface Props {
@@ -38,15 +35,11 @@ const { items, summary } = Astro.props;
   {
     items.map((item) => (
       <span class="inline-flex items-center gap-1.5">
-        {item.icon ? (
-          <LangIcon lang={item.icon} class="w-3.5 h-3.5 shrink-0" style={`color:${item.color}`} />
-        ) : (
-          <span
-            class={`w-1.5 h-1.5 rounded-full ${item.barClass ?? ''}`}
-            style={item.color ? `background:${item.color}` : undefined}
-            aria-hidden="true"
-          />
-        )}
+        <span
+          class={`w-1.5 h-1.5 rounded-full ${item.barClass ?? ''}`}
+          style={item.color ? `background:${item.color}` : undefined}
+          aria-hidden="true"
+        />
         {item.count} {item.label}
       </span>
     ))

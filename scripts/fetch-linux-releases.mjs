@@ -52,7 +52,6 @@ const FORCE_INCLUDE = [
   'unrager',
   'claude-bridge',
   'omp-bridge',
-  'tailbox',
   'blackwall',
   'delegate',
   'tokenmaxxing',
@@ -80,8 +79,7 @@ const OVERRIDES = {
       'A Plex client in the Apple TV design, with Liquid Glass, HDR video through libmpv and a couch layout for the Steam Deck.',
     source: {
       label: 'from source',
-      command:
-        'git clone https://github.com/guitaripod/Crucible && cd Crucible && linux/scripts/install.sh',
+      command: 'git clone https://github.com/guitaripod/Crucible && cd Crucible && linux/scripts/install.sh',
     },
   },
   flaccy: {
@@ -149,21 +147,6 @@ const OVERRIDES = {
       },
     ],
   },
-  tailbox: {
-    lang: 'swift',
-    form: 'daemon',
-    note: 'Linux + macOS',
-    description:
-      'Serves the folders you choose to the rest of your tailnet: a daemon and CLI with a per-machine ledger, resumable transfers, conflict copies and a 30-day trash.',
-    install: [
-      {
-        channel: 'source',
-        label: 'from source',
-        command:
-          'git clone https://github.com/guitaripod/tailbox && cd tailbox && scripts/install-linux.sh',
-      },
-    ],
-  },
   blackwall: {
     lang: 'python',
     form: 'cli',
@@ -209,7 +192,6 @@ const OVERRIDES = {
   // GitHub's blurb dropped "terminal client" and the form heuristic then reads it as a plain CLI;
   // `unrager` with no arguments opens the TUI, the subcommands are the CLI.
   unrager: {
-    lang: 'rust',
     form: 'tui',
     description:
       'Takes the rage out of your x.com timeline with a model on your own computer: a terminal client, a CLI and a browser extension.',
@@ -245,11 +227,6 @@ const THEMES = {
 
 const LANG_OF = { Rust: 'rust', Go: 'go', 'C++': 'cpp' };
 const LANG_LABELS = { rust: 'Rust', go: 'Go', cpp: 'C++', swift: 'Swift', python: 'Python' };
-/** GitHub's language names, back to the page's ids. */
-const LANG_IDS = Object.fromEntries(Object.entries(LANG_LABELS).map(([id, label]) => [label, id]));
-/** A second language earns a mark on the card at this share of the repo's bytes, up to this many. */
-const MIX_FLOOR = 0.08;
-const MIX_MAX = 3;
 /** opensource.json categories that are libraries, not runnable apps. */
 const SDK_CATEGORIES = new Set(['SDKs & Libraries', 'Swift Packages']);
 /** Deployed-web-app homepages (a Worker/Pages/Vercel/Netlify app isn't a Linux app). */
@@ -382,38 +359,7 @@ async function repoMeta(repo) {
   };
 }
 
-/// Share of the repo's code each language the page names accounts for. A tool can be more than
-/// one (Unrager is a Rust CLI and a Swift app), and the card says so.
-async function repoLanguageShares(repo) {
-  try {
-    const out = await gh(['api', `repos/${OWNER}/${repo}/languages`]);
-    const bytes = Object.entries(JSON.parse(out))
-      .map(([name, count]) => [LANG_IDS[name], count])
-      .filter(([id]) => id);
-    const total = bytes.reduce((sum, [, count]) => sum + count, 0);
-    return Object.fromEntries(bytes.map(([id, count]) => [id, total ? count / total : 0]));
-  } catch {
-    return {};
-  }
-}
-
-/// The languages a card shows: the one the Linux build is written in first, then any other that
-/// carries at least `MIX_FLOOR` of the repo, largest first.
-function languageMix(buildLang, shares) {
-  const rest = Object.entries(shares)
-    .filter(([id, share]) => id !== buildLang && share >= MIX_FLOOR)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, MIX_MAX - 1);
-  return [
-    { lang: buildLang, label: LANG_LABELS[buildLang], share: +(shares[buildLang] ?? 1).toFixed(3) },
-    ...rest.map(([id, share]) => ({
-      lang: id,
-      label: LANG_LABELS[id],
-      share: +share.toFixed(3),
-    })),
-  ];
-}
-
+/// Every non-draft release of a repo, oldest first, with the assets the page links to.
 async function releaseList(repo) {
   try {
     const out = await gh([
@@ -695,8 +641,6 @@ async function buildRecord(id, brewByFormula, aur) {
     ? await pathCommits(repo.name, scope.paths)
     : await totalCommits(repo.name);
 
-  const languages = languageMix(lang, await repoLanguageShares(repo.name));
-
   const form = ov.form ?? deriveForm(repo.description, repo.topics);
   const note = 'note' in ov ? ov.note : deriveNote(repo.description, repo.topics);
   const description = ov.description ?? repo.description;
@@ -717,8 +661,7 @@ async function buildRecord(id, brewByFormula, aur) {
     ov.aur ??
     [...aur.keys()].find(
       (p) => p.toLowerCase() === id.toLowerCase() || p.toLowerCase() === `${id.toLowerCase()}-bin`
-    ) ??
-    null;
+    ) ?? null;
   const aurVer = aurPkg ? aur.get(aurPkg) : null;
 
   const linuxAssets = (release?.assets ?? []).filter(
@@ -736,7 +679,7 @@ async function buildRecord(id, brewByFormula, aur) {
     : maxVersion(semver(release?.tag), crateVer, aurVer);
 
   console.log(
-    `✓ ${id.padEnd(20)} ${form.padEnd(7)} ${theme.padEnd(8)} v${latestVersion ?? '?'}  (${relCount} rel, ${commitCount} commits, ${languages.map((l) => l.lang).join('+')})  ${install.primary.command}`
+    `✓ ${id.padEnd(20)} ${form.padEnd(7)} ${theme.padEnd(8)} v${latestVersion ?? '?'}  (${relCount} rel, ${commitCount} commits)  ${install.primary.command}`
   );
 
   return {
@@ -747,7 +690,6 @@ async function buildRecord(id, brewByFormula, aur) {
     group: groupFor(form),
     lang,
     language: LANG_LABELS[lang] ?? repo.language,
-    languages,
     description,
     stars: repo.stars,
     commitCount,

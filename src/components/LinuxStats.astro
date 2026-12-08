@@ -4,11 +4,10 @@ import {
   FORM_NOUNS,
   formShare,
   languageColor,
+  languageShare,
   monthlyTotals,
   releasesSince,
 } from '../lib/linux-insights';
-import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
-import { tallyLanguages, tallyWithRest } from '../lib/languages';
 import ShareBar from './ShareBar.astro';
 import StatCell from './StatCell.astro';
 
@@ -32,13 +31,12 @@ const forms = formShare(apps).map((form) => ({
   fraction: form.fraction,
   barClass: formBars[form.key],
 }));
-const languages = tallyWithRest(tallyLanguages(apps.map((app) => app.languages)), 5).map(
-  (entry) => ({
-    ...entry,
-    color: entry.label.endsWith(' more') ? undefined : languageColor(entry.label),
-    icon: LANG_ID_BY_LABEL[entry.label],
-  })
-);
+const languages = languageShare(apps).map((language) => ({
+  label: language.key,
+  count: language.count,
+  fraction: language.fraction,
+  color: languageColor(language.key),
+}));
 const releaseCount = apps.reduce((sum, app) => sum + app.releaseCount, 0);
 const recentReleases = releasesSince(apps, 90, now);
 const months = monthlyTotals(apps, 12, now);

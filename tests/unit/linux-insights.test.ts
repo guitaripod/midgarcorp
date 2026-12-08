@@ -27,7 +27,6 @@ function fakeApp(overrides: Partial<LinuxApp>): LinuxApp {
     theme: 'tools',
     lang: 'rust',
     language: 'Rust',
-    languages: [{ lang: 'rust', label: 'Rust', share: 1 }],
     description: 'd',
     stars: 0,
     commitCount: 0,

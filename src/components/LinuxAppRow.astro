@@ -1,7 +1,12 @@
 ---
 import type { LinuxApp } from '@data/linux';
-import { FORM_GLYPHS, FRESHNESS_STYLE, ageLabel, freshness } from '../lib/linux-insights';
-import LanguageMix from './LanguageMix.astro';
+import {
+  FORM_GLYPHS,
+  FRESHNESS_STYLE,
+  ageLabel,
+  freshness,
+  languageColor,
+} from '../lib/linux-insights';
 
 export interface Props {
   app: LinuxApp;
@@ -41,7 +46,11 @@ const linkClass =
       <span class={style.text}>{ageLabel(app.latestReleaseDate, now)}</span>
     </span>
     <span class="inline-flex items-center gap-1.5 text-xs text-paper-muted dark:text-term-faint">
-      <LanguageMix languages={app.languages} size="sm" />
+      <span
+        class="inline-block w-2 h-2 rounded-full"
+        style={`background:${languageColor(app.language)}`}
+        aria-hidden="true"></span>
+      {app.language}
     </span>
     <span class="text-xs text-paper-muted dark:text-term-faint tabular-nums">
       {app.commitCount} commits · {app.releaseCount}

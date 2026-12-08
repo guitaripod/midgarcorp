@@ -18,13 +18,6 @@ export type LinuxGroup = 'bin' | 'desktop';
 export type LinuxTheme = 'desktop' | 'agents' | 'system' | 'tools';
 export type LinuxLang = 'rust' | 'go' | 'cpp' | 'swift' | 'python';
 
-/// One of the languages a tool is written in, largest share of the repo first.
-export interface LinuxLanguage {
-  lang: LinuxLang;
-  label: string;
-  share: number;
-}
-
 /// A row of linux-apps.json — generated live by scripts/fetch-linux-releases.mjs.
 export interface LinuxApp {
   id: string;
@@ -34,7 +27,6 @@ export interface LinuxApp {
   theme: LinuxTheme;
   lang: LinuxLang;
   language: string;
-  languages: LinuxLanguage[];
   description: string;
   stars: number;
   commitCount: number;

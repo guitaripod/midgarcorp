@@ -7,10 +7,8 @@ import PageSection from '@components/PageSection.astro';
 import ShareBar from '@components/ShareBar.astro';
 import StatCell from '@components/StatCell.astro';
 import { landingSlugs } from '@data/landing';
-import { OSS_LEADERS, OSS_NOW, languageRows, ossProjects, ossSections, ossStats } from '@data/oss';
+import { OSS_LEADERS, OSS_NOW, ossProjects, ossSections, ossStats } from '@data/oss';
 import { languageColor } from '../lib/work';
-import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
-import { tallyLanguages, tallyWithRest } from '../lib/languages';
 
 const now = OSS_NOW;
 const leaders = ossProjects.slice(0, OSS_LEADERS);
@@ -18,16 +16,18 @@ const mostShipped = [...ossProjects].sort(
   (a, b) => (b.releaseCount ?? 0) - (a.releaseCount ?? 0)
 )[0];
 const shippers = ossProjects.filter((project) => (project.releaseCount ?? 0) > 0).length;
-const languageTallies = tallyWithRest(
-  tallyLanguages(ossProjects.map((project) => languageRows(project))),
-  5
-);
-const languages = languageTallies.map((entry) => ({
-  ...entry,
-  ...(entry.label === 'more'
-    ? { barClass: 'bg-paper-border2 dark:bg-term-border2' }
-    : { color: languageColor(entry.label), icon: LANG_ID_BY_LABEL[entry.label] }),
-}));
+const languages = ossStats.languages
+  .map((language) => ({
+    label: language,
+    count: ossProjects.filter((project) => project.language === language).length,
+  }))
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 6)
+  .map((entry) => ({
+    ...entry,
+    fraction: entry.count / ossProjects.length,
+    color: languageColor(entry.label),
+  }));
 
 const pageTitle = 'Open Source | guitaripod';
 const pageDescription = `${ossStats.repos} shipped open-source projects with ${ossStats.commits.toLocaleString('en-US')} commits and ${ossStats.releases} releases — apps, AI agents, Linux tools, CLIs and Swift packages, ordered by the work behind them.`;

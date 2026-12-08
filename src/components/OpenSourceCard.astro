@@ -1,7 +1,6 @@
 ---
 import { ossMax } from '@data/oss';
-import LanguageMix from './LanguageMix.astro';
-import { languageRows } from '@data/oss';
+import { languageColor as colorFor } from '../lib/work';
 import WorkWeight from './WorkWeight.astro';
 
 export interface Props {
@@ -34,6 +33,7 @@ const categoryGlyphs: Record<string, string> = {
 };
 
 const glyph = categoryGlyphs[project.category] ?? '[src]';
+const languageColor = colorFor(project.language);
 ---
 
 <article
@@ -79,7 +79,11 @@ const glyph = categoryGlyphs[project.category] ?? '[src]';
     class="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-paper-border dark:border-term-border text-xs"
   >
     <span class="flex items-center gap-1.5 text-paper-faint dark:text-term-faint">
-      <LanguageMix languages={languageRows(project)} size="sm" />
+      <span
+        class="w-2 h-2 rounded-full flex-shrink-0"
+        style={`background-color: ${languageColor}`}
+        aria-hidden="true"></span>
+      {project.language}
     </span>
     <span class="flex items-center gap-3">
       {
