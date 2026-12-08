@@ -52,6 +52,7 @@ const FORCE_INCLUDE = [
   'unrager',
   'claude-bridge',
   'omp-bridge',
+  'tailbox',
   'blackwall',
   'delegate',
   'tokenmaxxing',
@@ -79,7 +80,8 @@ const OVERRIDES = {
       'A Plex client in the Apple TV design, with Liquid Glass, HDR video through libmpv and a couch layout for the Steam Deck.',
     source: {
       label: 'from source',
-      command: 'git clone https://github.com/guitaripod/Crucible && cd Crucible && linux/scripts/install.sh',
+      command:
+        'git clone https://github.com/guitaripod/Crucible && cd Crucible && linux/scripts/install.sh',
     },
   },
   flaccy: {
@@ -147,6 +149,21 @@ const OVERRIDES = {
       },
     ],
   },
+  tailbox: {
+    lang: 'swift',
+    form: 'daemon',
+    note: 'Linux + macOS',
+    description:
+      'Serves the folders you choose to the rest of your tailnet: a daemon and CLI with a per-machine ledger, resumable transfers, conflict copies and a 30-day trash.',
+    install: [
+      {
+        channel: 'source',
+        label: 'from source',
+        command:
+          'git clone https://github.com/guitaripod/tailbox && cd tailbox && scripts/install-linux.sh',
+      },
+    ],
+  },
   blackwall: {
     lang: 'python',
     form: 'cli',
@@ -192,6 +209,7 @@ const OVERRIDES = {
   // GitHub's blurb dropped "terminal client" and the form heuristic then reads it as a plain CLI;
   // `unrager` with no arguments opens the TUI, the subcommands are the CLI.
   unrager: {
+    lang: 'rust',
     form: 'tui',
     description:
       'Takes the rage out of your x.com timeline with a model on your own computer: a terminal client, a CLI and a browser extension.',
@@ -661,7 +679,8 @@ async function buildRecord(id, brewByFormula, aur) {
     ov.aur ??
     [...aur.keys()].find(
       (p) => p.toLowerCase() === id.toLowerCase() || p.toLowerCase() === `${id.toLowerCase()}-bin`
-    ) ?? null;
+    ) ??
+    null;
   const aurVer = aurPkg ? aur.get(aurPkg) : null;
 
   const linuxAssets = (release?.assets ?? []).filter(
