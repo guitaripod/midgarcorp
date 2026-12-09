@@ -14,7 +14,7 @@ export interface DuoCombo {
 }
 
 /// Bump when a combo image is regenerated so browsers refetch the stable path.
-const DUO_REV = '7';
+const DUO_REV = '8';
 
 const entries = manifest as Record<string, DuoEntry>;
 
