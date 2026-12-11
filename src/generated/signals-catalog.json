@@ -483,6 +483,33 @@
       "rollup": ["domain", "code"]
     },
     {
+      "name": "review.ask",
+      "purpose": "When the app asked you to rate it on the App Store, and after what kind of moment, so it asks at better times.",
+      "owner": "marcus",
+      "review": "2027-12-11",
+      "unique": "each",
+      "cohort": false,
+      "reserved": false,
+      "apps": ["app-of-the-dead", "crucible", "double-kick", "dream-eater", "embr", "flaccy", "helia", "living-dex", "master-of-flags", "master-of-inventory", "pay-day", "pixiepocket", "psybeam", "psywave", "sforesight", "solar-beam", "tailscode"],
+      "adopted_only": true,
+      "props": [
+        {
+          "name": "moment",
+          "optional": false,
+          "source": "list",
+          "values": ["awe", "creation", "mastery", "completion", "advocacy", "discovery", "keep"]
+        },
+        {
+          "name": "strength",
+          "optional": false,
+          "source": "list",
+          "values": ["good", "peak"]
+        }
+      ],
+      "numeric": [],
+      "rollup": ["moment", "strength"]
+    },
+    {
       "name": "app.tier",
       "purpose": "How many of the week's active installs are free, on a trial, paying or lapsed.",
       "owner": "marcus",
