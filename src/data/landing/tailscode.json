@@ -39,7 +39,10 @@
     "hermes agent app",
     "hermes agent remote",
     "hermes agent phone",
-    "nous research hermes app"
+    "nous research hermes app",
+    "openrouter rankings app",
+    "new ai models this week",
+    "openrouter model picker"
   ],
   "heroHeadline": "Claude Code, from your phone.",
   "heroSubhead": "Your coding agent runs on your own computer and reaches you when it needs you. Read the exact command, approve it with Face ID, and come back to finished work. Codex, opencode, Hermes and any ACP agent too.",
@@ -58,7 +61,7 @@
     },
     {
       "title": "Any model, even your own GPU",
-      "body": "Whatever your agent can run, from cloud models to a local model served by Ollama or llama.cpp on your own machine, picked per chat with its reasoning effort.",
+      "body": "Whatever your agent can run, from cloud models to a local model served by Ollama or llama.cpp on your own machine, picked per chat with its reasoning effort. Worth a look sets the model that is rising on OpenRouter this week, and that your machines already run, on top of the list.",
       "glyph": "∿"
     },
     {
@@ -187,6 +190,10 @@
     {
       "q": "Can I run a model on my own GPU?",
       "a": "Yes, through an agent that can reach one: opencode and Oh My Pi both run a model served by Ollama or llama.cpp on your own machine, and Tailscode picks it per chat with its reasoning effort, next to the cloud models. When most of your work runs on your own machine, the month and its card lead with it, with each local model's speed. The chat still travels point to point over your tailnet."
+    },
+    {
+      "q": "How do I hear about a new model worth trying?",
+      "a": "Open the model chooser. It reads OpenRouter’s public rankings for the week beside your own list: what is rising, what is new and what is most used, each with its maker’s mark. On top it sets the one worth a look among the models your machines already run, with its figures against the one you use, one press to take it and one to stop suggesting it. Nothing about your chats, models or machines is sent to get the week."
     },
     {
       "q": "Is it only for code?",

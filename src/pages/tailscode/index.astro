@@ -196,6 +196,15 @@ const switcherBullets = [
 const switcherAvailability =
   'On Linux the switcher is in tailscode-git today and in the next release; on the Mac it arrives with the next App Store version. On iPhone and iPad a held party card says which server runs it.';
 
+/// The week beside the list: what the chooser reads from OpenRouter and what it never sends.
+const discoverBullets = [
+  'Worth a look leads the list: one model your own servers already offer that is rising this week, why, and its figures against the one you use now. One press takes it; Don’t suggest it puts it away until you want it back.',
+  'This week’s board, every entry wearing its maker’s mark: what is rising, what is new and what is most used on OpenRouter, and which of them your machines can run today.',
+  'Held wide, the chooser opens over the whole screen on iPad, in the window’s own sheet on the Mac and in the Studio’s sheet on Linux, with the week in a column of its own beside the list.',
+];
+const discoverAvailability =
+  'The week is read from OpenRouter’s public rankings; nothing about your chats, models or machines leaves the device to get it. On Linux it is in tailscode-git today and in the next release; on iPhone, iPad and the Mac it arrives with 2.0.';
+
 /// What Hermes and the schedules ask of the machine.
 const agentsAvailability = 'Hermes, ACP agents and schedules need tailscode-server 1.17 or later.';
 
@@ -785,6 +794,30 @@ const siblings = siblingApps(landingApps, 'tailscode');
           {switcherBullets.map((b) => <li>{b}</li>)}
         </ul>
         <p class="fine">{switcherAvailability}</p>
+      </div>
+
+      <div id="discover" class="sub">
+        <h3 class="display small">Find your next model.</h3>
+        <p class="lead">
+          New models land every week, and the one worth switching to is rarely the loudest. The
+          chooser reads OpenRouter’s week beside your own list and sets the one worth a look on top:
+          a model your machines already run, and why it is moving.
+        </p>
+        <figure class="wide">
+          <RimFigure
+            {...fig('desk-models')}
+            alt="Tailscode on Linux: the model chooser open in a wide sheet, the list of the machine’s models on the left, the model being read in the middle, and a This week column on the right with a Worth a look card above OpenRouter’s board, each entry wearing its maker’s mark"
+            sizes="(min-width: 1152px) 960px, 96vw"
+          />
+          <figcaption>
+            <strong>The week beside the list, on Linux</strong>
+            Worth a look on top, the board under it, each model with its maker’s mark.
+          </figcaption>
+        </figure>
+        <ul class="points cols3">
+          {discoverBullets.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="fine">{discoverAvailability}</p>
       </div>
 
       <div id="any-agent" class="sub">
