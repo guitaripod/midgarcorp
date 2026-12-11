@@ -51,7 +51,7 @@
     "Long runs on your Lock Screen, approvals behind Face ID",
     "Every agent on every machine, one board",
     "Any model, even one on your own GPU",
-    "Free, open source, no relay, no sign-in"
+    "Free to watch, open source, no relay, no sign-in"
   ],
   "features": [
     {
@@ -120,44 +120,53 @@
     }
   ],
   "pricing": {
-    "heading": "The free app is the complete core",
+    "heading": "Watching is free. Steering is Pro.",
     "free": {
       "title": "Tailscode",
       "price": "Free",
       "items": [
-        "One server: full chat, approvals and questions",
+        "Watch every session on one server, live",
         "The Agents and Home boards, with peek",
-        "Attachments, every model, forking, compaction",
-        "Live Activities, one session at a time",
         "Every theme, the analytics, the git surface",
+        "Live Activities, one session at a time",
+        "A free Pro week: seven days of use with everything",
         "The built-in demo: explore with no server"
       ]
     },
     "premium": {
       "title": "Tailscode Pro",
-      "price": "$14.99 once",
+      "price": "$39.99 a year",
       "items": [
+        "Send, approve and answer from anywhere",
         "Unlimited servers in one list",
-        "Concurrent Live Activities (iPhone)",
-        "One purchase, iPhone and Mac",
-        "The delegate board (beta): bounded tasks for your cheaper models"
+        "A Live Activity for every running session (iPhone)",
+        "The delegate board (beta): bounded tasks for your cheaper models",
+        "iPhone, iPad and Mac from one purchase",
+        "Yours for good after the third yearly payment, or pay $79.99 once"
       ]
     },
     "tiers": [
       {
-        "name": "Pro",
-        "price": "$14.99",
-        "amount": 14.99,
+        "name": "Pro by the year",
+        "price": "$39.99",
+        "amount": 39.99,
+        "period": "year",
+        "note": "Yours for good after 3 payments"
+      },
+      {
+        "name": "Pro once",
+        "price": "$79.99",
+        "amount": 79.99,
         "period": "one-time",
-        "note": "No subscription"
+        "note": "No renewal"
       }
     ],
-    "footnote": "One purchase covers iPhone and Mac on the same Apple Account. The Linux client and the Mac build you compile yourself are free, open-source and complete."
+    "footnote": "Pro by the year renews until you cancel, with a reminder a week before, and after the third payment it is yours for good. One purchase covers iPhone, iPad and Mac on the same Apple Account. Bought Pro before 2.0? It is yours and nothing changes. The Linux client and the Mac build you compile yourself are free, open-source and complete."
   },
   "faq": [
     {
       "q": "Is it free?",
-      "a": "Yes. The free app is the complete core: one server, full chat, the Agents and Home boards, approvals and questions, attachments, every model, forking, a Live Activity at a time, the analytics and the git surface. Tailscode Pro is a one-time $14.99 unlock for unlimited servers in one list, concurrent Live Activities on iPhone and the delegate board (beta). There is no subscription, and the Linux client and a Mac build you compile yourself are free and complete."
+      "a": "Watching is free: every session on one server, live, with the Agents and Home boards, a Live Activity at a time, the analytics and the git surface. Sending, approving and answering are part of Tailscode Pro, and the first time you do one of them a free Pro week starts: seven days with everything, and only the days you use Tailscode count. The Linux client and a Mac build you compile yourself are free and complete."
     },
     {
       "q": "What do I need?",
@@ -209,7 +218,7 @@
     },
     {
       "q": "What does Pro add?",
-      "a": "Tailscode Pro is a one-time $14.99 unlock for unlimited servers in one list, concurrent Live Activities on iPhone and the delegate board, a beta that hands routine tasks to a cheaper model and lets a verifier decide. iPhone and Mac share one purchase on the same Apple Account. The free app is the complete core forever, with one server."
+      "a": "Tailscode Pro adds sending, approving and answering, unlimited servers in one list, a Live Activity for every running session on iPhone and the delegate board, a beta that hands routine tasks to a cheaper model and lets a verifier decide. It is $39.99 a year, with a reminder a week before every renewal, and after the third payment it is yours for good. You can also pay $79.99 once. iPhone, iPad and Mac share one purchase on the same Apple Account, and a Pro bought before 2.0 stays yours."
     },
     {
       "q": "Where do pictures and clips get made?",
@@ -250,5 +259,5 @@
   },
   "macAppStoreUrl": "https://apps.apple.com/app/id6791660932",
   "ctaLine": "Your agent is already working. Watch it from anywhere.",
-  "pricingNote": "Free and open source under GPL-3.0. Pro unlocks unlimited servers and concurrent Live Activities on iPhone for $14.99, one time, across iPhone and Mac."
+  "pricingNote": "Free to watch and open source under GPL-3.0. Pro adds sending, approving and answering, unlimited servers and a Live Activity per session: $39.99 a year, yours for good after the third payment, or $79.99 once, across iPhone, iPad and Mac."
 }
