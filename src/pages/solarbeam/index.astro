@@ -159,6 +159,41 @@ const storeHas = (version: string) => {
   return true;
 };
 const toursLive = storeHas('6.3.0');
+const asteroidsLive = storeHas('7.0.0');
+
+/// Solar Beam 7.0's Asteroids tab as its own renderer draws it, cropped from the phone renders to
+/// one frame: the live board, a Flyby closing on the Earth, The Record and the fireballs.
+const asteroidView = (name: string) => figure(`asteroids-${name}`, 1179, 1474);
+const asteroidViews = [
+  {
+    ...asteroidView('live'),
+    label: 'This week, live',
+    caption:
+      'Every asteroid passing this week on its real path, on rings out to 20 lunar distances. Drag the strip to move the week in time.',
+    alt: 'The live view at 20 lunar distances: the Earth at the centre, the Moon’s orbit and three range rings, and the week’s asteroids on their paths, 2026 XB4 at 0.79 lunar distances',
+  },
+  {
+    ...asteroidView('flyby'),
+    label: 'The Flyby',
+    caption:
+      'Ride just behind one rock as it passes the Earth at true scale, the kilometres counting down to the closest point.',
+    alt: 'A Flyby closing on the Earth: the asteroid 2026 YF1 in the foreground, 42,230 km up at 11.0 km/s, the Americas ahead',
+  },
+  {
+    ...asteroidView('record'),
+    label: 'The Record',
+    caption:
+      '2008 TC3 over Sudan, the first asteroid seen before it hit. Next: Apophis, 340 metres across, inside the ring of geostationary satellites on 13 April 2029.',
+    alt: '2008 TC3’s path ending in a flash over Sudan at 02:46 UTC on 7 October 2008, the lights of Europe and North Africa on the night side',
+  },
+  {
+    ...asteroidView('fireballs'),
+    label: 'Fireballs',
+    caption:
+      'Every fireball NASA has located since 1988, sized by its energy. The largest, over Chelyabinsk in 2013, released about 440 kilotons.',
+    alt: 'Fireballs on the globe over Asia, Chelyabinsk ringed: 15 February 2013, 441 kilotons',
+  },
+];
 
 /// The guided tour reel: three takes of the app's tours, slowed while recorded and played back at life speed,
 /// each in its device's frame from the frames CLI, laid side by side on a transparent canvas. Narrow screens get
@@ -255,6 +290,61 @@ const siblings = siblingApps(landingApps, 'solarbeam');
             </p>
           )
         }
+      </div>
+    </section>
+
+    <section
+      id="asteroids-live"
+      class="scene asteroids bleed"
+      aria-labelledby="asteroids-live-title"
+    >
+      <div class="scene-inner">
+        <div class="tour-head">
+          <div>
+            <p class="kicker">Asteroids, live · {asteroidsLive ? 'New in 7.0' : 'Coming in 7.0'}</p>
+            <h2 id="asteroids-live-title" class="display scene-title">
+              Everything passing the Earth, <em>live</em>.
+            </h2>
+          </div>
+          <p class="scene-lede">
+            Rocks the size of houses and stadiums pass the Earth every week, some closer than the
+            Moon. The Asteroids tab becomes a live view of near-Earth space, drawn in Metal: the
+            Earth with its real day and night, the Moon, and every asteroid passing this week on its
+            real path from NASA/JPL’s Horizons system.
+          </p>
+        </div>
+
+        <ul class="asteroid-views">
+          {
+            asteroidViews.map((view) => (
+              <li>
+                <figure>
+                  <img
+                    src={view.src}
+                    srcset={view.srcset}
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                    width={view.w}
+                    height={view.h}
+                    alt={view.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    <span class="readout">{view.label}</span>
+                    {view.caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mission-note">
+          The live view is free. Every device gets one Flyby and one trip through time to try;
+          Premium opens every Flyby, any date from 1900 to 2200, The Record and every fireball.
+          Paths and passes: NASA/JPL-Caltech (CNEOS close-approach data, the fireball record and
+          Horizons). The pictures are the view as Solar Beam draws it.
+        </p>
       </div>
     </section>
 
@@ -1170,10 +1260,32 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     line-height: 1.55;
   }
 
-  .tour-facts .readout {
+  .tour-facts .readout,
+  .asteroid-views .readout {
     display: block;
     color: var(--sun);
     margin-bottom: 0.45rem;
+  }
+
+  .asteroids {
+    background:
+      radial-gradient(50% 45% at 50% 55%, rgb(56 189 248 / 0.1), transparent 70%),
+      radial-gradient(40% 40% at 88% 15%, rgb(245 176 65 / 0.08), transparent 70%),
+      linear-gradient(180deg, #05060f 0%, var(--void) 100%);
+  }
+
+  .asteroid-views {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .asteroid-views figcaption {
+    margin-top: 1rem;
+    color: var(--dust);
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
 
   .hero-note a {
@@ -1334,7 +1446,8 @@ const siblings = siblingApps(landingApps, 'solarbeam');
 
   .inside-phones img,
   .inside-vision img,
-  .screens figure img {
+  .screens figure img,
+  .asteroid-views img {
     width: 100%;
     height: auto;
     display: block;
@@ -1349,7 +1462,8 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   .inside-vision img,
-  .screens-tv img {
+  .screens-tv img,
+  .asteroid-views img {
     border-radius: clamp(0.6rem, 1vw, 1rem);
     box-shadow:
       0 0 0 1px rgb(245 242 234 / 0.1),
@@ -1834,6 +1948,11 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     .planetarium-head,
     .tour-head {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .asteroid-views {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
     }
 
     .inside-grid {
