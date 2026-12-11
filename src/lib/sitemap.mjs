@@ -1,9 +1,14 @@
 const SITE = 'https://midgarcorp.cc';
 
 /// Paths that stay out of the sitemap: pages marked noindex (404, tag archives, the page the
-/// code on Solar Beam's Apple TV paywall opens) and the design previews in public/ that are
-/// served but never linked.
-const EXCLUDED = [/^\/404\/?$/, /^\/tags\//, /^\/solar-beam\/tv\/?$/, /-preview(\.html)?\/?$/];
+/// code on Solar Beam's Apple TV paywall opens, the guest seat a shared Flyby lands on) and the
+/// design previews in public/ that are served but never linked.
+const EXCLUDED = [
+  /^\/404\/?$/,
+  /^\/tags\//,
+  /^\/solar-beam\/(tv|flyby)\/?$/,
+  /-preview(\.html)?\/?$/,
+];
 
 /** True when a built page belongs in the sitemap. */
 export function isIndexable(url) {

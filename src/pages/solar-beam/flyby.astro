@@ -1,0 +1,416 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AppIcon from '@components/landing/AppIcon.astro';
+import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
+import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
+import screenshotVariants from '@data/screenshot-variants.json';
+import { FLYBY_FALLBACK_LINK } from '../../lib/flyby-seat';
+
+/// The guest seat: where a Flyby shared from Solar Beam lands. Every path under
+/// /solar-beam/flyby/ is this one page (a 200 rewrite in public/_redirects), and the page reads
+/// the asteroid's name from its own address in the browser, so it needs no server and no fetch.
+/// Built, it names nothing and opens the Asteroids tab; a valid name in the address turns it
+/// into that asteroid's seat. The preview picture is fixed, since a static page cannot draw one
+/// per Flyby.
+export const prerender = true;
+
+const app = landingApps.find((a) => a.slug === 'solarbeam') as LandingApp;
+const accent = app.content.accentColor || app.primaryColor;
+
+const variants = screenshotVariants as Record<string, number[]>;
+
+/// A Flyby at its closest point, cut from the television render where it carries no asteroid's
+/// name, since the heading names the shared one: the wide cut behind the words on larger
+/// screens, and a cut around the rock above them on a phone.
+const picture = (name: string, w: number, h: number) => {
+  const src = `/screenshots/solarbeam/web-${name}.webp`;
+  const srcset = [
+    ...(variants[src] ?? []).map(
+      (wide) => `${screenshotUrl(src.replace(/\.webp$/, `@${wide}.webp`))} ${wide}w`
+    ),
+    `${screenshotUrl(src)} ${w}w`,
+  ].join(', ');
+  return { src: screenshotUrl(src), srcset, w, h };
+};
+const seat = picture('flyby-seat', 1330, 1080);
+const seatPhone = picture('flyby-seat-phone', 820, 750);
+---
+
+<BaseLayout
+  title="Ride an asteroid past the Earth"
+  description="A Flyby shared from Solar Beam: take the seat behind an asteroid on its real NASA/JPL path and watch it miss the Earth at true scale."
+  image="/og/solar-beam-flyby.jpg"
+  noindex
+  searchable={false}
+  appStoreId={app.trackId > 0 ? app.trackId : undefined}
+  appArgument={FLYBY_FALLBACK_LINK}
+>
+  <div class="seat-page" style={`--accent:${accent}`}>
+    <section class="seat bleed" aria-labelledby="seat-title">
+      <picture>
+        <source
+          media="(max-width: 640px)"
+          srcset={seatPhone.srcset}
+          sizes="100vw"
+          width={seatPhone.w}
+          height={seatPhone.h}
+        />
+        <img
+          class="seat-art"
+          src={seat.src}
+          srcset={seat.srcset}
+          sizes="100vw"
+          width={seat.w}
+          height={seat.h}
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <div class="seat-scrim" aria-hidden="true"></div>
+      <div class="seat-inner">
+        <div class="seat-app">
+          {
+            app.iconLocal && (
+              <AppIcon
+                src={app.iconLocal}
+                width={48}
+                height={48}
+                displayWidths={[40, 48]}
+                priority
+                class="seat-icon h-10 w-10 rounded-[0.75rem] object-cover sm:h-12 sm:w-12"
+              />
+            )
+          }
+          <span>Solar Beam</span>
+          <span class="seat-app-kind">Flyby</span>
+        </div>
+        <h1 id="seat-title" class="display seat-title">
+          Ride <em data-seat-name>an asteroid</em> as it misses the Earth.
+        </h1>
+        <p class="seat-sub">
+          Rocks the size of houses and stadiums pass the Earth every week, some closer than the
+          Moon. Solar Beam puts you in the seat just behind one, on its real path from NASA/JPL’s
+          Horizons system, and plays the pass at true scale down to the closest point.
+        </p>
+        <div class="seat-actions">
+          <a class="seat-open" href={FLYBY_FALLBACK_LINK} data-seat-open>Open in Solar Beam</a>
+          <AppStoreBadge href={app.appStoreUrl} platform="ios" />
+        </div>
+        <p class="seat-note">The first Flyby is free on every device.</p>
+      </div>
+    </section>
+
+    <section class="seat-band" aria-label="About this link">
+      <p class="seat-how">
+        No Solar Beam yet? Get it free from the App Store for iPhone, iPad, Mac, Apple TV or Apple
+        Vision Pro, then open this link again to take the seat.
+      </p>
+      <p class="seat-credit">
+        Paths and passes: NASA/JPL-Caltech (CNEOS close-approach data, the fireball record and the
+        Horizons system). The picture is a Flyby at its closest point, drawn by Solar Beam. Solar
+        Beam is an independent app by Midgar Oy and is not affiliated with or endorsed by NASA or
+        JPL.
+      </p>
+      <a href="/solarbeam/#asteroids-live" class="seat-more">More about Solar Beam</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { designationFromPath, flybyAppLink } from '../../lib/flyby-seat';
+
+  /// Turns the built page into the named asteroid's seat: its name in the heading and the tab,
+  /// and its Flyby behind the button and the Smart App Banner.
+  function takeSeat() {
+    const name = designationFromPath(window.location.pathname);
+    if (!name) return;
+    const link = flybyAppLink(name);
+    document.querySelectorAll<HTMLElement>('[data-seat-name]').forEach((el) => {
+      el.textContent = name;
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-seat-open]').forEach((el) => {
+      el.href = link;
+    });
+    document.title = `Ride ${name} as it misses the Earth`;
+    const banner = document.querySelector<HTMLMetaElement>('meta[name="apple-itunes-app"]');
+    if (banner) banner.content = banner.content.replace(/app-argument=.*$/, `app-argument=${link}`);
+  }
+
+  takeSeat();
+</script>
+
+<style>
+  @font-face {
+    font-family: 'Instrument Serif';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Instrument Serif';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+  }
+
+  :global(body) {
+    overflow-x: clip;
+  }
+
+  .seat-page {
+    --void: #04050c;
+    --star: #f5f2ea;
+    --dust: #aab1c9;
+    --sun: #f5b041;
+    --ink: #073642;
+    --body: #34505a;
+    --soft: #52676d;
+    --rule: #dcd3b8;
+    --link: #8a5300;
+    --focus: #8a5300;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+  }
+
+  :global(.dark) .seat-page {
+    --ink: #f3efe6;
+    --body: #c3c8d6;
+    --soft: #959cb3;
+    --rule: #2d333b;
+    --link: #ffc266;
+    --focus: #f5b041;
+  }
+
+  .display {
+    font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .display em {
+    font-style: italic;
+    color: var(--sun);
+    overflow-wrap: anywhere;
+  }
+
+  .bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .seat {
+    --focus: var(--sun);
+    position: relative;
+    isolation: isolate;
+    min-height: min(88svh, 52rem);
+    display: flex;
+    align-items: flex-end;
+    margin-top: 1.25rem;
+    background: var(--void);
+    color: var(--star);
+    overflow: hidden;
+  }
+
+  .seat-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 100%;
+    z-index: -2;
+  }
+
+  .seat-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(4 5 12 / 0.95) 0%,
+        rgb(4 5 12 / 0.84) 38%,
+        rgb(4 5 12 / 0.4) 60%,
+        rgb(4 5 12 / 0) 78%
+      ),
+      linear-gradient(0deg, rgb(4 5 12 / 0.9) 0%, rgb(4 5 12 / 0) 40%);
+  }
+
+  .seat-inner {
+    width: 100%;
+    max-width: var(--shell-max);
+    margin-inline: auto;
+    padding-inline: var(--shell-gutter);
+    padding-block: clamp(5rem, 12vh, 9rem) clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .seat-app {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--star);
+  }
+
+  .seat-app-kind {
+    color: var(--dust);
+    font-weight: 500;
+  }
+
+  .seat-page :global(.seat-icon) {
+    box-shadow: 0 16px 44px -14px rgb(245 176 65 / 0.6);
+  }
+
+  .seat-title {
+    font-size: clamp(3rem, 8.5vw, 6.5rem);
+    max-width: 12ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .seat-sub {
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+    line-height: 1.55;
+    color: #dfe2ec;
+    margin-bottom: 2rem;
+  }
+
+  .seat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.1rem;
+  }
+
+  .seat-open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    background: var(--sun);
+    color: #111;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 160ms ease;
+  }
+
+  .seat-open:hover,
+  .seat-open:focus-visible {
+    transform: scale(1.03);
+  }
+
+  .seat-note {
+    text-wrap: balance;
+    margin-top: 1.25rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sun);
+  }
+
+  .seat-band {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    color: var(--body);
+    max-width: 44rem;
+  }
+
+  .seat-how {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  .seat-credit {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--soft);
+    margin-bottom: 1.5rem;
+  }
+
+  .seat-more {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .seat-page :global(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .seat {
+      --art-height: calc(100vw * 750 / 820);
+      min-height: auto;
+    }
+
+    .seat-art {
+      height: var(--art-height);
+    }
+
+    .seat-scrim {
+      background: linear-gradient(
+        180deg,
+        rgb(4 5 12 / 0) calc(var(--art-height) - 5rem),
+        var(--void) var(--art-height)
+      );
+    }
+
+    .seat-inner {
+      padding-top: calc(var(--art-height) - 1.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .seat-art {
+      animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .seat-inner > * {
+      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: 0.2s;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: scale(1.06);
+      opacity: 0.4;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

@@ -9,6 +9,8 @@ describe('sitemap', () => {
     expect(isIndexable('https://midgarcorp.cc/tags/')).toBe(false);
     expect(isIndexable('https://midgarcorp.cc/tags/swift/')).toBe(false);
     expect(isIndexable('https://midgarcorp.cc/og-preview/')).toBe(false);
+    expect(isIndexable('https://midgarcorp.cc/solar-beam/tv/')).toBe(false);
+    expect(isIndexable('https://midgarcorp.cc/solar-beam/flyby/')).toBe(false);
   });
 
   it('reads post dates from frontmatter', () => {
