@@ -85,6 +85,30 @@ describe('linux data module', () => {
     }
   });
 
+  it('names the languages a tool is written in, the Linux build first', () => {
+    for (const app of linuxApps) {
+      expect(app.languages.length, `${app.id} languages`).toBeGreaterThan(0);
+      expect(app.languages[0].lang, `${app.id} lead language`).toBe(app.lang);
+      expect(app.languages[0].label, `${app.id} lead label`).toBe(app.language);
+      expect(new Set(app.languages.map((l) => l.lang)).size, `${app.id} unique`).toBe(
+        app.languages.length
+      );
+      for (const language of app.languages) {
+        expect(['rust', 'swift', 'go', 'cpp', 'python'], `${app.id} ${language.lang}`).toContain(
+          language.lang
+        );
+        expect(language.share, `${app.id} ${language.lang} share`).toBeGreaterThan(0);
+        expect(language.share, `${app.id} ${language.lang} share`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it('says so when a tool ships a second implementation in another language', () => {
+    const unrager = linuxApps.find((app) => app.id === 'unrager');
+    expect(unrager?.lang).toBe('rust');
+    expect(unrager?.languages.map((l) => l.lang).sort()).toEqual(['rust', 'swift']);
+  });
+
   it('records a release date for every release it counts', () => {
     for (const app of linuxApps) {
       expect(app.releaseDates.length, `${app.id} dates`).toBe(app.releaseCount);
