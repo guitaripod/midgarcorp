@@ -450,15 +450,15 @@ const siblings = siblingApps(landingApps, 'tailscode');
 
         <div class="stage">
           <RimFigure
-            {...fig('mac-terminal')}
-            alt="Tailscode on a MacBook Pro in the Outer Rim theme: a chat stopped at an approval, with the machine's own shell in a terminal pane under the transcript"
+            {...fig('mac-megatron')}
+            alt="Tailscode on a MacBook Pro in the Outer Rim theme: a sentence asking to fix a flaky test, the agent working on it under its Megatron head, and the fix it found below"
             sizes="(min-width: 1024px) 46vw, 92vw"
             priority
             class="stage-mac"
           />
           <RimFigure
-            {...fig('phone-approval')}
-            alt="Tailscode on iPhone in the Outer Rim theme: a chat stopped at an approval, the edit it wants to make shown as a diff, with Allow once, Always and Deny under it"
+            {...fig('phone-home')}
+            alt="Tailscode on iPhone in the Outer Rim theme: Home says one task is working, nothing needs you and eight finished today, with the chats under it"
             sizes="(min-width: 1024px) 15vw, 30vw"
             priority
             class="stage-phone"
@@ -479,38 +479,16 @@ const siblings = siblingApps(landingApps, 'tailscode');
       </div>
     </section>
 
-    <section id="lockscreen" class="scene first" style="--c:var(--gold)">
+    <section id="finished" class="scene first" style="--c:var(--blue)">
       <div class="split flip">
         <div>
-          <p class="kicker">Approvals</p>
-          <h2 class="display stack">It asks. <span class="lit">You tap Approve.</span></h2>
-          <span class="blade" aria-hidden="true"></span>
-          <p class="lead">Risky commands wait for you and your Face ID, wherever you are.</p>
-          <ul class="points">
-            {approveBullets.map((b) => <li>{b}</li>)}
-          </ul>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...fig('phone-approval')}
-            alt="Tailscode on iPhone: a chat stopped at an approval, the edit shown as a diff, with Allow once, Always and Deny"
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>The exact edit</strong>
-            shown as a diff before you allow it.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="finished" class="scene" style="--c:var(--blue)">
-      <div class="split">
-        <div>
-          <p class="kicker">While you were away</p>
+          <p class="kicker">Send a sentence</p>
           <h2 class="display stack">Come back to <span class="lit">finished work.</span></h2>
           <span class="blade" aria-hidden="true"></span>
-          <p class="lead">What ran, what changed and what is done, waiting in your pocket.</p>
+          <p class="lead">
+            Fix this crash. Ship it to TestFlight. Tune this game. Send it from your phone, put the
+            phone away, and what ran, what changed and what is done waits in your pocket.
+          </p>
           <ul class="points">
             {finishedBullets.map((b) => <li>{b}</li>)}
           </ul>
@@ -524,6 +502,313 @@ const siblings = siblingApps(landingApps, 'tailscode');
           <figcaption>
             <strong>Home is one board</strong>
             who needs you, what is working, then your chats.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="transcript" class="scene" style="--c:var(--blue)">
+      <div class="split">
+        <div>
+          <p class="kicker">In the chat</p>
+          <h2 class="display stack">Steer it <span class="lit">mid-run.</span></h2>
+          <span class="blade" aria-hidden="true"></span>
+          <p class="lead">
+            Queue the next message while a turn runs, edit it before it goes, or stop the turn on
+            the server. And read the whole turn, not a scrollback: one head per turn that opens to
+            its numbered steps.
+          </p>
+          <ul class="points">
+            {transcriptBullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+        <figure class="device device-phone solo">
+          <RimFigure
+            {...phoneShots.steer}
+            alt={`Tailscode on iPhone: ${phoneShots.steer.head}. ${phoneShots.steer.body}`}
+            sizes="(min-width: 1024px) 300px, 60vw"
+          />
+          <figcaption>
+            <strong>{phoneShots.steer.head}</strong>
+            {phoneShots.steer.body}
+          </figcaption>
+        </figure>
+      </div>
+      <figure class="wide">
+        <RimFigure
+          {...fig('mac-megatron')}
+          alt="Tailscode on the Mac: a working turn under its Megatron head, the steps counted by kind, with code the agent wrote below"
+          sizes="(min-width: 1152px) 960px, 96vw"
+        />
+        <figcaption>
+          <strong>Megatron, on the Mac</strong>
+          a turn’s thinking and tool runs folded into one head you can open.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="models" class="scene" style="--c:var(--blue)">
+      <p class="kicker">Models</p>
+      <h2 class="display stack">Any agent. <span class="lit">Any model.</span></h2>
+      <span class="blade" aria-hidden="true"></span>
+      <p class="lead">Hermes or Opus, even on your own GPU, per chat.</p>
+      <div class="rail rail-4">
+        {
+          phonesFor('models', 'carry', 'party', 'gpu').map((s) => (
+            <figure class="device device-phone">
+              <RimFigure
+                {...s}
+                alt={`Tailscode on iPhone: ${s.head}. ${s.body}`}
+                sizes="(min-width: 1024px) 260px, 60vw"
+              />
+              <figcaption>
+                <strong>{s.head}</strong>
+                {s.body}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <ul class="points cols3">
+        {modelsBullets.map((b) => <li>{b}</li>)}
+      </ul>
+
+      <div id="switcher" class="sub">
+        <h3 class="display small">On the desk, type to switch.</h3>
+        <p class="lead">
+          Open the model pill on the Mac or on Linux and start typing. The model you want is one
+          Return away, on the server you mean, without leaving the conversation.
+        </p>
+        <figure class="wide">
+          <RimFigure
+            {...fig('mac-switcher')}
+            alt="Tailscode on the Mac: the model switcher open over a conversation, a search field on top, the model that runs now with its effort ladder, six party cards that each name their server, and the recent models below"
+            sizes="(min-width: 1152px) 960px, 96vw"
+          />
+          <figcaption>
+            <strong>The model switcher, on the Mac</strong>
+            search, what runs now, six favourites and where each one runs.
+          </figcaption>
+        </figure>
+        <ul class="points cols3">
+          {switcherBullets.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="fine">{switcherAvailability}</p>
+      </div>
+
+      <div id="discover" class="sub">
+        <h3 class="display small">Find your next model.</h3>
+        <p class="lead">
+          New models land every week, and the one worth switching to is rarely the loudest. The
+          chooser reads OpenRouter’s week beside your own list and sets the one worth a look on top:
+          a model your machines already run, and why it is moving.
+        </p>
+        <figure class="wide">
+          <RimFigure
+            {...fig('desk-models')}
+            alt="Tailscode on Linux: the model chooser open in a wide sheet, the list of the machine’s models on the left, the model being read in the middle, and a This week column on the right with a Worth a look card above OpenRouter’s board, each entry wearing its maker’s mark"
+            sizes="(min-width: 1152px) 960px, 96vw"
+          />
+          <figcaption>
+            <strong>The week beside the list, on Linux</strong>
+            Worth a look on top, the board under it, each model with its maker’s mark.
+          </figcaption>
+        </figure>
+        <ul class="points cols3">
+          {discoverBullets.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="fine">{discoverAvailability}</p>
+      </div>
+
+      <div id="any-agent" class="sub">
+        <div class="split flip">
+          <div>
+            <h3 class="display small">Hermes, and any agent. Nothing new to install.</h3>
+            <p class="lead">
+              Hermes and every other agent that speaks the Agent Client Protocol run on the machine
+              you already connected. The server finds them, proves each with a real session, and
+              puts them in the model pill.
+            </p>
+            <ul class="points">
+              {anyAgentBullets.map((b) => <li>{b}</li>)}
+            </ul>
+            <p class="fine">{agentsAvailability}</p>
+          </div>
+          <figure class="device device-phone solo">
+            <RimFigure
+              {...fig('phone-hermes')}
+              alt="Tailscode on iPhone: Hermes's card on the machine, ready, with the local model it thinks with"
+              sizes="(min-width: 1024px) 260px, 60vw"
+            />
+            <figcaption>
+              <strong>One tap</strong>
+              Hermes thinks with the GPU you already have.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="money" class="scene" style="--c:var(--gold)">
+      <div class="split">
+        <div>
+          <p class="kicker">Spend</p>
+          <h2 class="display stack">See what <span class="lit">it costs.</span></h2>
+          <span class="blade" aria-hidden="true"></span>
+          <p class="lead">
+            Every turn priced, every month totalled across machines. The numbers come from the
+            machines that hold the transcripts, so nothing about your spend is sent anywhere to be
+            added up.
+          </p>
+          <ul class="points">
+            {moneyBullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+        <figure class="device device-phone solo">
+          <RimFigure
+            {...phoneShots.costs}
+            alt={`Tailscode on iPhone: ${phoneShots.costs.head}. ${phoneShots.costs.body}`}
+            sizes="(min-width: 1024px) 300px, 60vw"
+          />
+          <figcaption>
+            <strong>{phoneShots.costs.head}</strong>
+            {phoneShots.costs.body}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="agents" class="scene" style="--c:var(--blue)">
+      <p class="kicker">Agents</p>
+      <h2 class="display stack">Every agent. <span class="lit">One board.</span></h2>
+      <span class="blade" aria-hidden="true"></span>
+      <p class="lead">
+        Claude Code, Codex, Hermes, opencode and any ACP agent, on your own computers. One screen
+        answers who needs you, what is working and what finished.
+      </p>
+      <div class="rail rail-3">
+        {
+          phonesFor('agents', 'wall', 'peek').map((s) => (
+            <figure class="device device-phone">
+              <RimFigure
+                {...s}
+                alt={`Tailscode on iPhone: ${s.head}. ${s.body}`}
+                sizes="(min-width: 1024px) 260px, 60vw"
+              />
+              <figcaption>
+                <strong>{s.head}</strong>
+                {s.body}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <ul class="points cols3">
+        {agentsBullets.map((b) => <li>{b}</li>)}
+      </ul>
+      <figure class="wide">
+        <RimFigure
+          {...fig('pad-wall')}
+          alt="Tailscode on iPad: the wall, every agent and helper full screen with what each is changing, and the last hour's lane across the foot"
+          sizes="(min-width: 1152px) 960px, 96vw"
+        />
+        <figcaption>
+          <strong>The wall, on iPad</strong>
+          every agent and helper full screen, the last hour’s lane across the foot.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="masters" class="scene" style="--c:var(--violet)">
+      <div class="split flip">
+        <div>
+          <p class="kicker">Masters <span class="beta">beta</span></p>
+          <h2 class="display">Give a machine <span class="lit">a standing role.</span></h2>
+          <span class="blade" aria-hidden="true"></span>
+          <p class="lead">
+            A master is a specialist that lives on your machine. It keeps a charter and a notebook,
+            starts every task briefed with both, and hands back a debrief you approve before
+            anything is remembered.
+          </p>
+          <ul class="cards">
+            {
+              mastersPoints.map((p) => (
+                <li>
+                  <h3>{p.head}</h3>
+                  <p>{p.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="fine">{mastersAvailability}</p>
+        </div>
+        <div class="pair">
+          <figure class="device device-phone">
+            <RimFigure
+              {...fig('phone-master')}
+              alt="Tailscode on iPhone: a master's page, its charter, its bench of devices and its guards with their last results"
+              sizes="(min-width: 1024px) 240px, 44vw"
+            />
+            <figcaption>
+              <strong>Its page</strong>
+              the role, the bench it proves and its guards.
+            </figcaption>
+          </figure>
+          <figure class="device device-phone">
+            <RimFigure
+              {...fig('phone-debrief')}
+              alt="Tailscode on iPhone: a task's debrief, the notebook changes it proposes with Add, Retire and Skip on each"
+              sizes="(min-width: 1024px) 240px, 44vw"
+            />
+            <figcaption>
+              <strong>The debrief</strong>
+              each notebook change is yours to accept or skip.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="scene" style="--c:var(--green)">
+      <div class="split">
+        <div>
+          <p class="kicker">Set up</p>
+          <h2 class="display stack">
+            Set up in one line. <span class="lit">No SSH, no tmux.</span>
+          </h2>
+          <span class="blade" aria-hidden="true"></span>
+          <p class="lead">
+            One line on the computer you code on installs one server for every agent and ends with a
+            QR code. Scan it, confirm, and the app has your machine.
+          </p>
+          <ol class="steps">
+            {
+              c.howItWorks.map((step, i) => (
+                <li>
+                  <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{step.step}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="nudge">
+            <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer"
+              >Look before you set anything up: the app’s built-in demo needs no server →</a
+            >
+          </p>
+        </div>
+        <figure class="device device-phone solo">
+          <RimFigure
+            {...phoneShots.setup}
+            alt="Tailscode on iPhone: set-up, the server's one-line installer and the QR code to scan, with the tailnet already checked"
+            sizes="(min-width: 1024px) 300px, 60vw"
+          />
+          <figcaption>
+            <strong>{phoneShots.setup.head}</strong>
+            {phoneShots.setup.body}
           </figcaption>
         </figure>
       </div>
@@ -611,286 +896,8 @@ const siblings = siblingApps(landingApps, 'tailscode');
       </p>
     </section>
 
-    <section id="setup" class="scene" style="--c:var(--green)">
-      <div class="split">
-        <div>
-          <p class="kicker">Set up</p>
-          <h2 class="display stack">
-            Set up in one line. <span class="lit">No SSH, no tmux.</span>
-          </h2>
-          <span class="blade" aria-hidden="true"></span>
-          <p class="lead">
-            One line on the computer you code on installs one server for every agent and ends with a
-            QR code. Scan it, confirm, and the app has your machine.
-          </p>
-          <ol class="steps">
-            {
-              c.howItWorks.map((step, i) => (
-                <li>
-                  <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{step.step}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-          <p class="nudge">
-            <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer"
-              >Look before you set anything up: the app’s built-in demo needs no server →</a
-            >
-          </p>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...phoneShots.setup}
-            alt="Tailscode on iPhone: set-up, the server's one-line installer and the QR code to scan, with the tailnet already checked"
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>{phoneShots.setup.head}</strong>
-            {phoneShots.setup.body}
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="agents" class="scene" style="--c:var(--blue)">
-      <p class="kicker">Agents</p>
-      <h2 class="display stack">Every agent. <span class="lit">One board.</span></h2>
-      <span class="blade" aria-hidden="true"></span>
-      <p class="lead">
-        Claude Code, Codex, Hermes, opencode and any ACP agent, on your own computers. One screen
-        answers who needs you, what is working and what finished.
-      </p>
-      <div class="rail rail-3">
-        {
-          phonesFor('agents', 'wall', 'peek').map((s) => (
-            <figure class="device device-phone">
-              <RimFigure
-                {...s}
-                alt={`Tailscode on iPhone: ${s.head}. ${s.body}`}
-                sizes="(min-width: 1024px) 260px, 60vw"
-              />
-              <figcaption>
-                <strong>{s.head}</strong>
-                {s.body}
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
-      <ul class="points cols3">
-        {agentsBullets.map((b) => <li>{b}</li>)}
-      </ul>
-      <figure class="wide">
-        <RimFigure
-          {...fig('pad-wall')}
-          alt="Tailscode on iPad: the wall, every agent and helper full screen with what each is changing, and the last hour's lane across the foot"
-          sizes="(min-width: 1152px) 960px, 96vw"
-        />
-        <figcaption>
-          <strong>The wall, on iPad</strong>
-          every agent and helper full screen, the last hour’s lane across the foot.
-        </figcaption>
-      </figure>
-    </section>
-
-    <section id="masters" class="scene" style="--c:var(--violet)">
-      <div class="split">
-        <div>
-          <p class="kicker">Masters <span class="beta">beta</span></p>
-          <h2 class="display">Give a machine <span class="lit">a standing role.</span></h2>
-          <span class="blade" aria-hidden="true"></span>
-          <p class="lead">
-            A master is a specialist that lives on your machine. It keeps a charter and a notebook,
-            starts every task briefed with both, and hands back a debrief you approve before
-            anything is remembered.
-          </p>
-          <ul class="cards">
-            {
-              mastersPoints.map((p) => (
-                <li>
-                  <h3>{p.head}</h3>
-                  <p>{p.body}</p>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="fine">{mastersAvailability}</p>
-        </div>
-        <div class="pair">
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-master')}
-              alt="Tailscode on iPhone: a master's page, its charter, its bench of devices and its guards with their last results"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>Its page</strong>
-              the role, the bench it proves and its guards.
-            </figcaption>
-          </figure>
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-debrief')}
-              alt="Tailscode on iPhone: a task's debrief, the notebook changes it proposes with Add, Retire and Skip on each"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>The debrief</strong>
-              each notebook change is yours to accept or skip.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="models" class="scene" style="--c:var(--blue)">
-      <p class="kicker">Models</p>
-      <h2 class="display stack">Any agent. <span class="lit">Any model.</span></h2>
-      <span class="blade" aria-hidden="true"></span>
-      <p class="lead">Hermes or Opus, even on your own GPU, per chat.</p>
-      <div class="rail rail-4">
-        {
-          phonesFor('models', 'carry', 'party', 'gpu').map((s) => (
-            <figure class="device device-phone">
-              <RimFigure
-                {...s}
-                alt={`Tailscode on iPhone: ${s.head}. ${s.body}`}
-                sizes="(min-width: 1024px) 260px, 60vw"
-              />
-              <figcaption>
-                <strong>{s.head}</strong>
-                {s.body}
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
-      <ul class="points cols3">
-        {modelsBullets.map((b) => <li>{b}</li>)}
-      </ul>
-
-      <div id="switcher" class="sub">
-        <h3 class="display small">On the desk, type to switch.</h3>
-        <p class="lead">
-          Open the model pill on the Mac or on Linux and start typing. The model you want is one
-          Return away, on the server you mean, without leaving the conversation.
-        </p>
-        <figure class="wide">
-          <RimFigure
-            {...fig('mac-switcher')}
-            alt="Tailscode on the Mac: the model switcher open over a conversation, a search field on top, the model that runs now with its effort ladder, six party cards that each name their server, and the recent models below"
-            sizes="(min-width: 1152px) 960px, 96vw"
-          />
-          <figcaption>
-            <strong>The model switcher, on the Mac</strong>
-            search, what runs now, six favourites and where each one runs.
-          </figcaption>
-        </figure>
-        <ul class="points cols3">
-          {switcherBullets.map((b) => <li>{b}</li>)}
-        </ul>
-        <p class="fine">{switcherAvailability}</p>
-      </div>
-
-      <div id="discover" class="sub">
-        <h3 class="display small">Find your next model.</h3>
-        <p class="lead">
-          New models land every week, and the one worth switching to is rarely the loudest. The
-          chooser reads OpenRouter’s week beside your own list and sets the one worth a look on top:
-          a model your machines already run, and why it is moving.
-        </p>
-        <figure class="wide">
-          <RimFigure
-            {...fig('desk-models')}
-            alt="Tailscode on Linux: the model chooser open in a wide sheet, the list of the machine’s models on the left, the model being read in the middle, and a This week column on the right with a Worth a look card above OpenRouter’s board, each entry wearing its maker’s mark"
-            sizes="(min-width: 1152px) 960px, 96vw"
-          />
-          <figcaption>
-            <strong>The week beside the list, on Linux</strong>
-            Worth a look on top, the board under it, each model with its maker’s mark.
-          </figcaption>
-        </figure>
-        <ul class="points cols3">
-          {discoverBullets.map((b) => <li>{b}</li>)}
-        </ul>
-        <p class="fine">{discoverAvailability}</p>
-      </div>
-
-      <div id="any-agent" class="sub">
-        <div class="split">
-          <div>
-            <h3 class="display small">Hermes, and any agent. Nothing new to install.</h3>
-            <p class="lead">
-              Hermes and every other agent that speaks the Agent Client Protocol run on the machine
-              you already connected. The server finds them, proves each with a real session, and
-              puts them in the model pill.
-            </p>
-            <ul class="points">
-              {anyAgentBullets.map((b) => <li>{b}</li>)}
-            </ul>
-            <p class="fine">{agentsAvailability}</p>
-          </div>
-          <figure class="device device-phone solo">
-            <RimFigure
-              {...fig('phone-hermes')}
-              alt="Tailscode on iPhone: Hermes's card on the machine, ready, with the local model it thinks with"
-              sizes="(min-width: 1024px) 260px, 60vw"
-            />
-            <figcaption>
-              <strong>One tap</strong>
-              Hermes thinks with the GPU you already have.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="transcript" class="scene" style="--c:var(--blue)">
-      <div class="split flip">
-        <div>
-          <p class="kicker">In the chat</p>
-          <h2 class="display stack">Steer it <span class="lit">mid-run.</span></h2>
-          <span class="blade" aria-hidden="true"></span>
-          <p class="lead">
-            Queue the next message while a turn runs, edit it before it goes, or stop the turn on
-            the server. And read the whole turn, not a scrollback: one head per turn that opens to
-            its numbered steps.
-          </p>
-          <ul class="points">
-            {transcriptBullets.map((b) => <li>{b}</li>)}
-          </ul>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...phoneShots.steer}
-            alt={`Tailscode on iPhone: ${phoneShots.steer.head}. ${phoneShots.steer.body}`}
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>{phoneShots.steer.head}</strong>
-            {phoneShots.steer.body}
-          </figcaption>
-        </figure>
-      </div>
-      <figure class="wide">
-        <RimFigure
-          {...fig('mac-megatron')}
-          alt="Tailscode on the Mac: a working turn under its Megatron head, the steps counted by kind, with code the agent wrote below"
-          sizes="(min-width: 1152px) 960px, 96vw"
-        />
-        <figcaption>
-          <strong>Megatron, on the Mac</strong>
-          a turn’s thinking and tool runs folded into one head you can open.
-        </figcaption>
-      </figure>
-    </section>
-
     <section id="schedules" class="scene" style="--c:var(--violet)">
-      <div class="split">
+      <div class="split flip">
         <div>
           <p class="kicker">Schedules</p>
           <h2 class="display stack">
@@ -932,30 +939,29 @@ const siblings = siblingApps(landingApps, 'tailscode');
       </div>
     </section>
 
-    <section id="money" class="scene" style="--c:var(--gold)">
-      <div class="split flip">
+    <section id="lockscreen" class="scene" style="--c:var(--gold)">
+      <div class="split">
         <div>
-          <p class="kicker">Spend</p>
-          <h2 class="display stack">See what <span class="lit">it costs.</span></h2>
+          <p class="kicker">Approvals</p>
+          <h2 class="display stack">When you want a say, <span class="lit">it asks.</span></h2>
           <span class="blade" aria-hidden="true"></span>
           <p class="lead">
-            Every turn priced, every month totalled across machines. The numbers come from the
-            machines that hold the transcripts, so nothing about your spend is sent anywhere to be
-            added up.
+            Run it in a mode that asks first, and risky commands wait for you and your Face ID,
+            wherever you are.
           </p>
           <ul class="points">
-            {moneyBullets.map((b) => <li>{b}</li>)}
+            {approveBullets.map((b) => <li>{b}</li>)}
           </ul>
         </div>
         <figure class="device device-phone solo">
           <RimFigure
-            {...phoneShots.costs}
-            alt={`Tailscode on iPhone: ${phoneShots.costs.head}. ${phoneShots.costs.body}`}
+            {...fig('phone-approval')}
+            alt="Tailscode on iPhone: a chat stopped at an approval, the edit shown as a diff, with Allow once, Always and Deny"
             sizes="(min-width: 1024px) 300px, 60vw"
           />
           <figcaption>
-            <strong>{phoneShots.costs.head}</strong>
-            {phoneShots.costs.body}
+            <strong>The exact edit</strong>
+            shown as a diff before you allow it.
           </figcaption>
         </figure>
       </div>

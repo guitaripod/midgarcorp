@@ -1,6 +1,6 @@
 {
   "seoTitle": "Tailscode: Claude Code, Codex & opencode from your phone",
-  "metaDescription": "Use Claude Code, Codex, opencode and Hermes on your own computers from your phone: start tasks, approve from the Lock Screen. No SSH, no relay, no sign-in.",
+  "metaDescription": "Send a sentence from your phone and Claude Code, Codex, opencode or Hermes works on your own computer. Come back to finished work. No SSH, no relay, no sign-in.",
   "keywords": [
     "claude code ios app",
     "claude code iphone client",
@@ -10,7 +10,7 @@
     "claude code live activity",
     "claude code lock screen",
     "claude code remote",
-    "claude code approve from phone",
+    "claude code from phone",
     "claude code agents board",
     "opencode mobile client",
     "opencode 2 client",
@@ -45,10 +45,10 @@
     "openrouter model picker"
   ],
   "heroHeadline": "Claude Code, from your phone.",
-  "heroSubhead": "Your coding agent runs on your own computer and reaches you when it needs you. Read the exact command, approve it with Face ID, and come back to finished work. Codex, opencode, Hermes and any ACP agent too.",
+  "heroSubhead": "Send a sentence from your phone and your coding agent does the work on your own computer: fix a crash, ship a build or tune a game. Come back to finished work, with what changed in your pocket. Codex, opencode, Hermes and any ACP agent too.",
   "accentColor": "#546BFF",
   "highlights": [
-    "Long runs on your Lock Screen, approvals behind Face ID",
+    "Send a sentence, come back to finished work",
     "Every agent on every machine, one board",
     "Any model, even one on your own GPU",
     "Free to watch, open source, no relay, no sign-in"
@@ -137,12 +137,12 @@
       "title": "Tailscode Pro",
       "price": "$39.99 a year",
       "items": [
-        "Send, approve and answer from anywhere",
+        "Send, steer and answer from anywhere",
         "Unlimited servers in one list",
         "A Live Activity for every running session (iPhone)",
-        "The delegate board (beta): bounded tasks for your cheaper models",
         "iPhone, iPad and Mac from one purchase",
-        "Yours for good after the third yearly payment, or pay $79.99 once"
+        "Yours for good after the third yearly payment, or pay $79.99 once",
+        "The delegate board (beta): bounded tasks for your cheaper models"
       ]
     },
     "tiers": [

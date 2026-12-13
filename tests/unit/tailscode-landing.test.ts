@@ -126,15 +126,15 @@ describe('Tailscode landing page', () => {
   it("tells the store's story in the store's order", () => {
     const at = (id: string) => page.indexOf(`<section id="${id}"`);
     const order = [
-      'lockscreen',
       'finished',
-      'trust',
-      'setup',
-      'agents',
-      'models',
       'transcript',
-      'schedules',
+      'models',
       'money',
+      'agents',
+      'setup',
+      'trust',
+      'schedules',
+      'lockscreen',
     ];
     const found = order.map(at);
     expect(found.every((i) => i >= 0)).toBe(true);
