@@ -678,18 +678,18 @@
         {
           "lang": "rust",
           "label": "Rust",
-          "share": 0.426
+          "share": 0.424
         },
         {
           "lang": "swift",
           "label": "Swift",
-          "share": 0.569
+          "share": 0.571
         }
       ],
       "description": "A lossless music player with gapless playback, a real equalizer and Last.fm scrobbling — a native GTK4/libadwaita desktop app.",
       "stars": 7,
-      "commitCount": 323,
-      "releaseCount": 43,
+      "commitCount": 348,
+      "releaseCount": 45,
       "releaseDates": [
         "2026-07-10T13:46:58Z",
         "2026-07-10T13:57:33Z",
@@ -733,7 +733,9 @@
         "2026-11-03T16:04:47Z",
         "2026-11-06T14:37:17Z",
         "2026-11-21T18:02:37Z",
-        "2026-12-05T10:02:48Z"
+        "2026-12-05T10:02:48Z",
+        "2026-12-11T22:31:02Z",
+        "2026-12-16T18:54:47Z"
       ],
       "githubUrl": "https://github.com/guitaripod/flaccy",
       "homepageUrl": null,
@@ -758,11 +760,11 @@
         "self-hosted",
         "subsonic"
       ],
-      "latestVersion": "2.2.0",
-      "latestReleaseDate": "2026-12-05T10:02:48Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v2.2.0",
+      "latestVersion": "2.3.1",
+      "latestReleaseDate": "2026-12-16T18:54:47Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v2.3.1",
       "hasLinuxBinary": true,
-      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v2.2.0/flaccy-linux-x86_64.tar.gz",
+      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v2.3.1/flaccy-linux-x86_64.tar.gz",
       "note": "GTK4 / libadwaita",
       "install": {
         "primary": {
