@@ -248,18 +248,9 @@
       ],
       "description": "Runs Claude Code headlessly and serves it as structured HTTP sessions with streaming, subagents, spend and git, as a systemd user service.",
       "stars": 1,
-      "commitCount": 311,
+      "commitCount": 328,
       "releaseCount": 100,
       "releaseDates": [
-        "2026-08-03T17:45:11Z",
-        "2026-08-08T02:56:57Z",
-        "2026-08-11T10:26:04Z",
-        "2026-08-11T10:26:04Z",
-        "2026-08-19T09:53:39Z",
-        "2026-08-19T09:53:39Z",
-        "2026-08-19T09:53:40Z",
-        "2026-08-19T09:53:40Z",
-        "2026-09-24T23:12:10Z",
         "2026-09-24T23:12:11Z",
         "2026-09-24T23:12:13Z",
         "2026-09-24T23:12:14Z",
@@ -350,7 +341,16 @@
         "2026-12-07T05:17:11Z",
         "2026-12-07T05:35:39Z",
         "2026-12-07T10:33:49Z",
-        "2026-12-08T01:29:58Z"
+        "2026-12-08T01:29:58Z",
+        "2026-12-11T03:07:57Z",
+        "2026-12-11T07:13:51Z",
+        "2026-12-11T08:44:35Z",
+        "2026-12-11T14:57:19Z",
+        "2026-12-12T06:23:11Z",
+        "2026-12-12T09:12:50Z",
+        "2026-12-13T10:30:10Z",
+        "2026-12-15T00:15:44Z",
+        "2026-12-16T10:24:43Z"
       ],
       "githubUrl": "https://github.com/guitaripod/tailscode-server",
       "homepageUrl": "https://midgarcorp.cc/tailscode/",
@@ -364,11 +364,11 @@
         "tailscale",
         "tailscode"
       ],
-      "latestVersion": "1.59.0",
-      "latestReleaseDate": "2026-12-08T01:29:58Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/tailscode-server/releases/tag/1.59.0",
+      "latestVersion": "1.71.0",
+      "latestReleaseDate": "2026-12-16T10:24:43Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/tailscode-server/releases/tag/1.71.0",
       "hasLinuxBinary": true,
-      "linuxBinaryUrl": "https://github.com/guitaripod/tailscode-server/releases/download/1.59.0/claude-bridge-1.59.0-linux-x86_64.tar.gz",
+      "linuxBinaryUrl": "https://github.com/guitaripod/tailscode-server/releases/download/1.71.0/claude-bridge-1.71.0-linux-x86_64.tar.gz",
       "note": null,
       "install": {
         "primary": {
@@ -1855,9 +1855,9 @@
         }
       ],
       "description": "Your AI agents, anywhere: a native GTK4 client for Claude Code, Oh My Pi and opencode running on your own machines, over your own tailnet.",
-      "stars": 18,
-      "commitCount": 856,
-      "releaseCount": 54,
+      "stars": 19,
+      "commitCount": 953,
+      "releaseCount": 57,
       "releaseDates": [
         "2026-07-29T19:44:13Z",
         "2026-08-03T17:50:52Z",
@@ -1912,7 +1912,10 @@
         "2026-11-14T15:34:24Z",
         "2026-11-21T20:23:05Z",
         "2026-11-29T15:25:52Z",
-        "2026-12-04T04:09:00Z"
+        "2026-12-04T04:09:00Z",
+        "2026-12-11T09:15:24Z",
+        "2026-12-13T06:42:14Z",
+        "2026-12-16T11:48:06Z"
       ],
       "githubUrl": "https://github.com/guitaripod/Tailscode",
       "homepageUrl": "https://midgarcorp.cc/tailscode/",
@@ -1930,11 +1933,11 @@
         "swift",
         "tailscale"
       ],
-      "latestVersion": "1.85",
-      "latestReleaseDate": "2026-12-04T04:09:00Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/Tailscode/releases/tag/v1.85",
+      "latestVersion": "2.0.2",
+      "latestReleaseDate": "2026-12-16T11:48:06Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/Tailscode/releases/tag/v2.0.2",
       "hasLinuxBinary": true,
-      "linuxBinaryUrl": "https://github.com/guitaripod/Tailscode/releases/download/v1.85/tailscode-1.85-linux-x86_64.tar.gz",
+      "linuxBinaryUrl": "https://github.com/guitaripod/Tailscode/releases/download/v2.0.2/tailscode-2.0.2-linux-x86_64.tar.gz",
       "note": "GTK 4.12+ / libadwaita 1.4+",
       "install": {
         "primary": {
