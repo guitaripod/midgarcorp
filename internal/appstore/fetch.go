@@ -84,11 +84,11 @@ var appEnhancements = map[int]struct {
 }{
 	6779927672: {
 		ID:           "payday",
-		Tagline:      "Peppol & Factur-X Invoices on iPhone",
+		Tagline:      "ZUGFeRD & XRechnung E-Invoices on iPhone",
 		PrimaryColor: "#22C55E",
 		Features: []string{
-			"Factur-X / ZUGFeRD e-invoices",
-			"Peppol delivery, built in",
+			"ZUGFeRD hybrid e-invoices",
+			"XRechnung export, checked before you share",
 			"Real EN 16931 VAT engine",
 		},
 	},
