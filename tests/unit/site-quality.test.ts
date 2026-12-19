@@ -139,12 +139,20 @@ describe.skipIf(!built)('built site', () => {
     expect(broken).toEqual([]);
   });
 
-  it('redirects only to canonical pages and files the site serves', () => {
+  /// Addresses that moved to a sibling Midgar site: Solar Beam's shared Flybys went to its own
+  /// web app, solarbeam.midgarcorp.cc, which serves them from the nasa service.
+  const siblings = ['https://solarbeam.midgarcorp.cc/'];
+
+  it('redirects only to canonical pages and files the site serves, or to a sibling site', () => {
     const offenders = readFileSync(resolve(process.cwd(), 'public/_redirects'), 'utf8')
       .split('\n')
       .map((line) => line.trim().split(/\s+/))
       .filter(([from, , status]) => from && from !== '/*' && status?.startsWith('3'))
-      .filter(([, to]) => !served(to.replace(/[?#].*$/, '')))
+      .filter(([, to]) =>
+        to.startsWith('https://')
+          ? !siblings.some((site) => to.startsWith(site))
+          : !served(to.replace(/[?#].*$/, ''))
+      )
       .map(([from, to]) => `${from} -> ${to}`);
     expect(offenders).toEqual([]);
   });

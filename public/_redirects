@@ -9,5 +9,7 @@
 /blog/swiftdata-uikit-comprehensive-guide /blog/integrating-swiftdata-with-uikit-applications/ 301
 /blog/swiftdata-uikit-comprehensive-guide/ /blog/integrating-swiftdata-with-uikit-applications/ 301
 /sitemap.xml /sitemap-index.xml 301
-/solar-beam/flyby/* /solar-beam/flyby/ 200
+/solar-beam/flyby https://solarbeam.midgarcorp.cc/asteroids 301
+/solar-beam/flyby/ https://solarbeam.midgarcorp.cc/asteroids 301
+/solar-beam/flyby/* https://solarbeam.midgarcorp.cc/flyby/:splat 301
 /* /index.html 200
