@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import appWork from '../../src/data/app-work.json';
 import { APP_HERO_SCORE, appEntries, appHeroes, appRest } from '../../src/data/apps';
-import { landingSlugs } from '../../src/data/landing';
+import { landingApps, landingSlugs } from '../../src/data/landing';
 
 describe('apps data', () => {
   it('lists every app once, best first', () => {
@@ -27,12 +27,16 @@ describe('apps data', () => {
     }
   });
 
+  /// Store listing names lead with keywords and may not carry the brand at all
+  /// ("Allergy Card & Menu Translator" is Double Kick), so the card takes its title from the
+  /// landing page's short name.
   it('titles every landed app card with its short brand name, not the store listing name', () => {
     const landed = appEntries.filter((entry) => entry.slug);
     expect(landed.length).toBeGreaterThan(0);
     for (const entry of landed) {
+      const landing = landingApps.find((app) => app.slug === entry.slug);
       expect(entry.app.displayName, entry.slug).toBeTruthy();
-      expect(entry.app.name, entry.slug).toContain(entry.app.displayName as string);
+      expect(entry.app.displayName, entry.slug).toBe(landing?.shortName);
     }
   });
 
