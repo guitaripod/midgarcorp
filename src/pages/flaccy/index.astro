@@ -112,12 +112,44 @@ const versionLabel = app.version ? `Version ${app.version}` : null;
 /// refreshes, so what speaks of 2.0 appears by itself once 2.0 is out and never before.
 const isTwo = Number.parseInt((app.version ?? '').split('.')[0] ?? '', 10) >= 2;
 
+/// Whether the App Store's live version is at least `major.minor`, so what a release adds appears once it is out.
+const liveAtLeast = (major: number, minor: number) => {
+  const [liveMajor = Number.NaN, liveMinor = 0] = (app.version ?? '')
+    .split('.')
+    .map((part) => Number.parseInt(part, 10));
+  return liveMajor > major || (liveMajor === major && liveMinor >= minor);
+};
+
+/// Whether Behind the Song and Play On are out: the release after 2.3 carries them.
+const isTwoFour = liveAtLeast(2, 4);
+
 /// The question 2.0 adds to the page's own, after the equalizer's.
 const themesQuestion = {
   q: 'Can I change how Flaccy looks?',
   a: 'Yes. Settings, Appearance has six themes (Flaccy, Phosphor, Marquee, Gallery, Liner Notes and Hi-Fi), each with its own colors, type, cover shape and Albums layout: grid, wall, list or carousel. You can set the cover shape, corners and font yourself over any theme, and copy a theme to change it: a theme is a folder holding one text file. Themes work on iPhone, iPad, Mac and Linux, and Apple Watch follows your iPhone.',
 };
-const faq = isTwo ? [...c.faq.slice(0, 2), themesQuestion, ...c.faq.slice(2)] : c.faq;
+/// The question 2.4 adds, after the equalizer's and the themes'.
+const playOnQuestion = {
+  q: 'Can I move what is playing to another device?',
+  a: 'Yes, with Play On. Tap Play On in the player, where the AirPlay button sits until a Flaccy Server is connected, or in the transport bar on Mac, and choose a device: the music carries on there from the same moment, with its queue, shuffle and repeat. Or take control of a device that is already playing and run it from the one in your hand: play, pause, skip, seek, volume, Up Next and the sleep timer. Play On works between iPhone, iPad, Mac and Linux through your own Flaccy Server, at home or over Tailscale. On Apple devices it comes with Lifetime, the yearly plan and the trial; on Linux it is free.',
+};
+const releaseQuestions = [
+  ...(isTwo ? [themesQuestion] : []),
+  ...(isTwoFour ? [playOnQuestion] : []),
+];
+const faq = [...c.faq.slice(0, 2), ...releaseQuestions, ...c.faq.slice(2)];
+
+/// What 2.4 brought, in the words of its release notes.
+const twoFourPoints = [
+  {
+    title: 'Behind the Song',
+    text: 'Swipe up under the player for the story of the song: the lyrics as they are sung, how often you have played it and since when, its path from the file to your speaker, the artist, every credit and what plays next.',
+  },
+  {
+    title: 'Play On',
+    text: 'Send what is playing to your Mac, iPad, iPhone or Linux computer mid-song, queue and all, or run another device from the one in your hand, every control included. It rides your own Flaccy Server.',
+  },
+];
 
 /// What 2.0 brought, in the words of its release notes.
 const twoPoints = [
@@ -233,6 +265,25 @@ const siblings = siblingApps(landingApps, 'flaccy');
         />
       </div>
     </section>
+
+    {
+      isTwoFour && (
+        <section class="band two" aria-labelledby="two-four-title">
+          <p class="kicker-band">New in 2.4</p>
+          <h2 id="two-four-title" class="display band-title">
+            The story of every song, on every device.
+          </h2>
+          <ul class="two-points">
+            {twoFourPoints.map((point) => (
+              <li>
+                <h3>{point.title}</h3>
+                <p>{point.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       isTwo && (
