@@ -66,17 +66,17 @@
     },
     {
       "step": "Go deeper",
-      "body": "Keep every path and unlimited Oracle conversations with Premium, add single traditions, or stay on the Judaism path, free forever."
+      "body": "Keep every path and unlimited Oracle conversations for one small payment, add single traditions for $0.99, or stay on the Judaism path, free forever."
     }
   ],
   "faq": [
     {
       "q": "How much does App of the Dead cost?",
-      "a": "The full Judaism path is free forever, with no account and no time limit. Premium unlocks all 21 other paths and unlimited Oracle chat: $9.99/year or $1.99/month in the US, or $19.99 once for life."
+      "a": "The full Judaism path is free forever, with no account and no time limit. Everything else, all 21 other paths and unlimited Oracle chat, is $4.99 once in the US and yours for good. Prefer a plan? Premium is $0.99 a month or $2.99 a year, and any single path is $0.99."
     },
     {
       "q": "Is there a one-time purchase instead of a subscription?",
-      "a": "Yes. Ultimate Enlightenment is a one-time lifetime unlock if you would rather own everything outright. You can also buy individual belief systems one at a time."
+      "a": "Yes, and it is the main way to buy it: Ultimate Enlightenment unlocks every path and the Oracle for $4.99 once in the US, with nothing to renew. You can also buy single traditions for $0.99 each."
     },
     {
       "q": "Does the app work offline?",
@@ -128,9 +128,9 @@
     ]
   },
   "ctaLine": "Start the free Judaism path today and explore humanity's greatest mystery.",
-  "pricingNote": "Free to start (full Judaism path, no account); Premium unlocks all paths and unlimited Oracle chat at $9.99/year or $1.99/month, with a one-time lifetime option at $19.99 and single-tradition purchases also available.",
+  "pricingNote": "Free to start (full Judaism path, no account); everything else, every path and unlimited Oracle chat, is $4.99 once with nothing to renew, or $0.99 a month or $2.99 a year, and any single path is $0.99.",
   "pricing": {
-    "heading": "The Judaism path is free. Premium opens every other one.",
+    "heading": "The Judaism path is free. Everything else is $4.99, once.",
     "free": {
       "title": "Free",
       "price": "$0",
@@ -141,35 +141,36 @@
       ]
     },
     "premium": {
-      "title": "Premium",
-      "price": "$1.99/mo · $9.99/yr · $19.99 once",
+      "title": "Everything",
+      "price": "$4.99 once",
       "items": [
         "All 21 other paths, and every future path",
-        "Unlimited Oracle chat with the deity guides"
+        "Unlimited Oracle chat with the deity guides",
+        "One payment, yours for good on iPhone and iPad"
       ]
     },
     "tiers": [
       {
-        "name": "Monthly",
-        "price": "$1.99",
-        "amount": 1.99,
-        "period": "P1M",
-        "note": "per month, auto-renewing"
+        "name": "Ultimate",
+        "price": "$4.99",
+        "amount": 4.99,
+        "note": "once, never renews"
       },
       {
         "name": "Annual",
-        "price": "$9.99",
-        "amount": 9.99,
+        "price": "$2.99",
+        "amount": 2.99,
         "period": "P1Y",
         "note": "per year, auto-renewing"
       },
       {
-        "name": "Ultimate",
-        "price": "$19.99",
-        "amount": 19.99,
-        "note": "once, never renews"
+        "name": "Monthly",
+        "price": "$0.99",
+        "amount": 0.99,
+        "period": "P1M",
+        "note": "per month, auto-renewing"
       }
     ],
-    "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings. Prefer to own it? Ultimate Enlightenment unlocks every path and the Oracle with one purchase, and any single path is $3.99 on its own."
+    "footnote": "US prices shown; your local price appears in the App Store. Ultimate Enlightenment is one payment that unlocks every path and the Oracle and never renews, and any single path is $0.99 on its own. Premium subscriptions renew automatically until you cancel in your Apple Account settings."
   }
 }
