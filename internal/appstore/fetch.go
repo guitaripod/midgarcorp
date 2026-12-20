@@ -161,7 +161,7 @@ var appEnhancements = map[int]struct {
 		Features: []string{
 			"14 one-tap edits, from headshots to old-photo restores",
 			"Standard on Nano Banana 2.1, Max on GPT Image 2.6",
-			"Edit packs that never expire, or Plus for 60 edits a week",
+			"Edit packs that never expire, or Plus for 15 edits a week",
 		},
 	},
 	6746733380: {
