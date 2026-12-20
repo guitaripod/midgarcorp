@@ -65,11 +65,28 @@ const chatShots = [
   },
 ];
 
+const liveShot = {
+  ...phone('hearth'),
+  alt: 'Embr on iPhone: Favorites as a fire, live channels burning as orbs above the coals of offline ones',
+};
+
+const liveBullets = [
+  'Favorites opens on a fire: live favorites burn as orbs sized by their audience, offline ones wait as coals, and a channel that goes live while you look catches fire and rises.',
+  'Just Went Live leads Following and Favorites with big cards for channels that started within the hour.',
+  'Search shows what each result is: live channels ringed in red with their category and title, first in the list, and your recent searches a tap away.',
+  'Favorites need no account and sync between your iPhone and iPad through your own iCloud.',
+];
+
 const roomShots = [
   {
+    ...phone('inchat'),
+    head: 'In Chat',
+    body: 'Everyone chatting, by role, with their pictures, sorted by recent, most messages or name.',
+  },
+  {
     ...phone('usercard'),
-    head: 'User cards',
-    body: 'Account age and their messages here, then mention, highlight, block or report.',
+    head: 'Chatter cards',
+    body: 'Follow and sub age, favorite emotes, who they talk with and what they said here.',
   },
   {
     ...phone('moderate'),
@@ -82,7 +99,7 @@ const yoursShots = [
   {
     ...phone('supporter'),
     head: 'Founding Member',
-    body: 'Themes, accent colors, chat fonts, icons and a badge everyone in Embr sees.',
+    body: 'Themes, accent colors, chat fonts, icons, a badge everyone in Embr sees, and Hyper Low Latency.',
   },
   {
     ...phone('settings'),
@@ -95,13 +112,17 @@ const chatBullets = [
   'Live chat over Twitch EventSub, drawn natively, so a room at full speed scrolls like any other list on your iPhone.',
   'Every open chat shares one connection, so keeping three rooms open costs about the same as one.',
   'Swipe a message to reply, tap a name for the card, long-press for the rest. Your own highlight words and people stand out wherever they appear.',
+  'Reply threads: tap the line above a reply to follow the whole conversation live and answer into it.',
+  'Translate chat on your device with Apple’s translation models, one message at a time or every message in another language. Nothing leaves your iPhone.',
   'Past broadcasts replay their chat in sync with the video, so a VOD feels like the live show.',
 ];
 
 const playerBullets = [
   'Live streams, VODs and clips in AVPlayer: picture-in-picture, quality selection, latency display, playback speed and double-tap to seek.',
   'Background audio and an audio-only mode keep a stream going with the screen off, with the controls on your Lock Screen.',
-  'Turn your phone for fullscreen, and chat floats beside the stream. Double-tap the chat to put it away.',
+  'Turn your phone for fullscreen, and chat floats beside the stream on a card you size, place and fade. Each channel remembers its layout.',
+  'Hyper Low Latency plays a few seconds behind the streamer, for Founding Members, and anyone can try it on one stream a day.',
+  'Auto quality steps down while your phone runs hot or in Low Power Mode and tells you why. Audio Only plays in spatial audio on AirPods.',
 ];
 
 const trustFacts = [
@@ -217,8 +238,8 @@ const siblings = siblingApps(landingApps, 'embr');
           </a>
         </div>
         <p class="text-xs text-paper-faint dark:text-term-faint">
-          iPhone, iPad and iPhone Duo · every feature at no cost · Founding Member looks are
-          optional
+          iPhone, iPad and iPhone Duo · watching and chat at no cost · Founding Member and Studio
+          Pro are optional
         </p>
       </div>
 
@@ -328,12 +349,44 @@ const siblings = siblingApps(landingApps, 'embr');
       </div>
     </section>
 
+    <section id="live" class={section}>
+      <SectionHead prompt="embr --live" title="Who’s live, at a glance">
+        Your favorites as a fire, the channels that just went live up front, and a search that shows
+        what each result is.
+      </SectionHead>
+      <div class="grid items-center gap-8 lg:grid-cols-[1fr_1.25fr]">
+        <figure class="mx-auto w-[13.75rem] sm:w-full sm:max-w-[clamp(18.75rem,15vw,26rem)]">
+          <img
+            src={liveShot.src}
+            srcset={liveShot.srcset}
+            sizes="(min-width: 640px) clamp(300px, 15vw, 520px), 220px"
+            width={liveShot.w}
+            height={liveShot.h}
+            alt={liveShot.alt}
+            loading="lazy"
+            decoding="async"
+            class="drop-shadow-xl"
+          />
+        </figure>
+        <ul class="grid gap-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
+          {
+            liveBullets.map((line) => (
+              <li class="flex gap-2.5">
+                <span class="ember-dot mt-2 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                {line}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
     <section id="room" class={section}>
       <SectionHead prompt="embr --room" title="Know the room">
-        Who is talking, what they said here, and, in the channels you moderate, what AutoMod is
-        holding.
+        Who is here, who is talking, what they said here, and, in the channels you moderate, what
+        AutoMod is holding.
       </SectionHead>
-      <div class={`${rail} sm:grid-cols-2`}>
+      <div class={`${rail} sm:grid-cols-3`}>
         {
           roomShots.map((shot) => (
             <figure class="w-[13.75rem] shrink-0 snap-center sm:w-full sm:max-w-[clamp(18.75rem,15vw,26rem)] sm:justify-self-center">
@@ -360,8 +413,9 @@ const siblings = siblingApps(landingApps, 'embr');
 
     <section id="ipad" class={section}>
       <SectionHead prompt="embr --ipad" title="Made for the big screen too">
-        On iPad, the stream and its chat sit side by side in wide windows, and the Chats tab keeps
-        up to three rooms open at once.
+        On iPad, the stream and its chat sit side by side in wide windows, any channel opens in a
+        window of its own so two streams play side by side, and the Chats tab keeps up to three
+        rooms open at once.
       </SectionHead>
       <div class="mx-auto grid max-w-[clamp(55rem,46vw,84rem)] gap-6 sm:grid-cols-2">
         {
@@ -388,8 +442,9 @@ const siblings = siblingApps(landingApps, 'embr');
 
     <section id="yours" class={section}>
       <SectionHead prompt="embr --yours" title="Make it yours">
-        Every feature is there for everyone. A one-time Founding Member purchase adds looks, and you
-        can try each one on first.
+        Watching and chat are there for everyone. A one-time Founding Member purchase adds looks and
+        Hyper Low Latency, and you can try each one first: wear a look in your own chat or watch a
+        stream in Hyper, once a day.
       </SectionHead>
       <div class={`${rail} sm:grid-cols-2`}>
         {

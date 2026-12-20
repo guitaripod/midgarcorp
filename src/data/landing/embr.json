@@ -1,6 +1,6 @@
 {
   "seoTitle": "Embr — Native Twitch Client for iPhone and iPad",
-  "metaDescription": "A fast, native Twitch client for iPhone and iPad with every 7TV, BTTV and FFZ emote, plus Embr Studio for streamers. Open source.",
+  "metaDescription": "A fast, native Twitch client for iPhone and iPad: every 7TV, BTTV and FFZ emote, on-device chat translation, a Favorites fire that shows who's live, and Embr Studio for streamers. Open source.",
   "keywords": [
     "native twitch client for iphone",
     "best twitch app ios",
@@ -11,21 +11,24 @@
     "twitch vod and clips player",
     "open source twitch client",
     "twitch following without ads app",
-    "twitch chat emote autocomplete"
+    "twitch chat emote autocomplete",
+    "translate twitch chat iphone",
+    "twitch multistream ipad"
   ],
   "heroHeadline": "Watch live. Chat native.",
   "heroSubhead": "A fast, native Twitch client for iPhone and iPad. Streams play in Apple’s own player and keep going in the background, and chat is drawn natively with every emote from Twitch, 7TV, BetterTTV and FrankerFaceZ, across every room you keep open.",
   "accentColor": "#9147FF",
   "highlights": [
     "Native AVPlayer with picture-in-picture and background audio",
-    "Chat with every 7TV, BetterTTV and FrankerFaceZ emote",
+    "Chat with every 7TV, BetterTTV and FrankerFaceZ emote, reply threads and on-device translation",
+    "Favorites as a fire: see who's live, and who just went live, at a glance",
     "Embr Studio: your stream's control room on iPhone and iPad",
     "Open source, no tracking, your token stays in the Keychain"
   ],
   "features": [
     {
       "title": "A real native player",
-      "body": "Live streams, VODs, and clips play in AVPlayer, not a web wrapper. Picture-in-picture, background audio, quality selection, fullscreen, playback speed, latency display, and double-tap to seek — all the controls a native app should have.",
+      "body": "Live streams, VODs, and clips play in AVPlayer, not a web wrapper. Picture-in-picture, background audio, spatial audio on AirPods, quality selection, fullscreen with an Overlay chat card each channel remembers, playback speed, latency display, and double-tap to seek. Auto quality steps down while your device runs hot and tells you why, and Hyper Low Latency plays a few seconds behind the streamer for Founding Members, with one stream a day to try it for anyone.",
       "glyph": "◉"
     },
     {
@@ -35,13 +38,23 @@
     },
     {
       "title": "Chat that keeps up",
-      "body": "Real-time chat over Twitch EventSub with replies, badges, cheermotes, and emote autocomplete. Animated emotes from Twitch, 7TV, BetterTTV, and FrankerFaceZ are merged into a single stream so messages render exactly as your community uses them. Past broadcasts replay their chat in sync with the video, so a VOD feels like the live show.",
+      "body": "Real-time chat over Twitch EventSub with reply threads you can follow live, badges, cheermotes, and emote autocomplete. Animated emotes from Twitch, 7TV, BetterTTV, and FrankerFaceZ are merged into a single stream so messages render exactly as your community uses them. Translate chat on your device with Apple's translation models, one message or every message in another language, and nothing leaves your iPhone or iPad. Past broadcasts replay their chat in sync with the video, so a VOD feels like the live show.",
       "glyph": "◈"
     },
     {
+      "title": "Know who's in chat",
+      "body": "The viewer count opens In Chat: everyone chatting, grouped by role with Founding Members in their own section, sorted by recent, most messages or name. Tap a chatter for their follow and sub age, favorite emotes, who they talk with and their earlier messages in the channel.",
+      "glyph": "◍"
+    },
+    {
       "title": "Find something to watch",
-      "body": "Browse live channels and top categories, search across the catalog, and open any stream in a tap. A dedicated Following tab keeps your channels close once you sign in. Star channels to keep them one tap away, show only your favorites in Top, and choose whether Embr opens on Following, Favorites or Top.",
+      "body": "Favorites opens on a fire: live favorites burn as orbs sized by their audience above the coals of the offline ones, and a channel that goes live while you look catches fire and rises. Just Went Live leads Following and Favorites with the channels that started within the hour, and Search shows live channels first with their category and title. Favorites need no account and sync between iPhone and iPad through iCloud.",
       "glyph": "❖"
+    },
+    {
+      "title": "Two streams on iPad",
+      "body": "Open any channel in a window of its own, from its menu or by dragging a stream to the edge of the screen, and watch two streams side by side in Split View or Stage Manager. Each window restores its channel, and the iPad answers a keyboard and pointer throughout.",
+      "glyph": "▣"
     },
     {
       "title": "Moderation built in",
@@ -84,7 +97,7 @@
     },
     {
       "q": "What can the video player do?",
-      "a": "Embr uses a native AVPlayer for live streams, VODs, and clips, with picture-in-picture, background audio, quality selection, fullscreen, playback speed, latency display, and double-tap to seek."
+      "a": "Embr uses a native AVPlayer for live streams, VODs, and clips, with picture-in-picture, background audio, quality selection, fullscreen with an Overlay chat card, playback speed, latency display, and double-tap to seek. Founding Members can turn on the experimental Hyper Low Latency, and anyone can try it on one stream a day."
     },
     {
       "q": "Which emotes does chat support?",
@@ -108,15 +121,19 @@
     },
     {
       "q": "Which devices does Embr run on?",
-      "a": "Embr runs on iPhone and iPad, and adapts to iPhone Duo's inner and outer displays."
+      "a": "Embr runs on iPhone and iPad, and adapts to iPhone Duo's inner and outer displays. On iPad any channel can open in a window of its own, so two streams play side by side. Embr Studio also runs on Apple TV."
     },
     {
       "q": "Can I keep several chats open?",
       "a": "Yes. The Chats tab keeps chats open without their video, with unread and mention counts on each, and Mentions gathers what mentions you from all of them. On iPad, up to three chats sit side by side."
     },
     {
+      "q": "Can Embr translate chat?",
+      "a": "Yes, on iOS 26 and later. Translate one message from its menu, or turn on Translate Chat in Settings to see a translated line under every message in another language. It uses Apple's on-device translation models, so nothing you read is sent anywhere."
+    },
+    {
       "q": "Does Embr cost anything?",
-      "a": "No. Watching, chat and browsing are free. Streamers can add Studio Pro to Embr Studio by the month, the year or once. A one-time Founding Member purchase adds looks: themes, accent colors, chat fonts, app icons and a flame badge everyone in Embr sees. You can try each one on first."
+      "a": "No. Watching, chat and browsing are free. Streamers can add Studio Pro to Embr Studio by the month, the year or once. A one-time Founding Member purchase adds looks (themes, accent colors, chat fonts, app icons and a flame badge everyone in Embr sees) and the experimental Hyper Low Latency. You can try each one first: wear a look in your own chat or watch a stream in Hyper, once a day."
     }
   ],
   "screenshotCaptions": {
@@ -160,7 +177,7 @@
       "price": "Studio Pro from $3.99 a month · Founding Member $9.99 once",
       "items": [
         "Studio Pro: ad controls, alert sounds, stream recaps, moderator mode and quick messages in Embr Studio",
-        "Founding Member: themes, accent colors, chat fonts, app icons and a flame badge with your founding number that everyone in Embr sees"
+        "Founding Member: themes, accent colors, chat fonts, app icons, a flame badge with your founding number that everyone in Embr sees, and Hyper Low Latency"
       ]
     },
     "tiers": [
@@ -189,6 +206,6 @@
         "note": "once"
       }
     ],
-    "footnote": "US prices shown; your local price appears in the App Store. Studio Pro renews until cancelled, and every streamer gets a free week from their first live stream in Studio. Founding Member unlocks only looks."
+    "footnote": "US prices shown; your local price appears in the App Store. Studio Pro renews until cancelled, and every streamer gets a free week from their first live stream in Studio. Founding Member adds looks and Hyper Low Latency; watching and chat stay free."
   }
 }
