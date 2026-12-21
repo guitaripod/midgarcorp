@@ -147,6 +147,52 @@ const blades = [
   { name: 'Violet', tone: 'violet', means: 'the rare standing mark' },
 ];
 
+/// The five signals of Cloud Nine, each a gel pen where Outer Rim has a blade.
+const pens = [
+  { name: 'Pink', tone: 'pink', means: 'motion: a turn that is working' },
+  { name: 'Butter', tone: 'butter', means: 'the one that asks to be read' },
+  { name: 'Mint', tone: 'mint', means: 'what the agent touched' },
+  { name: 'Cherry', tone: 'cherry', means: 'failure, and the line a diff took out' },
+  { name: 'Lilac', tone: 'lilac', means: 'the rare standing mark' },
+];
+
+/// Cloud Nine's night: glitter in its own tints, a few sparkles and hearts, seeded like the stars.
+const glitterTints = ['#fff4fa', '#ffc9e3', '#f2d4ff', '#fff0d1'];
+const nineGlitter = sky(0xc10d, 140).map((s, i) => ({ ...s, tint: glitterTints[i % 4] }));
+const sparklePath = (x: number, y: number, r: number) =>
+  `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
+const heartPath = (x: number, y: number, r: number) =>
+  `M${x} ${y + r}C${x - 1.6 * r} ${y} ${x - r} ${y - r} ${x} ${y - 0.35 * r}C${x + r} ${y - r} ${x + 1.6 * r} ${y} ${x} ${y + r}Z`;
+const nineSparkles = [
+  [700, 20, 12],
+  [930, 140, 9],
+  [1080, 80, 7],
+  [1500, 260, 11],
+  [600, 600, 8],
+  [1200, 640, 9],
+  [300, 30, 8],
+].map(([x, y, r]) => sparklePath(x, y, r));
+const nineHearts = [
+  [1050, 600, 8],
+  [1530, 110, 9],
+  [760, 660, 7],
+].map(([x, y, r]) => heartPath(x, y, r));
+const cloudBank = (seed: number, base: number, count: number) => {
+  let state = seed;
+  const next = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  return Array.from({ length: count }, (_, i) => ({
+    x: ((i + next() * 0.6) * 1700) / count - 50,
+    y: base + next() * 30,
+    r: 60 + next() * 70,
+  }));
+};
+const farClouds = cloudBank(0xc1a0, 830, 13);
+const nearClouds = cloudBank(0xc1a1, 880, 11);
+const rainbow = ['#ffb8c9', '#ffd2b0', '#fff0b3', '#c9f0d2', '#c6e2ff', '#dccbff'];
+
 const approveBullets = [
   'An approval shows the exact command or the exact edit, and asks for Face ID or your passcode. A question shows its options as buttons.',
   'A running turn lives on your Lock Screen as a Live Activity, wherever it was started, with its plan, latest steps and model.',
@@ -1170,7 +1216,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             <span class="blade" aria-hidden="true"></span>
             <p class="lead">
               Blades over deep space by night, two suns over the dunes by day. Every picture on this
-              page wears it, and the page turns with your own light and dark. It is one of nine
+              page wears it, and the page turns with your own light and dark. It is one of ten
               themes, each with two faces.
             </p>
             <ul class="legend">
@@ -1200,6 +1246,118 @@ const siblings = siblingApps(landingApps, 'tailscode');
               width={facts['desk-terminal'].w}
               height={facts['desk-terminal'].h}
               alt="The same window by day: sand, ink and two suns on the horizon"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <strong>One window, both faces</strong>
+              night on the left, day on the right.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="cloud-nine" class="scene bleed nine" style="--c:var(--pink)">
+      <svg
+        class="sky rim-night"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <mask id="nine-crescent">
+            <rect width="1600" height="900" fill="#fff"></rect>
+            <circle cx="1352" cy="148" r="44" fill="#000"></circle>
+          </mask>
+          <radialGradient id="nine-moon-glow">
+            <stop offset="0" stop-color="#ffb3d9" stop-opacity="0.35"></stop>
+            <stop offset="1" stop-color="#ffb3d9" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        {nineGlitter.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill={s.tint} opacity={s.o} />)}
+        {nineSparkles.map((d) => <path d={d} fill="#fff8fc" opacity="0.85" />)}
+        {nineHearts.map((d) => <path d={d} fill="#ffc9e3" opacity="0.55" />)}
+        <circle cx="1330" cy="170" r="140" fill="url(#nine-moon-glow)"></circle>
+        <circle cx="1330" cy="170" r="50" fill="#fff3e3" mask="url(#nine-crescent)"></circle>
+        <g fill="#d9b8ff" opacity="0.07">
+          <rect x="0" y="840" width="1600" height="60"></rect>
+          {farClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
+        </g>
+        <g fill="#ffb8dc" opacity="0.09">
+          <rect x="0" y="890" width="1600" height="10"></rect>
+          {nearClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
+        </g>
+      </svg>
+      <svg
+        class="sky rim-day"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        {
+          rainbow.map((tint, i) => (
+            <circle
+              cx="1240"
+              cy="940"
+              r={420 - i * 22}
+              fill="none"
+              stroke={tint}
+              stroke-width="22"
+              opacity="0.7"
+            />
+          ))
+        }
+        <path d={heartPath(1500, 330, 16)} fill="#ffa6cf" opacity="0.8"></path>
+        <g fill="#ffffff" opacity="0.6">
+          <rect x="0" y="840" width="1600" height="60"></rect>
+          {farClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
+        </g>
+        <g fill="#ffd6ea" opacity="0.7">
+          <rect x="0" y="890" width="1600" height="10"></rect>
+          {nearClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
+        </g>
+      </svg>
+      <div class="inner">
+        <div class="split">
+          <div>
+            <p class="kicker">Another place</p>
+            <h2 class="display">
+              Cloud Nine. <span class="lit">A place in the clouds.</span>
+            </h2>
+            <span class="blade" aria-hidden="true"></span>
+            <p class="lead">
+              Sparkles and pink hearts over moonlit clouds by night, a rainbow over candy-floss
+              clouds by day, and the work an agent hands off wrapped in polka dots. It is the second
+              theme that is a place, and every signal is a glowing gel pen.
+            </p>
+            <ul class="legend">
+              {
+                pens.map((b) => (
+                  <li style={`--c:var(--${b.tone})`}>
+                    <span class="blade mini" aria-hidden="true" />
+                    <strong>{b.name}</strong>
+                    <span>{b.means}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <figure class="faces">
+            <img
+              src={screenshotUrl(`${shotBase}/cn-n-desk-terminal.webp`)}
+              width={facts['desk-terminal'].w}
+              height={facts['desk-terminal'].h}
+              alt="Tailscode for Linux in Cloud Nine by night: glitter, a crescent moon and clouds behind the transcript"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="face-day"
+              src={screenshotUrl(`${shotBase}/cn-d-desk-terminal.webp`)}
+              width={facts['desk-terminal'].w}
+              height={facts['desk-terminal'].h}
+              alt="The same window by day: candy floss, a rainbow and a heart on the horizon"
               loading="lazy"
               decoding="async"
             />
@@ -2913,6 +3071,51 @@ const siblings = siblingApps(landingApps, 'tailscode');
 
   @media (min-width: 1024px) {
     .ts .rim .split {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 3rem;
+    }
+  }
+
+  .ts .nine {
+    --canvas: #fdeff5;
+    --raised: #f8e2ec;
+    --rule: #efcfdd;
+    --text: #3a1f33;
+    --dim: #86607a;
+    --pink: #b5157e;
+    --butter: #8a5600;
+    --mint: #0b6d5a;
+    --cherry: #c42b2b;
+    --lilac: #6f3fc0;
+    color: var(--text);
+    background: linear-gradient(
+      180deg,
+      #f4e6d0 0%,
+      var(--raised) 14%,
+      var(--canvas) 86%,
+      #f4e6d0 100%
+    );
+  }
+
+  html.dark .ts .nine {
+    --canvas: #1c1020;
+    --raised: #27172b;
+    --rule: #3d2442;
+    --text: #fde9f3;
+    --dim: #b896ad;
+    --pink: #ff7cc2;
+    --butter: #ffcd5e;
+    --mint: #74e6c3;
+    --cherry: #ff5a4e;
+    --lilac: #c7a2ff;
+    background:
+      radial-gradient(55% 60% at 86% 4%, rgb(214 64 143 / 0.14), transparent 70%),
+      radial-gradient(50% 55% at 10% 98%, rgb(123 63 208 / 0.12), transparent 70%),
+      linear-gradient(180deg, #05070c 0%, var(--canvas) 16%, var(--canvas) 84%, #05070c 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .ts .nine .split {
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       gap: 3rem;
     }
