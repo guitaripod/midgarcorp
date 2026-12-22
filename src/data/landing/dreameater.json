@@ -46,7 +46,7 @@
     },
     {
       "title": "Patterns that are honest",
-      "body": "Your streak, tones and feelings, the themes that keep coming back and when you dream. Ask whether the moon matters and the app shows how many nights it takes to say anything, next to what chance alone would give you.",
+      "body": "Your streak, tones and feelings, the themes that keep coming back and when you dream. Ask whether the moon matters and the app shows how many nights it takes to say anything, next to what chance alone would give you. Once a month has eight logged nights, ask for a letter about it: a short reflection written from your own counts, tags and feelings.",
       "glyph": "▰"
     },
     {
@@ -70,12 +70,13 @@
     },
     "premium": {
       "title": "Dream Eater Plus",
-      "price": "$1.99/mo · $9.99/yr · $24.99 once",
+      "price": "$1.99/mo · $9.99/yr · $24.99 once",
       "items": [
         "Unlimited readings",
         "Dream art in six styles",
         "Follow-up questions",
-        "Your sky, with birth details and chart"
+        "Your sky, with birth details and chart",
+        "A letter about each month with eight logged nights"
       ]
     },
     "tiers": [
@@ -91,7 +92,7 @@
         "price": "$9.99",
         "amount": 9.99,
         "period": "P1Y",
-        "note": "per year"
+        "note": "per year, auto-renewing"
       },
       {
         "name": "Lifetime",
@@ -100,20 +101,20 @@
         "note": "once, never renews"
       }
     ],
-    "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings. Prefer no subscription? Credit packs of 5, 15, 50 or 100 ($0.99, $1.99, $5.99, $9.99) never expire and pay for dream art and follow-up questions, one credit each."
+    "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings. Prefer no subscription? Credit packs of 5, 15, 50 or 100 ($0.99, $1.99, $5.99, $9.99) never expire and pay for dream art and follow-up questions, one credit each, or a month's letter for three."
   },
   "faq": [
     {
       "q": "What is free and what costs money?",
-      "a": "The journal is free forever, including voice capture, search, export and App Lock, and every week includes three free readings. Plus adds unlimited readings, dream art, follow-up questions and your sky. Apple handles refunds and cancellations."
+      "a": "The journal is free forever, including voice capture, search, export and App Lock, and every week includes three free readings. Plus adds unlimited readings, dream art, follow-up questions, your sky and a month's letter. Apple handles refunds and cancellations."
     },
     {
       "q": "Are my dreams private?",
-      "a": "Dreams, recordings, transcripts, tags and birth details stay on your iPhone. A dream leaves the phone only when you ask for a reading, art or a follow-up. You can turn readings off, and Delete all data in Settings removes everything."
+      "a": "Dreams, recordings, transcripts, tags and birth details stay on your iPhone. A dream leaves the phone only when you ask for a reading, art or a follow-up. A month's letter is written from that month's counts, tags and feelings and one line from each reading; the dreams themselves are never sent for it. You can turn readings off, and Delete all data in Settings removes everything."
     },
     {
       "q": "Does it sync between my devices?",
-      "a": "Not in version 2.0. Dreams live on the device they were written on and are included in your device backup."
+      "a": "No. Dreams live on the device they were written on and are included in your device backup."
     },
     {
       "q": "What happens to the dreams I wrote in version 1?",
@@ -125,14 +126,14 @@
     },
     {
       "q": "Which devices and languages does it support?",
-      "a": "iPhone and iPad with iOS 26 or later, in English, German, Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, and Simplified and Traditional Chinese."
+      "a": "iPhone and iPad with iOS 26 or later, in English, German, Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Danish, Finnish, Icelandic, Norwegian, Swedish, and Simplified and Traditional Chinese."
     }
   ],
   "screenshotCaptions": {
     "iphone": [
-      "Voice or text, offline, with drafts kept safe",
-      "Six art styles, painted from a short scene of your dream",
       "A reading that quotes you and asks open questions",
+      "Six art styles, painted from a short scene of your dream",
+      "Voice or text, offline, with drafts kept safe",
       "The real moon and sign of the night, plus your sky",
       "Search, a calendar and a mark for every dream",
       "Patterns shown beside what chance alone would give you",
@@ -140,9 +141,9 @@
       "App Lock, export and delete, all in Settings"
     ],
     "ipad": [
-      "Voice or text, offline, with drafts kept safe",
-      "Six art styles, painted from a short scene of your dream",
       "A reading that quotes you and asks open questions",
+      "Six art styles, painted from a short scene of your dream",
+      "Voice or text, offline, with drafts kept safe",
       "The real moon and sign of the night, plus your sky",
       "Search, a calendar and a mark for every dream",
       "Patterns shown beside what chance alone would give you",
@@ -150,8 +151,8 @@
       "App Lock, export and delete, all in Settings"
     ]
   },
-  "trustNote": "When you ask for a reading, the dream text goes to our server and on to Google's Gemini model to write it, and our server keeps no dream text afterward. Art is made from a short scene summary, never your raw words. Everything else stays on your iPhone. There is no account and no telemetry setting, because there is no telemetry.",
+  "trustNote": "When you ask for a reading, the dream text goes to my server and on to Google's Gemini model to write it, and my server keeps no dream text afterward. Art is made from a short scene summary, never your raw words. A month's letter is written by Anthropic's Claude model from the month's counts, your tags and feelings and one line from each reading, only when you ask, and never from the dreams themselves. Everything else you write stays on your device. There is no account. The app sends anonymous usage counts and crash reports that carry no identifier and nothing you wrote, and Usage Counts in Settings turns them off.",
   "hideAbout": true,
   "ctaLine": "Catch tonight's dream before it fades.",
-  "pricingNote": "The journal is free forever with three free readings a week. Plus is $1.99 a month, $9.99 a year, or $24.99 once."
+  "pricingNote": "The journal is free forever with three free readings a week. Plus is $1.99 a month, $9.99 a year, or $24.99 once."
 }
