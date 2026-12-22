@@ -201,6 +201,18 @@ const { summary, entries } = careerData;
     background: theme('colors.term.border');
   }
 
+  @media (max-width: 767px) {
+    .career-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1rem;
+    }
+
+    .career-stat-divider {
+      display: none;
+    }
+  }
+
   .career-list {
     position: relative;
     list-style: none;

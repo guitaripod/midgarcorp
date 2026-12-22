@@ -85,7 +85,7 @@ const homeJsonLd = {
     <MatrixRain />
     <div class="relative">
       <p class="prompt-line mb-1">whoami</p>
-      <p class="text-xs text-paper-muted dark:text-term-muted mb-8 leading-relaxed">
+      <p class="max-w-none text-xs text-paper-muted dark:text-term-muted mb-8 leading-relaxed">
         <span class="text-paper-text dark:text-term-text font-semibold">guitaripod</span> · independent
         engineer · Linux · Apple · web · terminal ·
         <a
@@ -173,9 +173,11 @@ const homeJsonLd = {
     <!-- Selected Engagements -->
     <section>
       <a href="/services/#engagements" class="group block term-frame term-frame-hover p-5 sm:p-6">
-        <div class="flex items-center justify-between mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-5">
           <p class="prompt-line">git log --employers --oneline</p>
-          <span class="text-xs text-paper-greendim dark:text-term-greendim"> full timeline → </span>
+          <span class="whitespace-nowrap text-xs text-paper-greendim dark:text-term-greendim">
+            full timeline →
+          </span>
         </div>
 
         <ul class="space-y-3">
@@ -224,17 +226,19 @@ const homeJsonLd = {
       </CardGrid>
       {
         moreApps.length > 0 && (
-          <p class="mt-6 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
+          <p class="mt-6 max-w-none text-sm leading-relaxed text-paper-muted dark:text-term-muted">
             <span class="text-paper-faint dark:text-term-faint">also shipping:</span>{' '}
             {moreApps.map((app, index) => (
               <>
-                {index > 0 && <span aria-hidden="true"> · </span>}
-                <a
-                  href={app.href}
-                  class="text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors"
-                >
-                  {app.name}
-                </a>
+                <span class="whitespace-nowrap">
+                  <a
+                    href={app.href}
+                    class="text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors"
+                  >
+                    {app.name}
+                  </a>
+                  {index < moreApps.length - 1 && <span aria-hidden="true">·</span>}
+                </span>{' '}
               </>
             ))}
           </p>

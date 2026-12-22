@@ -191,7 +191,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   <div class="fl" style={`--accent:${accent}`}>
     <nav
       aria-label="Breadcrumb"
-      class="hidden pt-8 text-xs text-paper-faint dark:text-term-faint sm:block"
+      class="hidden pb-5 pt-8 text-xs text-paper-faint dark:text-term-faint sm:block"
     >
       <ol class="flex flex-wrap items-center gap-1.5 font-mono">
         <li><a href="/" class="hover:text-paper-green dark:hover:text-term-green">home</a></li>
@@ -1052,7 +1052,6 @@ const siblings = siblingApps(landingApps, 'flaccy');
   .hero {
     position: relative;
     isolation: isolate;
-    margin-top: 1.25rem;
     background:
       radial-gradient(60% 80% at 78% 55%, rgb(167 139 250 / 0.22), transparent 70%),
       radial-gradient(40% 60% at 95% 10%, rgb(255 95 134 / 0.18), transparent 70%),
@@ -1936,6 +1935,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   .meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: center;
     gap: 0.5rem 1.5rem;
     margin-top: 2.5rem;

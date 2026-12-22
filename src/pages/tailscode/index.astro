@@ -1679,6 +1679,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
   }
 
   .ts {
+    --inner: calc(min(100vw, var(--shell-max)) - 2 * var(--shell-gutter));
     --canvas: #f4e6d0;
     --raised: #ecdcc2;
     --rule: #dccaa9;
@@ -1733,7 +1734,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
 
   .ts .crumbs {
     display: none;
-    padding-top: 2rem;
+    padding-block: 2rem 1rem;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.75rem;
     color: var(--dim);
@@ -1765,7 +1766,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
 
   .ts .inner,
   .ts .hero-inner {
-    width: min(100% - 2rem, 72rem);
+    width: var(--inner);
     margin-inline: auto;
   }
 
@@ -1890,7 +1891,6 @@ const siblings = siblingApps(landingApps, 'tailscode');
   .ts .hero {
     position: relative;
     isolation: isolate;
-    margin-top: 1rem;
     padding: clamp(2.2rem, 5vw, 4.5rem) 0 clamp(2.8rem, 6vw, 5.5rem);
     overflow: hidden;
     background: linear-gradient(180deg, #f7ecd9 0%, var(--canvas) 70%);
@@ -2097,7 +2097,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.3rem 0;
+    gap: 0.3rem 1.4rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -2107,10 +2107,16 @@ const siblings = siblingApps(landingApps, 'tailscode');
     color: var(--text);
   }
 
-  .ts .proof-facts li + li::before {
-    content: '·';
-    margin: 0 0.7rem;
-    color: var(--dim);
+  @media (min-width: 48rem) {
+    .ts .proof-facts {
+      column-gap: 0;
+    }
+
+    .ts .proof-facts li + li::before {
+      content: '·';
+      margin: 0 0.7rem;
+      color: var(--dim);
+    }
   }
 
   .ts .works {
@@ -2207,7 +2213,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
 
   @media (min-width: 1024px) {
     .ts .stage {
-      width: min(132%, calc(100% + (100vw - min(100vw - 2rem, 72rem)) / 2 - 0.5rem));
+      width: min(132%, calc(100% + (100vw - var(--inner)) / 2 - 0.5rem));
       max-width: none;
     }
   }
@@ -3003,6 +3009,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
 
     .ts .tailnet .node-name {
       font-size: 29px;
+      transform: translateY(18px);
     }
 
     .ts .tailnet .beam-name {
@@ -3010,7 +3017,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
     }
 
     .ts .tailnet .ghost-name {
-      font-size: 20px;
+      font-size: 18.5px;
     }
   }
 
@@ -3222,6 +3229,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
   .ts .meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: center;
     gap: 0.4rem 1.2rem;
     margin: 2rem 0 0;

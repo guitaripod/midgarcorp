@@ -171,7 +171,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
   <div class="mof" style={`--accent:${accent}`}>
     <nav
       aria-label="Breadcrumb"
-      class="hidden pt-8 text-xs text-paper-faint dark:text-term-faint sm:block"
+      class="hidden pb-5 pt-8 text-xs text-paper-faint dark:text-term-faint sm:block"
     >
       <ol class="flex flex-wrap items-center gap-1.5 font-mono">
         <li><a href="/" class="hover:text-paper-green dark:hover:text-term-green">home</a></li>
@@ -1012,7 +1012,6 @@ const siblings = siblingApps(landingApps, 'masterofflags');
     min-height: min(90svh, 52rem);
     display: flex;
     align-items: center;
-    margin-top: 1.25rem;
     background: var(--night);
     color: var(--chalk);
     overflow: hidden;
@@ -1875,6 +1874,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
   .meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: center;
     gap: 0.5rem 1.5rem;
     margin-top: 2.5rem;

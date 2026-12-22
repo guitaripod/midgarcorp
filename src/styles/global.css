@@ -36,6 +36,7 @@
 
   body {
     @apply transition-colors duration-200;
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -246,6 +247,10 @@ body[data-shell='wide'] {
 
 :where(main) :where(p) {
   max-inline-size: 75ch;
+}
+
+:where(main) :where(h1, h2, h3) {
+  text-wrap: balance;
 }
 
 .card-columns {
