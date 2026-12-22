@@ -51,13 +51,13 @@ const filesOf = (name: string): string[] => {
 
 describe('Tailscode landing page', () => {
   it('names the app the way the store does', () => {
-    expect(facts.name).toBe('Tailscode: Coding Agent Remote');
+    expect(facts.name).toBe('Tailscode: Claude Code Remote');
     expect(
       facts.description.startsWith(
-        "Your coding agents don't stop when you leave the desk, so neither should you."
+        'Send a sentence from your phone and Claude Code does the work on your own computer'
       )
     ).toBe(true);
-    expect(facts.keywords).toContain('tailnet');
+    expect(facts.keywords).toContain('tailscale');
   });
 
   it('has a file behind every figure the page names, in every face it claims', () => {
