@@ -1,5 +1,5 @@
 {
-  "seoTitle": "Psywave — AI Apple Music Playlist Maker",
+  "seoTitle": "Psywave: AI Apple Music Playlist Maker",
   "metaDescription": "Describe a mood or pick a photo and get a real Apple Music playlist of 25 songs in seconds. Save, remix, and export every mix. Start with 3 free playlists.",
   "keywords": [
     "ai playlist maker",
@@ -23,40 +23,45 @@
   ],
   "features": [
     {
-      "title": "Words In, Songs Out",
-      "body": "Tell Psywave what you want to hear — \"drum and bass intensity\" or \"focus for deep work\" — and it builds a tracklist around that exact mood.",
+      "title": "Words in, songs out",
+      "body": "Tell Psywave what you want to hear, \"drum and bass intensity\" or \"focus for deep work\", and it builds a tracklist around that exact mood.",
       "glyph": "◈"
     },
     {
-      "title": "Photos Become Playlists",
+      "title": "Photos become playlists",
       "body": "Point Psywave at a sunset, a road trip, or a rainy window. It reads the mood and colors, then scores the moment with real tracks.",
       "glyph": "◉"
     },
     {
-      "title": "See Your Sound",
+      "title": "Familiar hits or deep cuts",
+      "body": "Choose how adventurous each playlist is: crowd-pleasers, a mix, or the underrated album tracks you haven't heard yet. Artists from your own country join in when they fit, and every playlist comes back titled in your language.",
+      "glyph": "∿"
+    },
+    {
+      "title": "See your sound",
       "body": "Every playlist comes with a genre breakdown chart, so you can see what your vibe is made of before you import it.",
       "glyph": "▰"
     },
     {
-      "title": "Remix And Extend",
+      "title": "Remix and extend",
       "body": "Remix any playlist into a fresh set, or add 10 more songs with one tap when you want the night to keep going.",
       "glyph": "✦"
     },
     {
-      "title": "Your Library Of Moods",
+      "title": "Your library of moods",
       "body": "Every playlist you generate is saved. Re-import any of them to Apple Music whenever the mood comes back around.",
       "glyph": "❖"
     },
     {
-      "title": "Export Anywhere",
-      "body": "Share a playlist, copy the track list, or send a CSV that moves into Spotify, YouTube Music, TIDAL, or Deezer through Soundiiz or TuneMyMusic.",
+      "title": "Export anywhere",
+      "body": "Share a link anyone can open, with every song linked to Apple Music, or a story-ready card with a scannable code. Or copy the track list, or send a CSV that moves into Spotify, YouTube Music, TIDAL, or Deezer through Soundiiz or TuneMyMusic.",
       "glyph": "⊹"
     }
   ],
   "howItWorks": [
     {
       "step": "Describe",
-      "body": "Type a mood, a scene, or a feeling in one line — or pick a photo from your library."
+      "body": "Type a mood, a scene, or a feeling in one line, or pick a photo from your library."
     },
     {
       "step": "Generate",
@@ -82,7 +87,7 @@
     },
     {
       "q": "What's the difference between Pro and credit packs?",
-      "a": "Pro is a subscription for unlimited playlists plus longer mixes of up to 50 songs. Credit packs are one-time and pay-as-you-go: each playlist costs one credit, and credits never expire."
+      "a": "Pro is a subscription for unlimited playlists, plus longer mixes of up to 50 songs, playlists of only songs new to you, your own Apple Music playlists grown with songs that fit, and a listening letter about what you've saved. Credit packs are one-time and pay-as-you-go: each playlist costs one credit, and credits never expire."
     },
     {
       "q": "How does the photo feature work?",
@@ -136,7 +141,10 @@
       "price": "$4.99/mo · $29.99/yr",
       "items": [
         "Unlimited playlists",
-        "Longer mixes of up to 50 songs"
+        "Longer mixes of up to 50 songs",
+        "Only songs new to you, skipping what is already in your library",
+        "Your own Apple Music playlists, grown with songs that fit",
+        "A listening letter about the playlists you have saved"
       ]
     },
     "tiers": [
