@@ -71,12 +71,17 @@
     },
     {
       "title": "Long runs, no babysitting",
-      "body": "A Live Activity per running conversation on the Lock Screen, one for each with Pro. Notifications say what happened, you can reply from the Lock Screen, and an approval shows the exact command and asks for Face ID or your passcode.",
+      "body": "One Live Activity on the Lock Screen follows every chat on a machine, ranked as the Agents board ranks them, and with Pro each running conversation can have its own. Notifications say what happened, you can reply from the Lock Screen, and an approval shows the exact command and asks for Face ID or your passcode.",
       "glyph": "❖"
     },
     {
+      "title": "Car mode, heard rather than read",
+      "body": "Prop the iPhone on the dashboard and Tailscode says which agent needs you and which turn ended, and takes your answer by voice. While the car moves, the screen is a few big counts with only the answers the road allows, and anything that cannot be undone waits until you park. Start it from the Agents board, Siri, Control Center or a Driving Focus. Steering while the car moves is free.",
+      "glyph": "◒"
+    },
+    {
       "title": "A native transcript, not a terminal",
-      "body": "Megatron folds a turn's thinking and tool runs into one head you open for numbered steps, search, the agent's own account and a replay, or share as a poster, while an answer it gives on the way to a bigger job stays in the chat. Diffs, commands and their real output sit inline, and code copies byte-exact. When a turn ends, the empty prompt box holds a dim guess at your next message — press Tab to take it as an editable draft, never sent by itself, and it comes back when you delete the line.",
+      "body": "Megatron folds a turn's thinking and tool runs into one head you open for numbered steps, search, the agent's own account and a replay, or share as a poster, while an answer it gives on the way to a bigger job stays in the chat. Diffs, commands and their real output sit inline, and code copies byte-exact. When a turn ends, the empty prompt box holds a dim guess at your next message: press Tab to take it as an editable draft, never sent by itself, and it comes back when you delete the line.",
       "glyph": "▣"
     },
     {
@@ -128,7 +133,7 @@
         "Watch every session on one server, live",
         "The Agents and Home boards, with peek",
         "Every theme, the analytics, the git surface",
-        "Live Activities, one session at a time",
+        "One Live Activity, which can follow a whole server",
         "A free Pro week: seven days of use with everything",
         "The built-in demo: explore with no server"
       ]
@@ -166,7 +171,7 @@
   "faq": [
     {
       "q": "Is it free?",
-      "a": "Watching is free: every session on one server, live, with the Agents and Home boards, a Live Activity at a time, the analytics and the git surface. Sending, approving and answering are part of Tailscode Pro, and the first time you do one of them a free Pro week starts: seven days with everything, and only the days you use Tailscode count. The Linux client and a Mac build you compile yourself are free and complete."
+      "a": "Watching is free: every session on one server, live, with the Agents and Home boards, one Live Activity that can follow the whole server, the analytics and the git surface. Sending, approving and answering are part of Tailscode Pro, and the first time you do one of them a free Pro week starts: seven days with everything, and only the days you use Tailscode count. The Linux client and a Mac build you compile yourself are free and complete."
     },
     {
       "q": "What do I need?",
@@ -178,7 +183,7 @@
     },
     {
       "q": "Does it work without Tailscale?",
-      "a": "It is built around Tailscale: set-up checks your tailnet, and the server admits a device signed into the same Tailscale account without a password. A server reachable some other private way (a LAN, another VPN) works with the server's password, but then the privacy claim rests on that route rather than on ours."
+      "a": "It is built around Tailscale: set-up checks your tailnet, and the server admits a device signed into the same Tailscale account without a password. A server reachable some other private way (a LAN, another VPN) works with the server's password, but then the privacy claim rests on that route rather than on Tailscale."
     },
     {
       "q": "Which coding agents does it support?",
@@ -210,7 +215,11 @@
     },
     {
       "q": "Is there a Mac and a Linux client?",
-      "a": "Yes: a native AppKit app for macOS 26, on the Mac App Store under the same purchase as the iPhone app, and a native GTK4/libadwaita app for Linux. Arch users install it from the AUR (`paru -S tailscode`); everyone else grabs the release tarball from GitHub. Both desktops add tiling splits and a global quick-ask hotkey; the Linux client and a Mac build you compile yourself also carry an embedded terminal and web and video panes, which the sandboxed Mac App Store build leaves out."
+      "a": "Yes: a native AppKit app for macOS 26, on the Mac App Store under the same purchase as the iPhone app, and a native GTK4/libadwaita app for Linux. Arch users install it from the AUR (`paru -S tailscode`); everyone else grabs the release tarball from GitHub. Both desktops add tiling splits, a terminal pane and a global quick-ask hotkey; the Linux client and a Mac build you compile yourself also carry web and video panes, which the sandboxed Mac App Store build leaves out."
+    },
+    {
+      "q": "What does car mode do?",
+      "a": "It turns an iPhone on the dashboard into something you hear rather than read: it says each agent that needs you and each turn that ends, and takes your answers by voice. While the car moves you can allow a harmless command by voice; one that can be undone takes a press and Face ID, and one that cannot, such as a delete or a push, waits until you park. It runs on the iPhone itself, not in CarPlay, and steering while the car moves is free."
     },
     {
       "q": "How does the Lock Screen update when the app is closed?",
@@ -259,5 +268,5 @@
   },
   "macAppStoreUrl": "https://apps.apple.com/app/id6791660932",
   "ctaLine": "Your agent is already working. Watch it from anywhere.",
-  "pricingNote": "Free to watch and open source under GPL-3.0. Pro adds sending, approving and answering, unlimited servers and a Live Activity per session: $39.99 a year, yours for good after the third payment, or $79.99 once, across iPhone, iPad and Mac."
+  "pricingNote": "Free to watch and open source under the GPL. Pro adds sending, approving and answering, unlimited servers and a Live Activity per session: $39.99 a year, yours for good after the third payment, or $79.99 once, across iPhone, iPad and Mac."
 }

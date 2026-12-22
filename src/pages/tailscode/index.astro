@@ -189,8 +189,9 @@ const rainbow = ['#ffb8c9', '#ffd2b0', '#fff0b3', '#c9f0d2', '#c6e2ff', '#dccbff
 
 const approveBullets = [
   'An approval shows the exact command or the exact edit, and asks for Face ID or your passcode. A question shows its options as buttons.',
-  'A running turn lives on your Lock Screen as a Live Activity, wherever it was started, with its plan, latest steps and model.',
+  'One Live Activity on your Lock Screen follows every chat on a machine, ranked as the Agents board ranks them. A single turn can have its own, with its plan, latest steps and model.',
   'When the app is closed, iOS holds the wait and the notification still fires, straight over your tailnet.',
+  'In the car, an iPhone on the dashboard says who needs you and takes your answer by voice. What cannot be undone waits until you park, and steering while the car moves is free.',
 ];
 
 const finishedBullets = [
@@ -242,7 +243,7 @@ const switcherAvailability =
 
 /// The week beside the list: what the chooser reads from OpenRouter and what it never sends.
 const discoverBullets = [
-  'Worth a look leads the list: one model your own servers already offer that is rising this week, why, and its figures against the one you use now. One press takes it; Don’t suggest it puts it away until you want it back.',
+  'Worth a look leads the list: one model your own servers already offer that is rising this week, why, and its figures against the one you use now. One press takes it; “Don’t suggest it” puts it away until you want it back.',
   'This week’s board, every entry wearing its maker’s mark: what is rising, what is new and what is most used on OpenRouter, and which of them your machines can run today.',
   'Held wide, the chooser opens over the whole screen on iPad, in the window’s own sheet on the Mac and in the Studio’s sheet on Linux, with the week in a column of its own beside the list.',
 ];
@@ -555,7 +556,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
           />
           <figcaption>
             <strong>Home is one board</strong>
-            who needs you, what is working, then your chats.
+            Who needs you, what is working, then your chats.
           </figcaption>
         </figure>
       </div>
@@ -596,7 +597,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
         />
         <figcaption>
           <strong>Megatron, on the Mac</strong>
-          a turn’s thinking and tool runs folded into one head you can open.
+          A turn’s thinking and tool runs folded into one head you can open.
         </figcaption>
       </figure>
     </section>
@@ -641,7 +642,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
           />
           <figcaption>
             <strong>The model switcher, on the Mac</strong>
-            search, what runs now, six favourites and where each one runs.
+            Search, what runs now, six favourites and where each one runs.
           </figcaption>
         </figure>
         <ul class="points cols3">
@@ -780,7 +781,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
         />
         <figcaption>
           <strong>The wall, on iPad</strong>
-          every agent and helper full screen, the last hour’s lane across the foot.
+          Every agent and helper full screen, the last hour’s lane across the foot.
         </figcaption>
       </figure>
     </section>
@@ -817,7 +818,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             />
             <figcaption>
               <strong>Its page</strong>
-              the role, the bench it proves and its guards.
+              The role, the bench it proves and its guards.
             </figcaption>
           </figure>
           <figure class="device device-phone">
@@ -828,7 +829,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             />
             <figcaption>
               <strong>The debrief</strong>
-              each notebook change is yours to accept or skip.
+              Each notebook change is yours to accept or skip.
             </figcaption>
           </figure>
         </div>
@@ -912,7 +913,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
           >
           <text class="node-name" x="562" y="134" text-anchor="middle">Your machine</text>
           <text class="node-note" x="562" y="158" text-anchor="middle"
-            >tailscode-server · your agents</text
+            >tailscode-server · agents</text
           >
           <line class="beam" x1="228" y1="142" x2="452" y2="142"></line>
           <text class="beam-name" x="340" y="128" text-anchor="middle">your tailnet</text>
@@ -940,9 +941,9 @@ const siblings = siblingApps(landingApps, 'tailscode');
       <ul class="cards three">
         {
           [
-            ['No relay', 'nothing of mine sits between you and the machine'],
-            ['No sign-in', 'nothing to sign up for, nothing to leak'],
-            ['Your code stays home', 'chats and code never reach me'],
+            ['No relay', 'Nothing of mine sits between you and the machine.'],
+            ['No sign-in', 'Nothing to sign up for, nothing to leak.'],
+            ['Your code stays home', 'Chats and code never reach me.'],
           ].map(([head, body]) => (
             <li>
               <h3>{head}</h3>
@@ -987,7 +988,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             />
             <figcaption>
               <strong>Say when</strong>
-              and see the date it means.
+              And see the date it means.
             </figcaption>
           </figure>
           <figure class="device device-phone">
@@ -998,7 +999,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             />
             <figcaption>
               <strong>Scheduled</strong>
-              every machine’s schedules, soonest first.
+              Every machine’s schedules, soonest first.
             </figcaption>
           </figure>
         </div>
@@ -1027,7 +1028,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
           />
           <figcaption>
             <strong>The exact edit</strong>
-            shown as a diff before you allow it.
+            Shown as a diff before you allow it.
           </figcaption>
         </figure>
       </div>
@@ -1156,7 +1157,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
         />
         <figcaption>
           <strong>Linux</strong>
-          four panes, four sessions, the live count in the title bar.
+          Four panes, four sessions, the live count in the title bar.
         </figcaption>
       </figure>
       <div class="duo-wide">
@@ -1168,7 +1169,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
           />
           <figcaption>
             <strong>Mac</strong>
-            the same splits under Apple’s glass.
+            The same splits under Apple’s glass.
           </figcaption>
         </figure>
         <figure class="wide">
@@ -1179,7 +1180,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
           />
           <figcaption>
             <strong>iPad</strong>
-            a workspace, not a stretched phone.
+            A workspace, not a stretched phone.
           </figcaption>
         </figure>
       </div>
@@ -1241,7 +1242,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             />
             <figcaption>
               <strong>One window, both faces</strong>
-              night on the left, day on the right.
+              Night on the left, day on the right.
             </figcaption>
           </figure>
         </div>
@@ -1353,7 +1354,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
             />
             <figcaption>
               <strong>One window, both faces</strong>
-              night on the left, day on the right.
+              Night on the left, day on the right.
             </figcaption>
           </figure>
         </div>

@@ -4,13 +4,13 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 const accent = '#546BFF';
 const seoTitle = 'Tailscode Support';
 const metaDescription =
-  'Help with Tailscode, the iPhone remote for Claude Code, Oh My Pi and opencode: open a GitHub issue, email the developer, or follow the setup guides.';
+  'Help with Tailscode on iPhone, iPad, Mac and Linux: open a GitHub issue, email me, or follow the setup guides for Claude Code, Oh My Pi and opencode.';
 
 const guides = [
   {
     name: 'Tailscode README',
     href: 'https://github.com/guitaripod/Tailscode',
-    blurb: 'The app itself — setup, architecture, and building from source.',
+    blurb: 'The app itself: setup, architecture, and building from source.',
   },
   {
     name: 'tailscode-server',
@@ -25,14 +25,14 @@ const guides = [
   {
     name: 'Tailscale',
     href: 'https://tailscale.com',
-    blurb: 'The network layer — install it on your phone and your machines, free for personal use.',
+    blurb: 'The network layer: install it on your phone and your machines, free for personal use.',
   },
 ];
 
 const questions = [
   {
     q: 'Can I try the app before setting anything up?',
-    a: 'Yes. Tap “Try the demo” on the first screen — sample servers with realistic sessions let you explore the full app, no tailnet or server needed.',
+    a: 'Yes. Tap “Try the demo” on the first screen: sample servers with realistic sessions let you explore the full app, no tailnet or server needed.',
   },
   {
     q: 'What do I need to use it for real?',
@@ -40,7 +40,7 @@ const questions = [
   },
   {
     q: 'Which devices does it run on?',
-    a: 'Tailscode runs on iPhone and iPad and requires iOS 18 or later.',
+    a: 'Tailscode runs on iPhone and iPad with iOS 18 or later, on the Mac with macOS 26 or later, and on Linux as a native GTK4 app.',
   },
 ];
 ---
@@ -69,8 +69,8 @@ const questions = [
         Tailscode Support
       </h1>
       <p class="max-w-2xl text-base leading-relaxed text-paper-muted dark:text-term-muted">
-        Stuck, found a bug, or have an idea? The fastest way to reach me is a GitHub issue —
-        Tailscode is open source, and issues are triaged directly by the developer.
+        Stuck, found a bug, or have an idea? The fastest way to reach me is a GitHub issue:
+        Tailscode is open source, and I read every one myself.
       </p>
     </header>
 
@@ -82,7 +82,8 @@ const questions = [
           </h2>
           <p class="mb-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
             Bug reports, feature requests, and setup problems all belong on the issue tracker.
-            Include your iOS version and which agent you use and your tailscode-server version.
+            Include your device and its system version, which agent you use and your
+            tailscode-server version.
           </p>
           <a
             href="https://github.com/guitaripod/Tailscode/issues"
@@ -123,7 +124,7 @@ const questions = [
                   >
                     {g.name} ↗
                   </a>
-                  <span class="text-paper-muted dark:text-term-muted"> — {g.blurb}</span>
+                  <span class="text-paper-muted dark:text-term-muted">: {g.blurb}</span>
                 </li>
               ))
             }
