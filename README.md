@@ -32,4 +32,4 @@ tests/unit/         Vitest
 
 ## Deploy
 
-`.github/workflows/test.yml` checks, builds and deploys to Cloudflare Pages on every push to master and once a day, so new releases and stats appear without a commit. The site is developed in Midgar's monorepo, and every night the monorepo's changes are published to this repository.
+`.github/workflows/test.yml` checks, builds and deploys to Cloudflare Pages on every push to master and once a day, so new releases and stats appear without a commit. The site is developed in Midgar's monorepo, which publishes every change to this repository.
