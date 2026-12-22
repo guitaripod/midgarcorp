@@ -539,16 +539,16 @@
       "purpose": "How long a cold start takes to its first frame, as the average of the installs' daily medians.",
       "unit": "ms",
       "source": "signals",
-      "grain": "day",
+      "grain": "week",
       "rollup": "mean",
       "suppress": false,
       "good": "down",
       "matters": 0.2,
       "evidence": "none",
       "owner": "marcus",
-      "caveat": "Each install reports the median of its own day, from the system's figures, a day late; this is the average of those. iPhone, iPad and Mac only.",
+      "caveat": "Each install reports the median of its own day, from the system's figures, a day late; this is the average of all those of a week. There is no figure of all apps together, since launch times do not add up. iPhone, iPad and Mac only.",
       "kind": "sql",
-      "sql": "SELECT day AS period, app, '' AS dim, SUM(sum) / SUM(count) AS value FROM daily_measures WHERE event = 'metrics.daily' AND measure = 'coldLaunchMs' AND day BETWEEN :since AND :until GROUP BY day, app"
+      "sql": "SELECT date(day, '-6 days', 'weekday 1') AS period, app, '' AS dim, SUM(sum) / SUM(count) AS value FROM daily_measures WHERE event = 'metrics.daily' AND measure = 'coldLaunchMs' AND day BETWEEN :since AND :until GROUP BY period, app"
     },
     {
       "id": "hang_seconds_per_hour",
@@ -556,16 +556,16 @@
       "purpose": "Seconds the app did not respond per hour in the foreground, averaged over the installs that reported.",
       "unit": "seconds",
       "source": "signals",
-      "grain": "day",
+      "grain": "week",
       "rollup": "mean",
       "suppress": false,
       "good": "down",
       "matters": 0.3,
       "evidence": "none",
       "owner": "marcus",
-      "caveat": "From the system's daily figures, a day late. iPhone, iPad and Mac only.",
+      "caveat": "From the system's daily figures, a day late, all those of a week weighing the same. There is no figure of all apps together, since averages do not add up. iPhone, iPad and Mac only.",
       "kind": "sql",
-      "sql": "SELECT day AS period, app, '' AS dim, SUM(sum) / SUM(count) AS value FROM daily_measures WHERE event = 'metrics.daily' AND measure = 'hangSecondsPerHour' AND day BETWEEN :since AND :until GROUP BY day, app"
+      "sql": "SELECT date(day, '-6 days', 'weekday 1') AS period, app, '' AS dim, SUM(sum) / SUM(count) AS value FROM daily_measures WHERE event = 'metrics.daily' AND measure = 'hangSecondsPerHour' AND day BETWEEN :since AND :until GROUP BY period, app"
     },
     {
       "id": "memory_exits",
