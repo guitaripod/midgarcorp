@@ -15,7 +15,10 @@ const AMBER = '#ffb000';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const num = (n) => Number(n).toLocaleString('en-US');
-const clip = (text, max) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
+
+/// The text cut to `max` characters after a whole word.
+const clip = (text, max) =>
+  text.length > max ? `${text.slice(0, max).replace(/[\s:,.-]*\s\S*$/, '')}…` : text;
 
 const readJson = async (file) => JSON.parse(await fs.readFile(path.join(ROOT, file), 'utf-8'));
 

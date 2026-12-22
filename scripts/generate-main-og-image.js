@@ -90,7 +90,7 @@ ctx.fillRect(lineX + shipsWidth + 18, lineY - 52, 28, 60);
 lineY += 66;
 ctx.font = `22px ${MONO}`;
 ctx.fillStyle = MUTED;
-ctx.fillText('guitaripod — iOS · backend · AI · open source', lineX, lineY);
+ctx.fillText('guitaripod: iOS · backend · AI · open source', lineX, lineY);
 
 lineY += 42;
 ctx.fillStyle = AMBER;

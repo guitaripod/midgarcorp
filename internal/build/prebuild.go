@@ -37,7 +37,7 @@ func PreBuild() error {
 		"scripts/generate-app-og.js",
 		"scripts/generate-linux-og.js",
 		"scripts/generate-page-og.js",
-		"scripts/generate-recview-og.js",
+		"scripts/generate-tool-og.js",
 		"scripts/generate-blackwall-og.js",
 	} {
 		cmd := exec.Command("node", script)
