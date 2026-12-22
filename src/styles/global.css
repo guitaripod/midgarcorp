@@ -34,6 +34,50 @@
     src: url('/fonts/jetbrains-mono-var-2304.woff2') format('woff2-variations');
   }
 
+  @font-face {
+    font-family: 'Menlo as JetBrains Mono';
+    font-weight: 400;
+    src:
+      local('Menlo Regular'), local('Menlo-Regular'), local('DejaVu Sans Mono'),
+      local('DejaVuSansMono'), local('Noto Sans Mono Regular'), local('NotoSansMono-Regular');
+    size-adjust: 99.8%;
+    ascent-override: 102.2%;
+    descent-override: 30.1%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Menlo as JetBrains Mono';
+    font-weight: 700;
+    src:
+      local('Menlo Bold'), local('Menlo-Bold'), local('DejaVu Sans Mono Bold'),
+      local('DejaVuSansMono-Bold'), local('Noto Sans Mono Bold'), local('NotoSansMono-Bold');
+    size-adjust: 99.8%;
+    ascent-override: 102.2%;
+    descent-override: 30.1%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Consolas as JetBrains Mono';
+    font-weight: 400;
+    src: local('Consolas');
+    size-adjust: 109.1%;
+    ascent-override: 93.5%;
+    descent-override: 27.5%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Consolas as JetBrains Mono';
+    font-weight: 700;
+    src: local('Consolas Bold'), local('Consolas-Bold');
+    size-adjust: 109.1%;
+    ascent-override: 93.5%;
+    descent-override: 27.5%;
+    line-gap-override: 0%;
+  }
+
   body {
     @apply transition-colors duration-200;
     overflow-wrap: break-word;
@@ -359,7 +403,7 @@ body[data-shell='wide'] {
 }
 
 .act-hm-label {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: theme('fontFamily.mono');
   font-size: 7.5px;
   fill: #54686f;
 }

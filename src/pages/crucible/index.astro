@@ -596,11 +596,24 @@ const siblings = siblingApps(landingApps, 'crucible');
     src: url('/fonts/archivo-600-800-latin.woff2') format('woff2');
   }
 
+  @font-face {
+    font-family: 'Arial as Archivo';
+    font-weight: 600 800;
+    src:
+      local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+      local('LiberationSans-Bold');
+    size-adjust: 121.4%;
+    ascent-override: 72.3%;
+    descent-override: 17.3%;
+    line-gap-override: 0%;
+  }
+
   :global(body) {
     overflow-x: clip;
   }
 
   .cru {
+    --display: 'Archivo', 'Arial as Archivo', system-ui, sans-serif;
     --room: #090807;
     --room-ink: #fff7ee;
     --room-muted: #b3a593;
@@ -633,7 +646,7 @@ const siblings = siblingApps(landingApps, 'crucible');
   }
 
   .display {
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: var(--display);
     font-stretch: 118%;
     font-weight: 800;
     letter-spacing: -0.025em;
@@ -890,7 +903,7 @@ const siblings = siblingApps(landingApps, 'crucible');
   }
 
   .feature-text .figure-num {
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: var(--display);
     font-stretch: 125%;
     font-weight: 800;
     font-size: clamp(3.5rem, 9vw, 6.5rem);
@@ -921,7 +934,7 @@ const siblings = siblingApps(landingApps, 'crucible');
 
   .feature-text .ask {
     display: inline-block;
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: var(--display);
     font-stretch: 110%;
     font-weight: 600;
     font-size: clamp(1.15rem, 0.9rem + 1vw, 1.5rem);
@@ -1010,7 +1023,7 @@ const siblings = siblingApps(landingApps, 'crucible');
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: var(--display);
     font-stretch: 112%;
     font-weight: 800;
     font-size: 1.6rem;

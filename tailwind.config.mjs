@@ -37,6 +37,8 @@ export default {
       fontFamily: {
         mono: [
           'JetBrains Mono',
+          'Menlo as JetBrains Mono',
+          'Consolas as JetBrains Mono',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',
@@ -112,4 +114,4 @@ export default {
     },
   },
   plugins: [require('@tailwindcss/typography')],
-}
+};

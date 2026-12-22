@@ -930,11 +930,52 @@ const siblings = siblingApps(landingApps, 'flaccy');
     src: url('/fonts/bricolage-grotesque-600-800-latin.woff2') format('woff2');
   }
 
+  @font-face {
+    font-family: 'Arial as Bricolage Grotesque';
+    font-weight: 600 800;
+    src:
+      local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+      local('LiberationSans-Bold');
+    size-adjust: 92.8%;
+    ascent-override: 100.2%;
+    descent-override: 29.1%;
+    line-gap-override: 0%;
+  }
+
+  @media (min-width: 620px) {
+    @font-face {
+      font-family: 'Arial as Bricolage Grotesque';
+      font-weight: 600 800;
+      src:
+        local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+        local('LiberationSans-Bold');
+      size-adjust: 89.2%;
+      ascent-override: 104.3%;
+      descent-override: 30.3%;
+      line-gap-override: 0%;
+    }
+  }
+
+  @media (min-width: 860px) {
+    @font-face {
+      font-family: 'Arial as Bricolage Grotesque';
+      font-weight: 600 800;
+      src:
+        local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+        local('LiberationSans-Bold');
+      size-adjust: 86.7%;
+      ascent-override: 107.3%;
+      descent-override: 31.1%;
+      line-gap-override: 0%;
+    }
+  }
+
   :global(body) {
     overflow-x: clip;
   }
 
   .fl {
+    --display: 'Bricolage Grotesque', 'Arial as Bricolage Grotesque', system-ui, sans-serif;
     --night: #0c0710;
     --night-2: #140b1c;
     --plum: #24112f;
@@ -972,7 +1013,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   }
 
   .display {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-stretch: 92%;
     letter-spacing: -0.035em;
@@ -1180,7 +1221,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
     border-radius: 0.4rem;
     background: rgb(255 95 134 / 0.16);
     color: #ff9fb6;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -1269,7 +1310,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   }
 
   .theme-strip h3 {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: 1.2rem;
     margin-top: 1.1rem;
@@ -1327,7 +1368,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
 
   .format-codec {
     grid-area: codec;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-weight: 700;
     font-size: 1.05rem;
     color: #ff9fb6;
@@ -1335,7 +1376,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
 
   .format-spec {
     grid-area: spec;
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem);
     letter-spacing: -0.02em;
@@ -1407,7 +1448,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   }
 
   .eq-title {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: 1.5rem;
   }
@@ -1448,7 +1489,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   .eq-grid-line text,
   .eq-freq {
     fill: var(--dim);
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 15px;
     text-anchor: middle;
   }
@@ -1508,7 +1549,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
 
   .ask {
     display: inline-block;
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 600;
     font-size: clamp(1.15rem, 0.9rem + 1vw, 1.55rem);
     padding: 0.7rem 1.15rem;
@@ -1541,7 +1582,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   }
 
   .karaoke li {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.25rem, 0.9rem + 1.3vw, 2.1rem);
     line-height: 1.25;
@@ -1701,7 +1742,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   }
 
   .platforms dt {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: 1.25rem;
     margin-bottom: 0.35rem;
@@ -1810,7 +1851,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.4rem 0.75rem;
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: 1.7rem;
     letter-spacing: -0.02em;

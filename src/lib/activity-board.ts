@@ -98,8 +98,8 @@ const green = 'text-paper-green dark:text-term-green';
 const amber = 'text-paper-amber dark:text-term-amber';
 const hoverGreen = 'hover:text-paper-green dark:hover:text-term-green transition-colors';
 
-/// Bars rather than block glyphs: JetBrains Mono has no U+2581–2588, so a text sparkline
-/// fell through to whatever monospace the platform had, at whatever width it liked.
+/// Bars rather than block glyphs: until the web font arrives, a text sparkline is drawn in
+/// whatever monospace the platform has, at whatever width and height that gives a block.
 function sparkBars(counts: number[], large = false): string {
   const max = Math.max(0, ...counts);
   const bars = counts

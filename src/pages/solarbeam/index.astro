@@ -904,11 +904,37 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
   }
 
+  @font-face {
+    font-family: 'Times as Instrument Serif';
+    font-weight: 400;
+    src:
+      local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
+      local('LiberationSerif');
+    size-adjust: 79.6%;
+    ascent-override: 124.4%;
+    descent-override: 38.9%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Times as Instrument Serif';
+    font-style: italic;
+    font-weight: 400;
+    src:
+      local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+      local('Liberation Serif Italic'), local('LiberationSerif-Italic');
+    size-adjust: 82.8%;
+    ascent-override: 119.6%;
+    descent-override: 37.4%;
+    line-gap-override: 0%;
+  }
+
   :global(body) {
     overflow-x: clip;
   }
 
   .sb {
+    --display: 'Instrument Serif', 'Times as Instrument Serif', 'Iowan Old Style', Georgia, serif;
     --void: #04050c;
     --void-2: #0a0c1d;
     --star: #f5f2ea;
@@ -944,7 +970,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   .display {
-    font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    font-family: var(--display);
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 0.98;
@@ -959,7 +985,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   .readout,
   .kicker {
     text-wrap: balance;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.78rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -1325,7 +1351,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     top: calc(100% + 0.5rem);
     transform: translateX(-50%);
     white-space: nowrap;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: clamp(0.68rem, 0.35rem + 0.9cqi, 1.25rem);
     letter-spacing: 0.06em;
     color: var(--dust);
@@ -1339,7 +1365,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   .catalog h3 {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.78rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -1472,7 +1498,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     padding: 1.25rem 1.4rem;
     border: 1px solid var(--rule);
     border-radius: 0.75rem;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.82rem;
     line-height: 1.5;
   }
@@ -1484,7 +1510,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
 
   .label-card .label-title {
     display: block;
-    font-family: 'Instrument Serif', Georgia, serif;
+    font-family: var(--display);
     font-size: 1.45rem;
     line-height: 1.15;
     color: var(--ink);
@@ -1540,7 +1566,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   .mission-stats dt {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
     font-weight: 600;
     color: var(--sun);
@@ -1558,7 +1584,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   .log h3 {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.78rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -1578,7 +1604,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   .visit time {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.78rem;
     color: var(--dim);
   }
@@ -1591,7 +1617,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
 
   .visit-now {
     margin-right: 0.6rem;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1680,7 +1706,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    font-family: 'Instrument Serif', Georgia, serif;
+    font-family: var(--display);
     font-size: 2rem;
     line-height: 1.1;
     color: var(--ink);

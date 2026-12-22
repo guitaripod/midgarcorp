@@ -285,12 +285,13 @@ describe.skipIf(!built)('built site', () => {
     expect(offenders).toEqual([]);
   });
 
+  const styles = files
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(join(dist, file), 'utf8'))
+    .concat(pages.map(({ html }) => html))
+    .join('');
+
   it('serves only faces a page is drawn in, and preloads only faces it serves', () => {
-    const styles = files
-      .filter((file) => file.endsWith('.css'))
-      .map((file) => readFileSync(join(dist, file), 'utf8'))
-      .concat(pages.map(({ html }) => html))
-      .join('');
     const faces = files.filter((file) => file.startsWith('/fonts/'));
     expect(faces.length).toBeGreaterThan(0);
     expect(faces.filter((face) => !styles.includes(`url(${face})`))).toEqual([]);
@@ -298,6 +299,21 @@ describe.skipIf(!built)('built site', () => {
       [...html.matchAll(/<link rel="preload"[^>]*href="([^"]*\.woff2)"/g)].map((m) => m[1])
     );
     expect([...new Set(preloaded)].filter((face) => !fileSet.has(face))).toEqual([]);
+  });
+
+  it('holds the place of every web face with a system face scaled to its width', () => {
+    const name = (family: string) => family.trim().replace(/["']/g, '');
+    const webFaces = new Set(
+      [...styles.matchAll(/@font-face\s*\{([^}]*)\}/g)]
+        .filter(([, rule]) => rule.includes('url('))
+        .map(([, rule]) => name(/font-family:([^;]*)/.exec(rule)?.[1] ?? ''))
+    );
+    const stacks = [...styles.matchAll(/(?:font-family|--display):([^;}]*)/g)]
+      .map(([, stack]) => stack.split(',').map(name))
+      .filter(([first, next]) => webFaces.has(first) && next !== undefined);
+    expect(webFaces.size).toBeGreaterThan(5);
+    expect(stacks.length).toBeGreaterThan(5);
+    expect(stacks.filter(([first, next]) => !next.endsWith(` as ${first}`))).toEqual([]);
   });
 
   it('opens each page with a display face of its own by asking for that face first', () => {

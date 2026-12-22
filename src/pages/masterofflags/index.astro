@@ -914,11 +914,103 @@ const siblings = siblingApps(landingApps, 'masterofflags');
     src: url('/fonts/fraunces-italic-500-latin.woff2') format('woff2');
   }
 
+  @font-face {
+    font-family: 'Times as Fraunces';
+    font-weight: 400;
+    src:
+      local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
+      local('LiberationSerif');
+    size-adjust: 113.3%;
+    ascent-override: 86.3%;
+    descent-override: 22.5%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Times as Fraunces';
+    font-weight: 600 800;
+    src:
+      local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'),
+      local('Liberation Serif Bold'), local('LiberationSerif-Bold');
+    size-adjust: 108.9%;
+    ascent-override: 89.8%;
+    descent-override: 23.4%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Times as Fraunces';
+    font-style: italic;
+    font-weight: 500;
+    src:
+      local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+      local('Liberation Serif Italic'), local('LiberationSerif-Italic');
+    size-adjust: 110.9%;
+    ascent-override: 88.2%;
+    descent-override: 23%;
+    line-gap-override: 0%;
+  }
+
+  @media (min-width: 630px) {
+    @font-face {
+      font-family: 'Times as Fraunces';
+      font-weight: 600 800;
+      src:
+        local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'),
+        local('Liberation Serif Bold'), local('LiberationSerif-Bold');
+      size-adjust: 102.4%;
+      ascent-override: 95.5%;
+      descent-override: 24.9%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: 'Times as Fraunces';
+      font-style: italic;
+      font-weight: 500;
+      src:
+        local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+        local('Liberation Serif Italic'), local('LiberationSerif-Italic');
+      size-adjust: 104.2%;
+      ascent-override: 93.9%;
+      descent-override: 24.5%;
+      line-gap-override: 0%;
+    }
+  }
+
+  @media (min-width: 860px) {
+    @font-face {
+      font-family: 'Times as Fraunces';
+      font-weight: 600 800;
+      src:
+        local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'),
+        local('Liberation Serif Bold'), local('LiberationSerif-Bold');
+      size-adjust: 92.2%;
+      ascent-override: 106.1%;
+      descent-override: 27.7%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: 'Times as Fraunces';
+      font-style: italic;
+      font-weight: 500;
+      src:
+        local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+        local('Liberation Serif Italic'), local('LiberationSerif-Italic');
+      size-adjust: 93.6%;
+      ascent-override: 104.5%;
+      descent-override: 27.2%;
+      line-gap-override: 0%;
+    }
+  }
+
   :global(body) {
     overflow-x: clip;
   }
 
   .mof {
+    --display: 'Fraunces', 'Times as Fraunces', 'Iowan Old Style', Georgia, serif;
     --night: #060a14;
     --night-2: #111824;
     --brass: #e8b14a;
@@ -960,7 +1052,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
   }
 
   .display {
-    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    font-family: var(--display);
     font-optical-sizing: auto;
     font-weight: 650;
     letter-spacing: -0.02em;
@@ -1083,7 +1175,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
 
   .hero-title {
     font-size: clamp(3.2rem, 9vw, 8.5rem);
-    max-width: 10ch;
+    max-width: 6.85em;
     margin-bottom: 1.4rem;
   }
 
@@ -1206,7 +1298,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
   }
 
   .quiz-ask {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--display);
     font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem);
     line-height: 1.1;
     color: var(--paper-ink);
@@ -1606,7 +1698,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
   }
 
   .locate h3 {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--display);
     font-weight: 700;
     font-size: 1.5rem;
     color: var(--chalk);
@@ -1634,7 +1726,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
   }
 
   .stamps strong {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--display);
     font-size: 1.15rem;
     color: var(--ink);
   }
@@ -1750,7 +1842,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.4rem 0.75rem;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--display);
     font-weight: 700;
     font-size: 1.75rem;
     color: var(--ink);
