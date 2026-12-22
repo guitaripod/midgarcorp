@@ -591,7 +591,7 @@
       "matters": 0.2,
       "evidence": "none",
       "owner": "marcus",
-      "caveat": "Every currency is converted at the European Central Bank's rate of its day, so this is close to Apple's payout and not equal to it. A day with more refunds than sales is below zero. Apple dates a sale in Pacific time and reports it a day or two late.",
+      "caveat": "A sale is converted at the European Central Bank's rate of its day, or at a market rate where the bank has none for the currency, so this is close to Apple's payout and not equal to it. A day with more refunds than sales is below zero. Apple dates a sale in Pacific time and reports it a day or two late.",
       "kind": "pushed",
       "pushed": "push"
     },
