@@ -218,13 +218,11 @@ const eraStart = era && era.from >= 0 && era.from < cells.length ? era.from : nu
   }
 
   .oc-bar--value {
-    background: var(--oc-ink-soft);
-    opacity: 0.85;
+    background: color-mix(in srgb, var(--oc-ink-soft) 85%, transparent);
   }
 
   .oc-bar--latest {
     background: var(--oc-ink);
-    opacity: 1;
   }
 
   :global(.dark) .oc--midgar .oc-bar--latest {
@@ -233,7 +231,6 @@ const eraStart = era && era.from >= 0 && era.from < cells.length ? era.from : nu
 
   .oc--apple .oc-bar--era.oc-bar--value {
     background: var(--oc-ink);
-    opacity: 1;
   }
 
   .oc-bar--open {

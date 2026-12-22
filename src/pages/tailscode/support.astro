@@ -159,25 +159,3 @@ const questions = [
     </section>
   </div>
 </BaseLayout>
-
-<style>
-  .accent-text {
-    color: color-mix(in srgb, var(--accent), #000 42%);
-  }
-  :global(.dark) .accent-text {
-    color: var(--accent);
-    text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  .accent-btn {
-    color: color-mix(in srgb, var(--accent), #000 34%);
-    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-  :global(.dark) .accent-btn {
-    color: color-mix(in srgb, var(--accent), #fff 24%);
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  .accent-btn:hover {
-    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
-    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
-  }
-</style>
