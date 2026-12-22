@@ -1,0 +1,18 @@
+---
+export interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+
+/// A comment steps back so the commands are what the eye finds; an empty line parts two steps.
+const isComment = (line: string) => line.startsWith('#');
+---
+
+<pre
+  class="whitespace-pre-wrap bg-transparent text-xs leading-relaxed text-paper-text dark:bg-transparent dark:text-term-text sm:text-sm"><code>{
+  lines.map((line, index) => [
+    index > 0 && '\n',
+    isComment(line) ? <span class="text-paper-muted dark:text-term-muted">{line}</span> : line,
+  ])
+}</code></pre>

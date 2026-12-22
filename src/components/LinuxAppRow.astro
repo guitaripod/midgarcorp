@@ -2,6 +2,7 @@
 import type { LinuxApp } from '@data/linux';
 import { FORM_GLYPHS, FRESHNESS_STYLE, ageLabel, freshness } from '../lib/linux-insights';
 import LanguageMix from './LanguageMix.astro';
+import { breakable } from '../utils/breakable';
 import { plural } from '../utils/count';
 
 export interface Props {
@@ -51,9 +52,11 @@ const linkClass =
   <p class="text-sm text-paper-muted dark:text-term-muted mt-1">{app.description}</p>
   <div class="flex items-center gap-3 mt-2 text-xs">
     <code
-      class="min-w-0 break-all rounded-sm border border-term-border bg-term-bg px-2 py-1 text-term-text"
+      class="min-w-0 [overflow-wrap:anywhere] rounded-sm border border-term-border bg-term-bg px-2 py-1 text-term-text"
     >
-      <span class="text-term-green select-none">$ </span>{app.install.primary.command}
+      <span class="text-term-green select-none">$ </span><Fragment
+        set:html={breakable(app.install.primary.command)}
+      />
     </code>
     <button
       type="button"

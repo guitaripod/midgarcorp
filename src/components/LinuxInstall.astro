@@ -1,5 +1,6 @@
 ---
 import type { LinuxInstallChannel } from '@data/linux';
+import { breakable } from '../utils/breakable';
 
 export interface Props {
   name: string;
@@ -48,13 +49,13 @@ const { name, channels, large = false } = Astro.props;
     {
       channels.map((channel, index) => (
         <p
-          class="break-all"
+          class="[overflow-wrap:anywhere]"
           data-command={channel.command}
           data-install-cmd={channel.channel}
           hidden={index !== 0}
         >
           <span class="text-term-green select-none">$ </span>
-          {channel.command}
+          <Fragment set:html={breakable(channel.command)} />
         </p>
       ))
     }

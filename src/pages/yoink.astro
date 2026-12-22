@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import FeatureGrid from '@components/landing/FeatureGrid.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
+import ShellScript from '@components/ShellScript.astro';
 import { organizationRef, personRef } from '@utils/structured-data';
 import { productPage } from '@data/product-pages';
 
@@ -14,6 +15,13 @@ const { seoTitle, metaDescription } = productPage('yoink');
 
 const githubUrl = 'https://github.com/guitaripod/yoink';
 const releasesUrl = 'https://github.com/guitaripod/yoink/releases';
+const videoDownloads = [
+  '# with Homebrew, your own package manager, or winget',
+  'brew install yt-dlp ffmpeg',
+  '# lets the extension talk to yt-dlp',
+  'cd yoink/native-host && ./install.sh',
+  '# then fully restart your browser',
+];
 
 const heroHighlights = [
   'Save, copy, or open the full-res thumbnail in one click',
@@ -217,17 +225,27 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
     </header>
 
     <section class="mb-12 sm:mb-16">
-      <div class="term-frame p-5 sm:p-6 overflow-x-auto">
-        <p class="prompt-line mb-3 text-xs sm:text-sm">install (unpacked)</p>
-        <pre
-          class="text-xs sm:text-sm leading-relaxed text-paper-text dark:text-term-text whitespace-pre-wrap"><code># 1. download the latest release zip and unzip it
-#    github.com/guitaripod/yoink/releases
-# 2. chrome://extensions → Developer mode → Load unpacked → pick the yoink/ folder
-
-# optional — enable video downloads (everything else works without this):
-brew install yt-dlp ffmpeg          # or your package manager / winget
-cd yoink/native-host && ./install.sh
-# then fully restart your browser</code></pre>
+      <div class="grid gap-4 sm:gap-6 lg:grid-cols-2">
+        <div class="term-frame p-5 sm:p-6">
+          <p class="prompt-line mb-3 text-xs sm:text-sm">install (unpacked)</p>
+          <ol
+            class="list-decimal space-y-2 pl-[3ch] text-sm leading-relaxed text-paper-text marker:text-paper-green dark:text-term-text dark:marker:text-term-green"
+          >
+            <li>
+              Download the zip of the <a
+                href={releasesUrl}
+                class="text-paper-greendim underline underline-offset-2 hover:text-paper-green dark:text-term-greendim dark:hover:text-term-green"
+                >latest release</a
+              > and unzip it
+            </li>
+            <li>Open <code>chrome://extensions</code> and turn on Developer mode</li>
+            <li>Choose Load unpacked and pick the <code>yoink/</code> folder</li>
+          </ol>
+        </div>
+        <div class="term-frame p-5 sm:p-6">
+          <p class="prompt-line mb-3 text-xs sm:text-sm">video downloads (optional)</p>
+          <ShellScript lines={videoDownloads} />
+        </div>
       </div>
     </section>
 

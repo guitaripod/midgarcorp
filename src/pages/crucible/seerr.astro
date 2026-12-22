@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { breakable } from '../../utils/breakable';
 
 const accent = '#F97316';
 const seoTitle = 'Set up Seerr for Crucible';
@@ -214,14 +215,14 @@ const trouble = [
           <p class="mb-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
             Pick the system your Plex server runs on.
           </p>
-          <div class="grid gap-2">
+          <div class="grid grid-cols-1 gap-2">
             {
               installHosts.map((host) => (
                 <details class="host" open={host.open}>
                   <summary class="cursor-pointer py-1 text-sm font-semibold text-paper-text dark:text-term-text">
                     {host.label}
                   </summary>
-                  <div class="mt-3 grid gap-3">
+                  <div class="mt-3 grid grid-cols-1 gap-3">
                     {host.lines.map((line) => (
                       <Fragment>
                         {line.text && (
@@ -241,9 +242,10 @@ const trouble = [
                             class="command flex items-start gap-3 rounded-sm border border-term-border bg-term-bg px-3.5 py-3 text-[0.7812rem] text-term-text"
                             data-copy={line.command}
                           >
-                            <code class="min-w-0 flex-1 overflow-x-auto whitespace-pre">
-                              {line.command}
-                            </code>
+                            <code
+                              class="min-w-0 flex-1 whitespace-pre-wrap dark:bg-transparent [overflow-wrap:anywhere]"
+                              set:html={breakable(line.command)}
+                            />
                             <button
                               type="button"
                               class="copy tap flex-shrink-0 text-xs text-term-faint transition-colors hover:text-term-green"
@@ -326,14 +328,14 @@ const trouble = [
             nothing opens on your router and Seerr stays off the internet. Install it on the Plex
             computer:
           </p>
-          <div class="grid gap-2">
+          <div class="grid grid-cols-1 gap-2">
             {
               tailscaleHosts.map((host) => (
                 <details class="host" open={host.open}>
                   <summary class="cursor-pointer py-1 text-sm font-semibold text-paper-text dark:text-term-text">
                     {host.label}
                   </summary>
-                  <div class="mt-3 grid gap-3">
+                  <div class="mt-3 grid grid-cols-1 gap-3">
                     {host.lines.map((line) => (
                       <Fragment>
                         {line.text && (
@@ -353,9 +355,10 @@ const trouble = [
                             class="command flex items-start gap-3 rounded-sm border border-term-border bg-term-bg px-3.5 py-3 text-[0.7812rem] text-term-text"
                             data-copy={line.command}
                           >
-                            <code class="min-w-0 flex-1 overflow-x-auto whitespace-pre">
-                              {line.command}
-                            </code>
+                            <code
+                              class="min-w-0 flex-1 whitespace-pre-wrap dark:bg-transparent [overflow-wrap:anywhere]"
+                              set:html={breakable(line.command)}
+                            />
                             <button
                               type="button"
                               class="copy tap flex-shrink-0 text-xs text-term-faint transition-colors hover:text-term-green"

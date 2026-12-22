@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import FeatureGrid from '@components/landing/FeatureGrid.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
+import ShellScript from '@components/ShellScript.astro';
 import { organizationRef, personRef } from '@utils/structured-data';
 import { productPage } from '@data/product-pages';
 import { linuxApps } from '@data/linux';
@@ -15,7 +16,20 @@ const { seoTitle, metaDescription } = productPage('recview');
 
 const githubUrl = 'https://github.com/guitaripod/recview';
 const releasesUrl = 'https://github.com/guitaripod/recview/releases';
-const version = '0.2.0';
+const firstClip = [
+  '# from crates.io, or take a binary from Releases',
+  'cargo install recview',
+  '# the capture script',
+  'git clone https://github.com/guitaripod/recview',
+  'install -Dm755 recview/rec ~/.local/bin/rec',
+  '',
+  '# pick a region, Ctrl+C to stop',
+  'rec',
+  '# bind this to a global shortcut',
+  'rec --toggle',
+  '# or just open a file',
+  'recview clip.mp4',
+];
 
 const heroHighlights = [
   'Opens on its own when the recording stops',
@@ -196,14 +210,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
     <section class="mb-12 sm:mb-16">
       <div class="term-frame p-5 sm:p-6 overflow-x-auto">
         <p class="prompt-line mb-3 text-xs sm:text-sm">install + first clip</p>
-        <pre
-          class="text-xs sm:text-sm leading-relaxed text-paper-text dark:text-term-text whitespace-pre-wrap"><code>cargo install recview                         # crates.io · or a binary from Releases
-git clone https://github.com/guitaripod/recview
-install -Dm755 recview/rec ~/.local/bin/rec   # the capture script
-
-rec                                           # pick a region, Ctrl+C to stop
-rec --toggle                                  # bind this to a global shortcut
-recview clip.mp4                              # or just open a file</code></pre>
+        <ShellScript lines={firstClip} />
       </div>
     </section>
 

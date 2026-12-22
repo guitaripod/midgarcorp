@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import FeatureGrid from '@components/landing/FeatureGrid.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
+import ShellScript from '@components/ShellScript.astro';
 import ScrollStrips from '@components/ScrollStrips.astro';
 import SectionHead from '@components/SectionHead.astro';
 import snapshot from '@data/blackwall.json';
@@ -20,6 +21,22 @@ const githubUrl = 'https://github.com/guitaripod/blackwall';
 const releasesUrl = `${githubUrl}/releases`;
 const feedUrl = `${SITE_URL}feed.xml`;
 const dataUrl = `${SITE_URL}board.json`;
+const firstRun = [
+  'uv tool install git+https://github.com/guitaripod/blackwall',
+  '',
+  '# loads the model, then checks tokens, tool calls and a 16k prompt',
+  'blackwall doctor gpt-oss-120b',
+  '# detached: closing the terminal does not stop it',
+  'blackwall run gpt-oss-120b',
+  '# follow it, however often it gives way to other GPU work',
+  'blackwall wait',
+  '',
+  '# the ranked table in the terminal, then the leaderboard page',
+  'blackwall ls --effort max',
+  'blackwall board --open',
+  '# which differences between two models are real',
+  'blackwall compare a b',
+];
 
 const ready = isUsable(snapshot);
 const models = ready ? snapshot.models : [];
@@ -579,17 +596,9 @@ const wallLabels = (
     </section>
 
     <section class="mb-12 sm:mb-16">
-      <div class="term-frame p-5 sm:p-6 overflow-x-auto">
+      <div class="term-frame p-5 sm:p-6">
         <p class="prompt-line mb-3 text-xs sm:text-sm">install + first run</p>
-        <pre
-          class="text-xs sm:text-sm leading-relaxed text-paper-text dark:text-term-text whitespace-pre-wrap"><code>uv tool install git+https://github.com/guitaripod/blackwall
-
-blackwall doctor gpt-oss-120b      # loads it and checks tokens, tool calls and a 16k prompt
-blackwall run gpt-oss-120b         # detached; closing the terminal only detaches you
-blackwall wait                     # follow it, however often it gives way to other GPU work
-blackwall ls --effort max          # ranked table in the terminal
-blackwall board --open             # the leaderboard page
-blackwall compare a b              # which differences between two models are real</code></pre>
+        <ShellScript lines={firstRun} />
       </div>
     </section>
 
