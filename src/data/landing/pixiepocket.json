@@ -1,5 +1,5 @@
 {
-  "seoTitle": "PixiePocket — AI Movie Poster & Photo Editor",
+  "seoTitle": "PixiePocket: AI Movie Poster & Photo Editor",
   "metaDescription": "Star in your own movie poster, alone or with someone special, or turn a selfie into a pro headshot in one tap. A free edit every day for your first 7 days.",
   "keywords": [
     "movie poster maker",
@@ -25,7 +25,7 @@
   "heroSubhead": "Pick a photo, tap an edit: a pro headshot, a restored old photo, a 3D figurine. Then refine it by chat. Standard runs on Google's Nano Banana 3, Max on OpenAI's GPT Image 2.6.",
   "accentColor": "#EC4899",
   "highlights": [
-    "New: Movie Poster, a film poster that stars you, or you and someone special, in film stills from a spy thriller to a western",
+    "Movie Poster: a film poster starring you, or you and someone special",
     "A free edit every day for your first 7 days, no sign-up",
     "14 one-tap edits, from headshots to old-photo restores",
     "Standard on Nano Banana 3, Max on GPT Image 2.6",
@@ -41,6 +41,11 @@
       "title": "One-tap edits",
       "body": "Pro headshot, a four-shot headshot pack, old-photo restore, 3D figurine, natural retouch, white background, anime style, magazine cover, new outfit or hairstyle, travel photo, royal pet portrait, a holiday card and a Halloween costume.",
       "glyph": "◈"
+    },
+    {
+      "title": "Ideas for your photo",
+      "body": "Pick a photo and Pixie suggests three edits that fit it: a new setting, a new style and a playful touch. Tap one to use it, or change the words first. Included in your Pixie Week and in Plus, and off until you turn it on.",
+      "glyph": "✶"
     },
     {
       "title": "Refine by chat",
@@ -101,7 +106,7 @@
     },
     {
       "q": "What happens to my prompts and photos?",
-      "a": "Your prompts and photos are sent to Google Gemini and OpenAI to create your images. You approve this in-app before your first creation and can withdraw consent anytime in Settings."
+      "a": "Your prompts and photos are sent to Google Gemini and OpenAI to create your images. You approve this in-app before your first creation and can withdraw consent anytime in Settings. Photo ideas are a separate choice: only after you turn them on does a small copy of the photo you pick go to Anthropic's Claude, and Pixie's servers keep no copy of it."
     },
     {
       "q": "Do I need an account to use it?",
@@ -117,21 +122,33 @@
     },
     {
       "q": "Is PixiePocket available in my language?",
-      "a": "Yes. The app speaks English, German, Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Simplified Chinese and Traditional Chinese."
+      "a": "Yes. The app speaks English, German, Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Simplified Chinese, Traditional Chinese, Danish, Finnish, Icelandic, Norwegian and Swedish."
     }
   ],
   "screenshotCaptions": {
     "iphone": [
-      "One-tap edits for any photo",
+      "Star in your own movie poster, alone or with someone",
+      "Tap a panel to reshoot it, then make a video",
       "A selfie turned into a pro headshot",
-      "Four headshots in one go",
+      "One-tap edits, and ideas that fit your photo",
+      "An old photo restored, scratches out and color in",
+      "You as a boxed 3D figurine",
       "Refine the latest image by chat",
-      "Start with a sample photo, no sign-up"
+      "Four headshots in one go",
+      "Your pet in a royal portrait",
+      "Every picture you make, in one gallery"
     ],
     "ipad": [
-      "One-tap edits for any photo",
+      "Star in your own movie poster, alone or with someone",
+      "Tap a panel to reshoot it, then make a video",
       "A selfie turned into a pro headshot",
-      "Refine the latest image by chat"
+      "One-tap edits, and ideas that fit your photo",
+      "An old photo restored, scratches out and color in",
+      "You as a boxed 3D figurine",
+      "Refine the latest image by chat",
+      "Four headshots in one go",
+      "Your pet in a royal portrait",
+      "Every picture you make, in one gallery"
     ]
   },
   "ctaLine": "Start with a free edit every day and edit your first photo in seconds.",
@@ -151,6 +168,7 @@
       "price": "$1.99/wk",
       "items": [
         "15 edits every week, Standard or Max",
+        "Three ideas for every photo you pick",
         "Renews weekly until you cancel"
       ]
     },
