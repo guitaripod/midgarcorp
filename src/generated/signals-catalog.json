@@ -2,9 +2,9 @@
   "version": 1,
   "uniqueness": {
     "each": "every occurrence is sent",
-    "daily": "once per calendar day per install",
-    "weekly": "once per ISO week per install",
-    "monthly": "once per calendar month per install",
+    "daily": "once per UTC day per install",
+    "weekly": "once per ISO week (UTC) per install",
+    "monthly": "once per UTC month per install",
     "lifetime": "once per install, ever",
     "per-period": "once per value of its `period` prop per install"
   },

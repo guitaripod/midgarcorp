@@ -32,7 +32,7 @@
       "matters": 0.15,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Counts installs, not people; one person on two devices counts twice. A week or month reads as the average day.",
+      "caveat": "Counts installs, not people; one person on two devices counts twice. A week or month reads as the average day. An app's line steps when it ships MidgarKit 4.26, which counts visits under a minute and no longer counts launches the system makes in the background.",
       "kind": "sql",
       "sql": "SELECT day AS period, app, '' AS dim, SUM(count) AS value FROM daily WHERE event = 'app.active' AND dim = 'day' AND day BETWEEN :since AND :until GROUP BY day, app"
     },
@@ -49,7 +49,7 @@
       "matters": 0.15,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Counts installs, not people. Each install reports once per week, so a week still running is a partial count.",
+      "caveat": "Counts installs, not people. Each install reports once per week, so a week still running is a partial count. An app's line steps when it ships MidgarKit 4.26, which counts visits under a minute and no longer counts launches the system makes in the background.",
       "kind": "sql",
       "sql": "SELECT date(day, '-6 days', 'weekday 1') AS period, app, '' AS dim, SUM(count) AS value FROM daily WHERE event = 'app.active' AND dim = 'week' AND day BETWEEN :since AND :until GROUP BY period, app"
     },
@@ -66,7 +66,7 @@
       "matters": 0.15,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Counts installs, not people. A month still running is a partial count.",
+      "caveat": "Counts installs, not people. A month still running is a partial count. An app's line steps when it ships MidgarKit 4.26, which counts visits under a minute and no longer counts launches the system makes in the background.",
       "kind": "sql",
       "sql": "SELECT date(day, 'start of month') AS period, app, '' AS dim, SUM(count) AS value FROM daily WHERE event = 'app.active' AND dim = 'month' AND day BETWEEN :since AND :until GROUP BY period, app"
     },
@@ -151,7 +151,7 @@
       "matters": 0.2,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Only installs that ran a version with Lifestream and left usage counts on. App Store downloads are the downloads metric.",
+      "caveat": "Only installs that ran a version with Lifestream and left usage counts on. App Store downloads are the downloads metric. Before MidgarKit 4.26 a first visit under a minute was lost unless another followed, and about 72% of downloads were seen, so an app's line steps up when it ships it.",
       "kind": "cohort",
       "cohort": {
         "week": 0,
@@ -171,7 +171,7 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, and the latest cohort has no week 1 yet.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, and the latest cohort has no week 1 yet. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
       "kind": "cohort",
       "cohort": {
         "week": 1,
@@ -191,7 +191,7 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, and cohorts younger than four weeks have no value.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, and cohorts younger than four weeks have no value. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
       "kind": "cohort",
       "cohort": {
         "week": 4,
@@ -747,7 +747,7 @@
       "matters": 0.15,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "First-value installs of the week over installs new that week. Nearly every value moment comes in the install week, but a late one counts in its own week, so a single week can pass 1; read several weeks together.",
+      "caveat": "First-value installs of the week over installs new that week. Nearly every value moment comes in the install week, but a late one counts in its own week, so a single week can pass 1; read several weeks together. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
       "kind": "ratio",
       "ratio": [
         "first_value_installs",
