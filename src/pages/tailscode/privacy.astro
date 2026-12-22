@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { sharedParagraphs } from '@utils/shared-policy';
 
 const accent = '#546BFF';
 const seoTitle = 'Tailscode Privacy Policy';
 const metaDescription =
-  'Your chats, code and files never reach us. App Store builds keep a random Midgar ID and report purchases; Linux and direct Mac builds create no Midgar ID.';
+  'Your chats, code and files never reach us, unless you put them in a bug report. App Store builds keep a random Midgar ID and report purchases.';
 
 type Section = {
   title: string;
@@ -43,6 +44,21 @@ const collected = [
     detail: 'Not linked to you · App Functionality',
     body: 'From the same version, once a day: how long the app took to start, how long it stopped responding, the memory it used and how often the system closed it, as anonymous counts in the same way.',
   },
+  {
+    type: 'Customer Support',
+    detail: 'Linked to you · App Functionality',
+    body: 'From the first version with Report a Bug in Settings, released after 22 December 2026: what you write there and the answers you get, sent with your Midgar ID when you send it (see Report a Bug below).',
+  },
+  {
+    type: 'Photos or Videos',
+    detail: 'Linked to you · App Functionality',
+    body: 'From the same version: the pictures you attach to a report, without what the camera stored in them.',
+  },
+  {
+    type: 'Other Diagnostic Data',
+    detail: 'Linked to you · App Functionality',
+    body: 'From the same version: the facts that go along with a report, which the app shows you before you send it and which are listed under Report a Bug below.',
+  },
 ];
 
 const sections: Section[] = [
@@ -55,13 +71,13 @@ const sections: Section[] = [
   {
     title: 'What we never collect',
     paragraphs: [
-      'Your conversations, prompts, answers, diffs, code and files travel directly between your device and the machines you run, over your own WireGuard-encrypted Tailscale network. They never reach us, and we run no server that sits between you and your machines.',
+      'Your conversations, prompts, answers, diffs, code and files travel directly between your device and the machines you run, over your own WireGuard-encrypted Tailscale network. They never reach us, except what you put into a bug report yourself (see Report a Bug below), and we run no server that sits between you and your machines.',
     ],
     items: [
-      'No chats, prompts, code, files, pictures or clips.',
+      'No chats, prompts, code, files, pictures or clips, except what you write or attach in Report a Bug.',
       'No server addresses, passwords or API keys: they stay in the Keychain on your device and are sent only to the servers you configure.',
       'No location, contacts, browsing or search history, health data or financial information.',
-      'No diagnostics beyond the crash reports and performance numbers above: the log and Apple’s full MetricKit reports stay on your device (see Diagnostics below). The app contains no third-party analytics or crash-reporting software.',
+      'No diagnostics beyond the crash reports, the performance numbers and the facts that go along with a bug report, all listed above: the log and Apple’s full MetricKit reports stay on your device (see Diagnostics below). The app contains no third-party analytics or crash-reporting software.',
     ],
   },
   {
@@ -74,14 +90,14 @@ const sections: Section[] = [
     title: 'Which copies collect',
     paragraphs: [
       'The App Store apps, the iPhone and iPad app and the Mac App Store app (and their TestFlight builds), create the Midgar ID, the App Attest key and the purchase reports above, because they sell Pro. The widget and the notification extensions hold no Midgar ID and send nothing.',
-      'The Linux app collects nothing for Midgar. The direct Mac build, which is not on the App Store, sells nothing, creates no Midgar ID and sends no usage counts, but its More Apps card downloads the app list once a day (see Your Midgar and More Apps).',
+      'The Linux app collects nothing for Midgar. The direct Mac build, which is not on the App Store, sells nothing, creates no Midgar ID and sends no usage counts, but its More Apps card downloads the app list once a day (see Your Midgar and More Apps). Report a Bug is part of the App Store apps; in the direct Mac build it opens an email to us instead.',
     ],
   },
   {
     title: 'The Midgar ID and App Attest',
     paragraphs: [
       'The first time an App Store copy starts, it asks our server at api.midgarcorp.cc for a Midgar ID: a random identifier, and a random secret that proves the ID is yours. The server keeps the ID, a hash of the secret and the date it was created. The app keeps the ID and the secret in your iCloud Keychain, so the same ID follows you across your own devices and across Midgar’s other apps.',
-      'When the ID is created or joined, the app asks Apple’s App Attest service to confirm that the request comes from a genuine copy of Tailscode. We receive Apple’s attestation and keep the key’s id and public key, Apple’s receipt for the key where Apple gives one, the app’s bundle identifier, the key’s signature counter and the times the key was created and last used. The key also signs later requests, such as refreshing your sign-in. Where App Attest is not available, or fails for any reason other than Apple’s service being unreachable, the ID is created without it; if Apple’s service cannot be reached, the app tries again later. The ID is never sent with your conversations, code or files.',
+      'When the ID is created or joined, the app asks Apple’s App Attest service to confirm that the request comes from a genuine copy of Tailscode. We receive Apple’s attestation and keep the key’s id and public key, Apple’s receipt for the key where Apple gives one, the app’s bundle identifier, the key’s signature counter and the times the key was created and last used. The key also signs later requests, such as refreshing your sign-in. Where App Attest is not available, or fails for any reason other than Apple’s service being unreachable, the ID is created without it; if Apple’s service cannot be reached, the app tries again later. The ID is never sent with your conversations, code or files. It goes along with a bug report you send.',
     ],
   },
   {
@@ -95,7 +111,7 @@ const sections: Section[] = [
   {
     title: 'Your Midgar and More Apps',
     paragraphs: [
-      'Settings has a screen that shows what you own in Midgar’s other apps and suggests our other apps. Opening it downloads the app list from a catalogue service we run on Cloudflare, and the artwork and current prices from Apple’s servers; your device’s region setting is sent so prices are right for that region. The Midgar ID is sent as a sign-in token only with requests to the purchase ledger (reporting purchases and listing what you own) and the identity request that lists which Midgar apps you use.',
+      'Settings has a screen that shows what you own in Midgar’s other apps and suggests our other apps. Opening it downloads the app list from a catalogue service we run on Cloudflare, and the artwork and current prices from Apple’s servers; your device’s region setting is sent so prices are right for that region. The Midgar ID is sent as a sign-in token only with requests to the purchase ledger (reporting purchases and listing what you own), the identity request that lists which Midgar apps you use, and Report a Bug.',
       'The More Apps card in Settings, and the card in the Mac app’s General preferences, also download the app list once a day, when the card is shown. Those requests carry no Midgar ID. As with any web request, the servers see your IP address.',
       'The App Store apps also report which tiles were shown and tapped, as the anonymous counts described above. That report carries no identifier of you, your device or your Midgar ID; the only identifiers on the request are the app’s own id and a random id made for that one request. On iPhone and iPad, opening another app’s page from the portal also gives Apple a campaign token that names Tailscode and the place you opened it from, and Midgar’s provider token, so that installs from the portal can be credited. Like any web service, Cloudflare may keep standard request logs, such as your IP address, for a limited time. We use them for nothing else.',
       'Midgar may publish aggregate statistics built from anonymous counts, such as weekly active installs, which never identify a person.',
@@ -122,9 +138,14 @@ const sections: Section[] = [
     ],
   },
   {
+    title: 'Report a Bug',
+    paragraphs: sharedParagraphs('bug-board', { app: 'Tailscode', title: 'Report a Bug' }),
+  },
+  {
     title: 'How long we keep data',
     items: [
       'Your conversations, code and files: not kept by us at all. They live on your machines and in your device’s own storage.',
+      'What you send in Report a Bug: until you delete it, and at most a year after the last thing that happened in it, its pictures at most 180 days.',
       'The Midgar ID record and its App Attest key details at Midgar: until you ask us to delete them. A Midgar ID that never had an App Attest key is deleted automatically after 30 days, unless it has an active session or is linked to an Apple account. Any credit wallet it holds is not erased by that and stays unreachable on Midgar’s servers.',
       'Purchase records at Midgar: kept on record for Midgar’s accounting, with the Midgar ID they were made with, as described under Deleting your data.',
       'Purchase records at Apple: kept under Apple’s policies.',
@@ -134,19 +155,19 @@ const sections: Section[] = [
   {
     title: 'Deleting your data',
     paragraphs: [
-      'Delete the app to remove the files it keeps on that device. iOS keeps Keychain items when the app is deleted, so the sign-in session (a refresh token and the App Attest key id) and any server passwords or API keys you entered stay in the device’s Keychain. The Midgar ID itself is kept in your iCloud Keychain, so it can outlive the app. To have your Midgar ID erased from our server, email marcus@midgarcorp.cc, tell us the app and the approximate date of your first purchase, and we will help you do it. We then delete the Midgar ID record with its App Attest key details and sessions, erase the credit wallet the ID holds, and remove the ledger’s claims that tie the ID to its purchases. Purchase records that Midgar keeps for accounting stay on record with the Midgar ID they were made with, but that ID is retired and is no longer tied to any account, so nothing links them to an active account. We cannot change Apple’s own records, and we cannot refund a purchase: do that through Apple.',
+      'Delete the app to remove the files it keeps on that device. iOS keeps Keychain items when the app is deleted, so the sign-in session (a refresh token and the App Attest key id) and any server passwords or API keys you entered stay in the device’s Keychain. The Midgar ID itself is kept in your iCloud Keychain, so it can outlive the app. Delete Conversation in Report a Bug deletes a report. To have your Midgar ID, and every report made with it, erased from our server, email marcus@midgarcorp.cc, tell us the app and the approximate date of your first purchase, and we will help you do it. We then delete the Midgar ID record with its App Attest key details and sessions, erase the credit wallet the ID holds, and remove the ledger’s claims that tie the ID to its purchases. Purchase records that Midgar keeps for accounting stay on record with the Midgar ID they were made with, but that ID is retired and is no longer tied to any account, so nothing links them to an active account. We cannot change Apple’s own records, and we cannot refund a purchase: do that through Apple.',
     ],
   },
   {
     title: 'Your rights',
     paragraphs: [
-      'Where privacy law, such as the GDPR, gives you rights to access, correct, erase, restrict or move information about you, or to object to its use, contact us and we will help. We process the Midgar ID, the App Attest key details and the purchase records to provide, account for and support the purchases you make and to recognise Pro on your devices, and the anonymous counts and crash reports in our legitimate interest in measuring our own promotion and keeping the app working. Processing takes place in the European Union and the United States, by Cloudflare as our hosting provider. You may complain to your local data protection authority; in Finland that is the Office of the Data Protection Ombudsman (tietosuoja.fi).',
+      'Where privacy law, such as the GDPR, gives you rights to access, correct, erase, restrict or move information about you, or to object to its use, contact us and we will help. We process the Midgar ID, the App Attest key details and the purchase records to provide, account for and support the purchases you make and to recognise Pro on your devices, and the anonymous counts and crash reports in our legitimate interest in measuring our own promotion and keeping the app working. Processing takes place in the European Union and the United States, by Cloudflare as our hosting provider, by GitHub, which keeps a copy of the bug reports, and by Anthropic for the reports you let the helper read. You may complain to your local data protection authority; in Finland that is the Office of the Data Protection Ombudsman (tietosuoja.fi).',
     ],
   },
   {
     title: 'Children',
     paragraphs: [
-      'Tailscode is a tool for developers and is not directed at children. We do not knowingly collect personal information from anyone, including children.',
+      'Tailscode is a tool for developers and is not directed at children. We do not knowingly collect personal information from children.',
     ],
   },
 ];
@@ -175,14 +196,14 @@ const sections: Section[] = [
       >
         Tailscode Privacy Policy
       </h1>
-      <p class="text-xs text-paper-faint dark:text-term-faint">Last updated: 27 November 2026</p>
+      <p class="text-xs text-paper-faint dark:text-term-faint">Last updated: 22 December 2026</p>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-paper-muted dark:text-term-muted">
         The short version: <span class="font-semibold text-paper-text dark:text-term-text"
           >your chats, prompts, code and files never reach us.</span
         > They travel between your device and machines you own. The App Store apps keep one random Midgar
         ID, report your purchases and send anonymous usage counts and crash reports, which you can turn
-        off. Nothing is used for tracking, and the Linux app and the direct Mac build create no Midgar
-        ID and send no usage counts.
+        off. A bug report comes to us when you send one. Nothing is used for tracking, and the Linux
+        app and the direct Mac build create no Midgar ID and send no usage counts.
       </p>
     </header>
 
@@ -194,7 +215,8 @@ const sections: Section[] = [
         <p class="mb-5 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
           This is everything, row for row, as declared in the app’s privacy manifest and on its App
           Store privacy label. Each item goes to api.midgarcorp.cc, Midgar’s own service, or to
-          Apple. Nothing goes to an advertiser or to a third-party analytics company.
+          Apple. A bug report also has a copy at GitHub and, only with your yes, goes to Anthropic.
+          Nothing goes to an advertiser or to a third-party analytics company.
         </p>
         <div class="grid gap-5 lg:grid-cols-2">
           {

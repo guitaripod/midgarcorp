@@ -1,5 +1,6 @@
 import { landingFor } from '../data/open';
 import portfolio from '../generated/portfolio.json';
+import { withSharedSections } from './shared-policy';
 
 export const LEGAL_DOCUMENTS = ['privacy', 'terms'] as const;
 
@@ -61,7 +62,8 @@ export function brandOf({ slug, name }: RegistryApp): string {
 }
 
 /**
- * Every legal page written in src/content/legal, paired with the brand of its app.
+ * Every legal page written in src/content/legal, paired with the brand of its app, with the
+ * sections it shares with the other policies put in.
  * Throws when a content folder names a slug the registry does not know.
  */
 export function legalPagesFrom(files: Record<string, string>, apps: RegistryApp[]): LegalPage[] {
@@ -76,7 +78,13 @@ export function legalPagesFrom(files: Record<string, string>, apps: RegistryApp[
     if (name === undefined) {
       throw new Error(`${key}: "${parsed.slug}" is not a slug in registry/apps`);
     }
-    pages.push({ slug: parsed.slug, name, doc: parsed.doc, label: LEGAL_LABELS[parsed.doc], html });
+    pages.push({
+      slug: parsed.slug,
+      name,
+      doc: parsed.doc,
+      label: LEGAL_LABELS[parsed.doc],
+      html: withSharedSections(html, name),
+    });
   }
   return pages.sort(
     (a, b) =>
