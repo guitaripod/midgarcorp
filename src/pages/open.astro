@@ -490,8 +490,10 @@ const link =
             {money && (
               <div class="open-year__chart">
                 <p class="open-year__title">
-                  <span class="open-year__key open-year__key--money" aria-hidden="true" />
-                  Earned, week by week
+                  <span class="open-year__name">
+                    <span class="open-year__key open-year__key--money" aria-hidden="true" />
+                    Earned, week by week
+                  </span>
                   <span class="open-year__span">≈ euros</span>
                 </p>
                 <ThresholdChart
@@ -508,8 +510,10 @@ const link =
             )}
             <div class="open-year__chart">
               <p class="open-year__title">
-                <span class="open-year__key open-year__key--apple" aria-hidden="true" />
-                First-time downloads, week by week
+                <span class="open-year__name">
+                  <span class="open-year__key open-year__key--apple" aria-hidden="true" />
+                  First-time downloads, week by week
+                </span>
               </p>
               <ThresholdChart
                 cells={seriesOf(appleWeeks, 'downloads')}
@@ -1349,6 +1353,12 @@ const link =
     color: var(--oh-muted);
   }
 
+  .open-year__name {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
   .open-year__span {
     letter-spacing: 0.04em;
     text-transform: none;
@@ -1371,11 +1381,10 @@ const link =
   }
 
   .open-year__key {
-    display: inline-block;
+    flex: none;
     width: 0.45rem;
     height: 0.45rem;
     transform: rotate(45deg);
-    align-self: center;
   }
 
   .open-year__key--apple {
