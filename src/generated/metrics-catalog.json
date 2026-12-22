@@ -574,7 +574,7 @@
       "matters": 0.2,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Apple Watch's are counted too, as in App Store Connect's All view. They come from Apple's Analytics, by UTC day; the newest day, and the days before 2026-11-10, come from its sales report, by Pacific day. A refunded paid download takes one back.",
+      "caveat": "They come from Apple's Analytics, by UTC day, with Apple Watch's added from its sales report, by Pacific day, as in App Store Connect's All view. The newest day, 2026-11-12 and the days before 2026-11-10 come from the sales report alone; the two agree within 2%.",
       "kind": "pushed",
       "pushed": "push"
     },
@@ -608,7 +608,7 @@
       "matters": 0.25,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "From Apple's Analytics reports, which arrive a day or two late and are restated for three days. Apple leaves out rows too small to share. The dimension is the source.",
+      "caveat": "From Apple's Analytics reports, which arrive a day or two late and are restated for three days. The dimension is the source.",
       "kind": "pushed",
       "pushed": "analytics"
     },
@@ -625,7 +625,7 @@
       "matters": 0.25,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "From Apple's Analytics reports; a person who downloads from a search result never opens the page. Apple leaves out rows too small to share.",
+      "caveat": "From Apple's Analytics reports; a person who downloads from a search result never opens the page.",
       "kind": "pushed",
       "pushed": "analytics"
     },
