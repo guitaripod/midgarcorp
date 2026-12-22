@@ -3,10 +3,10 @@ name: Refresh Linux apps
 # Weekly (and on-demand) refresh of the /linux page. The page AUTO-DISCOVERS which
 # apps to show from the curated opensource.json, so this both picks up newly-
 # shipped Rust/Go/C++ tools and refreshes versions/install data live from the
-# GitHub, crates.io, and AUR APIs. Opened as a reviewable PR so a new app or a
-# version bump can be eyeballed before it deploys. Needs no secrets — `gh` and
-# `ct fetch-github` authenticate with the built-in GITHUB_TOKEN; crates.io/AUR
-# are public.
+# GitHub, crates.io, and AUR APIs. Opened as a PR so a new app or a version bump
+# can be eyeballed before its files are folded into the monorepo this mirrors.
+# Needs no secrets: `gh` and `ct fetch-github` authenticate with the built-in
+# GITHUB_TOKEN; crates.io/AUR are public.
 
 on:
   schedule:
@@ -90,4 +90,4 @@ jobs:
 
           gh pr create --base master --head "$branch" \
             --title "chore(linux): refresh /linux versions + install data" \
-            --body "Automated refresh of the /linux page data via \`scripts/fetch-linux-releases.mjs\` (latest versions, release dates, install commands, binary links) plus the regenerated OG image. The build was validated in CI before this PR was opened."
+            --body "Automated refresh of the /linux page data via \`scripts/fetch-linux-releases.mjs\` (latest versions, release dates, install commands, binary links) plus the regenerated OG image. This repository is a mirror, so don't merge here: fold the changed files into the site's folder in the monorepo and close this. The build was validated in CI before this PR was opened."

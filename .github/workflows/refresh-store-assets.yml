@@ -1,8 +1,8 @@
 name: Refresh store assets
 
 # Weekly (and on-demand) refresh of live App Store screenshots + facts via the
-# App Store Connect API, opened as a reviewable PR so the binary screenshot diff
-# can be eyeballed before it deploys. No-ops until the ASC_* secrets are set.
+# App Store Connect API, opened as a PR so the binary screenshot diff can be
+# eyeballed before its files are folded into the monorepo this mirrors. No-ops until the ASC_* secrets are set.
 
 on:
   schedule:
@@ -104,4 +104,4 @@ jobs:
 
         gh pr create --base master --head "$branch" \
           --title "chore(assets): refresh App Store screenshots + facts" \
-          --body "Automated refresh of live App Store screenshots and facts via \`scripts/fetch-store-assets.py --live-only\`. Review the screenshot diff and merge to deploy. The build was validated in CI before this PR was opened."
+          --body "Automated refresh of live App Store screenshots and facts via \`scripts/fetch-store-assets.py --live-only\`. This repository is a mirror, so don't merge here: look at the pictures, fold the changed files into the site's folder in the monorepo and close this. The build was validated in CI before this PR was opened."
