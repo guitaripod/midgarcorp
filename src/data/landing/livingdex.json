@@ -1,21 +1,21 @@
 {
-  "seoTitle": "Living Dex: Bird, Plant, Bug & Mushroom Identifier",
-  "metaDescription": "Point your iPhone at a bird, bug, plant or mushroom and Living Dex names it, rates how rare it is where you are and adds it to your Dex. 30 free IDs, no account.",
+  "seoTitle": "Living Dex: Bug, Bird, Plant & Mushroom Identifier",
+  "metaDescription": "What's that bug? Point your iPhone at an insect, spider, bird, plant or mushroom and Living Dex names it, rates how rare it is where you are and adds it to your Dex.",
   "keywords": [
-    "animal identifier app",
+    "bug identifier app",
+    "insect identifier app",
+    "spider identifier app",
     "bird identifier app",
     "plant identifier app",
     "mushroom identifier app",
-    "insect identifier app",
     "species collection game",
-    "nature app for iphone",
     "wildlife spotting app"
   ],
-  "heroHeadline": "Point at anything alive. Add it to your Dex.",
-  "heroSubhead": "Living Dex names the bird, bug, plant or mushroom in front of your camera, checks the name against GBIF, the world's biodiversity database, and rates how rare it is where you are. Every catch becomes a card in your Dex, from Common to Legendary.",
+  "heroHeadline": "What's that bug? Point your camera and find out.",
+  "heroSubhead": "Living Dex names the insect, spider, bird, plant or mushroom in front of your camera, checks the name against GBIF, the world's biodiversity database, and rates how rare it is where you are. Every catch becomes a card in your Dex, from Common to Legendary.",
   "accentColor": "#22C55E",
   "highlights": [
-    "Birds, plants, bugs and fungi, named and checked against GBIF",
+    "Insects, spiders, birds, plants and mushrooms, named and checked against GBIF",
     "A real rarity for where you are, from Common to Legendary",
     "A Nearby Dex of the species around you, waiting to be found",
     "30 free identifications, no account"
@@ -94,15 +94,14 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "Point at anything alive",
-      "Pick a starter to open your Dex",
-      "Every catch is a card",
+      "What's that bug? Point your camera at anything alive",
+      "Named in seconds, with how rare it is where you are",
+      "Learn what you found: field entries, calls and conservation status",
       "Your Dex, sorted by realm of life",
       "Locked slots show what lives near you",
-      "The Field Guide: how a catch is named and checked",
-      "Field entries, calls and conservation status",
-      "Share a catch as a trading card",
-      "Streaks, XP and levels"
+      "Every catch is a card, from Common to Legendary",
+      "Streaks, XP and levels for getting outside",
+      "Nothing nearby? Open your Dex with a starter"
     ]
   },
   "ctaLine": "Step outside and catch your first species.",
