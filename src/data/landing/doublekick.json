@@ -1,154 +1,168 @@
 {
-  "seoTitle": "Double Kick: Menu Translator for Travelers",
-  "metaDescription": "Point your camera at any foreign menu and order with confidence. Translate dishes and drinks, see ingredients and flavor, and convert prices to your currency.",
+  "seoTitle": "Double Kick: Allergy Card & Menu Translator",
+  "metaDescription": "Point your camera at a menu in any language and see what each dish is, what it costs at home and whether you can eat it. With an allergy card for the staff.",
   "keywords": [
+    "allergy card app",
     "menu translator app",
+    "food allergy travel card",
+    "allergen menu scanner",
     "translate foreign menu",
     "menu reader camera",
-    "food menu translator",
-    "cocktail and wine menu reader",
-    "translate menu while traveling",
+    "halal menu checker",
+    "vegan menu translator",
     "dining abroad app",
-    "currency conversion for menus",
-    "scan menu to translate",
-    "understand restaurant menus abroad"
+    "currency conversion for menus"
   ],
-  "heroHeadline": "Order exactly what you want, in any language",
-  "heroSubhead": "Point your camera at a menu you can't read. Double Kick gives you the story behind every dish and drink: what's in it, how it's made, how it tastes, and the price in your own currency.",
-  "accentColor": "#F43F5E",
+  "heroHeadline": "Know what you can eat, in any language",
+  "heroSubhead": "Point your camera at a menu you can't read. Double Kick tells you, dish by dish, what it is, how it tastes, what it costs at home and whether it fits your allergies and diet. Then it asks the staff for you, in their own language.",
+  "accentColor": "#F97316",
   "highlights": [
-    "One photo reads the whole menu",
-    "Prices converted to your home currency",
-    "No ads, no tracking, history stays on your device"
+    "Every dish marked No sign, Ask first or Avoid, checked on your iPhone",
+    "A card for the staff in the menu's own language, read aloud",
+    "Three free scans, no subscription, no ads, no account"
   ],
   "features": [
     {
-      "title": "Photo to Full Menu",
-      "body": "Snap one picture of a food or drinks menu and read every item translated, with ingredients, preparation, and flavor in plain language.",
+      "title": "What you can eat",
+      "body": "Set your allergies and diet once and every dish gets a clear mark: No sign, Ask first or Avoid. It checks the 14 major allergens, and vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol.",
       "glyph": "◉"
     },
     {
-      "title": "Flavor You Can See",
-      "body": "Each dish and drink gets a flavor profile across sweet, sour, bitter, salty, and umami, so you know what's coming before it arrives.",
+      "title": "What dishes hide",
+      "body": "A menu rarely says there is fish sauce in the Thai salad, dashi in the Japanese soup or oyster sauce in the stir-fry. Double Kick knows what a dish is often made with and tells you to ask. Say how much heat you enjoy and hot dishes are flagged too.",
       "glyph": "✶"
     },
     {
-      "title": "Drinks Decoded",
-      "body": "Understand spirits, cocktails, and wine lists that word-for-word translators skip. From mezcal to Brennivin, you get a real description.",
+      "title": "Show the staff",
+      "body": "A card in the menu's own language says what you are allergic to and asks about the dish you point at, with answers the staff can tap. Tap the speaker and it is read aloud.",
       "glyph": "◈"
     },
     {
-      "title": "Prices in Your Currency",
-      "body": "Every price is converted to your home currency, so you can weigh what to order and what it actually costs.",
+      "title": "Order without the words",
+      "body": "The order card says “one of this, please” with the dish's name exactly as printed, plus requests like less spicy or no ice. Point, tap, and it is said for you.",
       "glyph": "‹"
     },
     {
-      "title": "Split and Tip",
-      "body": "A built-in calculator splits the bill across the table and works out the tip in the currency you're paying in.",
-      "glyph": "⌷"
+      "title": "Every dish explained",
+      "body": "One photo reads the whole menu, food and drinks together, handwritten boards included. Each item says what it is, its main ingredients and how it tastes, with the price in your home currency.",
+      "glyph": "÷"
     },
     {
-      "title": "Your Taste, Remembered",
-      "body": "Set your cuisines, spirits, flavors, and dietary needs like vegan or gluten-free once. Your menu history stays on your device.",
+      "title": "Ask about the menu",
+      "body": "What is local, what is mild, what is good to share? Ask about the menu in front of you. Every menu stays on your phone for the whole trip, with favorites and a tip calculator.",
       "glyph": "❖"
     }
   ],
   "howItWorks": [
     {
-      "step": "Photograph",
-      "body": "Point your camera at any food or drinks menu and take one photo."
+      "step": "Set it once",
+      "body": "Tell Double Kick your allergies, your diet and your home currency. Your allergies and diet never leave your phone."
     },
     {
-      "step": "Read",
-      "body": "Get every item translated with ingredients, flavor, preparation, dietary flags, and the price in your currency."
+      "step": "Photograph the menu",
+      "body": "One photo is enough, food and drinks together. Results arrive in seconds and fill in as you read."
     },
     {
-      "step": "Order",
-      "body": "Decide with confidence and order exactly what you want, no more guessing."
+      "step": "Ask, then order",
+      "body": "Read the marks, show the staff card when a dish says Ask first, and order with the dish's own name on the screen."
     }
   ],
   "faq": [
     {
       "q": "How much does Double Kick cost?",
-      "a": "Double Kick is free to download and uses credit packs to scan menus. You buy credits once and spend them as you photograph menus. There is no subscription."
+      "a": "The first three scans are free. After that a pack of 10 scans is $0.99, 30 are $1.99 and 100 are $4.99, or Lifetime Unlimited is $9.99 once for every menu on every trip. There is no subscription."
+    },
+    {
+      "q": "Can I rely on it with a serious allergy?",
+      "a": "Treat it as a guide, not a guarantee. The marks come from what the menu says and what a dish is usually made with, and kitchens differ, so always confirm with the staff. That is what the staff card is for: it asks them in their own language. The best mark a dish can get is No sign, never “safe”."
+    },
+    {
+      "q": "Which allergens and diets does it check?",
+      "a": "The 14 major allergens, plus vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol."
+    },
+    {
+      "q": "Which menus can it read?",
+      "a": "Japanese, Thai, Korean, Chinese, Vietnamese and almost any other language, food and drinks together, handwritten boards included."
     },
     {
       "q": "Do I need an account to use it?",
-      "a": "No. You can start scanning menus right away with no account. Sign in with Apple is optional and only there to sync your credits across your devices."
+      "a": "No. You can scan your first menu right away."
     },
     {
-      "q": "What happens to my menu history and data?",
-      "a": "Your menu history stays on your device. There are no ads, no tracking, and your data is not sold."
-    },
-    {
-      "q": "What kinds of menus does it handle?",
-      "a": "Both food and drinks menus, from street stalls to fine-dining tasting menus. It reads dishes and decodes spirits, cocktails, and wine lists in any language."
+      "q": "What happens to the photo, and to my allergies?",
+      "a": "The menu photo is read by an AI service and not kept. Your allergies and diet never leave your phone: the checks happen on the device. The menus you scan are kept there too. There are no ads."
     },
     {
       "q": "Does it convert prices to my currency?",
-      "a": "Yes. Prices on the menu are read and converted to your home currency, so you can decide with the real cost in front of you."
+      "a": "Yes. The prices on the menu are read and shown in your home currency, so you can decide with the real cost in front of you."
     },
     {
       "q": "Does it work offline?",
-      "a": "Reading a menu needs a network connection to analyze the photo. Your saved menu history and preferences stay on your device and are available without scanning again."
+      "a": "Reading a new menu needs a connection. Menus you have already scanned stay on your phone, and you can open them without one."
     },
     {
-      "q": "Can I set my dietary needs and taste?",
-      "a": "Yes. You can choose preferred cuisines, spirits, flavor intensities, and dietary restrictions such as vegan or gluten-free, and Double Kick keeps those in mind."
-    },
-    {
-      "q": "Which devices are supported?",
-      "a": "Double Kick runs on iPhone with iOS 17 or later."
+      "q": "Which devices and languages are supported?",
+      "a": "iPhone with iOS 17 or later, in 22 languages: English, Arabic, Danish, Finnish, French, German, Icelandic, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Russian, Spanish, Swedish, Thai, Turkish, Vietnamese, and Simplified and Traditional Chinese."
     }
   ],
   "screenshotCaptions": {
     "iphone": [
-      "Read any menu from one photo",
-      "Dish details with flavor and ingredients",
-      "Drinks decoded with prices converted",
-      "Your taste and history, on device"
+      "See what you can eat: every dish checked against your allergies and diet",
+      "Know every dish: what it is, how it tastes, what it costs at home",
+      "Show the staff: your allergies in the menu's own language",
+      "Ask the menu: what's local, what's mild, what to share",
+      "Order like a local: point, tap, and it's said for you"
     ]
   },
-  "ctaLine": "The next time the menu is in a language you don't speak, you won't order blind.",
-  "pricingNote": "Free to download. Buy credit packs once to scan menus, with no subscription and no ads.",
+  "ctaLine": "The next menu you can't read will tell you what you can eat.",
+  "pricingNote": "Three free scans, then packs from $0.99 or Lifetime Unlimited for $9.99 once. No subscription, no ads, no account.",
   "pricing": {
-    "heading": "Free to download. Menu scans run on credit packs.",
+    "heading": "Three scans free. Then packs, or unlimited once.",
     "free": {
       "title": "Free",
       "price": "$0",
       "items": [
-        "No ads and no account",
-        "Your scan history stays on your device"
+        "Three menu scans, with every mark, card and answer",
+        "Every menu you scan stays on your phone",
+        "The tip calculator",
+        "No ads and no account"
       ]
     },
     "premium": {
-      "title": "Credit packs",
-      "price": "$2.99 to $12.99, once",
+      "title": "More scans",
+      "price": "$0.99 to $9.99, once",
       "items": [
-        "One credit reads one menu photo",
+        "One scan reads one photo of a menu, food and drinks together",
+        "Lifetime Unlimited never runs out",
         "Nothing renews and there is nothing to cancel"
       ]
     },
     "tiers": [
       {
-        "name": "20 scans",
-        "price": "$2.99",
-        "amount": 2.99,
+        "name": "10 scans",
+        "price": "$0.99",
+        "amount": 0.99,
         "note": "once"
       },
       {
-        "name": "60 scans",
-        "price": "$6.99",
-        "amount": 6.99,
+        "name": "30 scans",
+        "price": "$1.99",
+        "amount": 1.99,
         "note": "once"
       },
       {
-        "name": "150 scans",
-        "price": "$12.99",
-        "amount": 12.99,
+        "name": "100 scans",
+        "price": "$4.99",
+        "amount": 4.99,
         "note": "once"
+      },
+      {
+        "name": "Lifetime Unlimited",
+        "price": "$9.99",
+        "amount": 9.99,
+        "note": "once, every menu on every trip"
       }
     ],
-    "footnote": "US prices shown; your local price appears in the App Store. Credit packs are one-time purchases; there is no subscription."
+    "footnote": "US prices shown; your local price appears in the App Store. Every option is a one-time purchase; there is no subscription."
   }
 }
