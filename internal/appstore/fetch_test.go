@@ -1,6 +1,7 @@
 package appstore
 
 import (
+	"encoding/json"
 	"slices"
 	"testing"
 )
@@ -19,6 +20,39 @@ func TestVersionOlder(t *testing.T) {
 	for _, c := range cases {
 		if got := versionOlder(c.a, c.b); got != c.want {
 			t.Errorf("versionOlder(%q, %q) = %v, want %v", c.a, c.b, got, c.want)
+		}
+	}
+}
+
+func TestLiveFactsFromTakesTheListingsOwnWords(t *testing.T) {
+	facts := liveFactsFrom(&iTunesApp{
+		TrackName:             "Pay Day: E-Invoice for Germany",
+		Description:           "Germany is making e-invoices mandatory.\n",
+		PrimaryGenreName:      "Business",
+		LanguageCodes:         []string{"DE", "EN"},
+		ContentAdvisoryRating: "4+",
+		Version:               "1.4.0",
+	})
+	if facts.Name != "Pay Day: E-Invoice for Germany" || facts.Description != "Germany is making e-invoices mandatory." {
+		t.Errorf("name and description = %q, %q", facts.Name, facts.Description)
+	}
+	if facts.Category != "Business" || facts.ContentRating != "4+" || !slices.Equal(facts.Languages, []string{"DE", "EN"}) {
+		t.Errorf("category, rating and languages = %q, %q, %q", facts.Category, facts.ContentRating, facts.Languages)
+	}
+}
+
+func TestLiveFactsLeaveOutWhatTheStoreLeftEmpty(t *testing.T) {
+	raw, err := json.Marshal(liveFactsFrom(&iTunesApp{Version: "1.0"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]any
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"name", "description", "category", "languages", "contentRating", "releaseNotes"} {
+		if _, ok := fields[name]; ok {
+			t.Errorf("%s is written although the store left it empty, so it would blank the committed value", name)
 		}
 	}
 }

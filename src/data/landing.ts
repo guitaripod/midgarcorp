@@ -156,10 +156,10 @@ for (const [path, mod] of Object.entries(contentModules)) {
 
 const facts = (factsData as unknown as { apps: LandingFacts[] }).apps;
 
-/// Fast-changing store facts (version, price, rating, dates) regenerated every
-/// build by `ct fetch-appstore` into landing-live.json, keyed by track id. They
-/// override the hand-committed values in landing-facts.json so a new App Store
-/// release never requires a manual edit.
+/// What the store alone decides (name, description, category, version, price, rating, dates),
+/// regenerated every build by `ct fetch-appstore` into landing-live.json and keyed by track id. It
+/// overrides the committed values in landing-facts.json, so a new release or listing never
+/// requires a manual edit.
 const liveByTrack = liveData as unknown as Record<string, Partial<LandingFacts>>;
 
 function landingAppFrom(committed: LandingFacts): LandingApp {

@@ -43,6 +43,8 @@ type iTunesApp struct {
 	AverageUserRating         float64  `json:"averageUserRating"`
 	UserRatingCount           int      `json:"userRatingCount"`
 	SupportedDevices          []string `json:"supportedDevices"`
+	LanguageCodes             []string `json:"languageCodesISO2A"`
+	ContentAdvisoryRating     string   `json:"contentAdvisoryRating"`
 	IPadScreenshotURLs        []string `json:"ipadScreenshotUrls"`
 	ScreenshotURLs            []string `json:"screenshotUrls"`
 }
@@ -598,19 +600,25 @@ func priceLabel(price float64) string {
 	return "Free"
 }
 
-// / liveFacts holds the fast-changing store facts a landing page renders. They
-// / live in src/data/landing-live.json (Go-owned, regenerated every build) and
-// / are overlaid on the slow-changing, hand-tuned src/data/landing-facts.json by
-// / src/data/landing.ts, so a new App Store version never needs a manual commit.
+// / liveFacts holds the store facts a landing page renders and the store alone decides: what the
+// / listing is called, how it describes the app, its category, languages, age rating, version,
+// / price and rating. They live in src/data/landing-live.json (Go-owned, regenerated every build)
+// / and are overlaid on the slow-changing, hand-tuned src/data/landing-facts.json by
+// / src/data/landing.ts, so a new App Store version or listing never needs a manual commit.
 type liveFacts struct {
-	Version                   string  `json:"version"`
-	Price                     string  `json:"price"`
-	Rating                    float64 `json:"rating"`
-	RatingCount               int     `json:"ratingCount"`
-	ReleaseDate               string  `json:"releaseDate,omitempty"`
-	CurrentVersionReleaseDate string  `json:"currentVersionReleaseDate,omitempty"`
-	MinimumOsVersion          string  `json:"minimumOsVersion,omitempty"`
-	ReleaseNotes              string  `json:"releaseNotes,omitempty"`
+	Name                      string   `json:"name,omitempty"`
+	Description               string   `json:"description,omitempty"`
+	Category                  string   `json:"category,omitempty"`
+	Languages                 []string `json:"languages,omitempty"`
+	ContentRating             string   `json:"contentRating,omitempty"`
+	Version                   string   `json:"version"`
+	Price                     string   `json:"price"`
+	Rating                    float64  `json:"rating"`
+	RatingCount               int      `json:"ratingCount"`
+	ReleaseDate               string   `json:"releaseDate,omitempty"`
+	CurrentVersionReleaseDate string   `json:"currentVersionReleaseDate,omitempty"`
+	MinimumOsVersion          string   `json:"minimumOsVersion,omitempty"`
+	ReleaseNotes              string   `json:"releaseNotes,omitempty"`
 }
 
 const liveLookupURL = "https://itunes.apple.com/lookup?id=%d&country=us"
@@ -662,16 +670,7 @@ func refreshLiveFacts() (int, error) {
 			live[key] = last
 			continue
 		}
-		live[key] = liveFacts{
-			Version:                   it.Version,
-			Price:                     priceLabel(it.Price),
-			Rating:                    math.Round(it.AverageUserRating*100) / 100,
-			RatingCount:               it.UserRatingCount,
-			ReleaseDate:               it.ReleaseDate,
-			CurrentVersionReleaseDate: it.CurrentVersionReleaseDate,
-			MinimumOsVersion:          it.MinimumOsVersion,
-			ReleaseNotes:              strings.TrimSpace(it.ReleaseNotes),
-		}
+		live[key] = liveFactsFrom(it)
 		updated++
 	}
 
@@ -683,6 +682,26 @@ func refreshLiveFacts() (int, error) {
 		return 0, err
 	}
 	return updated, nil
+}
+
+// / liveFactsFrom takes from a store record what a landing page overlays. A field the store left
+// / empty is dropped from the file, so the committed value stays instead of a blank.
+func liveFactsFrom(it *iTunesApp) liveFacts {
+	return liveFacts{
+		Name:                      strings.TrimSpace(it.TrackName),
+		Description:               strings.TrimSpace(it.Description),
+		Category:                  it.PrimaryGenreName,
+		Languages:                 it.LanguageCodes,
+		ContentRating:             it.ContentAdvisoryRating,
+		Version:                   it.Version,
+		Price:                     priceLabel(it.Price),
+		Rating:                    math.Round(it.AverageUserRating*100) / 100,
+		RatingCount:               it.UserRatingCount,
+		ReleaseDate:               it.ReleaseDate,
+		CurrentVersionReleaseDate: it.CurrentVersionReleaseDate,
+		MinimumOsVersion:          it.MinimumOsVersion,
+		ReleaseNotes:              strings.TrimSpace(it.ReleaseNotes),
+	}
 }
 
 // / versionOlder reports whether a is older than b, comparing each numeric

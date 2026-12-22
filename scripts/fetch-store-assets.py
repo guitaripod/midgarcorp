@@ -43,14 +43,14 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTM
 APPS = [
     {"slug": "dreameater", "trackId": 6661019277, "shortName": "Dream Eater", "color": "#6366F1", "status": "live"},
     {"slug": "psywave", "trackId": 6727000827, "shortName": "Psywave", "color": "#8B5CF6", "status": "live"},
-    {"slug": "doublekick", "trackId": 6736581403, "shortName": "Double Kick", "color": "#F43F5E", "status": "live"},
+    {"slug": "doublekick", "trackId": 6736581403, "shortName": "Double Kick", "color": "#F97316", "status": "live"},
     {"slug": "pixiepocket", "trackId": 6751730339, "shortName": "PixiePocket", "color": "#EC4899", "status": "live"},
     {"slug": "appofthedead", "trackId": 6746733380, "shortName": "App of the Dead", "color": "#A855F7", "status": "live"},
     {"slug": "masterofflags", "trackId": 1484270248, "shortName": "Master of Flags", "color": "#EF4444", "status": "live"},
     {"slug": "masterofinventory", "trackId": 1523538855, "shortName": "Master of Inventory", "color": "#10B981", "status": "live"},
     {"slug": "solarbeam", "trackId": 6705124497, "shortName": "Solar Beam", "color": "#F59E0B", "status": "live"},
     {"slug": "psybeam", "trackId": 6777952645, "shortName": "Psybeam", "color": "#06B6D4", "status": "live"},
-    {"slug": "payday", "trackId": 6779927672, "shortName": "Pay Day", "color": "#22C55E", "status": "review"},
+    {"slug": "payday", "trackId": 6779927672, "shortName": "Pay Day", "color": "#22C55E", "status": "live"},
     {"slug": "helia", "trackId": 6785542220, "shortName": "Helia", "color": "#F5A623", "status": "live"},
     {"slug": "embr", "trackId": 6784940198, "shortName": "Embr", "color": "#9147FF", "status": "live"},
     {"slug": "tailscode", "trackId": 6791660932, "shortName": "Tailscode", "color": "#546BFF", "status": "live"},
@@ -59,24 +59,9 @@ APPS = [
 
 ICON_HELD_UNTIL = {}
 
-# Per-slug fallbacks for in-review apps iTunes does not serve yet.
-REVIEW_FALLBACK = {
-    "psybeam": {
-        "category": "Travel",
-        "price": "Free",
-        "repoIcon": os.path.expanduser("~/Dev/midgar/apps/psybeam"),
-    },
-    "payday": {
-        "category": "Business",
-        "price": "Free",
-        "repoIcon": os.path.expanduser("~/Dev/midgar/apps/pay-day"),
-    },
-    "helia": {
-        "category": "Health & Fitness",
-        "price": "Free",
-        "repoIcon": os.path.expanduser("~/Dev/midgar/apps/helia"),
-    },
-}
+# What an in-review app shows until iTunes serves it, by slug: its "category", its "price" and
+# "repoIcon", the folder its AppIcon is taken from. Take the entry out once the app is live.
+REVIEW_FALLBACK = {}
 
 DEVICE_PREF = {
     "iphone": ["APP_IPHONE_69", "APP_IPHONE_67", "APP_IPHONE_65", "APP_IPHONE_61",
@@ -90,25 +75,27 @@ DEVICE_PREF = {
 # public storefront no longer surfaces.
 DEVICE_ALLOW = {}
 
-# Slugs whose landing description is hand-tuned and must survive a re-fetch. The
-# iTunes lookup lags App Store metadata edits by days, so re-running this script
-# would otherwise republish store copy that has already been corrected.
-PINNED_DESCRIPTIONS = {"solarbeam"}
 # Slugs whose web screenshots are hand-composed from the app itself rather than
 # mirrored from App Store Connect. Store artwork carries a burnt-in marketing
 # caption band, which the site would render *inside* a device frame; the site's
 # own convention is a bare screenshot with the caption in HTML underneath. ASC
 # also has no visionOS bucket here, so a re-fetch would drop those shots.
-PINNED_SCREENSHOTS = {"solarbeam", "tailscode", "pixiepocket"}
+PINNED_SCREENSHOTS = {"solarbeam", "tailscode"}
 # Slugs whose remade UI is still in review: the page follows the newest submitted
-# version of every platform (its screenshots, description and keywords) instead of
-# the version the storefront serves today. Empty once each remade version is live, so
-# the pages show what the shipped app does.
-NEWEST_VERSION: set[str] = {"psybeam"}
+# version of every platform (its screenshots and keywords) instead of the version the
+# storefront serves today. Empty once each remade version is live, so the pages show
+# what the shipped app does.
+NEWEST_VERSION: set[str] = set()
+# The platform a set of store screenshots stands for, by device bucket.
+SCREENSHOT_PLATFORMS = {"iphone": "iPhone", "ipad": "iPad", "tv": "Apple TV", "mac": "Mac"}
 # Store screenshots the web page leaves out, by slug and filename label. Master of
 # Inventory's store paywall art still reads "Start 7 days free" after 3.1.0 dropped the
-# trial, and no landing page shows a trial (decision D22).
-SKIP_SHOTS = {"masterofinventory": {"Paywall"}}
+# trial, and no landing page shows a trial (decision D22). Helia's Pro shot carries a yearly
+# price inside the picture that is not the one it sells for.
+SKIP_SHOTS = {"masterofinventory": {"Paywall"}, "helia": {"Pro"}}
+# Icons the web keeps as committed: Tailscode's store artwork has the glass edge of its
+# layered icon baked in, and shows it as a pale rim at the sizes the site uses.
+PINNED_ICONS = {"tailscode"}
 # Cap the stored webp width per device class (display never exceeds this @2x).
 WIDTH_CAP = {"iphone": 1290, "ipad": 1600, "tv": 1920, "mac": 1920}
 
@@ -357,7 +344,6 @@ def process_app(app):
             "appStoreUrl": f"https://apps.apple.com/us/app/id{track_id}",
             "description": (loc_attrs.get("description") or "").strip(),
             "releaseNotes": (loc_attrs.get("whatsNew") or "").strip(),
-            "promotionalText": (loc_attrs.get("promotionalText") or "").strip(),
             "category": fb.get("category"),
             "price": fb.get("price", "Free"),
             "rating": 0,
@@ -367,11 +353,6 @@ def process_app(app):
             "sellerName": "Midgar Oy",
             "icon": None,
         })
-
-    if slug in NEWEST_VERSION:
-        fact["description"] = (loc_attrs.get("description") or fact.get("description") or "").strip()
-        fact["releaseNotes"] = (loc_attrs.get("whatsNew") or "").strip()
-        fact["promotionalText"] = (loc_attrs.get("promotionalText") or "").strip()
 
     fact["marketingUrl"] = loc_attrs.get("marketingUrl")
     fact["supportUrl"] = loc_attrs.get("supportUrl")
@@ -383,6 +364,10 @@ def process_app(app):
     if not icon_src and slug in REVIEW_FALLBACK:
         icon_src = find_repo_icon(REVIEW_FALLBACK[slug]["repoIcon"])
     held_until = ICON_HELD_UNTIL.get(slug)
+    if slug in PINNED_ICONS and os.path.exists(icon_png):
+        print(f"  icon: pinned for {slug}, keeping the committed one")
+        fact["iconLocal"] = f"/screenshots/{slug}/icon.webp"
+        icon_src = None
     if held_until and time.strftime("%Y-%m-%d") <= held_until and os.path.exists(icon_png):
         print(f"  icon: kept the committed one until {held_until}, while the store still serves the icon its next release replaces")
         fact["iconLocal"] = f"/screenshots/{slug}/icon.webp"
@@ -401,16 +386,7 @@ def process_app(app):
         except Exception as e:
             print(f"  ! icon failed: {e}")
 
-    devices = []
-    if "iphone" in shots_manifest:
-        devices.append("iPhone")
-    if "ipad" in shots_manifest:
-        devices.append("iPad")
-    if "tv" in shots_manifest:
-        devices.append("Apple TV")
-    if "mac" in shots_manifest:
-        devices.append("Mac")
-    fact["platforms"] = devices or ["iPhone"]
+    fact["platforms"] = [name for bucket, name in SCREENSHOT_PLATFORMS.items() if bucket in shots_manifest]
     return fact
 
 
@@ -429,18 +405,6 @@ def find_repo_icon(repo):
     return best[0] if best else None
 
 
-def keep_pinned_description(fact, slug, existing):
-    """Preserve a pinned app's curated description against a stale iTunes cache.
-
-    The iTunes lookup is edge-cached and serves App Store copy days behind an
-    edit, so for pinned slugs the committed description wins — a flaky or stale
-    lookup can never revert the page to copy that was deliberately corrected.
-    """
-    if slug in (set(DEVICE_ALLOW) | PINNED_DESCRIPTIONS) and existing.get(slug, {}).get("description"):
-        fact["description"] = existing[slug]["description"]
-        print(f"  kept curated description for pinned {slug}")
-
-
 def keep_pinned_screenshots(fact, slug, existing):
     """Preserve a pinned app's hand-composed web screenshots against a re-fetch.
 
@@ -456,12 +420,18 @@ def keep_pinned_screenshots(fact, slug, existing):
         print(f"  kept {sum(len(v) for v in kept.values())} committed screenshots for pinned {slug}")
 
 
-def keep_og_shot(fact, slug, existing):
-    """Keeps a hand-picked share-card phone (`ogShot`): store panels carry their own caption and bezel, so the card
-    uses a separately framed screen that a re-fetch knows nothing about."""
-    kept = existing.get(slug, {}).get("ogShot")
-    if kept and "ogShot" not in fact:
-        fact["ogShot"] = kept
+def keep_committed(fact, committed):
+    """Carries over what a re-fetch knows nothing about.
+
+    A key added by hand stays: the repository link and licence of an open-source app, or `ogShot`, the separately
+    framed screen a share card uses because store panels carry their own caption and bezel. The platform list only
+    grows, since screenshots tell just part of it: an app whose web shots are pinned downloads none, and a watch or
+    Linux edition never has any here.
+    """
+    for key, value in committed.items():
+        fact.setdefault(key, value)
+    kept = committed.get("platforms", [])
+    fact["platforms"] = kept + [p for p in fact["platforms"] if p not in kept] or ["iPhone"]
 
 
 def main():
@@ -487,9 +457,8 @@ def main():
         except Exception as e:
             print(f"  !! {app['slug']} FAILED: {e}")
             continue
-        keep_pinned_description(f, app["slug"], existing)
         keep_pinned_screenshots(f, app["slug"], existing)
-        keep_og_shot(f, app["slug"], existing)
+        keep_committed(f, existing.get(app["slug"], {}))
         facts.append(f)
     merged = dict(existing)
     for f in facts:
