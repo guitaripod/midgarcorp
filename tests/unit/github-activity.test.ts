@@ -1,13 +1,21 @@
 import { describe, it, expect } from 'vitest';
 import {
+  MAX_REPOS,
   buildCalendar,
   computeStreak,
+  packYear,
   rankRepos,
   pickFocusWindow,
   relativeTime,
   sumSince,
 } from '../../src/lib/github-activity.mjs';
-import { renderActivityBoard, repoLink, type ActivitySnapshot } from '../../src/lib/activity-board';
+import {
+  renderActivityBoard,
+  renderHeatmap,
+  repoLink,
+  yearCalendar,
+  type ActivitySnapshot,
+} from '../../src/lib/activity-board';
 import snapshot from '../../src/data/github-activity.json';
 
 const now = new Date('2026-09-11T12:00:00Z');
@@ -53,6 +61,40 @@ describe('github activity calendar', () => {
   });
 });
 
+describe('a year of contributions', () => {
+  const day = (date: string, contributionCount: number) => ({ date, contributionCount });
+  const answer = {
+    weeks: [
+      { contributionDays: [day('2025-12-31', 4), day('2026-01-01', 0)] },
+      { contributionDays: [day('2026-01-02', 7)] },
+    ],
+  };
+
+  it('packs the days into a start and counts, and unpacks to the same dates', () => {
+    const year = packYear(answer);
+    expect(year).toEqual({ from: '2025-12-31', counts: [4, 0, 7] });
+    expect(yearCalendar({ year: year ?? undefined, calendar: [] })).toEqual([
+      { date: '2025-12-31', count: 4 },
+      { date: '2026-01-01', count: 0 },
+      { date: '2026-01-02', count: 7 },
+    ]);
+  });
+
+  it('falls back to the shorter calendar when a snapshot holds no year', () => {
+    const calendar = [{ date: '2026-09-11', count: 2 }];
+    expect(packYear({ weeks: [] })).toBeNull();
+    expect(packYear(null)).toBeNull();
+    expect(yearCalendar({ calendar })).toBe(calendar);
+  });
+
+  it('ships a snapshot that covers a year, one square a day', () => {
+    const calendar = yearCalendar(snapshot as ActivitySnapshot);
+    expect(calendar.length).toBeGreaterThanOrEqual(365);
+    const squares = renderHeatmap(calendar).match(/<rect /g) ?? [];
+    expect(squares.length).toBe(calendar.length);
+  });
+});
+
 describe('repo ranking', () => {
   const repos = [
     { name: 'a', commits7d: 2, commits30d: 40, pushedAt: '2026-09-01T00:00:00Z' },
@@ -88,7 +130,8 @@ describe('activity board renderer', () => {
     expect(html).toContain('<h1');
     expect(html).toContain(data.repos[0].name);
     expect(html).toContain('act-heatmap');
-    const sparkRects = data.repos.reduce((n, r) => n + r.spark.length, 0);
+    const shown = data.repos.slice(0, 1 + MAX_REPOS);
+    const sparkRects = shown.reduce((n, r) => n + r.spark.length, 0);
     expect((html.match(/<rect /g) ?? []).length).toBe(data.calendar.length + sparkRects);
   });
 

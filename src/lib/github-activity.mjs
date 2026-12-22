@@ -1,7 +1,7 @@
 export const LOGIN = 'guitaripod';
 export const WINDOW_DAYS = 168;
 export const SPARK_DAYS = 28;
-export const MAX_REPOS = 7;
+export const MAX_REPOS = 6;
 export const RELEASE_FRESH_DAYS = 30;
 
 const SLICE_DAYS = 56;
@@ -132,7 +132,7 @@ function contributionsQuery(slices) {
     user(login: $login) {
       login url
       year: contributionsCollection(from: $yearFrom, to: $yearTo) {
-        contributionCalendar { totalContributions }
+        contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
       }
       ${parts.join('')}
     }
@@ -182,6 +182,14 @@ function mergeContributions(user, slices) {
     }
   }
   return { repos, dayCounts };
+}
+
+/// A year of day totals in as little as a page needs to draw it: the first day, and a count for
+/// that day and every day since.
+export function packYear(calendar) {
+  const days = (calendar?.weeks ?? []).flatMap((week) => week.contributionDays);
+  if (!days.length) return null;
+  return { from: days[0].date, counts: days.map((day) => day.contributionCount) };
 }
 
 /// One aliased query for the latest release of every repo on the board.
@@ -288,6 +296,7 @@ export async function buildActivitySnapshot({ token, fetchImpl = fetch, now = ne
     focusWindow,
     lastPush,
     calendar,
+    year: packYear(user.year?.contributionCalendar),
     totals: {
       contributions7d: sumSince(dayCounts, since7),
       contributions30d: sumSince(dayCounts, since30),

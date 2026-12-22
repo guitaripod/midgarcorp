@@ -1,4 +1,5 @@
-import { relativeTime } from './github-activity.mjs';
+import { MAX_REPOS, relativeTime } from './github-activity.mjs';
+import { DAY_MS } from './work';
 
 export interface ActivityRepo {
   name: string;
@@ -25,6 +26,8 @@ export interface ActivitySnapshot {
   focusWindow: 7 | 30;
   lastPush: string | null;
   calendar: { date: string; count: number }[];
+  /// The last year's day totals: the first day, and a count for that day and every day since.
+  year?: { from: string; counts: number[] } | null;
   totals: {
     contributions7d: number;
     contributions30d: number;
@@ -129,7 +132,21 @@ function level(count: number, thresholds: number[]): number {
   return lvl;
 }
 
-function renderHeatmap(calendar: ActivitySnapshot['calendar']): string {
+/// The last year as one entry per day, oldest first, or the shorter calendar when a snapshot
+/// carries no year.
+export function yearCalendar({
+  year,
+  calendar,
+}: Pick<ActivitySnapshot, 'year' | 'calendar'>): ActivitySnapshot['calendar'] {
+  if (!year) return calendar;
+  const first = Date.parse(`${year.from}T00:00:00Z`);
+  return year.counts.map((count, index) => ({
+    date: new Date(first + index * DAY_MS).toISOString().slice(0, 10),
+    count,
+  }));
+}
+
+export function renderHeatmap(calendar: ActivitySnapshot['calendar']): string {
   if (!calendar.length) return '';
   const thresholds = levelThresholds(calendar);
   const firstWeekday = new Date(`${calendar[0].date}T00:00:00Z`).getUTCDay();
@@ -259,9 +276,9 @@ function renderCalendarPanel(data: ActivitySnapshot, now: Date): string {
   const weeks = Math.round(data.windowDays / 7);
   return `
     <div class="term-frame p-4 sm:p-5">
-      <div class="flex items-baseline justify-between gap-3 mb-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3">
         <p class="prompt-line break-words">git log --since=${weeks}.weeks</p>
-        <span class="text-[0.6875rem] ${faint} whitespace-nowrap">${num(t.contributionsWindow)} total</span>
+        <span class="text-[0.6875rem] ${faint} whitespace-nowrap">${num(t.contributionsWindow)} contributions</span>
       </div>
       ${renderHeatmap(data.calendar)}
       <dl class="flex flex-wrap justify-between gap-x-6 gap-y-3 mt-4">
@@ -275,7 +292,7 @@ function renderCalendarPanel(data: ActivitySnapshot, now: Date): string {
 }
 
 function renderBench(data: ActivitySnapshot, now: Date, pages: PagePaths): string {
-  const rows = data.repos.slice(1);
+  const rows = data.repos.slice(1, 1 + MAX_REPOS);
   if (!rows.length) return '';
   const key = data.focusWindow === 7 ? 'commits7d' : 'commits30d';
   const cells = rows
@@ -301,7 +318,7 @@ function renderBench(data: ActivitySnapshot, now: Date, pages: PagePaths): strin
   const active = data.totals[data.focusWindow === 7 ? 'activeRepos7d' : 'activeRepos30d'];
   return `
     <div class="term-frame px-4 sm:px-5 pt-4 sm:pt-5 pb-1">
-      <div class="flex items-baseline justify-between gap-3 mb-1">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-1">
         <p class="prompt-line break-words">ls ~/bench --sort=commits</p>
         <span class="text-[0.6875rem] ${faint} whitespace-nowrap">${num(active)} active · ${data.focusWindow}d</span>
       </div>

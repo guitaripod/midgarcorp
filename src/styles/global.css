@@ -326,7 +326,26 @@ body[data-shell='wide'] {
   filter: drop-shadow(0 0 3px rgba(51, 255, 102, 0.35));
 }
 
+.act-year {
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.act-year > svg {
+  flex: none;
+  width: 100%;
+}
+
 @media (max-width: 639px) {
+  .act-year {
+    mask-image: linear-gradient(90deg, transparent, #000 1.5rem);
+  }
+
+  .act-year > svg {
+    width: 208%;
+  }
+
   .strip-bleed {
     margin-inline: calc(-1 * var(--shell-gutter));
     padding-inline: var(--shell-gutter);

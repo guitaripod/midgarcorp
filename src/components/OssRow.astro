@@ -7,17 +7,18 @@ import { plural } from '../utils/count';
 
 export interface Props {
   project: OssProject;
+  anchor?: string;
   now: Date;
 }
 
-const { project, now } = Astro.props;
+const { project, anchor, now } = Astro.props;
 const style = FRESHNESS_STYLE[freshness(project.updatedAt ?? null, now)];
 const commits = project.commitCount ?? 0;
 const releases = project.releaseCount ?? 0;
 ---
 
 <li
-  id={project.id}
+  id={anchor}
   class="scroll-mt-24 py-3 border-b last:border-b-0 border-paper-border dark:border-term-border"
 >
   <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">

@@ -19,10 +19,11 @@ export interface Props {
     commitCount?: number;
     homepageUrl?: string;
   };
+  anchor?: string;
   landingSlug?: string;
 }
 
-const { project, landingSlug } = Astro.props;
+const { project, anchor, landingSlug } = Astro.props;
 
 const categoryGlyphs: Record<string, string> = {
   'AI & Agents': '[ai]',
@@ -37,7 +38,7 @@ const glyph = categoryGlyphs[project.category] ?? '[src]';
 ---
 
 <article
-  id={project.id}
+  id={anchor}
   class="group scroll-mt-24 term-frame term-frame-hover p-4 sm:p-5 flex flex-col"
 >
   <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="block flex-1">

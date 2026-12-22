@@ -12,6 +12,8 @@ import { languageColor } from '../lib/work';
 import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
 import { tallyLanguages, tallyWithRest } from '../lib/languages';
 import { plural } from '../utils/count';
+import { renderHeatmap, yearCalendar } from '../lib/activity-board';
+import activity from '@data/github-activity.json';
 
 const now = OSS_NOW;
 const leaders = ossProjects.slice(0, OSS_LEADERS);
@@ -31,8 +33,12 @@ const languages = languageTallies.map((entry) => ({
 }));
 
 const pageTitle = 'Open Source | guitaripod';
-const pageDescription = `${ossStats.repos} shipped open-source projects with ${ossStats.commits.toLocaleString('en-US')} commits and ${ossStats.releases} releases — apps, AI agents, Linux tools, CLIs and Swift packages, ordered by the work behind them.`;
+const pageDescription = `${ossStats.repos} shipped open-source projects with ${ossStats.commits.toLocaleString('en-US')} commits and ${ossStats.releases} releases: apps, AI agents, Linux tools, CLIs and Swift packages, ordered by the work behind them.`;
 
+const leaderIds = new Set(leaders.map((project) => project.id));
+
+/// The anchor a project's card answers to. A leader is listed twice, so only the first holds it.
+const anchorFor = (id: string): string | undefined => (leaderIds.has(id) ? undefined : id);
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} image="/og/opensource.png">
@@ -65,9 +71,8 @@ const pageDescription = `${ossStats.repos} shipped open-source projects with ${o
             <a
               href={`#${leaders[0].id}`}
               class="text-paper-text dark:text-term-text hover:text-paper-green dark:hover:text-term-green transition-colors underline decoration-dotted underline-offset-2"
-            >
-              {leaders[0].name}
-            </a>
+              set:text={leaders[0].name}
+            />
             <span class="text-paper-green dark:text-term-green">
               {` ${(leaders[0].commitCount ?? 0).toLocaleString('en-US')}`}
             </span>
@@ -79,9 +84,8 @@ const pageDescription = `${ossStats.repos} shipped open-source projects with ${o
             <a
               href={`#${mostShipped.id}`}
               class="text-paper-text dark:text-term-text hover:text-paper-green dark:hover:text-term-green transition-colors underline decoration-dotted underline-offset-2"
-            >
-              {mostShipped.name}
-            </a>
+              set:text={mostShipped.name}
+            />
           </p>
         </StatCell>
         <StatCell label="languages" value={ossStats.languages.length}>
@@ -128,6 +132,7 @@ const pageDescription = `${ossStats.repos} shipped open-source projects with ${o
               {section.featured.map((project) => (
                 <OpenSourceCard
                   project={project}
+                  anchor={anchorFor(project.id)}
                   landingSlug={landingSlugs.includes(project.id) ? project.id : undefined}
                 />
               ))}
@@ -140,7 +145,7 @@ const pageDescription = `${ossStats.repos} shipped open-source projects with ${o
               </summary>
               <ul class="term-frame px-4 sm:px-5">
                 {section.compact.map((project) => (
-                  <OssRow project={project} now={now} />
+                  <OssRow project={project} anchor={anchorFor(project.id)} now={now} />
                 ))}
               </ul>
             </details>
@@ -152,14 +157,13 @@ const pageDescription = `${ossStats.repos} shipped open-source projects with ${o
 
   <section class="mb-12 sm:mb-16">
     <div class="term-frame p-4 sm:p-6">
-      <p class="prompt-line mb-4">git log --author=guitaripod --since=1.year --oneline</p>
-      <img
-        src="https://ghchart.rshah.org/00cc44/guitaripod"
-        alt="guitaripod's GitHub contribution graph"
-        class="w-full"
-        loading="lazy"
-        onerror="this.closest('section').style.display='none'"
-      />
+      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p class="prompt-line">git log --since=1.year --oneline</p>
+        <p class="text-xs text-paper-muted dark:text-term-muted">
+          {plural(activity.totals.contributionsYear, 'contribution')}, private work included
+        </p>
+      </div>
+      <div class="act-year" set:html={renderHeatmap(yearCalendar(activity))} />
     </div>
   </section>
 
@@ -174,7 +178,7 @@ const pageDescription = `${ossStats.repos} shipped open-source projects with ${o
           class="text-sm sm:text-base text-paper-muted dark:text-term-muted mb-6 md:mb-0 max-w-2xl"
         >
           Every repo here exists because I hit a real problem shipping production software. If one
-          saves you time, star it — and if it breaks, file an issue. I read them.
+          saves you time, star it, and if it breaks, file an issue. I read them.
         </p>
       </div>
       <a
