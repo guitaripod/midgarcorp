@@ -211,14 +211,14 @@
       "matters": 0.25,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Each install counts once per day per placement; builds made before 2026-11-30 count every showing, so an install that reopens the purchase screen weighs more until it updates.",
+      "caveat": "Each install counts once per day per placement; builds made before 2026-11-30 count every showing, so an install that reopens the purchase screen weighs more until it updates. Until its version with MidgarKit 4.26, Master of Flags counts a showing opened from a badge or after a run twice, once as feature, and Double Kick and Psybeam's plans count none.",
       "kind": "sql",
       "sql": "SELECT day AS period, app, dim, SUM(count) AS value FROM daily WHERE event = 'paywall.view' AND day BETWEEN :since AND :until GROUP BY day, app, dim"
     },
     {
-      "id": "checkouts",
-      "title": "Checkouts",
-      "purpose": "What happened when a paywall's buy button was pressed, by outcome.",
+      "id": "checkouts_started",
+      "title": "Checkouts started",
+      "purpose": "How often a buy button was pressed, by product, whatever came of it.",
       "unit": "checkouts",
       "source": "signals",
       "grain": "day",
@@ -228,9 +228,26 @@
       "matters": 0.25,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "The outcome is the app's view of the purchase; the ledger's purchases are the record of what Apple charged.",
+      "caveat": "The store counts every checkout from MidgarKit 4.26 on. Before it only Flaccy, Dream Eater, Master of Flags and Tailscode counted theirs, so any other app has none until it ships that version.",
       "kind": "sql",
-      "sql": "SELECT day AS period, app,\n  CASE WHEN instr(dim, '|') > 0 THEN substr(dim, 1, instr(dim, '|') - 1) ELSE dim END AS dim,\n  SUM(count) AS value FROM daily\nWHERE event = 'paywall.checkout' AND day BETWEEN :since AND :until GROUP BY period, app, 3"
+      "sql": "SELECT day AS period, app, substr(dim, instr(dim, '|') + 1) AS dim, SUM(count) AS value FROM daily WHERE event = 'paywall.checkout' AND dim LIKE 'started|%' AND day BETWEEN :since AND :until GROUP BY period, app, 3"
+    },
+    {
+      "id": "checkouts",
+      "title": "Checkouts by how they ended",
+      "purpose": "What became of the checkouts people started, bought, waiting for approval, cancelled or failed.",
+      "unit": "checkouts",
+      "source": "signals",
+      "grain": "day",
+      "rollup": "sum",
+      "suppress": true,
+      "good": "up",
+      "matters": 0.25,
+      "evidence": "count",
+      "owner": "marcus",
+      "caveat": "The outcome is the app's view of the purchase; the ledger's purchases are the record of what Apple charged. The bought ones are the purchases reported by versions that count their checkouts, since older ones leave that ending out, and a purchase that waited for approval counts as pending and, once approved, as purchased.",
+      "kind": "sql",
+      "sql": "SELECT day AS period, app,\n  CASE event WHEN 'paywall.purchase' THEN 'purchased' ELSE substr(dim, 1, instr(dim || '|', '|') - 1) END AS dim,\n  SUM(count) AS value FROM daily\nWHERE event IN ('paywall.checkout', 'paywall.purchase') AND day BETWEEN :since AND :until\n  AND CASE event\n    WHEN 'paywall.purchase' THEN (app, platform, version_bucket) IN (SELECT app, platform, version_bucket FROM daily WHERE event = 'paywall.checkout')\n    ELSE dim NOT LIKE 'started%' AND dim NOT LIKE 'purchased%' END\nGROUP BY period, app, 3"
     },
     {
       "id": "paywall_purchases",
@@ -245,7 +262,7 @@
       "matters": 0.3,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "A purchase made on this install, every product it sells, tips included. Builds released before 2026-11-21 also counted every first transaction that reached an install (bought on another device, or handed over by StoreKit after an update), so their values run several times too high; the purchases_agree check compares this with the ledger.",
+      "caveat": "A purchase made on this install, every product it sells, tips included. Builds released before 2026-11-21 also counted every first transaction that reached an install (bought on another device, or handed over by StoreKit after an update), so their values run several times too high; Master of Flags counts a purchase twice from 5.1.2 until its version with MidgarKit 4.26; the purchases_agree check compares this with the ledger.",
       "kind": "sql",
       "sql": "SELECT day AS period, app, '' AS dim, SUM(count) AS value FROM daily WHERE event = 'paywall.purchase' AND day BETWEEN :since AND :until GROUP BY day, app"
     },
@@ -1013,16 +1030,14 @@
     },
     {
       "id": "checkouts_agree",
-      "title": "Checkouts that ended in a purchase against purchases",
-      "left": "checkouts",
-      "right": "paywall_purchases",
-      "left_dims": [
-        "purchased"
-      ],
+      "title": "Checkouts started against checkouts that ended",
+      "left": "checkouts_started",
+      "right": "checkouts",
+      "left_dims": [],
       "right_dims": [],
       "grain": "week",
       "tolerance": 0.25,
-      "why": "Every purchase made at a paywall ends a checkout as purchased and is also sent as a purchase, so the two counts are the same event recorded twice by the same app."
+      "why": "A checkout that starts ends one way or another, so the two counts are the same people seen at both ends of the purchase sheet. More starts than endings is a sheet that never answered or an ending nobody counted; more endings than starts is a purchase counted twice, or one approved after it had waited."
     }
   ]
 }
