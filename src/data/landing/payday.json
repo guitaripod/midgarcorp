@@ -14,42 +14,42 @@
     "estimate and invoice app"
   ],
   "heroHeadline": "E-invoices for Germany, from your iPhone",
-  "heroSubhead": "Germany makes e-invoices mandatory: every business issues them from 2027 and 2028, and a PDF alone no longer counts. Pay Day makes ZUGFeRD PDFs and XRechnung files, checked against the official rules, straight from your iPhone.",
+  "heroSubhead": "Germany makes e-invoices mandatory: businesses above €800,000 in turnover issue them from 2027 and everyone from 2028, and a PDF alone no longer counts. Pay Day makes ZUGFeRD PDFs and XRechnung files, checked against the official rules, straight from your iPhone.",
   "accentColor": "#22C55E",
   "highlights": [
-    "Unlimited invoices and estimates, free",
+    "Unlimited invoices, estimates and credit notes, free",
     "ZUGFeRD hybrid e-invoices",
     "XRechnung export, checked before you share",
     "Works fully offline, no account to start"
   ],
   "features": [
     {
-      "title": "Real VAT Engine",
+      "title": "A real VAT engine",
       "body": "An EN 16931 VAT engine handles every rate, intra-community reverse charge, zero-rated and exempt lines, with a correctly rounded breakdown on every document.",
       "glyph": "⊹"
     },
     {
-      "title": "ZUGFeRD E-Invoices",
+      "title": "ZUGFeRD e-invoices",
       "body": "One PDF looks like a clean invoice to your client and carries embedded EN 16931 data their accounting software reads by itself. Validated as a PDF/A-3 with valid XML, and read as Factur-X in France.",
       "glyph": "◈"
     },
     {
-      "title": "XRechnung Export",
+      "title": "XRechnung export",
       "body": "The XML file public buyers require with their Leitweg-ID. Checked against the official XRechnung 3.0 rules before you share it; if something is missing, Pay Day names it.",
       "glyph": "❖"
     },
     {
-      "title": "What German Invoices Need",
+      "title": "What German invoices need",
       "body": "Your Steuernummer or VAT ID, the date of supply, and the Kleinunternehmer scheme (§ 19 UStG) with its note on every invoice. All free.",
       "glyph": "▰"
     },
     {
-      "title": "Live VAT Validation",
+      "title": "Live VAT validation",
       "body": "Check every client's VAT ID against the EU VIES service before you issue. Validation is advisory, so it never blocks an invoice.",
       "glyph": "◉"
     },
     {
-      "title": "AI Helpers, Optional",
+      "title": "AI helpers, optional",
       "body": "Snap a receipt into line items, draft the lines from a rough description, or write a payment reminder. A few credits each, never required.",
       "glyph": "✶"
     }
@@ -71,7 +71,7 @@
   "faq": [
     {
       "q": "Is Pay Day really free?",
-      "a": "Yes. The free tier gives you unlimited invoices and estimates, unlimited clients, your logo, multi-currency, and the full VAT engine, with no watermark and no per-document limit. It is a complete invoicing tool, not a trial."
+      "a": "Yes. The free tier gives you unlimited invoices, estimates and credit notes, unlimited clients, your logo, multi-currency, and the full VAT engine, with no watermark and no per-document limit. It is a complete invoicing tool, not a trial."
     },
     {
       "q": "What does Pay Day Pro cost?",
@@ -87,7 +87,7 @@
     },
     {
       "q": "Where is my business and client data stored?",
-      "a": "On your device. Your business and client data stays on the phone, and invoices never pass through my server; the server only sees what you explicitly send, such as a VAT ID to validate or a prompt for an AI draft."
+      "a": "On your device. Your business and client data stays on the phone, and invoices never pass through my server; the server only sees what you explicitly send, such as a VAT ID to validate, the photo or words for an AI draft, or, for a payment reminder, the client's name and that invoice's number, amount and due date."
     },
     {
       "q": "What is EN 16931 and why does it matter?",
@@ -106,8 +106,9 @@
     "iphone": [
       "A ZUGFeRD e-invoice with XRechnung export",
       "Date of supply, tax number and VAT",
-      "Germany's mandate, at a glance",
-      "Intra-EU reverse charge"
+      "Germany's e-invoice mandate, at a glance",
+      "Reverse charge for clients in other EU countries",
+      "Every invoice and where it stands"
     ]
   },
   "ctaLine": "Be ready for Germany's e-invoice mandate. Start invoicing free today.",
@@ -118,7 +119,7 @@
       "title": "Free",
       "price": "$0",
       "items": [
-        "Unlimited invoices, estimates and clients",
+        "Unlimited invoices, estimates, credit notes and clients",
         "Your logo, multi-currency and the full VAT engine",
         "VAT number validation",
         "Works offline, no account to start"
@@ -127,7 +128,10 @@
     "premium": {
       "title": "Pay Day Pro",
       "price": "$4.99/mo · $39.99/yr",
-      "items": ["ZUGFeRD hybrid e-invoices", "XRechnung export, checked against the official rules"]
+      "items": [
+        "ZUGFeRD hybrid e-invoices",
+        "XRechnung export, checked against the official rules"
+      ]
     },
     "tiers": [
       {
