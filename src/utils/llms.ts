@@ -199,6 +199,9 @@ export function appMarkdown(app: LandingApp): string {
   return `${lines.join('\n')}\n`;
 }
 
+/// Links to the site's own pages written out in full, since a Markdown copy is read away from the site.
+const withFullLinks = (markdown: string): string => markdown.replace(/\]\(\/(?!\/)/g, `](${SITE}/`);
+
 /// A blog post as Markdown: its MDX source is already Markdown, so it goes out as written
 /// under a header that says where it lives and when it was written.
 export function postMarkdown(post: LlmsPost): string {
@@ -214,7 +217,7 @@ export function postMarkdown(post: LlmsPost): string {
     ...(updated ? [`- Updated: ${updated}`] : []),
     ...(post.data.tags.length ? [`- Tags: ${post.data.tags.join(', ')}`] : []),
     '',
-    post.body.trim(),
+    withFullLinks(post.body.trim()),
     '',
   ].join('\n');
 }

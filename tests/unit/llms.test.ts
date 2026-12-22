@@ -91,6 +91,13 @@ describe('llms', () => {
     expect(md).toContain('## Why Go');
   });
 
+  it('writes links to the site in full, since a copy is read away from it', () => {
+    const body = 'See [Solar Beam](/solarbeam/), [![badge](/badges/x.svg)](https://a.b/c).';
+    const md = postMarkdown({ ...post, body });
+    expect(md).toContain('[Solar Beam](https://midgarcorp.cc/solarbeam/)');
+    expect(md).toContain('[![badge](https://midgarcorp.cc/badges/x.svg)](https://a.b/c)');
+  });
+
   it('carries every app page in full after the index', () => {
     const full = llmsFull(site);
     expect(full.startsWith(llmsIndex(site))).toBe(true);

@@ -56,17 +56,15 @@ Pomme isn't just another wrapper around Apple's APIs. It's designed with a deep 
 ### Installation That Just Works
 
 ```bash
-# Homebrew (macOS/Linux)
-brew tap username/pomme
-brew install pomme
-
-# Go Install
-go install github.com/username/pomme/cmd/pomme@latest
-
-# Direct Download
-curl -L https://github.com/username/pomme/releases/latest/download/pomme_$(uname -s)_$(uname -m).tar.gz | tar xz
+# Direct download (macOS and Linux)
+curl -L https://github.com/guitaripod/Pomme/releases/latest/download/Pomme_$(uname -s)_$(uname -m).tar.gz | tar xz
 sudo mv pomme /usr/local/bin/
+
+# Go install, under the module's own path
+go install github.com/marcusziade/pomme/cmd/pomme@latest
 ```
+
+The code and every release are at [guitaripod/Pomme](https://github.com/guitaripod/Pomme).
 
 ## Setting Up in 60 Seconds
 
