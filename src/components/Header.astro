@@ -5,19 +5,23 @@ import Search from './Search.astro';
 const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname.slice(1);
 
-const navItems = [
+const navItems: { href: string; label: string; section?: string }[] = [
   { href: '/services/', label: 'services' },
   { href: '/apps/', label: 'apps' },
   { href: '/linux/', label: 'linux' },
   { href: '/opensource/', label: 'oss' },
   { href: '/open/', label: 'open' },
-  { href: '/archive/', label: 'blog' },
+  { href: '/archive/', label: 'blog', section: 'blog' },
   { href: '/tags/', label: 'tags' },
   { href: '/links/', label: 'links' },
 ];
 
-const isItemActive = (href: string) =>
-  href !== '/' && currentPath.split('/')[0] === href.replace(/^\/|\/$/g, '');
+/// `page` on the item's own page, `true` on a page inside its section, as a post is in the blog.
+const currentFor = ({ href, section }: { href: string; section?: string }) => {
+  const [root, ...rest] = currentPath.split('/').filter(Boolean);
+  if (root === href.replace(/\//g, '')) return rest.length ? 'true' : 'page';
+  return root !== undefined && root === section ? 'true' : undefined;
+};
 ---
 
 <header
@@ -37,22 +41,22 @@ const isItemActive = (href: string) =>
       </a>
 
       <div class="flex items-center gap-1 sm:gap-2">
-        <ul class="hidden lg:flex items-center gap-4 lg:gap-5">
+        <ul class="hidden lg:flex items-center gap-5 lg:mr-3">
           {
             navItems.map((item) => {
-              const isActive = isItemActive(item.href);
+              const current = currentFor(item);
               return (
                 <li>
                   <a
                     href={item.href}
-                    class={`text-sm transition-colors hover:text-paper-green dark:hover:text-term-green ${
-                      isActive
+                    class={`tap text-sm transition-colors hover:text-paper-green dark:hover:text-term-green ${
+                      current
                         ? 'text-paper-green dark:text-term-green'
                         : 'text-paper-muted dark:text-term-muted'
                     }`}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={current}
                   >
-                    <span aria-hidden="true" class={isActive ? '' : 'opacity-0'}>
+                    <span aria-hidden="true" class={current ? '' : 'opacity-0'}>
                       ▸
                     </span>
                     {item.label}
@@ -88,19 +92,20 @@ const isItemActive = (href: string) =>
             <ul class="px-4 py-3 space-y-1">
               {
                 navItems.map((item) => {
-                  const isActive = isItemActive(item.href);
+                  const current = currentFor(item);
                   return (
                     <li>
                       <a
                         href={item.href}
-                        class={`block px-3 py-2 text-sm rounded-sm ${
-                          isActive
+                        aria-current={current}
+                        class={`block px-3 py-2.5 text-sm rounded-sm ${
+                          current
                             ? 'text-paper-green dark:text-term-green bg-paper-panel dark:bg-term-panel'
                             : 'text-paper-muted dark:text-term-muted hover:bg-paper-panel dark:hover:bg-term-panel'
                         }`}
                       >
-                        <span class="text-paper-green dark:text-term-green">
-                          {isActive ? '▸ ' : '  '}
+                        <span aria-hidden="true" class={current ? '' : 'opacity-0'}>
+                          ▸
                         </span>
                         ./{item.label}
                       </a>
@@ -115,6 +120,27 @@ const isItemActive = (href: string) =>
     </div>
   </nav>
 </header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle') as HTMLInputElement | null;
+  const menu = document.querySelector('.mobile-menu');
+
+  const close = () => {
+    if (toggle) toggle.checked = false;
+  };
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !toggle?.checked) return;
+    close();
+    toggle.focus();
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!toggle?.checked || !(target instanceof Element)) return;
+    if (!menu?.contains(target) && !target.closest('#mobile-menu-toggle, .menu-label')) close();
+  });
+</script>
 
 <style>
   #mobile-menu-toggle:checked ~ .mobile-menu {
