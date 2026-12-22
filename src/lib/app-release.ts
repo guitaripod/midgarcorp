@@ -35,6 +35,18 @@ export function releaseHeadline(notes: string | null | undefined): string | null
   return clip(sentence, HEADLINE_MAX);
 }
 
+/// As many whole sentences from the start of a text as fit in `max` characters, or nothing when
+/// even the first is longer.
+export function leadingSentences(text: string, max: number): string {
+  let end = 0;
+  for (;;) {
+    const next = text.slice(end).match(TERMINATOR);
+    const reached = next?.index === undefined ? 0 : end + next.index + next[0].length;
+    if (reached === 0 || reached > max) return text.slice(0, end).trim();
+    end = reached;
+  }
+}
+
 const versionParts = (version: string): number[] =>
   version.split('.').map((part) => Number.parseInt(part, 10) || 0);
 

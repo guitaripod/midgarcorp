@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   foldShared,
+  leadingSentences,
   linkedText,
   newIn,
   releaseHeadline,
@@ -165,6 +166,25 @@ describe('linkedText', () => {
       { text: 'see ' },
       { text: 'example.com/a', href: 'https://example.com/a' },
     ]);
+  });
+});
+
+describe('leadingSentences', () => {
+  it('keeps as many whole sentences as fit and never cuts one', () => {
+    const text = 'Point it at a menu. It reads every dish! Then it asks the staff for you.';
+    expect(leadingSentences(text, 19)).toBe('Point it at a menu.');
+    expect(leadingSentences(text, 40)).toBe('Point it at a menu. It reads every dish!');
+    expect(leadingSentences(text, 500)).toBe(text);
+  });
+
+  it('says nothing when even the first sentence is too long', () => {
+    expect(leadingSentences('Point it at a menu. It reads every dish!', 18)).toBe('');
+  });
+
+  it('does not take a dotted name or an abbreviation for the end', () => {
+    expect(leadingSentences('Every play goes to Last.fm at 3 a.m. too. More.', 42)).toBe(
+      'Every play goes to Last.fm at 3 a.m. too.'
+    );
   });
 });
 

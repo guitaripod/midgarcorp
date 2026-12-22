@@ -1,4 +1,4 @@
-import { releaseHeadline, shippedWithin } from '../lib/app-release';
+import { leadingSentences, releaseHeadline, shippedWithin } from '../lib/app-release';
 import { workScore } from '../lib/work';
 import appWork from './app-work.json';
 import appsData from './apps.json';
@@ -54,6 +54,8 @@ export const APPS_NOW = new Date();
 export const APP_HERO_SCORE = 17;
 export const RECENT_DAYS = 7;
 const SHOT_COUNT = 3;
+const CARD_TEXT_MAX = 270;
+const CARD_HIGHLIGHT_MAX = 130;
 
 const workBySlug = appWork as unknown as Record<string, AppWork>;
 const landingByTrack = new Map(landingApps.map((a) => [String(a.trackId), a]));
@@ -102,6 +104,15 @@ function entryFor(app: AppCardData, landing: LandingApp | undefined, now: Date):
   };
 }
 
+/// What a card says about an app: the opening of its hero text in whole sentences, so no card
+/// stops mid-thought, or the page's short description when the hero opens with a longer one.
+const cardText = ({ heroSubhead, metaDescription }: LandingApp['content']): string =>
+  leadingSentences(heroSubhead, CARD_TEXT_MAX) || metaDescription;
+
+/// The highlights short enough to be read whole on a card.
+const cardHighlights = ({ highlights }: LandingApp['content']): string[] =>
+  highlights.filter((highlight) => highlight.length <= CARD_HIGHLIGHT_MAX);
+
 /// An app with a landing page speaks with that page's copy, which is kept in step with each
 /// release, rather than the store listing's opening lines or the fetcher's fallback features.
 /// The curated price beats the iTunes price, which lags a price change by hours, and the
@@ -114,8 +125,8 @@ function storeEntry(app: StoreApp, now: Date): AppEntry {
         ...app,
         displayName: landing.shortName,
         tagline: landing.content.heroHeadline,
-        description: landing.content.heroSubhead,
-        features: landing.content.highlights,
+        description: cardText(landing.content),
+        features: cardHighlights(landing.content),
         platforms: landing.platforms,
         primaryColor: landing.content.accentColor || landing.primaryColor,
         price: landing.price,
@@ -140,7 +151,7 @@ function landingEntry(landing: LandingApp, now: Date): AppEntry {
       appStoreUrl: landing.githubUrl ?? '',
       icon: landing.iconLocal ?? landing.icon ?? '',
       primaryColor: landing.primaryColor,
-      features: landing.content.highlights ?? [],
+      features: cardHighlights(landing.content),
       releaseDate: landing.releaseDate,
     },
     landing,
