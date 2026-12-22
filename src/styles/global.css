@@ -84,12 +84,8 @@
     @apply rounded-sm overflow-x-auto bg-paper-raised dark:bg-term-panel;
   }
 
-  pre:has(.copy-button) {
-    @apply relative;
-  }
-
   .copy-button {
-    @apply absolute top-2 right-2 px-2 py-1 text-xs font-mono bg-term-raised text-term-muted border border-term-border rounded-sm hover:text-term-text hover:border-term-border2 transition-colors;
+    @apply absolute top-1.5 right-1.5 px-3 py-1.5 text-xs font-mono text-term-muted border border-transparent rounded-sm hover:text-term-text hover:border-term-border2 transition-colors;
   }
 
   .copy-button.copied {

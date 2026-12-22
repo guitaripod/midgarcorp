@@ -1,278 +1,141 @@
----
-// This component enhances Shiki-rendered code blocks with collapsible functionality
----
-
 <script>
-  function enhanceCodeBlocks() {
-    // Find all Shiki code blocks
-    const codeBlocks = document.querySelectorAll('.astro-code');
+  /// A block with more lines than this opens folded to its first 18.
+  const foldAbove = 24;
 
-    codeBlocks.forEach((pre, index) => {
-      // Skip if already enhanced
-      if (pre.dataset.enhanced) return;
-      pre.dataset.enhanced = 'true';
-
-      const codeId = `code-${Math.random().toString(36).substr(2, 9)}`;
-      const initialLines = 5;
-
-      // Wrap the pre element
-      const wrapper = document.createElement('div');
-      wrapper.className = 'enhanced-code-block relative group my-6';
-      wrapper.dataset.codeId = codeId;
-
-      // Insert wrapper before pre and move pre inside
-      pre.parentNode.insertBefore(wrapper, pre);
-      wrapper.appendChild(pre);
-
-      // Add copy button
-      const copyButton = document.createElement('button');
-      copyButton.className = 'copy-button opacity-0 group-hover:opacity-100 transition-opacity';
-      copyButton.innerHTML = '<span class="copy-text">Copy</span>';
-      copyButton.setAttribute('aria-label', 'Copy code');
-
-      const code = pre.querySelector('code');
-      const codeText = code.textContent || '';
-
-      copyButton.addEventListener('click', async () => {
-        const copyText = copyButton.querySelector('.copy-text');
-        try {
-          await navigator.clipboard.writeText(codeText);
-          copyText.textContent = 'Copied!';
-          copyButton.classList.add('copied');
-
-          setTimeout(() => {
-            copyText.textContent = 'Copy';
-            copyButton.classList.remove('copied');
-          }, 2000);
-        } catch (err) {
-          console.error('Failed to copy:', err);
-        }
-      });
-
-      wrapper.appendChild(copyButton);
-
-      // Calculate if collapsible is needed
-      const lineHeight = parseFloat(window.getComputedStyle(code).lineHeight);
-      const padding =
-        parseFloat(window.getComputedStyle(pre).paddingTop) +
-        parseFloat(window.getComputedStyle(pre).paddingBottom);
-      const maxHeight = lineHeight * initialLines + padding;
-      const totalHeight = pre.scrollHeight;
-
-      if (totalHeight <= maxHeight + 20) {
-        // Content is short enough, no need for collapsing
-        return;
-      }
-
-      // Add collapsible functionality
-      pre.classList.add('collapsible-pre');
-      pre.style.setProperty('--max-height', `${maxHeight}px`);
-
-      // Create expand/collapse wrapper
-      const expandWrapper = document.createElement('div');
-      expandWrapper.className = 'expand-collapse-wrapper';
-      expandWrapper.innerHTML = `
-        <div class="shadow-fade"></div>
-        <button class="expand-button" aria-label="Expand code">
-          <svg class="expand-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-          </svg>
-          <span class="expand-text">Show more</span>
-        </button>
-      `;
-
-      // Insert inside the pre element
-      pre.style.position = 'relative';
-      pre.appendChild(expandWrapper);
-
-      // Create collapse CTA
-      const collapseCta = document.createElement('div');
-      collapseCta.className = 'collapse-cta';
-      collapseCta.style.display = 'none';
-      collapseCta.innerHTML = `
-        <button class="collapse-button">
-          <svg class="collapse-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
-          </svg>
-          <span>Collapse</span>
-        </button>
-      `;
-
-      wrapper.parentNode.insertBefore(collapseCta, wrapper.nextSibling);
-
-      const expandButton = expandWrapper.querySelector('.expand-button');
-      const collapseButton = collapseCta.querySelector('.collapse-button');
-
-      // Expand functionality
-      expandButton.addEventListener('click', () => {
-        pre.classList.add('expanded');
-        expandWrapper.classList.add('hidden');
-        collapseCta.style.display = 'flex';
-
-        // Smooth scroll to show expanded code
-        setTimeout(() => {
-          const rect = pre.getBoundingClientRect();
-          if (rect.top < 0) {
-            window.scrollBy({
-              top: rect.top - 20,
-              behavior: 'smooth',
-            });
-          }
-        }, 100);
-      });
-
-      // Collapse functionality
-      collapseButton.addEventListener('click', () => {
-        pre.classList.remove('expanded');
-        expandWrapper.classList.remove('hidden');
-        collapseCta.style.display = 'none';
-
-        // Scroll to code block if it's above viewport
-        const rect = wrapper.getBoundingClientRect();
-        if (rect.top < 0) {
-          wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
+  /// Puts a block in a frame, so its buttons stay put while the code scrolls.
+  function frame(pre: HTMLElement): HTMLElement {
+    const block = document.createElement('div');
+    block.className = 'code-block';
+    pre.replaceWith(block);
+    block.append(pre);
+    return block;
   }
 
-  // Run on page load and navigation
-  document.addEventListener('DOMContentLoaded', enhanceCodeBlocks);
-  document.addEventListener('astro:after-swap', enhanceCodeBlocks);
+  /// Copies the code, or selects it for the reader to copy when the browser refuses the clipboard.
+  async function copy(button: HTMLButtonElement, code: HTMLElement) {
+    try {
+      await navigator.clipboard.writeText(code.textContent ?? '');
+    } catch {
+      getSelection()?.selectAllChildren(code);
+      return;
+    }
+    say(button, 'copied');
+    setTimeout(() => say(button, 'copy'), 2000);
+  }
+
+  /// Names the button by what it shows, so a screen reader hears the change too.
+  function say(button: HTMLButtonElement, state: 'copy' | 'copied') {
+    button.textContent = state;
+    button.setAttribute('aria-label', state === 'copy' ? 'Copy code' : 'Copied');
+    button.classList.toggle('copied', state === 'copied');
+  }
+
+  function addCopyButton(block: HTMLElement, code: HTMLElement) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-button';
+    say(button, 'copy');
+    button.addEventListener('click', () => copy(button, code));
+    block.append(button);
+  }
+
+  /// Folds a long block and adds the button that opens it. Folding again brings its top back into
+  /// view, which the reader has scrolled past by then.
+  function addFold(block: HTMLElement, lines: number) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-fold';
+    const fold = (folded: boolean) => {
+      block.toggleAttribute('data-folded', folded);
+      button.setAttribute('aria-expanded', String(!folded));
+      button.textContent = folded ? `▾ show all ${lines} lines` : '▴ show less';
+    };
+    button.addEventListener('click', () => {
+      const folded = !block.hasAttribute('data-folded');
+      fold(folded);
+      if (folded) block.scrollIntoView({ block: 'nearest' });
+    });
+    fold(true);
+    block.append(button);
+  }
+
+  document.querySelectorAll<HTMLElement>('.prose pre.astro-code').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (!code) return;
+    const block = frame(pre);
+    addCopyButton(block, code);
+    const lines = (code.textContent ?? '').trimEnd().split('\n').length;
+    if (lines > foldAbove) addFold(block, lines);
+  });
 </script>
 
 <style is:global>
-  .enhanced-code-block {
+  .code-block {
     position: relative;
+    margin: 1.75rem 0;
+    border-radius: 2px;
+    background: #22272e;
+    scroll-margin-top: 5rem;
   }
 
-  .enhanced-code-block pre {
+  .code-block pre.astro-code {
     margin: 0;
-    position: relative;
   }
 
-  .collapsible-pre {
-    max-height: var(--max-height, 12.5rem);
-    overflow: hidden;
-    transition: max-height 0.3s ease-out;
-  }
-
-  .collapsible-pre.expanded {
-    max-height: none;
-  }
-
-  .expand-collapse-wrapper {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    opacity: 1;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-
-  .expand-collapse-wrapper.hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .shadow-fade {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 9.375rem;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(22, 27, 34, 0) 20%,
-      rgba(22, 27, 34, 0.8) 60%,
-      rgba(22, 27, 34, 0.95) 80%,
-      rgba(22, 27, 34, 1) 100%
-    );
-    pointer-events: none;
-  }
-
-  :global(.dark) .shadow-fade {
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(22, 27, 34, 0) 20%,
-      rgba(22, 27, 34, 0.8) 60%,
-      rgba(22, 27, 34, 0.95) 80%,
-      rgba(22, 27, 34, 1) 100%
-    );
-  }
-
-  .expand-button {
-    position: absolute;
-    bottom: 0.75rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 1rem;
-    background: rgba(28, 33, 40, 0.95);
-    color: #33ff66;
-    border-radius: 2px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    pointer-events: auto;
-    cursor: pointer;
-    border: 1px solid #3d444d;
-  }
-
-  .expand-button:hover {
-    border-color: #33ff66;
-    transform: translateX(-50%) translateY(-2px);
-  }
-
-  .expand-icon {
-    transition: transform 0.3s ease;
-  }
-
-  .expand-button.collapse .expand-icon {
-    transform: rotate(180deg);
-  }
-
-  .collapse-cta {
+  .prose pre.astro-code::before {
+    content: attr(data-language);
+    display: block;
     position: sticky;
-    bottom: 1rem;
-    display: flex;
-    justify-content: center;
-    margin-top: -32px;
-    margin-bottom: 1rem;
-    z-index: 10;
+    left: 0;
+    width: fit-content;
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: #8b949e;
   }
 
-  .collapse-button {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.5rem 1.25rem;
-    background: #f6eed8;
-    color: #005f00;
-    border: 1px solid #c9bf9f;
-    border-radius: 2px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
+  .prose pre.astro-code[data-language='plaintext']::before {
+    content: 'text';
   }
 
-  :global(.dark) .collapse-button {
-    background: #1c2128;
+  .prose pre.astro-code.diagram {
+    line-height: 1.32;
+  }
+
+  .code-block[data-folded] pre {
+    max-height: 30rem;
+    max-height: calc(18lh + 2.75rem);
+    overflow: hidden;
+  }
+
+  .code-fold {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border-top: 1px solid #3d444d;
+    border-radius: 0 0 2px 2px;
+    background: #22272e;
     color: #33ff66;
-    border-color: #3d444d;
+    font-size: 0.8125rem;
+    text-align: center;
   }
 
-  .collapse-button:hover {
-    border-color: #005f00;
-    transform: translateY(-2px);
+  .code-block:not([data-folded]) .code-fold {
+    position: sticky;
+    bottom: 0;
   }
 
-  :global(.dark) .collapse-button:hover {
-    border-color: #33ff66;
+  .code-fold:hover {
+    background: #2d333b;
+  }
+
+  .code-block[data-folded] .code-fold::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 3rem;
+    background: linear-gradient(to bottom, rgba(34, 39, 46, 0), #22272e);
+    pointer-events: none;
   }
 </style>

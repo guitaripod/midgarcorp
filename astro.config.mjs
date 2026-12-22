@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import cloudflare from '@astrojs/cloudflare';
 import { readFileSync, readdirSync } from 'node:fs';
+import { diagrams } from './src/lib/code-diagrams.mjs';
 import { isIndexable, lastmodByPath, postDates, withLastmod } from './src/lib/sitemap.mjs';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -36,6 +37,12 @@ function sitemapDates() {
 
 const lastmods = sitemapDates();
 
+const shikiConfig = {
+  theme: 'github-dark-dimmed',
+  wrap: true,
+  transformers: [diagrams],
+};
+
 export default defineConfig({
   site: 'https://midgarcorp.cc',
   server: {
@@ -44,10 +51,7 @@ export default defineConfig({
   integrations: [
     mdx({
       syntaxHighlight: 'shiki',
-      shikiConfig: {
-        theme: 'github-dark-dimmed',
-        wrap: true,
-      },
+      shikiConfig,
     }),
     sitemap({
       filter: isIndexable,
@@ -65,10 +69,6 @@ export default defineConfig({
   },
   markdown: {
     syntaxHighlight: 'shiki',
-    shikiConfig: {
-      theme: 'github-dark-dimmed',
-      wrap: true,
-      langs: [],
-    },
+    shikiConfig,
   },
 });
