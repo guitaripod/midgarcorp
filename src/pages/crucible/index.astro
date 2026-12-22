@@ -53,6 +53,10 @@ const ipad = pad('library');
 /// The rest of the app, one sentence each: what the scenes above leave out.
 const more = [
   {
+    term: 'Discover what’s next',
+    body: 'A tab of what’s trending, popular and picked for you on Trakt, with charts, search and genre filters. Every title opens on Crucible’s own page, with where to watch it. Free.',
+  },
+  {
     term: 'Trakt, built in',
     body: 'Scrobbling while you watch, downloads included once you are back online, watched marks, ratings and check-ins, and Trakt’s score beside IMDb and Rotten Tomatoes on every title. Free.',
   },
@@ -62,7 +66,11 @@ const more = [
   },
   {
     term: 'Offline downloads',
-    body: 'Movies, whole seasons or single episodes at the quality you pick, in the background, with a Live Activity on iPhone.',
+    body: 'Movies, whole seasons or single episodes on iPhone and iPad, at the quality you pick and in the background, with a Live Activity while they run.',
+  },
+  {
+    term: 'Everyone in the cast',
+    body: 'Tap anyone in the cast or crew for their portrait, what they’re known for and their whole filmography, with the titles on your server marked.',
   },
   {
     term: 'Keeps your place',
@@ -71,6 +79,10 @@ const more = [
   {
     term: 'Skips that read your files',
     body: 'Skip Intro and Credits from Plex markers, Skip Recap and Preview from your files’ own chapters, and Spoiler Shield for what you haven’t seen.',
+  },
+  {
+    term: 'Fight night, the whole card',
+    body: 'Every bout of a sports event with both fighters’ photo, record, rank and flag, and a tale of the tape behind each one, with the free Crucible Server.',
   },
   {
     term: 'Crucible Server, optional',
@@ -457,9 +469,9 @@ const siblings = siblingApps(landingApps, 'crucible');
       <h2 id="trust-title" class="display band-title">Yours, in the open.</h2>
       <p>
         Crucible is free software under GPL-3.0 and I build it in the open: no sign-up, no ads, no
-        analytics and no third-party SDK. It talks to plex.tv and the server you choose, keeps
-        Crucible Pro purchases under an anonymous Midgar ID, fetches the episode guides as one file
-        shared by everyone, and reaches Trakt or your Seerr only once you connect them and
+        third-party analytics and no third-party SDK. It talks to plex.tv and the server you choose,
+        keeps Crucible Pro purchases under an anonymous Midgar ID, fetches the episode guides as one
+        file shared by everyone, and reaches Trakt or your Seerr only once you connect them and
         Crucible’s AI only when you ask it for a pick or a recap.
         <a href="/crucible/privacy/">Read the privacy policy</a>.
       </p>

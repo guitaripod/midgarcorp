@@ -75,11 +75,12 @@
     "Live TV, in beta: Plex's free channels, your server's tuner with recordings and your own channel playlists in one guide you can search",
     "iPad: a library sidebar, several windows, a menu bar and keyboard shortcuts, with layouts that use a large window",
     "Apple TV: a cinematic Home, the system player, native menus and Top Shelf",
-    "iPhone: offline downloads with a Live Activity, Skip Intro, Picture-in-Picture and background audio",
+    "iPhone and iPad: offline downloads in the background, Skip Intro, Picture-in-Picture and background audio",
     "Ask what to watch: say what you feel like and get picks from your own library, with a reason for each, and a Previously On recap of your last episodes before you press play",
+    "A Discover tab with Trakt's trending, popular and picked titles, charts and search: each opens on Crucible's own page, and what your server lacks can be requested from there",
     "Works with Trakt and your own Seerr: scrobbling, ratings, check-ins and each title's top comments are free, requests for what is missing go to your Seerr, and Crucible Pro opens every review and member on Trakt and brings everything you watched anywhere into Statistics",
     "Keeps your place: back at the exact moment you left after sleep, a short rewind after a break, and Still watching? before a season plays on",
-    "Open source under GPL-3.0, with no sign-up, ads or analytics: it talks to plex.tv, your server, Midgar's purchase ledger for Crucible Pro and, only when you ask, Crucible's AI"
+    "Open source under GPL-3.0, with no sign-up, ads or third-party analytics: it talks to plex.tv, your server, Midgar's purchase ledger for Crucible Pro and, only when you ask, Crucible's AI"
   ],
   "features": [
     {
@@ -96,6 +97,18 @@
       "title": "See what people say",
       "body": "With Trakt connected, every movie, show and episode has its community: Trakt's score and how the votes spread, the reviews and comments people wrote with their replies, likes and seven reactions, and spoilers hidden until you tap them. Write a comment or a review yourself, reply, react, edit or delete your own, and report what breaks Trakt's rules. The score and the top two comments with their threads are free; Crucible Pro opens every comment in seven orders, What People Say (what people loved and didn't), who's watching right now and the members behind it all, to follow or block. On Apple TV too.",
       "glyph": "❝"
+    },
+    {
+      "title": "Discover what's next",
+      "body": "Connect Trakt and Crucible gains a Discover tab: what's trending, popular and picked for you, with Trakt's charts, search and genre filters. Every title opens on Crucible's own page with its scores, cast, trailer, community and where to watch it, and what your server lacks can be requested through your Seerr right there, with its download shown as it comes in. The tab is free, on iPhone, iPad and Apple TV."
+    },
+    {
+      "title": "Everyone in the cast",
+      "body": "Tap anyone in the cast or crew for their portrait, their story, what they're known for and their whole filmography, with the titles on your server marked and ready to play. Movie and show pages end in a More Like This rail that adds Trakt's related titles to your library's own."
+    },
+    {
+      "title": "Fight night, the whole card",
+      "body": "Pair the free Crucible Server and a sports event's page carries its whole fight card: the main card and the prelims, both fighters of every bout with photo, record, rank and flag, and a tale of the tape behind each bout. The demo has a card to look at."
     },
     {
       "title": "Crucible Server, on your own computer",
@@ -118,7 +131,7 @@
     },
     {
       "title": "A player that respects your time",
-      "body": "Skip Intro and Skip Credits from Plex markers — on iPhone as a button with a live progress sweep, automatic with Undo, or off; on Apple TV as native actions on the system player, with an Up Next card that counts down to the next episode. Picture-in-Picture, background audio and lock-screen controls come along on iPhone. On Apple TV you choose how far a click left or right on the remote skips, and whether holding either side rewinds and fast-forwards as usual, jumps 1 to 10 minutes, starts over or plays the next episode; on iPhone the same distances drive the Lock Screen, Control Center and headphone skip buttons.",
+      "body": "Skip Intro and Skip Credits from Plex markers: on iPhone and iPad as a button with a live progress sweep, automatic with Undo, or off; on Apple TV as native actions on the system player, with an Up Next card that counts down to the next episode. Picture-in-Picture, background audio and lock-screen controls come along on iPhone and iPad. On Apple TV you choose how far a click left or right on the remote skips, and whether holding either side rewinds and fast-forwards as usual, jumps 1 to 10 minutes, starts over or plays the next episode; on iPhone and iPad the same distances drive the Lock Screen, Control Center and headphone skip buttons.",
       "glyph": "◉"
     },
     {
@@ -128,7 +141,7 @@
     },
     {
       "title": "Take it offline",
-      "body": "Download movies, whole seasons or single episodes at the quality you pick, from Original to Data Saver, or let a season sheet grab the unwatched or the next three. Downloads run in the background, resume on their own and stay Wi-Fi-only unless you say otherwise, with a Live Activity on the Lock Screen and in the Dynamic Island. One download at a time is free; Crucible Pro lifts the limit.",
+      "body": "On iPhone and iPad, download movies, whole seasons or single episodes at the quality you pick, from Original to Data Saver, or let a season sheet grab the unwatched or the next three. Downloads run in the background, resume on their own and stay Wi-Fi-only unless you say otherwise, with a Live Activity on the Lock Screen and in the Dynamic Island. One download at a time is free; Crucible Pro lifts the limit.",
       "glyph": "⤓"
     },
     {
@@ -143,7 +156,7 @@
     },
     {
       "title": "Try it without a server",
-      "body": "No Plex server yet? Choose Try the demo on the welcome screen and explore a fictional library with everything unlocked: Home, search, playback with Skip Intro, Statistics and, on iPhone, downloads and the Year in Review poster. A short guided tour shows each part, and leaving the demo takes you to the real Plex sign-in.",
+      "body": "No Plex server yet? Choose Try the demo on the welcome screen and explore a fictional library with everything unlocked: Home, search, playback with Skip Intro, Statistics and, on iPhone and iPad, downloads and the Year in Review poster. A short guided tour shows each part, and leaving the demo takes you to the real Plex sign-in.",
       "glyph": "◇"
     },
     {
@@ -189,7 +202,7 @@
   "faq": [
     {
       "q": "Is Crucible on the App Store?",
-      "a": "Yes. Crucible for Plex is a free download on the App Store, one listing for iPhone, iPad and Apple TV. It is also open source under GPL-3.0, so you can build it yourself if you prefer; a build from source is fully unlocked."
+      "a": "Yes. Crucible for Plex is a free download on the App Store, one listing for iPhone, iPad and Apple TV. It is also open source under GPL-3.0, so you can build it yourself if you prefer; a build from source has no Pro purchase."
     },
     {
       "q": "Which shows does Essentials cover?",
@@ -197,11 +210,11 @@
     },
     {
       "q": "What is free, and what is Crucible Pro?",
-      "a": "Browsing, search and playback are free on iPhone, iPad and Apple TV, with Skip Intro, Skip Credits, Picture-in-Picture on iPhone, the Statistics view for the last week, one download at a time, Trakt scrobbling, ratings, check-ins and each title's top comments, and requests through your Seerr. Crucible Pro unlocks What to Watch, Previously On recaps, every Trakt comment and member, unlimited offline downloads, the full Statistics screen with every range, the library filter and everything Trakt knows you watched, the Year in Review poster, approving and declining Seerr requests, Top Shelf on Apple TV and, with Crucible Server, Library Research. Pay once for lifetime access or subscribe yearly; one purchase covers iPhone, iPad and Apple TV, and Family Sharing is on."
+      "a": "Browsing, search and playback are free on iPhone, iPad and Apple TV, with Skip Intro, Skip Credits, Picture-in-Picture on iPhone and iPad, the Statistics view for the last week, one download at a time, the Discover tab, Trakt scrobbling, ratings, check-ins and each title's top comments, and requests through your Seerr. Crucible Pro unlocks What to Watch, Previously On recaps, every Trakt comment and member, unlimited offline downloads, the full Statistics screen with every range, the library filter and everything Trakt knows you watched, the Year in Review poster, approving and declining Seerr requests, Top Shelf on Apple TV and, with Crucible Server, Library Research. Pay once for lifetime access or subscribe yearly; one purchase covers iPhone, iPad and Apple TV, and Family Sharing is on."
     },
     {
       "q": "Can I try it without a Plex server?",
-      "a": "Yes. Choose Try the demo on the welcome screen. It runs a fictional library from inside the app, with no account and no network, and everything is unlocked so you can try playback, search, Statistics and, on iPhone, downloads. A short tour walks you through it, and leaving the demo takes you to the real Plex sign-in."
+      "a": "Yes. Choose Try the demo on the welcome screen. It runs a fictional library from inside the app, with no account and no network, and everything is unlocked so you can try playback, search, Statistics and, on iPhone and iPad, downloads. A short tour walks you through it, and leaving the demo takes you to the real Plex sign-in."
     },
     {
       "q": "Is there an iPad app?",
@@ -229,11 +242,11 @@
     },
     {
       "q": "Does it support Skip Intro, PiP, and lock-screen controls?",
-      "a": "Yes, and they are free. Skip Intro and Skip Credits come from Plex chapter markers, on iPhone and on Apple TV. On iPhone, Picture-in-Picture and background audio keep playback going and the lock screen and Control Center drive play, skip, scrub, and next episode. On Apple TV they are native actions on the system player."
+      "a": "Yes, and they are free. Skip Intro and Skip Credits come from Plex chapter markers, on iPhone, iPad and Apple TV. On iPhone and iPad, Picture-in-Picture and background audio keep playback going and the lock screen and Control Center drive play, skip, scrub, and next episode. On Apple TV they are native actions on the system player."
     },
     {
       "q": "Can I download movies and shows to watch offline?",
-      "a": "Yes, on iPhone. Download movies, full seasons, or single episodes at the quality you choose, from Original to Data Saver. Downloads run in the background and resume after interruptions, stay Wi-Fi-only unless you allow cellular, and live in a Downloads tab with a storage summary, the live queue and one-tap cleanup of watched titles. A Live Activity shows progress on the Lock Screen and in the Dynamic Island. One download at a time is free; Crucible Pro removes the limit. Offline playback uses the same player, so Skip Intro and Credits, resume and Picture-in-Picture all work with no network."
+      "a": "Yes, on iPhone and iPad. Download movies, full seasons, or single episodes at the quality you choose, from Original to Data Saver. Downloads run in the background and resume after interruptions, stay Wi-Fi-only unless you allow cellular, and live on a Downloads page with a storage summary, the live queue and one-tap cleanup of watched titles. A Live Activity shows progress on the Lock Screen and in the Dynamic Island. One download at a time is free; Crucible Pro removes the limit. Offline playback uses the same player, so Skip Intro and Credits, resume and Picture-in-Picture all work with no network."
     },
     {
       "q": "Does it work with Trakt?",
@@ -253,7 +266,7 @@
     },
     {
       "q": "Can I build it myself?",
-      "a": "Yes. The iPhone app builds with xtool on Linux, Windows (WSL) or a Mac, with no Xcode interface needed, and is installed over USB with your own Apple ID; a free Apple ID's build stops opening after seven days, a paid account lasts a year. The Apple TV app needs a Mac with Xcode 26 or newer and XcodeGen, because xtool doesn't support tvOS. A build from source has no Pro purchase and nothing locked. The steps are below."
+      "a": "Yes. The iPhone app builds with xtool on Linux, Windows (WSL) or a Mac, with no Xcode interface needed, and is installed over USB with your own Apple ID; a free Apple ID's build stops opening after seven days, a paid account lasts a year. The Apple TV app needs a Mac with Xcode 26 or newer and XcodeGen, because xtool doesn't support tvOS. A build from source has no Pro purchase and nothing locked, but What to Watch and Previously On use Crucible's hosted model, which only the App Store version reaches. The steps are below."
     },
     {
       "q": "What is Crucible Server, and do I need it?",
@@ -262,17 +275,17 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "Home — a Resume hero, Continue Watching and Up Next",
-      "Library — filter chips, a Continue banner and a Recently Watched rail with See All",
-      "Detail — immersive backdrop, one-tap Play, Trakt and IMDb scores beside Plex's own, audio and subtitle menus",
-      "Shows — a season picker and episode rows with watched state, downloads and highlights",
-      "Search — a Top Result and grouped results, plus what your server lacks, ready to request through Seerr",
-      "Downloads — storage at a glance, the queue, and everything ready to watch offline",
-      "Statistics — your year in watch time, streaks and an activity heatmap, from Plex alone or everything Trakt knows",
-      "Share Your Year — preview a Story or Square poster before it goes out",
-      "You — profile and server status, your year so far, Watch History, Watchlist, Requests and settings, in Light",
-      "Libraries — choose what appears on Home and counts toward your stats",
-      "Player — Skip Intro with a live progress sweep, in landscape"
+      "Home: a Resume hero, Continue Watching and Up Next",
+      "Library: filter chips, a Continue banner and a Recently Watched rail with See All",
+      "Detail: immersive backdrop, one-tap Play, Trakt and IMDb scores beside Plex's own, audio and subtitle menus",
+      "Shows: a season picker and episode rows with watched state, downloads and highlights",
+      "Search: a Top Result and grouped results, plus what your server lacks, ready to request through Seerr",
+      "Downloads: storage at a glance, the queue, and everything ready to watch offline",
+      "Statistics: your year in watch time, streaks and an activity heatmap, from Plex alone or everything Trakt knows",
+      "Share Your Year: preview a Story or Square poster before it goes out",
+      "You: profile and server status, your year so far, Watch History, Watchlist, Requests and settings, in Light",
+      "Libraries: choose what appears on Home and counts toward your stats",
+      "Player: Skip Intro with a live progress sweep, in landscape"
     ],
     "ipad": [
       "Home: a library sidebar and a Resume hero that grows with the window",
@@ -285,14 +298,14 @@
       "Watch History: every play, day by day, with posters"
     ],
     "tv": [
-      "Home — a cinematic hero that follows focus, with Continue Watching and Up Next under it",
-      "Detail — backdrop, one-press Play and Check In, with IMDb, Rotten Tomatoes, Trakt and Metacritic scores",
-      "Context menu — long-press any card for Resume, Play from Beginning, View Details and Mark Watched",
-      "Library — filter chips, a genre menu and a poster grid, with a tab for every library",
-      "Player — scrub with a thumbnail preview on the system player",
-      "Player — audio and subtitle menus in native glass",
-      "Up Next — the next episode counts down as the credits roll",
-      "Statistics — your year in watch time, from Plex alone or everything Trakt knows, filterable by library"
+      "Home: a cinematic hero that follows focus, with Continue Watching and Up Next under it",
+      "Detail: backdrop, one-press Play and Check In, with IMDb, Rotten Tomatoes, Trakt and Metacritic scores",
+      "Context menu: long-press any card for Resume, Play from Beginning, View Details and Mark Watched",
+      "Library: filter chips, a genre menu and a poster grid, with a tab for every library",
+      "Player: scrub with a thumbnail preview on the system player",
+      "Player: audio and subtitle menus in native glass",
+      "Up Next: the next episode counts down as the credits roll",
+      "Statistics: your year in watch time, from Plex alone or everything Trakt knows, filterable by library"
     ]
   },
   "ctaLine": "Get it on the App Store.",
@@ -300,18 +313,22 @@
   "install": {
     "title": "Or build it from source,",
     "time": "about 15 minutes",
-    "intro": "Crucible is open source, so you can build it yourself instead of using the App Store: the iPhone app once with xtool, signed with your own Apple ID, over USB (a free Apple ID is enough); the Apple TV app with Xcode on a Mac. A build from source is fully unlocked, with no Pro purchase. You need an iPhone on iOS 17 or later, a cable, and a Mac, a Linux PC, or Windows with WSL.",
+    "intro": "Crucible is open source, so you can build it yourself instead of using the App Store: the iPhone app once with xtool, signed with your own Apple ID, over USB (a free Apple ID is enough); the Apple TV app with Xcode on a Mac. A build from source has no Pro purchase and nothing locked; only What to Watch and Previously On, which use Crucible's hosted model, stay with the App Store version. You need an iPhone on iOS 17 or later, a cable, and a Mac, a Linux PC, or Windows with WSL.",
     "steps": [
       {
         "title": "Install xtool",
         "body": "xtool builds and installs iOS apps without Xcode's interface. On a Mac, install Xcode 26 or newer from the App Store, open it once, then install xtool.",
-        "code": ["brew install xtool-org/tap/xtool"],
+        "code": [
+          "brew install xtool-org/tap/xtool"
+        ],
         "note": "On Linux or Windows (WSL) you install Swift 6.4, usbmuxd, and Xcode's `.xip` from Apple instead; the step-by-step guide below lists each command."
       },
       {
         "title": "Sign in to Apple",
         "body": "Pick `1: Password` to use any Apple ID, a free one included, then enter the two-factor code. Your credentials go only to Apple. On Linux and Windows it also asks for the path to the `.xip`.",
-        "code": ["xtool setup"]
+        "code": [
+          "xtool setup"
+        ]
       },
       {
         "title": "Build it and put it on your phone",
@@ -328,7 +345,9 @@
       {
         "title": "Apple TV, optional",
         "body": "The Apple TV app is an Xcode project, because xtool doesn't support tvOS. It needs a Mac with Xcode 26 or newer and XcodeGen. Generate the project, open it, choose your signing team and run it on your paired Apple TV; the README and `tv/README.md` cover the details.",
-        "code": ["cd Crucible/tv && xcodegen generate && open CrucibleTV.xcodeproj"],
+        "code": [
+          "cd Crucible/tv && xcodegen generate && open CrucibleTV.xcodeproj"
+        ],
         "note": "The Top Shelf extension needs the App Group capability, so it only shows up when your signing setup provides it. tvOS 17 or later; Liquid Glass needs tvOS 26 on an Apple TV 4K (2nd generation) or later."
       }
     ],
@@ -351,8 +370,8 @@
         "Browsing, search and playback on iPhone, iPad and Apple TV",
         "Skip Intro, Skip Credits, and Picture-in-Picture on iPhone and iPad",
         "The whole Apple TV app, and Statistics for the last week",
-        "Trakt scrobbling, ratings, check-ins and each title's top comments, and requests through your Seerr",
-        "One offline download at a time on iPhone",
+        "Discover, Trakt scrobbling, ratings, check-ins and each title's top comments, and requests through your Seerr",
+        "One offline download at a time on iPhone and iPad",
         "The built-in demo, with everything unlocked"
       ]
     },
@@ -362,10 +381,10 @@
       "items": [
         "What to Watch picks and Previously On recaps, written when you ask",
         "Every Trakt review and comment, What People Say, who's watching and the members behind them",
-        "Unlimited offline downloads on iPhone",
+        "Unlimited offline downloads on iPhone and iPad",
         "The full Statistics screen: month, year and all-time, with the library filter",
         "Everything you watched in Statistics, with Trakt connected",
-        "The shareable Year in Review poster on iPhone",
+        "The shareable Year in Review poster on iPhone and iPad",
         "Approve, decline and retry everyone's Seerr requests",
         "Top Shelf on Apple TV: Continue Watching and Up Next on the Home screen",
         "Library Research with Crucible Server, for the videos Plex has no agent for",
@@ -387,9 +406,9 @@
         "note": "per year, auto-renewing"
       }
     ],
-    "footnote": "Prices are US dollars and vary by region. The annual subscription renews automatically until cancelled in your Apple Account settings, at least 24 hours before the end of the period; the lifetime unlock never renews. Both are family-shareable, and either one unlocks Crucible Pro on iPhone, iPad and Apple TV. A build from source is always fully unlocked."
+    "footnote": "Prices are US dollars and vary by region. The annual subscription renews automatically until cancelled in your Apple Account settings, at least 24 hours before the end of the period; the lifetime unlock never renews. Both are family-shareable, and either one unlocks Crucible Pro on iPhone, iPad and Apple TV. A build from source needs neither."
   },
-  "trustNote": "Crucible has no sign-up, no ads and no analytics. It talks to plex.tv and the server you choose, to Trakt or your own Seerr only if you connect them, to the channel playlists and guides you add, and to Crucible's AI only when you ask it for a pick or a recap; Crucible Pro purchases are recorded with an anonymous Midgar ID in Midgar's purchase ledger, and the app contains no third-party SDK.",
+  "trustNote": "Crucible has no sign-up, no ads and no third-party analytics. It talks to plex.tv and the server you choose, to Trakt or your own Seerr only if you connect them, to the channel playlists and guides you add, and to Crucible's AI only when you ask it for a pick or a recap; Crucible Pro purchases are recorded with an anonymous Midgar ID in Midgar's purchase ledger, and anonymous usage counts and crash reports, which carry no identifier, stop when you turn off Usage Counts. The app contains no third-party SDK.",
   "installLast": true,
   "hideAbout": true
 }
