@@ -186,7 +186,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   image={ogImage}
   markdown={markdownPath(app.slug)}
   appStoreId={app.trackId > 0 ? app.trackId : undefined}
-  fonts={['bricolage-grotesque-var-latin']}
+  fonts={['bricolage-grotesque-600-800-latin']}
 >
   <div class="fl" style={`--accent:${accent}`}>
     <nav
@@ -924,10 +924,10 @@ const siblings = siblingApps(landingApps, 'flaccy');
   @font-face {
     font-family: 'Bricolage Grotesque';
     font-style: normal;
-    font-weight: 200 800;
-    font-stretch: 75% 100%;
+    font-weight: 600 800;
+    font-stretch: 92% 100%;
     font-display: swap;
-    src: url('/fonts/bricolage-grotesque-var-latin.woff2') format('woff2');
+    src: url('/fonts/bricolage-grotesque-600-800-latin.woff2') format('woff2');
   }
 
   :global(body) {

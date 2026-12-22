@@ -104,7 +104,7 @@ const siblings = siblingApps(landingApps, 'crucible');
   image={ogImage}
   markdown={markdownPath(app.slug)}
   appStoreId={app.trackId > 0 ? app.trackId : undefined}
-  fonts={['archivo-var-latin']}
+  fonts={['archivo-600-800-latin']}
 >
   <div class="cru" style={`--accent:${accent}`}>
     <nav
@@ -590,10 +590,10 @@ const siblings = siblingApps(landingApps, 'crucible');
   @font-face {
     font-family: 'Archivo';
     font-style: normal;
-    font-weight: 100 900;
-    font-stretch: 62% 125%;
+    font-weight: 600 800;
+    font-stretch: 100% 125%;
     font-display: swap;
-    src: url('/fonts/archivo-var-latin.woff2') format('woff2');
+    src: url('/fonts/archivo-600-800-latin.woff2') format('woff2');
   }
 
   :global(body) {

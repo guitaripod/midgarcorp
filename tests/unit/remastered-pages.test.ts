@@ -41,7 +41,7 @@ const PAGES = [
   },
   {
     slug: 'masterofflags',
-    font: '/fonts/fraunces-var-latin.woff2',
+    font: '/fonts/fraunces-400-800-latin.woff2',
     prefixed: (page: string) =>
       [...page.matchAll(/\b(phone|pad|tv|figure)\('([^']+)'/g)].map(
         (m) =>
@@ -50,7 +50,7 @@ const PAGES = [
   },
   {
     slug: 'flaccy',
-    font: '/fonts/bricolage-grotesque-var-latin.woff2',
+    font: '/fonts/bricolage-grotesque-600-800-latin.woff2',
     prefixed: (page: string) =>
       [...page.matchAll(/\bphone\('([^']+)'\)/g)].map(
         (m) => `/screenshots/flaccy/web-phone-${m[1]}.webp`

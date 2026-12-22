@@ -42,8 +42,8 @@ describe('Crucible landing page', () => {
   });
 
   it('serves the display face it declares', () => {
-    expect(page).toContain("url('/fonts/archivo-var-latin.woff2')");
-    expect(onDisk('/fonts/archivo-var-latin.woff2')).toBe(true);
+    expect(page).toContain("url('/fonts/archivo-600-800-latin.woff2')");
+    expect(onDisk('/fonts/archivo-600-800-latin.woff2')).toBe(true);
   });
 
   it('keeps the trademark, Trakt and Plex Pass lines', () => {
