@@ -112,6 +112,14 @@ const heroImageSrcset = heroImage
       `${screenshotUrl(heroImage.src)} ${heroImage.w}w`,
     ].join(', ')
   : undefined;
+/// The widths a lifestyle picture comes in, which its narrow column picks from.
+const lifestyleSrcset = (src: string) =>
+  [
+    ...((screenshotVariants as Record<string, number[]>)[src] ?? []).map(
+      (wide) => `${src.replace(/\.webp$/, `@${wide}.webp`)} ${wide}w`
+    ),
+    `${src} 1280w`,
+  ].join(', ');
 const heroFrame = HERO_FRAME[heroDevice] ?? {
   class: 'h-[14.375rem] sm:h-[18.75rem] lg:h-[clamp(18.75rem,15vw,30rem)]',
   heights: [230, 300, 480] as [number, number, number],
@@ -432,6 +440,8 @@ const releasedOn = app.currentVersionReleaseDate
               <figure class="overflow-hidden rounded-xl border border-paper-border dark:border-term-border">
                 <img
                   src={shot.src}
+                  srcset={lifestyleSrcset(shot.src)}
+                  sizes="(min-width: 1024px) 17vw, (min-width: 640px) 30vw, 46vw"
                   alt={shot.caption}
                   loading="lazy"
                   decoding="async"

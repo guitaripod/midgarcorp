@@ -1,5 +1,5 @@
 {
-  "seoTitle": "Psybeam — Live Voice Translator for Travel",
+  "seoTitle": "Psybeam: Live Voice Translator for Travel",
   "metaDescription": "Two people, one phone, no app on their end: hold your button and they hear you in their language. 22 languages both ways, free minutes, no subscription.",
   "keywords": [
     "live voice translator app",
@@ -12,10 +12,11 @@
     "spanish french voice translation"
   ],
   "heroHeadline": "Hold up your phone. They don't touch it.",
-  "heroSubhead": "Psybeam is a real-time voice interpreter for travel: you hold the phone and run both sides of the conversation. Hold your button and speak — they hear it aloud in their language. Hold theirs while they answer — you hear it in yours. The stranger in front of you never touches your phone.",
+  "heroSubhead": "Psybeam is a real-time voice interpreter for travel: you hold the phone and run both sides of the conversation. Hold your button and speak, and they hear it aloud in their language. Hold theirs while they answer, and you hear it in yours. The stranger in front of you never touches your phone.",
   "accentColor": "#06B6D4",
   "highlights": [
     "22 languages, spoken aloud both ways",
+    "Free Phrase mode on iOS 26 and later, offline",
     "No account and no subscription to start",
     "Your transcript stays on your device"
   ],
@@ -29,6 +30,11 @@
       "title": "Voice to voice",
       "body": "Natural speech-to-speech that follows the speaker's own voice. No typing, no reading a script, no teaching anyone the app.",
       "glyph": "◉"
+    },
+    {
+      "title": "Free Phrase mode",
+      "body": "On iOS 26 and later, translate phrase by phrase entirely on your device, offline and free, in the languages Apple supports. Switch to live voice whenever you want the real thing.",
+      "glyph": "⌁"
     },
     {
       "title": "Always faces them",
@@ -47,7 +53,7 @@
     },
     {
       "title": "Private by design",
-      "body": "Audio is streamed to OpenAI only to translate it. OpenAI does not use it to train models, though it may briefly retain API audio for abuse monitoring. Your transcript never leaves your phone.",
+      "body": "In live voice, audio is streamed to OpenAI only to translate it. OpenAI does not use it to train models, though it may briefly retain API audio for abuse monitoring. In Phrase mode nothing leaves your phone, and your transcript never does.",
       "glyph": "⬡"
     }
   ],
@@ -68,7 +74,7 @@
   "faq": [
     {
       "q": "How much does Psybeam cost?",
-      "a": "Psybeam is free to download and starts you with 5 free minutes. After that you buy a one-time minute pack, starting at $4.99, only when you need more. There is no subscription and no recurring charge."
+      "a": "Psybeam is free to download and starts you with 5 free minutes. After that you buy a one-time minute pack, starting at $4.99 for 45 minutes, only when you need more. Phrase mode, on iOS 26 or later, costs nothing. There is no subscription and no recurring charge."
     },
     {
       "q": "Do I need to create an account?",
@@ -84,15 +90,15 @@
     },
     {
       "q": "Is my conversation private?",
-      "a": "Your conversation transcript stays on your phone and is never uploaded anywhere. To translate your speech, the audio itself is streamed to OpenAI in real time; OpenAI does not use that audio to train its models, though like any API traffic it may be retained briefly for abuse monitoring. Psybeam's own servers never see or store your audio or transcript."
+      "a": "Your conversation transcript stays on your phone and is never uploaded anywhere. To translate your speech in live voice, the audio itself is streamed to OpenAI in real time; OpenAI does not use that audio to train its models, though like any API traffic it may be retained briefly for abuse monitoring. Psybeam's own servers never see or store your audio or transcript. In Phrase mode the translation happens on your phone and nothing is sent at all."
     },
     {
       "q": "Does it work offline?",
-      "a": "No. Live voice translation needs a connection, since the speech is translated in real time by a cloud translator."
+      "a": "In Phrase mode, yes. On iOS 26 or later it translates phrase by phrase entirely on your iPhone or iPad, free and offline, in the languages Apple supports, once you have downloaded them. Live voice needs a connection, since a cloud translator translates your speech as you speak."
     },
     {
       "q": "Which devices does it run on?",
-      "a": "Psybeam runs on iPhone with iOS 18 and later."
+      "a": "Psybeam runs on iPhone and iPad with iOS 18 or iPadOS 18 and later."
     },
     {
       "q": "Can I get a refund on unused minutes?",
@@ -115,7 +121,8 @@
       "title": "Free",
       "price": "$0",
       "items": [
-        "5 free minutes to start",
+        "5 free minutes of live voice to start",
+        "Phrase mode on iOS 26 and later, offline",
         "No account and no subscription"
       ]
     },
@@ -132,28 +139,43 @@
         "name": "Small",
         "price": "$4.99",
         "amount": 4.99,
-        "note": "once"
+        "note": "45 minutes, once"
       },
       {
         "name": "Medium",
         "price": "$9.99",
         "amount": 9.99,
-        "note": "once"
+        "note": "120 minutes, once"
       },
       {
         "name": "Large",
         "price": "$19.99",
         "amount": 19.99,
-        "note": "once"
+        "note": "300 minutes, once"
       }
     ],
     "footnote": "US prices shown; your local price appears in the App Store. Minute packs are one-time purchases; there is no subscription."
   },
   "lifestyle": [
-    { "src": "/lifestyle/psybeam/market.webp", "caption": "At a market — point, ask, buy" },
-    { "src": "/lifestyle/psybeam/cafe.webp", "caption": "Order a coffee, your way" },
-    { "src": "/lifestyle/psybeam/taxi.webp", "caption": "Tell the driver where to go" },
-    { "src": "/lifestyle/psybeam/directions.webp", "caption": "Ask a local for directions" },
-    { "src": "/lifestyle/psybeam/pharmacy.webp", "caption": "Explain what you need" }
+    {
+      "src": "/lifestyle/psybeam/market.webp",
+      "caption": "At a market: point, ask, buy"
+    },
+    {
+      "src": "/lifestyle/psybeam/cafe.webp",
+      "caption": "Order a coffee, your way"
+    },
+    {
+      "src": "/lifestyle/psybeam/taxi.webp",
+      "caption": "Tell the driver where to go"
+    },
+    {
+      "src": "/lifestyle/psybeam/directions.webp",
+      "caption": "Ask a local for directions"
+    },
+    {
+      "src": "/lifestyle/psybeam/pharmacy.webp",
+      "caption": "Explain what you need"
+    }
   ]
 }
