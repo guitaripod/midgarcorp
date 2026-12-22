@@ -4,6 +4,7 @@ import FeatureGrid from '@components/landing/FeatureGrid.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import { organizationRef, personRef } from '@utils/structured-data';
 import { productPage } from '@data/product-pages';
+import { linuxApps } from '@data/linux';
 
 const site = 'https://midgarcorp.cc';
 const canonical = `${site}/imago/`;
@@ -88,7 +89,7 @@ const structuredData = {
   description: metaDescription,
   url: canonical,
   downloadUrl: releasesUrl,
-  softwareVersion: '0.1.3',
+  softwareVersion: linuxApps.find((tool) => tool.id === 'imago')?.latestVersion ?? undefined,
   author: personRef,
   publisher: organizationRef,
   offers: {

@@ -4,6 +4,7 @@ import FeatureGrid from '@components/landing/FeatureGrid.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import { organizationRef, personRef } from '@utils/structured-data';
 import { productPage } from '@data/product-pages';
+import { linuxApps } from '@data/linux';
 
 const site = 'https://midgarcorp.cc';
 const canonical = `${site}/recview/`;
@@ -109,7 +110,7 @@ const structuredData = {
   description: metaDescription,
   url: canonical,
   downloadUrl: releasesUrl,
-  softwareVersion: version,
+  softwareVersion: linuxApps.find((tool) => tool.id === 'recview')?.latestVersion ?? undefined,
   license: 'https://www.gnu.org/licenses/gpl-3.0.html',
   author: personRef,
   publisher: organizationRef,
