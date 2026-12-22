@@ -71,31 +71,41 @@ const features = [
 
 const shots = [
   {
-    src: '/yoink/grid.png',
+    src: '/yoink/grid.webp',
+    w: 1936,
+    h: 985,
     alt: 'The Yoink toolbar on every thumbnail across a YouTube grid',
     caption: 'On every thumbnail — home, search, subscriptions, channels, Shorts.',
     span: true,
   },
   {
-    src: '/yoink/progress.png',
+    src: '/yoink/progress.webp',
+    w: 1168,
+    h: 466,
     alt: 'A live video download progress toast showing the title, percent, size, speed, ETA and a cancel button',
     caption: 'Live progress for the download and the X-ready pass — size, speed, ETA, cancel.',
     span: true,
   },
   {
-    src: '/yoink/toasts.png',
+    src: '/yoink/toasts.webp',
+    w: 1303,
+    h: 426,
     alt: 'A green result toast reading Saved 1080p, X-ready, with a Show in folder action',
     caption: 'Every clip lands X-ready — post it without touching HandBrake.',
     span: true,
   },
   {
-    src: '/yoink/popup.png',
+    src: '/yoink/popup.webp',
+    w: 605,
+    h: 1528,
     alt: 'The Yoink settings popup with toggles, resolution, helper status and video quality',
     caption: 'Settings — toggles, live helper status, and video quality.',
     span: false,
   },
   {
-    src: '/yoink/setup.png',
+    src: '/yoink/setup.webp',
+    w: 1365,
+    h: 2318,
     alt: 'The Yoink setup page with live helper status and steps that adapt to what is installed',
     caption: 'A guided setup page that reflects what you already have installed.',
     span: false,
@@ -213,7 +223,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
         </div>
 
         <img
-          src="/yoink/toolbar.png"
+          src="/yoink/toolbar.webp"
           width="1144"
           height="690"
           loading="eager"
@@ -268,6 +278,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
                 <img
                   src={s.src}
                   alt={s.alt}
+                  width={s.w}
+                  height={s.h}
                   loading="lazy"
                   decoding="async"
                   class="block h-auto max-w-full"
