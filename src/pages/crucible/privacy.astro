@@ -1,19 +1,26 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { sharedParagraphs } from '@utils/shared-policy';
 
 const accent = '#F97316';
 const seoTitle = 'Crucible Privacy Policy';
 const metaDescription =
   'No third-party analytics, ads, tracking or sign-up: Crucible talks to plex.tv, your Plex server and, if you opt in, Tailscale, Trakt or your Seerr.';
 
-const sections = [
+type Section = {
+  title: string;
+  body?: string;
+  paragraphs?: string[];
+};
+
+const sections: Section[] = [
   {
     title: 'What Crucible is',
     body: 'Crucible is a Plex client for iPhone, iPad and Apple TV made by Midgar Oy. It runs on your device and talks to plex.tv, to sign you in, find your servers, read your watchlist and, from version 2.11, look up in Plex’s own catalogue which seasons and episodes of a show have aired, and to the Plex Media Server you choose. If you are on a Tailscale network it may also ask the computers on that network which one is your server, and only if you opt in does it talk to api.tailscale.com. From version 2.9 you can also connect Trakt and your own Seerr, described below; neither is contacted until you connect it. From version 2.10 you can also ask Crucible’s AI what to watch or for a written recap, described below; nothing is sent to it until you ask.',
   },
   {
     title: 'What we collect',
-    body: 'What Crucible Pro needs: an anonymous Midgar ID and the records of your Crucible Pro purchases, described under The anonymous Midgar ID and Purchases below. From the first version released after 27 November 2026, also anonymous usage counts and crash reports, described under Crash reports and usage counts below, which you can turn off. Nothing about your library, your viewing or your Plex account reaches us, except what you send when you ask Crucible’s AI for something, described under Crucible’s AI below. There are no ads, no third-party analytics and no tracking SDKs. Midgar may publish aggregate statistics built from anonymous counts, such as weekly active installs, which never identify a person.',
+    body: 'What Crucible Pro needs: an anonymous Midgar ID and the records of your Crucible Pro purchases, described under The anonymous Midgar ID and Purchases below. From the first version released after 27 November 2026, also anonymous usage counts and crash reports, described under Crash reports and usage counts below, which you can turn off. Nothing about your library, your viewing or your Plex account reaches us, except what you send when you ask Crucible’s AI for something or report a bug, described under Crucible’s AI and Report a Bug below. There are no ads, no third-party analytics and no tracking SDKs. Midgar may publish aggregate statistics built from anonymous counts, such as weekly active installs, which never identify a person.',
   },
   {
     title: 'Your Plex account',
@@ -33,7 +40,7 @@ const sections = [
   },
   {
     title: 'Your library and viewing history',
-    body: 'Titles, artwork, watch history and the statistics built from it come from your Plex server and stay on your device, except for what you send when you ask Crucible’s AI (next section). A Year in Review poster is drawn on your device and leaves it only if you share it.',
+    body: 'Titles, artwork, watch history and the statistics built from it come from your Plex server and stay on your device, except for what you send when you ask Crucible’s AI (next section) or put into a bug report. A Year in Review poster is drawn on your device and leaves it only if you share it.',
   },
   {
     title: 'Crucible’s AI (optional)',
@@ -64,16 +71,20 @@ const sections = [
     body: 'Versions of the app released after 27 November 2026 send a short crash report to api.midgarcorp.cc when the iPhone app crashes or freezes: the kind of fault, the places in the app’s code where it happened, the last few screens of the app that were open (named from a fixed list, such as Home or Search), the app version, the system version and the device model, at most five a day. It contains no title, no library or server name, nothing from your Plex account, no file name and no identifier, so it cannot be linked to you or to a device. Once a day the iPhone app also sends how long it took to start, how long it stopped responding, the memory it used and how often the system closed it. Apple TV sends no crash report. This report is separate from the diagnostic log, which stays on your device. The same versions, on iPhone and Apple TV, also send anonymous counts in the same way and with no identifier: that the app was used on a day, a week and a month, that the Crucible Pro screen was shown and where it was opened from, which parts of the app are used in a week (such as the player, Search, Downloads or Statistics), whether this install is free, on a trial, paying or lapsed, and how soon after installing the first film or episode played. After a purchase, or after a subscription’s renewal is turned off, the app sends some hours later, and one fact at a time, where the purchase screen was opened from, how often it had been shown, how long the app had been installed, how long the subscription had run and on how many of the last fourteen days the app was opened. Each is a word from a fixed list, and they are stored apart, so they cannot be matched to your purchase or to what you watch. All of this stops when you turn off Usage Counts in Settings, Privacy & Data. Versions installed through TestFlight and development builds send none of it, and the Linux app sends nothing.',
   },
   {
+    title: 'Report a Bug',
+    paragraphs: sharedParagraphs('bug-board', { app: 'Crucible', title: 'Report a Bug' }),
+  },
+  {
     title: 'Diagnostics',
     body: 'A diagnostic log is kept on your device. It leaves your device only if you export and share it yourself.',
   },
   {
     title: 'Children',
-    body: 'Crucible is not directed at children and does not knowingly collect information from anyone.',
+    body: 'Crucible is not directed at children and does not knowingly collect information from them.',
   },
   {
     title: 'Changes and contact',
-    body: 'If this policy changes, the new version appears here with its date. Questions go to marcus@midgarcorp.cc. Last updated 27 November 2026.',
+    body: 'If this policy changes, the new version appears here with its date. Questions go to marcus@midgarcorp.cc. Last updated 22 December 2026.',
   },
 ];
 ---
@@ -101,12 +112,13 @@ const sections = [
       >
         Crucible Privacy Policy
       </h1>
-      <p class="text-xs text-paper-faint dark:text-term-faint">Effective November 27, 2026</p>
+      <p class="text-xs text-paper-faint dark:text-term-faint">Effective December 22, 2026</p>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-paper-muted dark:text-term-muted">
         The short version: <span class="font-semibold text-paper-text dark:text-term-text"
           >Crucible has no sign-up and no tracking.</span
         > It talks to plex.tv and your Plex server, Midgar keeps your Crucible Pro purchase with an anonymous
-        ID, and the app sends anonymous usage counts and crash reports you can turn off.
+        ID, and the app sends anonymous usage counts and crash reports you can turn off. A bug report
+        goes to Midgar only when you send one.
       </p>
     </header>
 
@@ -118,7 +130,11 @@ const sections = [
               <h2 class="accent-text mb-2 text-xs font-bold uppercase tracking-[0.16em]">
                 {s.title}
               </h2>
-              <p class="text-sm leading-relaxed text-paper-muted dark:text-term-muted">{s.body}</p>
+              {(s.paragraphs ?? [s.body]).map((paragraph) => (
+                <p class="mb-3 text-sm leading-relaxed text-paper-muted last:mb-0 dark:text-term-muted">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           ))
         }
