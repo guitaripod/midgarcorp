@@ -1,5 +1,6 @@
 import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
 import { workScore } from '../lib/work';
+import { sentenceStart } from '../utils/sentence-start';
 import { canonicalLink } from '../utils/site-url';
 import openSourceData from './opensource.json';
 
@@ -56,6 +57,7 @@ export const ossProjects: OssProject[] = rawProjects
   .map(
     (project): OssProject => ({
       ...project,
+      description: sentenceStart(project.description),
       ...(project.homepageUrl ? { homepageUrl: canonicalLink(project.homepageUrl) } : {}),
     })
   )

@@ -1,4 +1,5 @@
 import { workScore } from '../lib/work';
+import { sentenceStart } from '../utils/sentence-start';
 import { canonicalLink } from '../utils/site-url';
 import linuxData from './linux-apps.json';
 
@@ -71,6 +72,7 @@ type RawLinuxApp = Omit<LinuxApp, 'formLabel'>;
 export const linuxApps: LinuxApp[] = (linuxData.apps as RawLinuxApp[])
   .map((app) => ({
     ...app,
+    description: sentenceStart(app.description),
     homepageUrl: app.homepageUrl ? canonicalLink(app.homepageUrl) : null,
     formLabel: FORM_LABELS[app.form],
   }))
