@@ -1,5 +1,6 @@
 import factsData from './landing-facts.json';
 import liveData from './landing-live.json';
+import { withoutTrialOffers } from '../utils/app-description';
 
 export interface Screenshot {
   src: string;
@@ -19,7 +20,6 @@ export interface LandingFacts {
   appStoreUrl: string;
   description: string;
   releaseNotes?: string;
-  promotionalText?: string;
   category?: string;
   genres?: string[];
   price: string;
@@ -162,13 +162,18 @@ const facts = (factsData as unknown as { apps: LandingFacts[] }).apps;
 /// release never requires a manual edit.
 const liveByTrack = liveData as unknown as Record<string, Partial<LandingFacts>>;
 
+function landingAppFrom(committed: LandingFacts): LandingApp {
+  const current = { ...committed, ...liveByTrack[String(committed.trackId)] };
+  return {
+    ...current,
+    description: withoutTrialOffers(current.description),
+    content: contentBySlug[committed.slug],
+  };
+}
+
 export const landingApps: LandingApp[] = facts
   .filter((f) => contentBySlug[f.slug])
-  .map((f) => ({
-    ...f,
-    ...(liveByTrack[String(f.trackId)] ?? {}),
-    content: contentBySlug[f.slug],
-  }));
+  .map(landingAppFrom);
 
 export const landingSlugs = landingApps.map((a) => a.slug);
 

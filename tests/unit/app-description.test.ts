@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cleanAppStoreDescription } from '../../src/utils/app-description';
+import { cleanAppStoreDescription, withoutTrialOffers } from '../../src/utils/app-description';
 
 describe('cleanAppStoreDescription', () => {
   it('strips a marketing headline before the first paragraph break', () => {
@@ -46,5 +46,29 @@ describe('cleanAppStoreDescription', () => {
 
   it('handles empty input', () => {
     expect(cleanAppStoreDescription('')).toBe('');
+  });
+});
+
+describe('withoutTrialOffers', () => {
+  it('drops the aside from a price line and keeps the price', () => {
+    expect(withoutTrialOffers('• Annual: $9.99 / year (7-day free trial)\n• Monthly: $1.99')).toBe(
+      '• Annual: $9.99 / year\n• Monthly: $1.99'
+    );
+  });
+
+  it('drops the sentence that explains the trial and keeps its neighbours', () => {
+    expect(
+      withoutTrialOffers(
+        'Subscriptions renew automatically. A free trial converts to a paid plan unless cancelled. Manage it in Settings.'
+      )
+    ).toBe('Subscriptions renew automatically. Manage it in Settings.');
+    expect(withoutTrialOffers('Pro is optional. Annual is $9.99 with a free trial. Enjoy.')).toBe(
+      'Pro is optional. Enjoy.'
+    );
+  });
+
+  it('leaves a text that offers no trial as it is', () => {
+    const text = 'No "weekly trial", no account.\n\nThe free app is complete, not a trial.';
+    expect(withoutTrialOffers(text)).toBe(text);
   });
 });

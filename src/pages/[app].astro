@@ -11,8 +11,8 @@ import PricingTable from '@components/landing/PricingTable.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import InstallGuide from '@components/landing/InstallGuide.astro';
 import DuoCombo from '@components/landing/DuoCombo.astro';
-import ReleaseNotes from '@components/landing/ReleaseNotes.astro';
-import { releaseNoteBlocks } from '../lib/app-release';
+import StoreText from '@components/landing/StoreText.astro';
+import { storeTextBlocks } from '../lib/app-release';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd, operatingSystems } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
@@ -125,25 +125,11 @@ const supportUrl = supportPath(app.slug);
 
 const jsonLd = appPageJsonLd(app);
 
-// Structure the App Store description: ALL-CAPS short lines become subheadings.
-const descBlocks = app.description
-  .split(/\n+/)
-  .map((l) => l.trim())
-  .filter(Boolean)
-  .map((line) => {
-    const isHeading =
-      line.length <= 42 &&
-      /[A-Z]/.test(line) &&
-      line === line.toUpperCase() &&
-      !/[.!?]$/.test(line);
-    return { line, isHeading };
-  });
-
 const siblings = siblingApps(landingApps, app.slug);
 
 const sectionPrompt = (cmd: string) => cmd;
 
-const noteBlocks = releaseNoteBlocks(app.releaseNotes);
+const noteBlocks = storeTextBlocks(app.releaseNotes);
 const NOTES_SHOWN = 6;
 const releasedOn = app.currentVersionReleaseDate
   ? new Intl.DateTimeFormat('en-GB', {
@@ -536,13 +522,13 @@ const releasedOn = app.currentVersionReleaseDate
               )}
             </div>
             <div class="max-w-xl space-y-3 font-sans">
-              <ReleaseNotes blocks={noteBlocks.slice(0, NOTES_SHOWN)} />
+              <StoreText blocks={noteBlocks.slice(0, NOTES_SHOWN)} />
               {noteBlocks.length > NOTES_SHOWN && (
                 <details class="group space-y-3">
                   <summary class="cursor-pointer font-mono text-sm text-paper-green dark:text-term-green">
                     everything in {app.version}
                   </summary>
-                  <ReleaseNotes blocks={noteBlocks.slice(NOTES_SHOWN)} />
+                  <StoreText blocks={noteBlocks.slice(NOTES_SHOWN)} />
                 </details>
               )}
             </div>
@@ -563,17 +549,7 @@ const releasedOn = app.currentVersionReleaseDate
               </h2>
             </div>
             <div class="max-w-xl space-y-3 font-sans">
-              {descBlocks.map(({ line, isHeading }) =>
-                isHeading ? (
-                  <h3 class="accent-text pt-3 text-xs font-bold uppercase tracking-[0.16em]">
-                    {line}
-                  </h3>
-                ) : (
-                  <p class="text-sm leading-relaxed text-paper-muted dark:text-term-muted">
-                    {line}
-                  </p>
-                )
-              )}
+              <StoreText blocks={storeTextBlocks(app.description)} />
             </div>
           </div>
         </section>

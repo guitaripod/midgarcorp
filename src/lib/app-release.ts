@@ -1,3 +1,4 @@
+import { SITE } from '../utils/site-url';
 import { DAY_MS } from './work';
 
 const HEADLINE_MAX = 110;
@@ -95,17 +96,17 @@ export function foldShared<T>(items: T[], keyOf: (item: T) => string | null, atL
   return groups;
 }
 
-export type NoteBlock =
+export type StoreBlock =
   | { kind: 'heading'; text: string }
   | { kind: 'paragraph'; text: string }
   | { kind: 'list'; items: string[] };
 
-/// An App Store "What's New" text as blocks a page can render: heading lines ("New:",
-/// "WHAT'S NEW") lose their colon, bullet or numbered lines gather into one list, and every
-/// other line is a paragraph.
-export function releaseNoteBlocks(notes: string | null | undefined): NoteBlock[] {
-  const blocks: NoteBlock[] = [];
-  for (const raw of (notes ?? '').split(/\n+/)) {
+/// An App Store text, a description or its "What's New", as blocks a page can render: heading
+/// lines ("New:", "WHAT'S NEW") lose their colon, bullet or numbered lines gather into one list,
+/// and every other line is a paragraph.
+export function storeTextBlocks(text: string | null | undefined): StoreBlock[] {
+  const blocks: StoreBlock[] = [];
+  for (const raw of (text ?? '').split(/\n+/)) {
     const line = raw.trim();
     if (!line) continue;
     if (BULLET.test(line)) {
@@ -120,4 +121,37 @@ export function releaseNoteBlocks(notes: string | null | undefined): NoteBlock[]
     }
   }
   return blocks;
+}
+
+export interface TextRun {
+  text: string;
+  href?: string;
+}
+
+const NAMED_ADDRESS = /(?:(\p{Lu}[^:·]*): )?(https?:\/\/\S*[^\s.,;:)])/gu;
+
+/// The address a page links to: one on this site as its own path, with the slash every page here
+/// ends in, and any other as it is.
+function addressOf(url: string): string {
+  if (!url.startsWith(`${SITE}/`)) return url;
+  const { pathname, hash } = new URL(url);
+  return `${/\/$|\.\w+$/.test(pathname) ? pathname : `${pathname}/`}${hash}`;
+}
+
+/// A line of store text cut at its web addresses, which the App Store prints bare. "Privacy
+/// Policy: https://…" becomes a link that reads "Privacy Policy"; an address nothing introduces
+/// is named by itself, without the scheme.
+export function linkedText(line: string): TextRun[] {
+  const runs: TextRun[] = [];
+  let end = 0;
+  for (const match of line.matchAll(NAMED_ADDRESS)) {
+    if (match.index > end) runs.push({ text: line.slice(end, match.index) });
+    runs.push({
+      text: match[1] ?? match[2].replace(/^https?:\/\//, ''),
+      href: addressOf(match[2]),
+    });
+    end = match.index + match[0].length;
+  }
+  if (end < line.length) runs.push({ text: line.slice(end) });
+  return runs;
 }

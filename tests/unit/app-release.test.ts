@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import {
   foldShared,
+  linkedText,
+  newIn,
   releaseHeadline,
-  releaseNoteBlocks,
   shippedWithin,
+  storeTextBlocks,
+  versionAtLeast,
 } from '../../src/lib/app-release';
 
 describe('releaseHeadline', () => {
@@ -100,10 +103,10 @@ describe('foldShared', () => {
   });
 });
 
-describe('releaseNoteBlocks', () => {
+describe('storeTextBlocks', () => {
   it('turns headings, bullets and prose into blocks', () => {
     expect(
-      releaseNoteBlocks(
+      storeTextBlocks(
         'New:\n• Faster sync\n• Smaller app\n\nThanks for using it.\n1. One more\n2. Two more'
       )
     ).toEqual([
@@ -114,8 +117,78 @@ describe('releaseNoteBlocks', () => {
     ]);
   });
 
+  it('gathers the dashes of a store description into lists under their headings', () => {
+    expect(
+      storeTextBlocks(
+        'SHOW THE STAFF\n- A card in their language\n- Both read aloud\n\nThat is it.'
+      )
+    ).toEqual([
+      { kind: 'heading', text: 'SHOW THE STAFF' },
+      { kind: 'list', items: ['A card in their language', 'Both read aloud'] },
+      { kind: 'paragraph', text: 'That is it.' },
+    ]);
+  });
+
   it('returns nothing for missing notes', () => {
-    expect(releaseNoteBlocks(undefined)).toEqual([]);
-    expect(releaseNoteBlocks('\n\n')).toEqual([]);
+    expect(storeTextBlocks(undefined)).toEqual([]);
+    expect(storeTextBlocks('\n\n')).toEqual([]);
+  });
+});
+
+describe('linkedText', () => {
+  it('names an address by the words that introduce it', () => {
+    expect(linkedText('Terms of Use (EULA): https://www.apple.com/legal/stdeula/')).toEqual([
+      { text: 'Terms of Use (EULA)', href: 'https://www.apple.com/legal/stdeula/' },
+    ]);
+    expect(
+      linkedText('Privacy Policy: https://a.example/privacy · Terms: https://a.example/terms.')
+    ).toEqual([
+      { text: 'Privacy Policy', href: 'https://a.example/privacy' },
+      { text: ' · ' },
+      { text: 'Terms', href: 'https://a.example/terms' },
+      { text: '.' },
+    ]);
+  });
+
+  it('links pages of this site by their path, with the slash they end in', () => {
+    expect(linkedText('Privacy: https://midgarcorp.cc/legal/embr/privacy')).toEqual([
+      { text: 'Privacy', href: '/legal/embr/privacy/' },
+    ]);
+    expect(linkedText('Feed: https://midgarcorp.cc/rss.xml')).toEqual([
+      { text: 'Feed', href: '/rss.xml' },
+    ]);
+  });
+
+  it('leaves text without an address whole', () => {
+    expect(linkedText('Free: no ads.')).toEqual([{ text: 'Free: no ads.' }]);
+    expect(linkedText('see https://example.com/a')).toEqual([
+      { text: 'see ' },
+      { text: 'example.com/a', href: 'https://example.com/a' },
+    ]);
+  });
+});
+
+describe('versionAtLeast', () => {
+  it('compares dotted versions number by number', () => {
+    expect(versionAtLeast('5.0.1', '5.0.1')).toBe(true);
+    expect(versionAtLeast('5.1', '5.0.1')).toBe(true);
+    expect(versionAtLeast('5.0.10', '5.0.9')).toBe(true);
+    expect(versionAtLeast('5.0.0', '5.0.1')).toBe(false);
+    expect(versionAtLeast('2.15.1', '2.15.2')).toBe(false);
+    expect(versionAtLeast(undefined, '1.0')).toBe(false);
+  });
+});
+
+describe('newIn', () => {
+  it('calls a feature new in its own release and the fixes to it', () => {
+    expect(newIn('7.0', '7.0')).toBe('New in 7.0');
+    expect(newIn('7.0', '7.0.2')).toBe('New in 7.0');
+  });
+
+  it('says nothing once the app has moved on, or before the release is out', () => {
+    expect(newIn('7.0', '7.1')).toBeNull();
+    expect(newIn('5.0', '15.0')).toBeNull();
+    expect(newIn('2.4', '2.3.1')).toBeNull();
+    expect(newIn('2.4', undefined)).toBeNull();
   });
 });
