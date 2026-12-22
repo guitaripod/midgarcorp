@@ -149,7 +149,7 @@ describe('Master of Flags page', () => {
   it('shows 5.0: the globe hero and the framed App Store preview', () => {
     expect(page).toContain("figure('hero-globe'");
     expect(onDisk('/screenshots/masterofflags/web-preview.mp4')).toBe(true);
-    expect(page).toContain('New in 5.0');
+    expect(page).toContain("newIn('5.0', app.version), 'The Atlas'");
   });
 });
 

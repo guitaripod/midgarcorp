@@ -115,16 +115,16 @@ const stamps = [
 ];
 const tiers = ['Bronze', 'Silver', 'Gold', 'Holographic'];
 
-/// Explorer ranks, set by lifetime points, from the first to the last.
+/// Explorer ranks, set by lifetime points, from the first to the last, and what the app opens at each.
 const ranks = [
-  'Cadet',
-  'Scout',
-  'Navigator',
-  'Pathfinder',
-  'Cartographer',
-  'Voyager',
-  'Ambassador',
-  'Grand Master of Flags',
+  { name: 'Cadet', opens: 'your home continent, the Daily and the first expeditions' },
+  { name: 'Scout', opens: 'Smart Review' },
+  { name: 'Navigator', opens: 'a continent you choose and the Paper Look' },
+  { name: 'Pathfinder', opens: 'another continent and Similar Flags' },
+  { name: 'Cartographer', opens: 'another continent, statistics, your poster and Blueprint' },
+  { name: 'Voyager', opens: 'the whole world, Hard Mode and Aurora' },
+  { name: 'Ambassador', opens: 'the Daily Archive and five streak freezes a month' },
+  { name: 'Grand Master of Flags', opens: 'the Gold Look' },
 ];
 
 /// Look-alike pairs Similar Flags drills, with the note the app shows for each.
@@ -295,7 +295,10 @@ const siblings = siblingApps(landingApps, 'masterofflags');
             world. Miss one and you see the right flag, its capital and what to look for. Here are
             five look-alikes to try, with the app’s own notes.
           </p>
-          <p class="aside">All 250 countries, every question and every region are free.</p>
+          <p class="aside">
+            Your home region is free from the first flag. Playing opens the rest, a continent you
+            choose at a time.
+          </p>
         </div>
 
         <div class="quiz" data-quiz>
@@ -310,7 +313,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
             {
               first.options.map((code, index) => (
                 <button type="button" class="quiz-tile" data-code={code} disabled>
-                  <span class="quiz-index" aria-hidden="true">
+                  <span class="quiz-index" aria-hidden="true" data-quiz-static>
                     {index + 1}
                   </span>
                   <img
@@ -403,12 +406,20 @@ const siblings = siblingApps(landingApps, 'masterofflags');
           Tricolour Trouble to The Silk Road and Island Hopper. The camera flies the route; one star
           at 60 percent, two at 85, three for a clean run.
         </p>
-        <ol class="ranks" aria-label="Explorer ranks, first to last">
-          {ranks.map((r) => <li>{r}</li>)}
+        <h3 class="ranks-title">Play your way to everything</h3>
+        <ol class="ranks" aria-label="Explorer ranks, first to last, and what each opens">
+          {
+            ranks.map((r) => (
+              <li>
+                <strong>{r.name}</strong>
+                <span>{r.opens}</span>
+              </li>
+            ))
+          }
         </ol>
         <p class="aside">
-          Your lifetime points set your Explorer rank. The first chapter of expeditions is free; the
-          rest come with Pro.
+          Every right answer climbs the ranks, and what a rank opens stays open. Expedition chapters
+          open with the stars you win. Pro opens all of it today.
         </p>
       </div>
       <div class="phone-pair">
@@ -468,9 +479,9 @@ const siblings = siblingApps(landingApps, 'masterofflags');
             <p class="kicker">Master of Flags Pro</p>
             <h2 id="drills-title" class="display atlas-title">Make the world your own.</h2>
             <p>
-              Pro opens every expedition, four Looks for your globe, Paper, Blueprint, Aurora and
-              Gold, and a poster of your world to keep and share. It keeps everything it already
-              had: Smart Review brings back the flags and capitals you miss on a spaced schedule,
+              Everything the ranks open, open today: every region and expedition, four Looks for
+              your globe, Paper, Blueprint, Aurora and Gold, and a poster of your world to keep and
+              share. Smart Review brings back the flags and capitals you miss on a spaced schedule,
               Similar Flags drills the look-alikes, and Hard Mode puts eight flags on the board.
             </p>
             <p class="aside">
@@ -620,10 +631,12 @@ const siblings = siblingApps(landingApps, 'masterofflags');
     <section class="band trust" aria-labelledby="trust-title">
       <h2 id="trust-title" class="display band-title">Your world stays yours.</h2>
       <p>
-        No account, no analytics, no ads and no tracking. Your globe, streak and bookmarks stay on
-        your device and can follow you to your other devices through your own iCloud account. The
-        app holds an anonymous Midgar ID, and a Pro purchase or restore is recorded under it so it
-        can be restored. The flags and the whole encyclopedia ship with the app and work offline.
+        No account, no ads, no tracking and no third-party analytics. Your globe, streak and
+        bookmarks stay on your device and can follow you to your other devices through your own
+        iCloud account. The app holds an anonymous Midgar ID, and a Pro purchase or restore is
+        recorded under it so it can be restored. Anonymous usage counts and crash reports carry no
+        identifier, and a switch in Settings stops them. The flags and the whole encyclopedia ship
+        with the app and work offline.
         {
           privacyUrl && (
             <>
@@ -773,7 +786,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
     const countEl = root.querySelector<HTMLElement>('[data-quiz-count]');
     const resultEl = root.querySelector<HTMLElement>('[data-quiz-result]');
     const next = root.querySelector<HTMLButtonElement>('[data-quiz-next]');
-    root.querySelector('[data-quiz-static]')?.remove();
+    root.querySelectorAll('[data-quiz-static]').forEach((element) => element.remove());
     if (!rounds.length || !prefixEl || !nameEl || !suffixEl || !countEl || !resultEl || !next) {
       return;
     }
@@ -1245,11 +1258,17 @@ const siblings = siblingApps(landingApps, 'masterofflags');
 
   .quiz-index {
     position: absolute;
-    top: 0.35rem;
-    left: 0.45rem;
-    font-size: 0.7rem;
+    top: -0.6rem;
+    left: -0.6rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--paper-ink);
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--paper-soft);
+    color: #fff;
   }
 
   .quiz-label {
@@ -1635,34 +1654,46 @@ const siblings = siblingApps(landingApps, 'masterofflags');
     color: var(--link);
   }
 
+  .ranks-title {
+    margin-top: 1.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
   .ranks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 1.5rem 0;
+    margin: 0.75rem 0 1.5rem;
     counter-reset: rank;
   }
 
   .ranks li {
     counter-increment: rank;
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--rule);
-    font-size: 0.88rem;
-    color: var(--ink);
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    column-gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92rem;
+    line-height: 1.45;
   }
 
   .ranks li::before {
-    content: counter(rank) ' ';
+    content: counter(rank);
+    grid-row: span 2;
     color: var(--link);
     font-weight: 800;
-    margin-right: 0.15rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ranks strong {
+    color: var(--ink);
+  }
+
+  .ranks span {
+    color: var(--soft);
   }
 
   .ranks li:last-child {
-    border-color: var(--brass);
-    background: color-mix(in srgb, var(--brass) 18%, transparent);
-    font-weight: 700;
+    border-bottom: 1px solid var(--brass);
   }
 
   .screens-pair {
