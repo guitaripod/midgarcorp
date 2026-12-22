@@ -1,5 +1,5 @@
 {
-  "seoTitle": "Helia — UV Index & Sun Safety Coach for iPhone",
+  "seoTitle": "Helia: UV Index & Sun Safety Coach for iPhone",
   "metaDescription": "How long can you stay in the sun today? Helia answers in minutes for your skin and today's UV: free, hands-free and honest. Pro adds vitamin-D coaching.",
   "keywords": [
     "sun exposure app iphone",
@@ -14,43 +14,48 @@
     "honest sun health app"
   ],
   "heroHeadline": "How long can you stay in the sun today?",
-  "heroSubhead": "Helia is the honest solar coach. It notices when you step into daylight and tracks the session itself, hands-free: the real UV around you, a personal sunburn budget for your skin, and coaching for the daylight you actually want — vitamin D, morning light, mood and sleep. The sun is not the enemy. The sunburn is.",
+  "heroSubhead": "Helia is the honest solar coach. It notices when you step into daylight and tracks the session itself, hands-free. You get the real UV around you, a personal sunburn budget for your skin, and coaching for the daylight you actually want (vitamin D, morning light, mood and sleep). The sun is not the enemy. The sunburn is.",
   "accentColor": "#F5A623",
   "highlights": [
-    "Fully automatic — Helia notices you're in the sun and logs it, no timers to start",
-    "A live sunburn budget tuned to your skin — never overdraw it",
+    "Fully automatic: Helia notices you're in the sun and logs it, no timers to start",
+    "A live sunburn budget tuned to your skin, so you never overdraw it",
     "Real-time local UV and a safe-exposure timer, free forever",
     "A trustworthy instrument, not a tan maximizer"
   ],
   "features": [
     {
-      "title": "Your Sunburn Budget",
-      "body": "Helia turns your skin type, the live UV index, and what you are wearing into one honest number: how much sun is safe right now. Watch it tick down as you bask, and stop before you burn — every time.",
+      "title": "Your sunburn budget",
+      "body": "Helia turns your skin type, the live UV index, and what you are wearing into one honest number: how much sun is safe right now. Watch it tick down as you bask, and stop before you burn, every time.",
       "glyph": "◉"
     },
     {
-      "title": "Live UV, Where You Are",
+      "title": "Live UV, where you are",
       "body": "Real local UV and a safe-exposure timer that respects cloud, altitude, and time of day. The safety core is free for everyone, because protecting your skin should never sit behind a paywall.",
       "glyph": "❖"
     },
     {
-      "title": "Circadian Light Coaching",
-      "body": "Morning light anchors your body clock. Helia nudges you toward the right daylight at the right time to sleep deeper, lift your mood, and feel awake — the upside the sunscreen industry forgets to mention.",
+      "title": "Circadian light coaching",
+      "body": "Morning light anchors your body clock. Helia nudges you toward the right daylight at the right time to sleep deeper, lift your mood, and feel awake: the upside the sunscreen industry forgets to mention.",
       "glyph": "⊹"
     },
     {
-      "title": "Honest Vitamin D",
-      "body": "An evidence-based estimate of the vitamin D your sessions may have supported, given your latitude, season, and skin — so you know when you have had enough sun, and when you have not.",
+      "title": "Honest vitamin D",
+      "body": "An evidence-based estimate of the vitamin D your sessions may have supported, given your latitude, season, and skin, so you know when you have had enough sun, and when you have not.",
       "glyph": "✶"
     },
     {
-      "title": "Trends That Tell The Truth",
-      "body": "History and trends for exposure, burn risk avoided, and circadian consistency. No streak guilt, no maximizing — just an honest record of a healthier relationship with daylight.",
+      "title": "A coach on your phone",
+      "body": "Ask anything about sun, UV, vitamin D and your body clock. The science coach answers from cited sources, on your iPhone, so your questions never leave it.",
+      "glyph": "✦"
+    },
+    {
+      "title": "Trends that tell the truth",
+      "body": "History and trends for exposure, burn risk avoided, and circadian consistency. No streak guilt, no maximizing, just an honest record of a healthier relationship with daylight.",
       "glyph": "▰"
     },
     {
-      "title": "Private By Design",
-      "body": "Your skin type, location, and health signals stay on your device. Helia is an instrument you trust, so it asks for nothing it does not need and keeps what it learns to itself.",
+      "title": "Private by design",
+      "body": "Your skin type, sun history and health signals stay on your device, and the coach answers on your phone. Your location goes to Apple's weather service for the live UV index and nowhere else.",
       "glyph": "◈"
     }
   ],
@@ -60,26 +65,26 @@
       "body": "Tell Helia your skin type and a few preferences once. It builds a personal model of how much sun is safe for you, not the average."
     },
     {
-      "step": "Step Outside",
+      "step": "Step outside",
       "body": "Helia reads the live UV around you and opens your sunburn budget for the session. The timer counts your safe exposure down in real time."
     },
     {
-      "step": "Bank The Upside",
-      "body": "Soak up the circadian, mood, sleep, and vitamin-D benefits — and stop before the burn. Over weeks, Helia coaches a healthier rhythm with daylight."
+      "step": "Bank the upside",
+      "body": "Soak up the circadian, mood, sleep, and vitamin-D benefits, and stop before the burn. Over weeks, Helia coaches a healthier rhythm with daylight."
     }
   ],
   "faq": [
     {
       "q": "Is Helia really free?",
-      "a": "Yes. The free safety core — live UV, your personal sunburn budget, and the safe-exposure timer — is free forever, with no watermark and no trial clock. Protecting your skin is never behind the paywall. Pro adds the coaching layer: circadian, mood, sleep, and vitamin-D guidance, plus history and trends."
+      "a": "Yes. The free safety core (live UV, your personal sunburn budget, and the safe-exposure timer) is free forever, with no watermark and no trial clock. Protecting your skin is never behind the paywall. Pro adds the coaching layer: circadian, mood, sleep, and vitamin-D guidance, plus history and trends."
     },
     {
       "q": "What does Helia Pro cost?",
-      "a": "Pro is $9.99 a year or $1.99 a month, with a one-time $29.99 lifetime option that never renews. It unlocks the year-round Light & Vitamin-D Plan: circadian light coaching, vitamin-D estimates, mood and sleep guidance, full history and trends, and the solar coach. Cancel anytime in your Apple ID settings."
+      "a": "Pro is $9.99 a year or $1.99 a month, with a one-time $29.99 lifetime option that never renews. It unlocks the year-round Light & Vitamin-D Plan: circadian light coaching, vitamin-D estimates, mood and sleep guidance, full history and trends, the Sun Atlas, and the on-device science coach. Cancel anytime in your Apple ID settings."
     },
     {
       "q": "Is Helia trying to give me a tan?",
-      "a": "No — and that is the point. Helia is the Oura of sunlight: a trustworthy instrument, not a maximizer. The sunburn is the enemy, not the sun. It helps you collect the genuine health upside of daylight while never letting you overdraw your safe budget."
+      "a": "No, and that is the point. Helia is the Oura of sunlight: a trustworthy instrument, not a maximizer. The sunburn is the enemy, not the sun. It helps you collect the genuine health upside of daylight while never letting you overdraw your safe budget."
     },
     {
       "q": "Is Helia medical advice?",
@@ -87,15 +92,15 @@
     },
     {
       "q": "How does the sunburn budget work?",
-      "a": "Helia combines your skin type's minimal erythemal dose with the live UV index, time of day, and conditions to estimate how long you can stay in the sun before risking a burn, then counts that budget down as you bask. It is deliberately conservative — we would rather you reapply sunscreen early than burn."
+      "a": "Helia combines your skin type's minimal erythemal dose with the live UV index, time of day, and conditions to estimate how long you can stay in the sun before risking a burn, then counts that budget down as you bask. It is deliberately conservative: I would rather you reapply sunscreen early than burn."
     },
     {
       "q": "Does Helia work without an internet connection?",
-      "a": "The safe-exposure timer and your budget keep running once a session starts. Live UV refreshes and coaching insights need a connection, but the core protection degrades gracefully and never leaves you stranded mid-session."
+      "a": "The safe-exposure timer and your budget keep running once a session starts. Live UV refreshes need a connection, and so does the first download of the coach's model; after that the coach answers offline too. The core protection degrades gracefully and never leaves you stranded mid-session."
     },
     {
       "q": "Where is my data stored?",
-      "a": "On your device. Your skin type, location, and health signals stay on the phone; Helia sends only what it needs: your area to fetch UV, an anonymous account that keeps a Live Activity updating and holds your AI credits, and anonymous usage counts with no identifier. No tracking, no ad IDs, no selling your data."
+      "a": "On your device. Your skin type, sun history and health signals stay on the phone, and what you ask the coach never leaves it. Helia sends only what it needs: your location to Apple's weather service for the live UV index, an anonymous account that keeps a Live Activity updating, a Pro purchase under an anonymous Midgar ID, and anonymous usage counts with no identifier. No tracking, no ad IDs, no selling your data."
     },
     {
       "q": "Which platforms does Helia support?",
@@ -108,17 +113,16 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "How long can I stay in the sun today? — One honest answer, in minutes — from today's UV and your skin.",
-      "Know when to cover up — Helia flags the moment more sun mostly adds damage, not vitamin D.",
-      "It tracks the sun for you — Every session logged automatically, on a map, with a vitamin-D estimate.",
-      "Ask the science — Private answers on your phone, drawn from a cited, evidence-graded library.",
-      "The honest facts about sun — Labelled by strength of evidence — no hype, no fear.",
-      "Your patterns, never a verdict — Quiet insights from your own days. Not a diagnosis.",
-      "Safety is free. Pro coaches the upside. — Morning light, vitamin D, trends — from $9.99 a year."
+      "How long can I stay in the sun today? One honest answer, in minutes, from today's UV and your skin.",
+      "Know when to cover up: Helia flags the moment more sun mostly adds damage, not vitamin D.",
+      "It tracks the sun for you: every session logged automatically, on a map, with a vitamin-D estimate.",
+      "Ask the science: private answers on your phone, drawn from a cited, evidence-graded library.",
+      "The honest facts about sun, labelled by strength of evidence: no hype, no fear.",
+      "Your patterns, never a verdict: quiet insights from your own days, not a diagnosis."
     ]
   },
   "ctaLine": "Get the upside of daylight, on a sunburn budget you never overdraw.",
-  "pricingNote": "Free safety core forever — live UV, your sunburn budget, hands-free tracking and reminders. Pro coaching is $9.99/year or $1.99/month, with a one-time $29.99 lifetime option.",
+  "pricingNote": "Free safety core forever: live UV, your sunburn budget, hands-free tracking and reminders. Pro coaching is $9.99/year or $1.99/month, with a one-time $29.99 lifetime option.",
   "pricing": {
     "heading": "The safety core is free forever. Pro adds the coaching.",
     "free": {
@@ -127,16 +131,17 @@
       "items": [
         "Live local UV and your personal sunburn budget",
         "Hands-free session tracking and the safe-exposure timer",
-        "Reminders, with no account"
+        "Sunscreen and cover-up reminders, with no sign-up"
       ]
     },
     "premium": {
       "title": "Helia Pro",
-      "price": "$1.99/mo · $9.99/yr · $29.99 once",
+      "price": "$1.99/mo · $9.99/yr · $29.99 once",
       "items": [
         "Circadian light coaching and vitamin-D estimates",
         "Mood and sleep guidance",
-        "Full history and trends, and the solar coach"
+        "Full history and trends, and the Sun Atlas of every session",
+        "The on-device science coach"
       ]
     },
     "tiers": [
