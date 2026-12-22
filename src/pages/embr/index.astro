@@ -6,6 +6,7 @@ import AppIcon from '@components/landing/AppIcon.astro';
 import SectionHead from '@components/landing/SectionHead.astro';
 import DuoCombo from '@components/landing/DuoCombo.astro';
 import OnScreenVideos from '@components/OnScreenVideos.astro';
+import ScrollStrips from '@components/ScrollStrips.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
@@ -283,7 +284,7 @@ const siblings = siblingApps(landingApps, 'embr');
         Every emote, every room you follow, and everything that mentions you, in one native chat
         that keeps up with the busiest channels.
       </SectionHead>
-      <div class={`${rail} sm:grid-cols-3`}>
+      <div data-strip role="group" aria-label="Chat screenshots" class={`${rail} sm:grid-cols-3`}>
         {
           chatShots.map((shot) => (
             <figure class="w-[13.75rem] shrink-0 snap-center sm:w-full sm:max-w-[clamp(18.75rem,15vw,26rem)] sm:justify-self-center">
@@ -389,7 +390,12 @@ const siblings = siblingApps(landingApps, 'embr');
         Who is here, who is talking, what they said here, and, in the channels you moderate, what
         AutoMod is holding.
       </SectionHead>
-      <div class={`${rail} sm:grid-cols-3`}>
+      <div
+        data-strip
+        role="group"
+        aria-label="People and moderation screenshots"
+        class={`${rail} sm:grid-cols-3`}
+      >
         {
           roomShots.map((shot) => (
             <figure class="w-[13.75rem] shrink-0 snap-center sm:w-full sm:max-w-[clamp(18.75rem,15vw,26rem)] sm:justify-self-center">
@@ -449,7 +455,12 @@ const siblings = siblingApps(landingApps, 'embr');
         Hyper Low Latency, and you can try each one first: wear a look in your own chat or watch a
         stream in Hyper, once a day.
       </SectionHead>
-      <div class={`${rail} sm:grid-cols-2`}>
+      <div
+        data-strip
+        role="group"
+        aria-label="Founding Member and settings screenshots"
+        class={`${rail} sm:grid-cols-2`}
+      >
         {
           yoursShots.map((shot) => (
             <figure class="w-[13.75rem] shrink-0 snap-center sm:w-full sm:max-w-[clamp(18.75rem,15vw,26rem)] sm:justify-self-center">
@@ -597,6 +608,7 @@ const siblings = siblingApps(landingApps, 'embr');
     </section>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <ScrollStrips />
   <OnScreenVideos />
 </BaseLayout>
 

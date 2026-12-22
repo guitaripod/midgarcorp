@@ -45,10 +45,17 @@ const legendLevels = [0, 1, 2, 3, 4];
 ---
 
 <div class="term-frame p-4 sm:p-5">
-  <div class="overflow-x-auto" data-ship-scroll>
+  <div
+    class="overflow-x-auto"
+    data-ship-scroll
+    tabindex="0"
+    role="region"
+    aria-label="Releases per month"
+  >
     <div class="min-w-[37.5rem]">
       <div class="flex items-end gap-3 mb-1.5" aria-hidden="true">
-        <div class="w-36 flex-shrink-0"></div>
+        <div class="sticky left-0 z-10 h-4 w-36 flex-shrink-0 bg-paper-panel dark:bg-term-panel">
+        </div>
         <div class="relative flex-1 h-4 min-w-0">
           {
             yearLabels.map((year) => (

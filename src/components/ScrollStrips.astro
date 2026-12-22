@@ -1,0 +1,19 @@
+---
+/// Lets a keyboard scroll every strip marked `data-strip`: it takes a tab stop while it has more to
+/// show than fits, and gives it up where the same strip is laid out as a grid.
+---
+
+<script>
+  const strips = document.querySelectorAll<HTMLElement>('[data-strip]');
+
+  /// Whether some of a strip lies past its edge.
+  const overflows = (strip: HTMLElement) => strip.scrollWidth > strip.clientWidth + 1;
+
+  const watcher = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (overflows(target as HTMLElement)) target.setAttribute('tabindex', '0');
+      else target.removeAttribute('tabindex');
+    }
+  });
+  strips.forEach((strip) => watcher.observe(strip));
+</script>

@@ -5,6 +5,7 @@ import StarRating from '@components/landing/StarRating.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import RimFigure from '@components/landing/RimFigure.astro';
 import DuoCombo from '@components/landing/DuoCombo.astro';
+import ScrollStrips from '@components/ScrollStrips.astro';
 import QRCore from 'qrcode/lib/core/qrcode.js';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import figureFacts from '@data/tailscode-figures.json';
@@ -618,7 +619,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
       <h2 class="display stack">Any agent. <span class="lit">Any model.</span></h2>
       <span class="blade" aria-hidden="true"></span>
       <p class="lead">Hermes or Opus, even on your own GPU, per chat.</p>
-      <div class="rail rail-4">
+      <div class="rail rail-4" data-strip role="group" aria-label="Model screenshots">
         {
           phonesFor('models', 'carry', 'party', 'gpu').map((s) => (
             <figure class="device device-phone">
@@ -764,7 +765,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
         Claude Code, Codex, Hermes, opencode and any ACP agent, on your own computers. One screen
         answers who needs you, what is working and what finished.
       </p>
-      <div class="rail rail-3">
+      <div class="rail rail-3" data-strip role="group" aria-label="Agent screenshots">
         {
           phonesFor('agents', 'wall', 'peek').map((s) => (
             <figure class="device device-phone">
@@ -1114,6 +1115,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
         <div class="split tty-row">
           <div
             class="tty"
+            data-strip
             role="img"
             aria-label="The shell on the demo machine after three commands"
           >
@@ -1672,6 +1674,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
   </script>
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <ScrollStrips />
 </BaseLayout>
 
 <style is:global>

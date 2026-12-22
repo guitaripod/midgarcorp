@@ -4,6 +4,7 @@ import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import HeroRating from '@components/landing/HeroRating.astro';
+import ScrollStrips from '@components/ScrollStrips.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
@@ -838,6 +839,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
     </section>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <ScrollStrips />
 </BaseLayout>
 
 <script>
@@ -1276,6 +1278,13 @@ const siblings = siblingApps(landingApps, 'flaccy');
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
+  }
+
+  @media (max-width: 639px) {
+    .theme-strip {
+      margin-inline: calc(-1 * var(--shell-gutter));
+      padding-inline: var(--shell-gutter);
+    }
   }
 
   .theme-strip li {
