@@ -1,4 +1,6 @@
 ---
+import LoadingRows from './LoadingRows.astro';
+
 export interface Props {
   username: string;
 }
@@ -7,10 +9,7 @@ const { username } = Astro.props;
 ---
 
 <div id="github-stats" class="space-y-3">
-  <div class="space-y-2 animate-pulse" aria-hidden="true">
-    <div class="h-3 w-40 bg-paper-raised dark:bg-term-raised rounded-sm"></div>
-    <div class="h-3 w-56 bg-paper-raised dark:bg-term-raised rounded-sm"></div>
-  </div>
+  <LoadingRows rows={9} class="h-[18.5rem] sm:h-[17.5rem] md:h-[18.5rem] lg:h-[17.5rem]" />
   <span class="sr-only">Loading GitHub stats...</span>
 </div>
 
@@ -21,60 +20,39 @@ const { username } = Astro.props;
       (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]
     );
 
+  /// Says why the card is empty, unless an earlier refresh already filled it.
+  function showFailure(statsElement, message) {
+    if (statsElement.dataset.filled) return;
+    statsElement.innerHTML = `<p class="text-xs text-paper-faint dark:text-term-faint">${message}</p>`;
+  }
+
   async function fetchGitHubStats() {
+    const statsElement = document.getElementById('github-stats');
+    if (!statsElement) return;
+
     try {
-      // Use our API endpoint which handles rate limiting better
       const response = await fetch(`/api/github.json?username=${username}`);
 
-      const statsElement = document.getElementById('github-stats');
-      if (!statsElement) return;
-
       if (!response.ok) {
-        console.error('[GitHub] Failed to fetch data');
-        let errorMessage = 'Unable to load GitHub stats';
-
-        try {
-          const errorData = await response.json();
-          console.error('[GitHub] Request failed');
-
-          if (errorData.rateLimitRemaining === '0' || response.status === 429) {
-            errorMessage = 'GitHub API rate limit exceeded';
-          } else if (response.status === 403) {
-            errorMessage = 'GitHub API access denied';
-          }
-        } catch (e) {
-          // If JSON parsing fails, keep the default error message
-        }
-
-        statsElement.innerHTML = `<p class="text-xs text-paper-faint dark:text-term-faint">${errorMessage}</p>`;
+        const { rateLimitRemaining } = await response.json().catch(() => ({}));
+        const limited = rateLimitRemaining === '0' || response.status === 429;
+        showFailure(
+          statsElement,
+          limited ? 'GitHub API rate limit exceeded' : 'Unable to load GitHub stats'
+        );
         return;
       }
 
       const data = await response.json();
-
-      if (data.error) {
-        console.error('[GitHub] API error:', data.error);
-        let errorMessage = 'Unable to load GitHub stats';
-
-        if (data.message && data.message.includes('rate limit')) {
-          errorMessage = 'GitHub API rate limit exceeded';
-        }
-
-        statsElement.innerHTML = `<p class="text-xs text-paper-faint dark:text-term-faint">${errorMessage}</p>`;
-        return;
-      }
+      if (data.error) throw new Error(data.error);
 
       const userData = data.user;
       const recentRepos = data.repos || [];
 
-      // Calculate account age
       const createdDate = new Date(userData.created_at);
       const accountAge = Math.floor(
         (Date.now() - createdDate.getTime()) / (1000 * 60 * 60 * 24 * 365)
       );
-
-      // Calculate total stars from recent repos
-      const totalStars = recentRepos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
 
       let html = `
         <div class="space-y-3">
@@ -109,12 +87,6 @@ const { username } = Astro.props;
                 : ''
             }
             <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-              <div class="flex items-center gap-1 text-paper-faint dark:text-term-faint">
-                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
-                </svg>
-                <span>${userData.followers} followers</span>
-              </div>
               <div class="flex items-center gap-1 text-paper-faint dark:text-term-faint">
                 <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"/>
@@ -238,13 +210,10 @@ const { username } = Astro.props;
       }
 
       statsElement.innerHTML = html;
+      statsElement.dataset.filled = 'true';
     } catch (error) {
       console.error('[GitHub] Error fetching stats:', error);
-      const statsElement = document.getElementById('github-stats');
-      if (statsElement) {
-        statsElement.innerHTML =
-          '<p class="text-xs text-paper-faint dark:text-term-faint">Unable to load GitHub stats</p>';
-      }
+      showFailure(statsElement, 'Unable to load GitHub stats');
     }
   }
 

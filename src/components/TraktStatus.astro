@@ -1,5 +1,8 @@
 ---
+import LoadingRows from './LoadingRows.astro';
+
 const skeletonStills = Array.from({ length: 6 });
+const skeletonStats = Array.from({ length: 3 });
 ---
 
 <div id="trakt-status" class="space-y-5">
@@ -16,7 +19,13 @@ const skeletonStills = Array.from({ length: 6 });
       </div>
     </div>
 
-    <div id="trakt-stats" class="hidden grid grid-cols-3 gap-2"></div>
+    <div id="trakt-stats" class="grid grid-cols-3 gap-2">
+      {
+        skeletonStats.map(() => (
+          <div class="h-[2.875rem] rounded-sm bg-paper-raised dark:bg-term-raised animate-pulse" />
+        ))
+      }
+    </div>
   </div>
 
   <div id="trakt-recent-section">
@@ -28,10 +37,9 @@ const skeletonStills = Array.from({ length: 6 });
     <div id="trakt-recent" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
       {
         skeletonStills.map(() => (
-          <div class="space-y-1.5">
+          <div>
             <div class="aspect-video bg-paper-raised dark:bg-term-raised rounded-sm animate-pulse" />
-            <div class="h-2.5 w-3/4 bg-paper-raised dark:bg-term-raised rounded-sm animate-pulse" />
-            <div class="h-2.5 w-1/2 bg-paper-raised dark:bg-term-raised rounded-sm animate-pulse" />
+            <LoadingRows rows={3} class="mt-1.5 h-[2.875rem] py-0.5" />
           </div>
         ))
       }
@@ -126,7 +134,6 @@ const skeletonStills = Array.from({ length: 6 });
           : ''
       ),
     ].join('');
-    stats.classList.remove('hidden');
   }
 
   function renderRecent(summary: TraktSummary, now: Date) {
@@ -149,9 +156,16 @@ const skeletonStills = Array.from({ length: 6 });
       .join('');
   }
 
+  function showSections(visible: boolean) {
+    for (const id of ['trakt-stats', 'trakt-recent-section']) {
+      document.getElementById(id)?.classList.toggle('hidden', !visible);
+    }
+  }
+
   function render() {
     if (!latest) return;
     const now = new Date();
+    showSections(true);
     renderHero(latest, now);
     renderStats(latest);
     renderRecent(latest, now);
@@ -164,7 +178,7 @@ const skeletonStills = Array.from({ length: 6 });
         ${artwork(null, HERO_FRAME)}
         <div class="flex-1 min-w-0 text-xs text-paper-faint dark:text-term-faint">Unable to load what I'm watching</div>`;
     }
-    document.getElementById('trakt-recent-section')?.classList.add('hidden');
+    showSections(false);
   }
 
   async function refresh() {

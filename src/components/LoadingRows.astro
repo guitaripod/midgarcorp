@@ -1,0 +1,23 @@
+---
+/// Shimmering rows standing in for a live card until its data arrives. `class` carries the
+/// height the filled card takes at each width, so nothing below it moves when they go.
+export interface Props {
+  id?: string;
+  rows: number;
+  class: string;
+}
+
+const ROW_WIDTHS = ['w-3/4', 'w-1/2', 'w-2/3', 'w-2/5'];
+
+const { id, rows, class: height } = Astro.props;
+---
+
+<div id={id} class={`flex flex-col justify-between animate-pulse ${height}`} aria-hidden="true">
+  {
+    Array.from({ length: rows }, (_, row) => (
+      <div
+        class={`h-3 rounded-sm bg-paper-raised dark:bg-term-raised ${ROW_WIDTHS[row % ROW_WIDTHS.length]}`}
+      />
+    ))
+  }
+</div>

@@ -391,7 +391,8 @@ body[data-shell='wide'] {
     scroll-behavior: auto;
   }
 
-  .cursor-blink::after {
+  .cursor-blink::after,
+  .animate-pulse {
     animation: none;
   }
 }

@@ -1,5 +1,5 @@
 ---
-// Gamer profile: Steam + RetroAchievements live status, side by side
+import LoadingRows from './LoadingRows.astro';
 ---
 
 <div id="gamer-profile" class="grid grid-cols-1 md:grid-cols-2 gap-0">
@@ -26,13 +26,7 @@
       </span>
     </div>
     <div id="steam-status" class="space-y-3">
-      <div class="flex items-center gap-3 animate-pulse">
-        <div class="w-11 h-11 bg-paper-raised dark:bg-term-raised rounded-sm flex-shrink-0"></div>
-        <div class="flex-1 space-y-1.5">
-          <div class="h-3 w-1/2 bg-paper-raised dark:bg-term-raised rounded-sm"></div>
-          <div class="h-3 w-1/3 bg-paper-raised dark:bg-term-raised rounded-sm"></div>
-        </div>
-      </div>
+      <LoadingRows rows={12} class="h-[32.5rem] sm:h-[31.5rem] md:h-[32rem] lg:h-[26rem]" />
     </div>
   </a>
 
@@ -59,12 +53,7 @@
       </span>
     </div>
     <div id="retro-status" class="space-y-3">
-      <div
-        class="flex items-center gap-2 text-xs text-paper-muted dark:text-term-muted animate-pulse"
-      >
-        <div class="w-2 h-2 bg-paper-faint dark:bg-term-faint rounded-full"></div>
-        <span>Loading RetroAchievements...</span>
-      </div>
+      <LoadingRows rows={12} class="h-[39.5rem] sm:h-[36rem] lg:h-[28.25rem]" />
     </div>
   </a>
 </div>
@@ -142,6 +131,25 @@
     }
   }
 
+  /// Shows a game's store picture when Steam no longer serves its icon, as it does for Dota 2.
+  const capsuleInstead = (appid) =>
+    `this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/capsule_sm_120.jpg'`;
+
+  /// Says a profile could not be read, unless an earlier refresh already filled the card.
+  function showUnavailable(root) {
+    if (root.dataset.filled) return;
+    root.innerHTML = `
+      <div class="flex items-center gap-2 text-xs text-paper-faint dark:text-term-faint">
+        <div class="w-2 h-2 bg-paper-faint dark:bg-term-faint rounded-full"></div>
+        <span>Status unavailable</span>
+      </div>`;
+  }
+
+  function fill(root, html) {
+    root.innerHTML = html;
+    root.dataset.filled = 'true';
+  }
+
   const sectionLabel = (text) =>
     `<p class="text-[0.625rem] font-medium text-paper-muted dark:text-term-muted uppercase tracking-wide mb-1.5">${text}</p>`;
 
@@ -155,14 +163,7 @@
     if (!root) return;
 
     if (data.loading || !data.player) {
-      root.innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 bg-paper-raised dark:bg-term-raised rounded-sm animate-pulse flex-shrink-0"></div>
-          <div class="flex-1 space-y-1.5">
-            <div class="h-3 w-1/2 bg-paper-raised dark:bg-term-raised rounded-sm animate-pulse"></div>
-            <div class="h-3 w-1/3 bg-paper-raised dark:bg-term-raised rounded-sm animate-pulse"></div>
-          </div>
-        </div>`;
+      showUnavailable(root);
       return;
     }
 
@@ -281,9 +282,9 @@
           if (total) subBits.push(`${total} total`);
           return `
             <div class="flex items-center gap-2 py-1">
-              <img src="${iconUrl}" alt="" class="w-7 h-7 rounded-sm flex-shrink-0" onerror="this.style.display='none'" />
+              <img src="${iconUrl}" alt="" class="w-7 h-7 rounded-sm flex-shrink-0 object-cover" onerror="${capsuleInstead(game.appid)}" />
               <div class="flex-1 min-w-0">
-                <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text truncate">${esc(game.name)}</div>
+                <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text line-clamp-2">${esc(game.name)}</div>
                 <div class="text-[0.625rem] text-paper-faint dark:text-term-faint truncate">${subBits.join(' · ')}</div>
                 ${game.playtime_2weeks ? progressBar(pct, 'bg-[#00adee]') : ''}
               </div>
@@ -302,10 +303,10 @@
           const pct = maxTotal ? ((game.playtime_forever || 0) / maxTotal) * 100 : 0;
           return `
             <div class="flex items-center gap-2 py-1">
-              <img src="${iconUrl}" alt="" class="w-7 h-7 rounded-sm flex-shrink-0" onerror="this.style.display='none'" />
+              <img src="${iconUrl}" alt="" class="w-7 h-7 rounded-sm flex-shrink-0 object-cover" onerror="${capsuleInstead(game.appid)}" />
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline justify-between gap-2">
-                  <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text truncate">${esc(game.name)}</div>
+                  <div class="min-w-0 text-[0.6875rem] font-medium text-paper-text dark:text-term-text line-clamp-2">${esc(game.name)}</div>
                   <div class="text-[0.625rem] text-paper-faint dark:text-term-faint flex-shrink-0">${total}</div>
                 </div>
                 ${progressBar(pct, 'bg-[#00adee]')}
@@ -317,10 +318,10 @@
     }
 
     if (lowerCols.length > 0) {
-      html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6">${lowerCols.join('')}</div>`;
+      html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-3">${lowerCols.join('')}</div>`;
     }
 
-    root.innerHTML = html;
+    fill(root, html);
   }
 
   function renderRetro(data) {
@@ -328,11 +329,7 @@
     if (!root) return;
 
     if (data.loading || !data.summary) {
-      root.innerHTML = `
-        <div class="flex items-center gap-2 text-xs text-paper-faint dark:text-term-faint">
-          <div class="w-2 h-2 bg-paper-faint dark:bg-term-faint rounded-full"></div>
-          <span>Status unavailable</span>
-        </div>`;
+      showUnavailable(root);
       return;
     }
 
@@ -388,6 +385,7 @@
               </span>
             </div>
           </div>
+          </div>
         </div>`;
     }
 
@@ -441,7 +439,7 @@
               ${icon ? `<img src="${esc(icon)}" alt="" class="w-7 h-7 rounded-sm flex-shrink-0" onerror="this.style.display='none'" />` : ''}
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline justify-between gap-2">
-                  <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text truncate">${esc(g.Title)}</div>
+                  <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text line-clamp-2">${esc(g.Title)}</div>
                   <div class="text-[0.625rem] text-paper-faint dark:text-term-faint flex-shrink-0">${pct}%</div>
                 </div>
                 <div class="text-[0.625rem] text-paper-faint dark:text-term-faint">${g.NumAwarded}/${g.MaxPossible} achievements · ${esc(g.ConsoleName || '')}</div>
@@ -464,7 +462,7 @@
               ${icon ? `<img src="${esc(icon)}" alt="" class="w-6 h-6 rounded-sm flex-shrink-0" onerror="this.style.display='none'" />` : ''}
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline justify-between gap-2">
-                  <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text truncate">${esc(g.Title)}</div>
+                  <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text line-clamp-2">${esc(g.Title)}</div>
                   <div class="text-[0.625rem] text-paper-faint dark:text-term-faint flex-shrink-0">${pct}%</div>
                 </div>
                 <div class="text-[0.625rem] text-paper-faint dark:text-term-faint">${g.NumAwarded}/${g.MaxPossible}</div>
@@ -485,7 +483,7 @@
             <div class="flex items-center gap-2 py-1">
               ${icon ? `<img src="${esc(icon)}" alt="" class="w-6 h-6 rounded-sm flex-shrink-0" onerror="this.style.display='none'" />` : ''}
               <div class="flex-1 min-w-0">
-                <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text truncate">${esc(a.Title)}</div>
+                <div class="text-[0.6875rem] font-medium text-paper-text dark:text-term-text line-clamp-2">${esc(a.Title)}</div>
                 <div class="text-[0.625rem] text-paper-faint dark:text-term-faint">${esc(a.ConsoleName || '')} · ${timeAgo(a.AwardedAt) || ''}</div>
               </div>
             </div>`;
@@ -495,10 +493,10 @@
     }
 
     if (lowerCols.length > 0) {
-      html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6">${lowerCols.join('')}</div>`;
+      html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-3">${lowerCols.join('')}</div>`;
     }
 
-    root.innerHTML = html;
+    fill(root, html);
   }
 
   async function load() {

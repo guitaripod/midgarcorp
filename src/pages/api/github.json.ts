@@ -84,7 +84,7 @@ export const GET: APIRoute = async (context) => {
 
     // Fetch recent repos
     const reposResponse = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=3`,
+      `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=pushed&per_page=5`,
       { headers }
     );
 
