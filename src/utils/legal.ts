@@ -1,3 +1,4 @@
+import { landingFor } from '../data/open';
 import portfolio from '../generated/portfolio.json';
 
 export const LEGAL_DOCUMENTS = ['privacy', 'terms'] as const;
@@ -7,6 +8,14 @@ export type LegalDocument = (typeof LEGAL_DOCUMENTS)[number];
 export const LEGAL_LABELS: Record<LegalDocument, string> = {
   privacy: 'Privacy Policy',
   terms: 'Terms of Use',
+};
+
+/** What each document tells its reader, for the search result that leads to it. */
+export const LEGAL_SUMMARIES: Record<LegalDocument, (name: string) => string> = {
+  privacy: (name) =>
+    `What ${name} keeps on your device, what it sends and why, how long that is kept, and how to have it deleted.`,
+  terms: (name) =>
+    `The terms ${name} comes with: purchases and subscriptions, acceptable use, warranty and how to reach me.`,
 };
 
 export interface RegistryApp {
@@ -44,11 +53,19 @@ export function isLegalDocument(value: string): value is LegalDocument {
 }
 
 /**
- * Every legal page written in src/content/legal, paired with the registry name of its app.
+ * What an app is called on its legal pages: its brand, which the documents themselves use, since a
+ * store listing's name leads with search words and may leave the brand out.
+ */
+export function brandOf({ slug, name }: RegistryApp): string {
+  return landingFor(slug)?.shortName ?? name.split(/\s*[:–—]\s*/)[0];
+}
+
+/**
+ * Every legal page written in src/content/legal, paired with the brand of its app.
  * Throws when a content folder names a slug the registry does not know.
  */
 export function legalPagesFrom(files: Record<string, string>, apps: RegistryApp[]): LegalPage[] {
-  const names = new Map(apps.map((app) => [app.slug, app.name]));
+  const names = new Map(apps.map((app) => [app.slug, brandOf(app)]));
   const pages: LegalPage[] = [];
   for (const [key, html] of Object.entries(files)) {
     const parsed = parseLegalKey(key);
@@ -80,7 +97,7 @@ export function legalApps(
   return portfolio.apps
     .map((app) => ({
       slug: app.slug,
-      name: app.name,
+      name: brandOf(app),
       docs: pages.filter((page) => page.slug === app.slug).map((page) => page.doc),
     }))
     .filter((app) => app.docs.length > 0);

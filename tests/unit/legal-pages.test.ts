@@ -1,7 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { legalApps, legalPages, legalPagesFrom, parseLegalKey } from '../../src/utils/legal';
+import {
+  brandOf,
+  legalApps,
+  legalPages,
+  legalPagesFrom,
+  parseLegalKey,
+} from '../../src/utils/legal';
 import portfolio from '../../src/generated/portfolio.json';
 
 const siteRoot = resolve(process.cwd());
@@ -28,6 +34,27 @@ const EXPECTED_PAGES = [
   'double-kick/privacy',
   'sforesight/privacy',
 ].sort();
+
+describe('brandOf', () => {
+  it('calls an app by its brand when its store name leads with search words', () => {
+    expect(brandOf({ slug: 'double-kick', name: 'Allergy Card & Menu Translator' })).toBe(
+      'Double Kick'
+    );
+    expect(brandOf({ slug: 'dream-eater', name: 'Dream Interpretation AI Diary' })).toBe(
+      'Dream Eater'
+    );
+  });
+
+  it('cuts the search words off the name of an app without a page here', () => {
+    expect(brandOf({ slug: 'unlisted', name: 'Unlisted: Market Notes' })).toBe('Unlisted');
+    expect(brandOf({ slug: 'unlisted', name: 'Unlisted – Market Notes' })).toBe('Unlisted');
+    expect(brandOf({ slug: 'unlisted', name: 'Unlisted' })).toBe('Unlisted');
+  });
+
+  it('gives every legal page a plain brand name', () => {
+    expect(legalPages().filter(({ name }) => /[:–—]/.test(name))).toEqual([]);
+  });
+});
 
 describe('legal content', () => {
   it('pairs every legal page with a registry app', () => {

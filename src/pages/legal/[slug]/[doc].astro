@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { legalPages, type LegalPage } from '@utils/legal';
+import { LEGAL_SUMMARIES, legalPages, type LegalPage } from '@utils/legal';
 
 export function getStaticPaths() {
   return legalPages().map((page) => ({
@@ -13,7 +13,7 @@ const { page } = Astro.props as { page: LegalPage };
 const title = `${page.name} ${page.label}`;
 ---
 
-<BaseLayout title={title} description={`${page.label} for ${page.name}.`}>
+<BaseLayout title={title} description={LEGAL_SUMMARIES[page.doc](page.name)}>
   <nav
     aria-label="Breadcrumb"
     class="mx-auto max-w-[42rem] pt-8 text-xs text-paper-faint dark:text-term-faint"
