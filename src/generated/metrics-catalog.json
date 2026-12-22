@@ -171,7 +171,7 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, and the latest cohort has no week 1 yet. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, the latest cohort has no week 1 yet, and a month is the share of all its installs. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
       "kind": "cohort",
       "cohort": {
         "week": 1,
@@ -191,7 +191,7 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, and cohorts younger than four weeks have no value. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, cohorts younger than four weeks have no value, and a month is the share of all its installs. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
       "kind": "cohort",
       "cohort": {
         "week": 4,
