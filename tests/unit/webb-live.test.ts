@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   daysInSpace,
+  sunshieldRange,
   upcomingVisits,
   utcStamp,
   visitEnd,
@@ -47,6 +48,12 @@ describe('webb live', () => {
   it('counts whole days in space', () => {
     expect(daysInSpace('2021-12-25T12:20Z', Date.parse('2021-12-26T12:19Z'))).toBe(0);
     expect(daysInSpace('2021-12-25T12:20Z', Date.parse('2021-12-26T12:21Z'))).toBe(1);
+  });
+
+  it('keeps the two sides of the sunshield on one line, with a true minus', () => {
+    const range = sunshieldRange({ warmSideC: 50.2, coolSideC: -236.3 });
+    expect(range).toBe('+50/\u2212236\u00a0°C');
+    expect(range).not.toMatch(/[ -]/);
   });
 
   it('writes lengths and times the way the schedule reads', () => {

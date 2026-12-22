@@ -16,6 +16,7 @@ import { newIn } from '../../lib/app-release';
 import { privacyUrlFor, supportPath } from '../../utils/app-links';
 import {
   daysInSpace,
+  sunshieldRange,
   upcomingVisits,
   utcStamp,
   visitLength,
@@ -128,7 +129,7 @@ const missionStats = mission
         label: `primary mirror, ${mission.mirrorSegments} segments`,
       },
       {
-        value: `+${Math.round(mission.warmSideC)} / ${Math.round(mission.coolSideC)} °C`,
+        value: sunshieldRange(mission),
         label: 'sunshield, sun side to shaded side',
       },
     ]

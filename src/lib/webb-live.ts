@@ -48,6 +48,15 @@ export function daysInSpace(launchIso: string, now: number): number {
   return Math.floor((now - Date.parse(launchIso)) / 86400000);
 }
 
+/// A temperature with its sign, "+50" or "−236": a true minus, which never breaks from its number.
+const signedDegrees = (celsius: number): string =>
+  `${celsius < 0 ? '\u2212' : '+'}${Math.abs(Math.round(celsius))}`;
+
+/// The sunshield's two sides as one figure that stays on one line, "+50/−236 °C".
+export function sunshieldRange(status: Pick<WebbStatus, 'warmSideC' | 'coolSideC'>): string {
+  return `${signedDegrees(status.warmSideC)}/${signedDegrees(status.coolSideC)}\u00a0°C`;
+}
+
 /// A visit's length as "13h 51m", "4h" or "23m".
 export function visitLength(seconds: number): string {
   const h = Math.floor(seconds / 3600);
