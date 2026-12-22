@@ -100,7 +100,7 @@
       "matters": 0.15,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Counts installs, not people. New means the install week the app stamped has its Thursday in the month; installs from before Lifestream stamped weeks count as existing. A month still running is a partial count.",
+      "caveat": "Counts installs, not people. New means the install week the app stamped has its Thursday in the month or later, so an install from a month's last days is new in it although its week belongs to the next month; installs from before Lifestream stamped weeks count as existing. A month still running is a partial count.",
       "kind": "sql",
       "sql": "SELECT date(day, 'start of month') AS period, app, '' AS dim, SUM(count) AS value FROM daily WHERE event = 'app.active' AND dim = 'month' AND day BETWEEN :since AND :until\n  AND cohort LIKE '____-W__'\n  AND cohort >= strftime('%Y', date(day, 'start of month', 'weekday 4')) || '-W' || printf('%02d', (strftime('%j', date(day, 'start of month', 'weekday 4')) - 1) / 7 + 1)\nGROUP BY period, app"
     },
@@ -1009,7 +1009,7 @@
       ],
       "grain": "week",
       "tolerance": 0.25,
-      "why": "A purchase completed in an app and a first sale event in the ledger are the same purchase seen from two sides. The app side can only be lower, since usage counts can be switched off and older versions send nothing."
+      "why": "A purchase completed in an app and a first sale event in the ledger are the same purchase seen from two sides. Usage counts can be switched off and older versions send nothing, so the app side should be a little lower; an app side that is higher is counting something that is not a purchase, such as a transaction handed over again after an update."
     },
     {
       "id": "checkouts_agree",
