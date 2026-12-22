@@ -4,7 +4,8 @@
     "signals": {
       "database": "midgar-signals",
       "binding": "SIGNALS_DB",
-      "ramp_days": 14
+      "ramp_days": 14,
+      "comparable_from": "2026-11-16"
     },
     "ledger": {
       "database": "midgar-ledger",
@@ -151,7 +152,7 @@
       "matters": 0.2,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Only installs that ran a version with Lifestream and left usage counts on; installs_counted says what share of the App Store's installs they are. Before MidgarKit 4.26 a first visit under a minute was lost unless another followed, so an app's line steps up when it ships it.",
+      "caveat": "Only installs that ran a version with Lifestream and left usage counts on; installs_counted says what share of the App Store's installs they are. Before MidgarKit 4.26 a first visit under a minute was lost unless another followed, so an app's line steps up when it ships it. Weeks before 2026-11-16 also hold my own test builds.",
       "kind": "cohort",
       "cohort": {
         "week": 0,
@@ -191,7 +192,7 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, the latest cohort has no week 1 yet, and a month is the share of all its installs. A platform is in it from the first install week after the app began counting there (retention_base). It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, the latest cohort has no week 1 yet, and a month is the share of all its installs. A platform is in it from the first install week after the app began counting there (retention_base). Weeks before 2026-11-16 read low, because my own test builds counted as installs and never came back. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
       "late_days": 7,
       "kind": "cohort",
       "cohort": {
@@ -212,7 +213,7 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, cohorts younger than four weeks have no value, and a month is the share of all its installs. A platform is in it from the first install week after the app began counting there (retention_base). It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, cohorts younger than four weeks have no value, and a month is the share of all its installs. A platform is in it from the first install week after the app began counting there (retention_base). Weeks before 2026-11-16 read low, because my own test builds counted as installs and never came back. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
       "late_days": 28,
       "kind": "cohort",
       "cohort": {
@@ -718,7 +719,7 @@
       "matters": 0.1,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "New installs over App Store installs. One that was never opened, or was opened with usage counts off, is not counted, and one first opened a week later counts in that week, so a small app can pass 100%. Versions before MidgarKit 4.26 lost first visits under a minute.",
+      "caveat": "New installs over App Store installs. One that was never opened, or was opened with usage counts off, is not counted, and one first opened a week later counts in that week, so a small app can pass 100%. So can any app before 2026-11-16, when my own test builds counted too. Versions before MidgarKit 4.26 lost first visits under a minute.",
       "kind": "ratio",
       "ratio": [
         "new_installs",
