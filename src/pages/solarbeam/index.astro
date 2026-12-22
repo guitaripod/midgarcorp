@@ -33,7 +33,7 @@ const ogImage = `/og/solarbeam.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
 
-/// A figure of the page: a capture of Solar Beam 6.0's demo mode, device-framed by the frames CLI
+/// A figure of the page: a capture of Solar Beam's demo mode, device-framed by the frames CLI
 /// where the device has a bezel, with the widths the variants script wrote beside it.
 const figure = (name: string, w: number, h: number) => {
   const src = `/screenshots/solarbeam/web-${name}.webp`;
@@ -56,7 +56,6 @@ const surround = figure('vision-surround', 2000, 1125);
 const gallery = { pad: pad('webb-gallery') };
 const today = phone('apod');
 const status = phone('webb-status');
-const asteroids = mac('asteroids');
 const ambient = screen('tv-ambient');
 const macPlanetarium = mac('planetarium');
 
@@ -110,14 +109,6 @@ const placed = spheres.map((s) => {
 });
 const webbSpheres = spheres.filter((s) => s.group === 'Webb');
 const nasaSpheres = spheres.filter((s) => s.group === 'NASA');
-
-/// What a sphere costs, from the App Store listing and the in-app purchase catalogue.
-const spherePrices = [
-  { name: 'One sphere', price: '$4.99', note: 'Picture of the Month is $6.99' },
-  { name: 'Webb Collection', price: '$19.99', note: 'all six Webb spheres' },
-  { name: 'NASA Collection', price: '$14.99', note: 'all four NASA spheres' },
-  { name: 'Complete Planetarium', price: '$39.99', note: 'every sphere released through 2027' },
-];
 
 const live = webbLive as WebbLiveData;
 const now = Date.now();
@@ -176,7 +167,7 @@ const asteroidViews = [
     ...asteroidView('record'),
     label: 'The Record',
     caption:
-      '2008 TC3 over Sudan, the first asteroid seen before it hit. Next: Apophis, 340 metres across, inside the ring of geostationary satellites on 13 April 2029.',
+      '2008 TC3 over Sudan, the first asteroid seen before it hit. Next: Apophis, 340 meters across, inside the ring of geostationary satellites on 13 April 2029.',
     alt: '2008 TC3’s path ending in a ring over northern Sudan at 02:45:44 UTC on 7 October 2008, the lights of the Nile and the Mediterranean on the night side',
   },
   {
@@ -255,8 +246,8 @@ const siblings = siblingApps(landingApps, 'solarbeam');
         <p class="hero-sub">
           Every great image from the James Webb Space Telescope with the story behind it, a
           Planetarium of Webb and NASA pictures to fly through, NASA’s picture of the day every
-          morning and the asteroids passing Earth this week. Free on iPhone, iPad, Mac, Apple TV and
-          Vision Pro.
+          morning and the asteroids passing Earth this week, live. Free to download on iPhone, iPad,
+          Mac, Apple TV and Vision Pro.
         </p>
         <div class="hero-actions">
           <AppStoreBadge href={app.appStoreUrl} platform="ios" />
@@ -292,9 +283,9 @@ const siblings = siblingApps(landingApps, 'solarbeam');
           </div>
           <p class="scene-lede">
             Rocks the size of houses and stadiums pass the Earth every week, some closer than the
-            Moon. The Asteroids tab becomes a live view of near-Earth space, drawn in Metal: the
-            Earth with its real day and night, the Moon, and every asteroid passing this week on its
-            real path from NASA/JPL’s Horizons system.
+            Moon. The Asteroids tab is a live view of near-Earth space, drawn in Metal: the Earth
+            with its real day and night, the Moon, and every asteroid passing this week on its real
+            path from NASA/JPL’s Horizons system.
           </p>
         </div>
 
@@ -323,11 +314,32 @@ const siblings = siblingApps(landingApps, 'solarbeam');
           }
         </ul>
 
+        <ul class="tour-facts">
+          <li>
+            <span class="readout">If it did not miss</span>
+            Tap a rock for its size, its speed, how far it will miss by and the energy it would release
+            if it hit.
+          </li>
+          <li>
+            <span class="readout">1900 to 2200</span>
+            Run the week forward or back, jump to any date, or ask what passed the Earth on a day that
+            matters to you.
+          </li>
+          <li>
+            <span class="readout">Told in time</span>
+            An alert on iPhone and iPad when something passes inside the Moon’s orbit, a widget, and
+            the closest asteroid by asking Siri.
+          </li>
+        </ul>
+
         <p class="mission-note">
           The live view is free. Every device gets one Flyby and one trip through time to try;
           Premium opens every Flyby, any date from 1900 to 2200, The Record and every fireball.
           Paths and passes: NASA/JPL-Caltech (CNEOS close-approach data, the fireball record and
           Horizons). The pictures are the view as Solar Beam draws it.
+          <a href="https://solarbeam.midgarcorp.cc/asteroids"
+            >See this week’s passes in your browser</a
+          >
         </p>
       </div>
     </section>
@@ -389,7 +401,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
           </li>
           <li>
             <span class="readout">Every day since 1995</span>
-            The two newest tours are free. Premium opens every other day in the archive.
+            Every device can take one tour free. Premium opens the tour of every day in the archive.
           </li>
           <li>
             <span class="readout">Every screen</span>
@@ -408,8 +420,8 @@ const siblings = siblingApps(landingApps, 'solarbeam');
           </div>
           <p class="scene-lede">
             Spheres of Webb and NASA pictures orbit a sun, drawn live in Metal with HDR light. Tap
-            one to fly to it. Unlock it and it ignites star by star as its pictures arrive. Each is
-            yours once, shared with your family and kept offline on every Apple device you use.
+            one to fly to it and watch it ignite star by star as its pictures arrive. Premium opens
+            all ten, on every Apple device you use.
           </p>
         </div>
 
@@ -442,9 +454,10 @@ const siblings = siblingApps(landingApps, 'solarbeam');
             <ul>{nasaSpheres.map((s) => <li>{s.name}</li>)}</ul>
           </div>
           <p class="catalog-note">
-            Picture of the Month keeps growing. With Premium, Your Sky keeps every picture you open
-            on your device and shines at the center. The Planetarium needs iOS, iPadOS, macOS, tvOS
-            or visionOS 26.4 or later.
+            Picture of the Month keeps growing. Your Sky, also part of Premium, keeps every picture
+            you open on your device and shines at the center. A sphere bought on its own before
+            Premium held them all stays yours. The Planetarium needs iOS, iPadOS, macOS, tvOS or
+            visionOS 26.4 or later.
           </p>
         </div>
       </div>
@@ -519,8 +532,8 @@ const siblings = siblingApps(landingApps, 'solarbeam');
           </dl>
         </figure>
         <p class="aside">
-          The first 24 images are free. Premium opens the whole gallery and saves any image as a 4K
-          wallpaper or a full-resolution download.
+          The three newest images are free. Premium opens the whole gallery and its search, and
+          saves any image as a 4K wallpaper or a full-resolution download.
         </p>
       </div>
       <img
@@ -541,14 +554,15 @@ const siblings = siblingApps(landingApps, 'solarbeam');
         <p class="readout readout-day">Picture of the Day · every morning</p>
         <h2 id="today-title" class="display feature-title">A new picture every morning.</h2>
         <p>
-          NASA’s Astronomy Picture of the Day, with AI-generated facts that make every image make
-          sense, and On This Day: the picture from today’s date one, two, five, ten and up to thirty
-          years ago. It sits on your Home Screen and Lock Screen as a widget, free.
+          NASA’s Astronomy Picture of the Day with the story an astronomer wrote for it, a guided
+          tour of what you are looking at, and On This Day: the picture from today’s date one, two,
+          five, ten and up to thirty years ago. It sits on your Home Screen and Lock Screen as a
+          widget, free.
         </p>
         <p class="aside">
-          Free: today’s picture and the past week, and one AI-generated fact set to try. Premium
-          opens the archive back to 1995, unlimited AI facts and Webb Daily, a new Webb image on
-          your Home Screen every day.
+          Today’s picture is free. Premium opens the archive back to 1995 and Webb Daily, a new Webb
+          image on your Home Screen every day.
+          <a href="https://solarbeam.midgarcorp.cc/">See today’s picture in your browser</a>
         </p>
       </div>
       <img
@@ -635,37 +649,14 @@ const siblings = siblingApps(landingApps, 'solarbeam');
       </div>
     </section>
 
-    <section class="feature feature-wide feature-flip" aria-labelledby="asteroids-title">
-      <div class="feature-text">
-        <h2 id="asteroids-title" class="display feature-title">The asteroids passing Earth.</h2>
-        <p>
-          Every close approach of the last four weeks, nearest first, with size, speed and distance
-          in lunar distances, and charts that sort the dangerous from the safe. Ask Siri for the
-          closest asteroid, or keep the Asteroids widget on your Home Screen or Lock Screen.
-        </p>
-        <p class="aside">Always free, never gated.</p>
-      </div>
-      <img
-        class="feature-mac"
-        src={asteroids.src}
-        srcset={asteroids.srcset}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        width={asteroids.w}
-        height={asteroids.h}
-        alt="Asteroids on a MacBook Air: the threat tracker, dangerous versus safe, near misses, impact size and every close approach in a table"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
     <section class="scene screens bleed" aria-labelledby="screens-title">
       <div class="scene-inner">
         <div class="screens-head">
           <h2 id="screens-title" class="display scene-title">Deep space on any screen.</h2>
           <p class="scene-lede">
-            Ambient Mode drifts through the gallery on iPhone, iPad, Mac and Apple TV. On the Mac,
-            Solar Beam can live in the menu bar, and on Vision Pro, Spatial Scenes turn a picture
-            into a scene with real depth.
+            Ambient Mode drifts through the gallery on every device you own. On the Mac, Solar Beam
+            can live in the menu bar, and on Vision Pro, Spatial Scenes turn a picture into a scene
+            with real depth.
           </p>
         </div>
         <figure class="screens-tv">
@@ -751,28 +742,12 @@ const siblings = siblingApps(landingApps, 'solarbeam');
                 ))}
               </ul>
             </div>
-            <div class="plan plan-spheres">
-              <h3>Planetarium spheres</h3>
-              <p class="tiers">
-                {spherePrices.map((tier) => (
-                  <span>
-                    <strong>{tier.price}</strong> {tier.name.toLowerCase()}
-                    <small>{tier.note}</small>
-                  </span>
-                ))}
-              </p>
-              <p class="plan-note">
-                One-time purchases, separate from Premium, and 20% less for Premium members. Each
-                sphere is yours once, shared with your family and kept offline on every Apple device
-                you use.
-              </p>
-            </div>
           </div>
           <p class="fine">
             Subscriptions renew automatically until cancelled in your App Store account; the
-            lifetime unlock and the spheres never renew. Premium works with Family Sharing and
-            unlocks on iPhone, iPad, Mac, Apple TV and Vision Pro. Prices are in US dollars; the App
-            Store shows your local price before you buy.
+            lifetime unlock never renews. Premium works with Family Sharing and unlocks on iPhone,
+            iPad, Mac, Apple TV and Vision Pro. Prices are in US dollars; the App Store shows your
+            local price before you buy.
           </p>
         </section>
       )
@@ -782,9 +757,9 @@ const siblings = siblingApps(landingApps, 'solarbeam');
       <h2 id="trust-title" class="display band-title">Straight from the source.</h2>
       <p>
         The pictures and the data come from NASA, ESA, CSA and STScI: the Astronomy Picture of the
-        Day, the ESA/Webb archive under CC BY 4.0 with its credit on every image, and NASA’s
-        near-Earth object feed. There is no account, no ads and no third-party tracking. Solar Beam
-        keeps your purchase history so Premium and your spheres follow you between devices, and
+        Day, the ESA/Webb archive under CC BY 4.0 with its credit on every image, and NASA/JPL’s
+        close-approach, fireball and Horizons data. There is no account, no ads and no third-party
+        tracking. Solar Beam keeps your purchase history so Premium follows you between devices, and
         counts first opens each day, week and month without an identifier; I publish those totals on <a
           href="/open/">midgarcorp.cc/open</a
         >.
@@ -1491,13 +1466,6 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
   }
 
-  .feature-mac {
-    width: 100%;
-    height: auto;
-    justify-self: center;
-    filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.28));
-  }
-
   .label-card {
     margin: 1.75rem 0;
     padding: 1.25rem 1.4rem;
@@ -1746,6 +1714,11 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     border: 2px solid var(--soft);
   }
 
+  .plan-pro .tiers {
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
   .plan-pro li::before {
     border-color: var(--sun);
     background: var(--sun);
@@ -1770,12 +1743,6 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     line-height: 1.45;
   }
 
-  .plan-note {
-    color: var(--soft);
-    line-height: 1.55;
-    font-size: 0.95rem;
-  }
-
   .fine {
     margin-top: 2rem;
     max-width: 72ch;
@@ -1790,6 +1757,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     line-height: 1.7;
   }
 
+  .feature .aside a,
   .trust a {
     color: var(--link);
     text-decoration: underline;
@@ -1894,10 +1862,6 @@ const siblings = siblingApps(landingApps, 'solarbeam');
       grid-template-columns: 0.85fr 1.15fr;
     }
 
-    .feature-wide.feature-flip {
-      grid-template-columns: 1.15fr 0.85fr;
-    }
-
     .catalog {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1.75rem 4rem;
@@ -1909,7 +1873,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     }
 
     .plans {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
     }
   }
 
@@ -1946,7 +1910,13 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     }
 
     .plans {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 4rem;
+    }
+
+    .plan-pro ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
     }
 
     .faq-layout {

@@ -107,11 +107,11 @@ describe('Solar Beam page', () => {
     expect(page).toContain('commissioning readings');
   });
 
-  it('prices every Planetarium sphere the way the store does', () => {
-    for (const price of ['$4.99', '$6.99', '$19.99', '$14.99', '$39.99']) {
-      expect(page).toContain(price);
+  it('never sells a Planetarium sphere on its own', () => {
+    expect(page).not.toMatch(/sphere(s)? (from|for) \$/i);
+    for (const retired of ['$6.99', '$14.99', '$19.99', '$39.99']) {
+      expect(page).not.toContain(retired);
     }
-    expect(solarbeam.pricing.footnote).toContain('$6.99 for Picture of the Month');
   });
 
   it('textures every sphere of the drawing with a file that exists', () => {

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import factsData from '../../src/data/landing-facts.json';
 import solarbeam from '../../src/data/landing/solarbeam.json';
+import { withoutTrialOffers } from '../../src/utils/app-description';
 
 const facts = (factsData as { apps: { slug: string; description: string }[] }).apps;
 const solarbeamFacts = facts.find((a) => a.slug === 'solarbeam');
@@ -30,15 +31,18 @@ describe('Solar Beam landing copy', () => {
 
   it('states every Premium price and auto-renewal', () => {
     const all = copyStrings(solarbeam).join(' ');
-    for (const token of ['$4.99', '$19.99', '$39.99', 'auto-renew']) {
+    for (const token of ['$4.99', '$29.99', '$59.99', 'auto-renew']) {
       expect(all, `landing copy must disclose ${token}`).toContain(token);
     }
   });
 
-  it('describes the AI fact allowance as a lifetime total, not a daily one', () => {
+  it('sells the Planetarium with Premium and no longer mentions AI facts', () => {
     const all = copyStrings(solarbeam).join(' ');
-    expect(all).not.toMatch(/3 (AI )?facts? (a|per) day/i);
-    expect(all).toMatch(/one AI-generated fact set/);
+    expect(all).not.toMatch(/AI[- ](generated )?facts?/i);
+    expect(all).toMatch(/Planetarium is part of Premium/);
+    for (const retired of ['$6.99', '$14.99', '$19.99', '$39.99']) {
+      expect(all, `${retired} is a price the store no longer has`).not.toContain(retired);
+    }
   });
 
   it('advertises all five platforms', () => {
@@ -76,7 +80,7 @@ describe('No landing page promises a free trial', () => {
 
   it('keeps trials out of the store descriptions shown on the pages', () => {
     const offenders = facts
-      .filter((a) => !RUNWAY_APPS.has(a.slug) && TRIAL.test(a.description))
+      .filter((a) => !RUNWAY_APPS.has(a.slug) && TRIAL.test(withoutTrialOffers(a.description)))
       .map((a) => a.slug);
     expect(offenders).toEqual([]);
   });
