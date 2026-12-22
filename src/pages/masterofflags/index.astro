@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
+import OnScreenVideos from '@components/OnScreenVideos.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import HeroRating from '@components/landing/HeroRating.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
@@ -266,7 +267,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
         <figure class="preview">
           <video
             class="preview-video"
-            data-preview
+            data-on-screen
             src={preview.src}
             poster={preview.poster.src}
             width="588"
@@ -723,6 +724,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
     </section>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <OnScreenVideos />
 </BaseLayout>
 
 <script>
@@ -879,25 +881,6 @@ const siblings = siblingApps(landingApps, 'masterofflags');
   }
 
   document.querySelectorAll<HTMLElement>('[data-quiz]').forEach(startQuiz);
-
-  /// Plays the App Store preview while it is on screen and pauses it when it is not; a reader who
-  /// prefers less motion gets the poster and the player's own controls instead.
-  function startPreview(video: HTMLVideoElement) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.controls = true;
-      return;
-    }
-    const watcher = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => (video.controls = true));
-        else video.pause();
-      },
-      { threshold: 0.35 }
-    );
-    watcher.observe(video);
-  }
-
-  document.querySelectorAll<HTMLVideoElement>('[data-preview]').forEach(startPreview);
 </script>
 
 <style>

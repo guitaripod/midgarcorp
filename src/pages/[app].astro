@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import StarRating from '@components/landing/StarRating.astro';
+import OnScreenVideos from '@components/OnScreenVideos.astro';
 import ScreenshotShowcase from '@components/landing/ScreenshotShowcase.astro';
 import FeatureGrid from '@components/landing/FeatureGrid.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
@@ -307,11 +308,11 @@ const releasedOn = app.currentVersionReleaseDate
                   poster={c.video.poster}
                   width="720"
                   height="1280"
-                  autoplay
+                  data-on-screen
                   muted
                   loop
                   playsinline
-                  preload="auto"
+                  preload="none"
                   aria-label={c.video.caption}
                 />
               ) : (
@@ -806,14 +807,8 @@ const releasedOn = app.currentVersionReleaseDate
         }
       });
     });
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.promo-video').forEach((v) => {
-        v.pause();
-        v.removeAttribute('autoplay');
-        v.controls = true;
-      });
-    }
   </script>
+  {c.video && <OnScreenVideos />}
 </BaseLayout>
 
 <style>

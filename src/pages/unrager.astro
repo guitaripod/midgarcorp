@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import FeatureGrid from '@components/landing/FeatureGrid.astro';
+import OnScreenVideos from '@components/OnScreenVideos.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import UnragerArchitecture from '@components/landing/UnragerArchitecture.astro';
 import UnragerTimeline from '@components/landing/UnragerTimeline.astro';
@@ -785,11 +786,11 @@ const withCode = (text: string) =>
           poster="/unrager/unrager-4b-poster.webp"
           width="1080"
           height="1080"
-          autoplay
+          data-on-screen
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           aria-label="Posts scroll past a scan line; unrager-4b answers KEEP or HIDE and the rule for each, and hidden posts collapse out of the feed."
         ></video>
         <div>
@@ -1069,6 +1070,7 @@ const withCode = (text: string) =>
       }
     })();
   </script>
+  <OnScreenVideos />
 </BaseLayout>
 
 <style>

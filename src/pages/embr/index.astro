@@ -5,6 +5,7 @@ import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import SectionHead from '@components/landing/SectionHead.astro';
 import DuoCombo from '@components/landing/DuoCombo.astro';
+import OnScreenVideos from '@components/OnScreenVideos.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
@@ -261,11 +262,11 @@ const siblings = siblingApps(landingApps, 'embr');
         />
         <video
           class="hero-phone absolute bottom-[-6%] left-[6%] w-[32%]"
-          autoplay
+          data-on-screen
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           poster={heroPhone.src}
           width={heroPhone.w}
           height={heroPhone.h}
@@ -596,6 +597,7 @@ const siblings = siblingApps(landingApps, 'embr');
     </section>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <OnScreenVideos />
 </BaseLayout>
 
 <style>

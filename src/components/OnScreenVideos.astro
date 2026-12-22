@@ -1,0 +1,34 @@
+---
+/// Plays every video marked `data-on-screen` while it is in view and pauses it once it leaves, so a
+/// clip is downloaded only for a reader who reaches it. A reader who prefers less motion, or whose
+/// browser is saving data, gets the poster and the player's own controls instead.
+---
+
+<script>
+  const clips = document.querySelectorAll<HTMLVideoElement>('video[data-on-screen]');
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const calm =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches || connection?.saveData === true;
+
+  /// Hands the controls over when the browser refuses to start a clip by itself. Leaving the
+  /// screen while it loads also ends in an error, and that one asks for nothing.
+  const start = (clip: HTMLVideoElement) =>
+    clip.play().catch((error: DOMException) => {
+      if (error.name === 'NotAllowedError') clip.controls = true;
+    });
+
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const clip = target as HTMLVideoElement;
+        if (isIntersecting) start(clip);
+        else clip.pause();
+      }
+    },
+    { threshold: 0.25 }
+  );
+  clips.forEach((clip) => {
+    if (calm) clip.controls = true;
+    else watcher.observe(clip);
+  });
+</script>

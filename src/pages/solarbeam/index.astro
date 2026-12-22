@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
+import OnScreenVideos from '@components/OnScreenVideos.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import HeroRating from '@components/landing/HeroRating.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
@@ -366,7 +367,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
 
         <figure class="tour-reel">
           <video
-            data-tour-reel
+            data-on-screen
             muted
             loop
             playsinline
@@ -900,23 +901,8 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     </section>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <OnScreenVideos />
 </BaseLayout>
-
-<script is:inline>
-  (function () {
-    const reel = document.querySelector('[data-tour-reel]');
-    if (!reel) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const watch = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !still.matches) reel.play().catch(() => {});
-        else reel.pause();
-      },
-      { threshold: 0.25 }
-    );
-    watch.observe(reel);
-  })();
-</script>
 
 <script is:inline define:vars={{ launchIso }}>
   (function () {
