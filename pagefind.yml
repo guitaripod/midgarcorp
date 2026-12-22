@@ -1,0 +1,4 @@
+site: dist
+exclude_selectors:
+  - .prompt-line
+  - "[aria-hidden='true']"

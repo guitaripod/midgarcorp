@@ -55,7 +55,10 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
         {title}
       </h1>
 
-      <div class="flex flex-wrap items-center gap-4 text-sm text-paper-muted dark:text-term-muted">
+      <div
+        class="flex flex-wrap items-center gap-4 text-sm text-paper-muted dark:text-term-muted"
+        data-pagefind-ignore
+      >
         <time datetime={pubDate.toISOString()}>
           {formattedPubDate}
         </time>

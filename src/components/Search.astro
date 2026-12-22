@@ -91,7 +91,15 @@
 </dialog>
 
 <script>
-  import { SEARCH_KINDS, isSearchKind, moveSelection, safeExcerpt } from '@utils/search';
+  import {
+    SEARCH_KINDS,
+    bestSection,
+    isSearchKind,
+    moveSelection,
+    namedIn,
+    safeExcerpt,
+    showsMatch,
+  } from '@utils/search';
   import type { SearchKind } from '@utils/search';
 
   interface SubResult {
@@ -244,16 +252,20 @@
       filtersEl.classList.add('flex');
     };
 
+    /** The passage of a page the palette shows and links to. */
+    const passage = (data: ResultData): SubResult =>
+      bestSection(data.sub_results) ?? { title: '', url: data.url, excerpt: data.excerpt };
+
     const renderResult = (data: ResultData, index: number) => {
-      const sub = data.sub_results[0];
+      const section = passage(data);
       const kind = isSearchKind(data.meta.kind) ? data.meta.kind : 'page';
-      const title = data.meta.title || sub?.title || data.url;
-      const heading = sub && sub.title && sub.title !== data.meta.title ? sub.title : '';
-      const excerpt = sub?.excerpt || data.excerpt;
+      const title = data.meta.title || section.title || data.url;
+      const heading =
+        section.url.includes('#') && !namedIn(section.title, title) ? section.title : '';
 
       const link = document.createElement('a');
       link.id = `search-result-${index}`;
-      link.href = sub?.url || data.url;
+      link.href = heading ? section.url : data.url;
       link.setAttribute('role', 'option');
       link.setAttribute('aria-selected', 'false');
       link.dataset.active = 'false';
@@ -271,16 +283,16 @@
       name.textContent = title;
       head.append(tag, name);
       if (heading) {
-        const section = document.createElement('span');
-        section.className = 'truncate text-xs text-paper-muted dark:text-term-muted';
-        section.textContent = `› ${heading}`;
-        head.append(section);
+        const place = document.createElement('span');
+        place.className = 'truncate text-xs text-paper-muted dark:text-term-muted';
+        place.textContent = `› ${heading}`;
+        head.append(place);
       }
 
       const body = document.createElement('p');
       body.className =
         'line-clamp-2 text-xs leading-relaxed text-paper-muted dark:text-term-muted [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-paper-text dark:[&_mark]:text-term-text [&_mark]:underline [&_mark]:decoration-paper-green dark:[&_mark]:decoration-term-green';
-      body.innerHTML = safeExcerpt(excerpt || data.meta.description || '');
+      body.innerHTML = safeExcerpt(section.excerpt || data.meta.description || '');
 
       link.append(head, body);
       return link;
@@ -305,11 +317,17 @@
           : await pagefind.search(query);
         if (id !== requestId) return;
 
-        const hits = await Promise.all(response.results.slice(0, MAX_RESULTS).map((r) => r.data()));
+        const found = await Promise.all(
+          response.results.slice(0, MAX_RESULTS).map((r) => r.data())
+        );
         if (id !== requestId) return;
 
-        const counts = response.totalFilters.kind ?? {};
-        renderFilters(counts);
+        const named = (data: ResultData) => Number(namedIn(query, data.meta.title ?? ''));
+        const hits = found
+          .filter((data) => showsMatch(query, passage(data).excerpt))
+          .sort((a, b) => named(b) - named(a));
+        const unknownWord = found.length > 0 && hits.length === 0;
+        renderFilters(unknownWord ? {} : (response.totalFilters.kind ?? {}));
 
         if (!hits.length) {
           showMessage(

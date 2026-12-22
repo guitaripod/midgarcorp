@@ -4,7 +4,7 @@ import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import '@styles/global.css';
 import { landingSlugs } from '@data/landing';
-import { searchKind, searchTitle } from '@utils/search';
+import { searchKind, searchTitle, searchWeight } from '@utils/search';
 
 export interface Props {
   title: string;
@@ -82,7 +82,8 @@ const kind = searchKind(Astro.url.pathname, landingSlugs);
         ? 'title[data-search-title], description[data-search-description], kind[data-search-kind]'
         : undefined}
       data-pagefind-filter={searchable ? 'kind[data-search-kind]' : undefined}
-      data-search-title={searchTitle(title)}
+      data-pagefind-weight={searchable ? searchWeight(Astro.url.pathname, kind) : undefined}
+      data-search-title={searchTitle(title, kind)}
       data-search-description={description}
       data-search-kind={kind}
     >
