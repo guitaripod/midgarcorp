@@ -196,7 +196,7 @@ const dedicatedFeatures = [
     <div class="grid md:grid-cols-3 gap-4 sm:gap-5">
       {
         capabilities.map((capability) => (
-          <div class="term-frame term-frame-hover p-5 sm:p-6">
+          <div class="term-frame term-frame-hover flex flex-col p-5 sm:p-6">
             <p class="text-sm font-bold text-paper-green dark:text-term-green mb-3">
               {capability.glyph}
             </p>
@@ -216,7 +216,7 @@ const dedicatedFeatures = [
                 </li>
               ))}
             </ul>
-            <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs pt-3 border-t border-paper-border dark:border-term-border">
+            <p class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-xs pt-3 border-t border-paper-border dark:border-term-border">
               <span class="text-paper-faint dark:text-term-faint">see it:</span>
               {capability.proof.map((link) => (
                 <a

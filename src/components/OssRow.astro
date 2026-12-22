@@ -29,11 +29,13 @@ const releases = project.releaseCount ?? 0;
     >
       {project.name}
     </a>
-    <span class="inline-flex items-center gap-1.5 text-xs text-paper-muted dark:text-term-faint">
+    <span class="inline-flex items-baseline gap-1.5 text-xs text-paper-muted dark:text-term-faint">
       <LanguageMix languages={languageRows(project)} size="sm" />
     </span>
-    <span class="inline-flex items-center gap-1.5 text-xs" title="Last push to the repository">
-      <span class={`inline-block w-1.5 h-1.5 rounded-full ${style.dot}`} aria-hidden="true"></span>
+    <span class="inline-flex items-baseline gap-1.5 text-xs" title="Last push to the repository">
+      <span
+        class={`inline-block w-1.5 h-1.5 self-center rounded-full ${style.dot}`}
+        aria-hidden="true"></span>
       <span class={style.text}>{ageLabel(project.updatedAt ?? null, now)}</span>
     </span>
     <span class="text-xs text-paper-muted dark:text-term-faint tabular-nums">

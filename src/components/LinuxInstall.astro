@@ -23,7 +23,14 @@ const { name, channels, large = false } = Astro.props;
       role="group"
       aria-label={`Install channels for ${name}`}
     >
-      <span class="text-xs text-term-faint mr-1.5 select-none">install</span>
+      <span
+        class:list={[
+          'text-xs text-term-faint mr-1.5 select-none',
+          { 'install-label--roomy': channels.length > 2 },
+        ]}
+      >
+        install
+      </span>
       {
         channels.map((channel, index) => (
           <button
@@ -69,6 +76,16 @@ const { name, channels, large = false } = Astro.props;
 </script>
 
 <style>
+  .linux-install {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 22rem) {
+    .install-label--roomy {
+      display: none;
+    }
+  }
+
   .install-tab {
     @apply text-xs px-1.5 py-1 rounded-sm text-term-faint border border-transparent transition-colors;
   }

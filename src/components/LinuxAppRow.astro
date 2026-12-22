@@ -38,11 +38,13 @@ const linkClass =
         </span>
       )
     }
-    <span class="inline-flex items-center gap-1.5 text-xs" title={style.title}>
-      <span class={`inline-block w-1.5 h-1.5 rounded-full ${style.dot}`} aria-hidden="true"></span>
+    <span class="inline-flex items-baseline gap-1.5 text-xs" title={style.title}>
+      <span
+        class={`inline-block w-1.5 h-1.5 self-center rounded-full ${style.dot}`}
+        aria-hidden="true"></span>
       <span class={style.text}>{ageLabel(app.latestReleaseDate, now)}</span>
     </span>
-    <span class="inline-flex items-center gap-1.5 text-xs text-paper-muted dark:text-term-faint">
+    <span class="inline-flex items-baseline gap-1.5 text-xs text-paper-muted dark:text-term-faint">
       <LanguageMix languages={app.languages} size="sm" />
     </span>
     <span class="text-xs text-paper-muted dark:text-term-faint tabular-nums">
