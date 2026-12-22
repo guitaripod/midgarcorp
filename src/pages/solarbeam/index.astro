@@ -212,6 +212,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   image={ogImage}
   markdown={markdownPath(app.slug)}
   appStoreId={app.trackId > 0 ? app.trackId : undefined}
+  fonts={['instrument-serif-latin', 'instrument-serif-italic-latin']}
 >
   <div class="sb" style={`--accent:${accent}`}>
     <nav

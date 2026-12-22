@@ -20,6 +20,8 @@ export interface Props {
   markdown?: string;
   appStoreId?: number;
   appArgument?: string;
+  /** Faces from /public/fonts the first screen draws in, so the page never opens in a fallback. */
+  fonts?: string[];
 }
 
 const {
@@ -36,6 +38,7 @@ const {
   markdown,
   appStoreId,
   appArgument,
+  fonts,
 } = Astro.props;
 
 const kind = searchKind(Astro.url.pathname, landingSlugs);
@@ -56,6 +59,7 @@ const kind = searchKind(Astro.url.pathname, landingSlugs);
       markdown={markdown}
       appStoreId={appStoreId}
       appArgument={appArgument}
+      fonts={fonts}
     />
   </head>
   <body
