@@ -1,171 +1,136 @@
 ---
+import { THEMES } from '@utils/theme';
 
+const icons: Record<(typeof THEMES)[number], string> = {
+  light:
+    'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z',
+  dark: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z',
+  system:
+    'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+};
 ---
 
-<div class="relative">
+<div class="relative" data-theme-picker>
   <button
     id="theme-toggle"
     type="button"
     class="p-2 rounded-sm text-paper-muted dark:text-term-muted hover:text-paper-green dark:hover:text-term-green hover:bg-paper-panel dark:hover:bg-term-panel transition-colors"
-    aria-label="Toggle theme menu"
+    aria-label="Theme"
+    aria-expanded="false"
+    aria-controls="theme-menu"
   >
-    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-      ></path>
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={icons.system}></path>
     </svg>
   </button>
 
   <div
     id="theme-menu"
-    class="hidden absolute right-0 mt-2 w-40 rounded-sm shadow-lg bg-paper-bg dark:bg-term-panel border border-paper-border dark:border-term-border"
+    role="group"
+    aria-label="Theme"
+    class="hidden absolute right-0 mt-2 w-40 rounded-sm shadow-lg bg-paper-bg dark:bg-term-panel border border-paper-border dark:border-term-border py-1"
   >
-    <div class="py-1">
-      <button
-        data-theme-option="light"
-        class="theme-option flex items-center w-full px-4 py-2 text-sm text-paper-muted dark:text-term-muted hover:bg-paper-panel dark:hover:bg-term-raised hover:text-paper-text dark:hover:text-term-text"
-      >
-        <svg class="h-4 w-4 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-          ></path>
-        </svg>
-        Light
-      </button>
-      <button
-        data-theme-option="dark"
-        class="theme-option flex items-center w-full px-4 py-2 text-sm text-paper-muted dark:text-term-muted hover:bg-paper-panel dark:hover:bg-term-raised hover:text-paper-text dark:hover:text-term-text"
-      >
-        <svg class="h-4 w-4 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-          ></path>
-        </svg>
-        Dark
-      </button>
-      <button
-        data-theme-option="system"
-        class="theme-option flex items-center w-full px-4 py-2 text-sm text-paper-muted dark:text-term-muted hover:bg-paper-panel dark:hover:bg-term-raised hover:text-paper-text dark:hover:text-term-text"
-      >
-        <svg class="h-4 w-4 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-          ></path>
-        </svg>
-        System
-      </button>
-    </div>
+    {
+      THEMES.map((theme) => (
+        <button
+          type="button"
+          data-theme-option={theme}
+          aria-pressed="false"
+          class="theme-option relative flex items-center w-full px-4 py-2.5 text-sm text-paper-muted dark:text-term-muted hover:bg-paper-panel dark:hover:bg-term-raised hover:text-paper-text dark:hover:text-term-text"
+        >
+          <svg
+            class="h-4 w-4 mr-3"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d={icons[theme]}
+            />
+          </svg>
+          {theme}
+        </button>
+      ))
+    }
   </div>
 </div>
 
 <style>
-  .theme-option[data-active='true'] {
+  .theme-option[aria-pressed='true'] {
     @apply bg-paper-panel dark:bg-term-raised text-paper-text dark:text-term-text;
   }
 
-  .theme-option[data-active='true']::after {
+  .theme-option[aria-pressed='true']::after {
     content: '✓';
     @apply absolute right-4 text-paper-green dark:text-term-green;
   }
 </style>
 
 <script>
-  const getThemePreference = () => {
+  import { THEME_KEY, themeFrom, type Theme } from '@utils/theme';
+
+  const picker = document.querySelector<HTMLElement>('[data-theme-picker]');
+  const toggle = document.getElementById('theme-toggle');
+  const menu = document.getElementById('theme-menu');
+  const options = document.querySelectorAll<HTMLElement>('[data-theme-option]');
+
+  /** The theme picked earlier, or the system's when none was or storage is refused. */
+  const stored = (): Theme => {
     try {
-      const stored = localStorage.getItem('theme');
-      if (stored) return stored;
-    } catch (e) {}
-    return 'system';
-  };
-
-  const isDarkMode = (theme) => {
-    if (theme === 'system') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return themeFrom(localStorage.getItem(THEME_KEY));
+    } catch {
+      return 'system';
     }
-    return theme === 'dark';
   };
 
-  const updateTheme = (theme) => {
-    const isDark = isDarkMode(theme);
-    document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  const store = (theme: Theme) => {
+    try {
+      if (theme === 'system') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      return;
+    }
   };
 
-  function initThemeToggle() {
-    const toggle = document.getElementById('theme-toggle');
-    const menu = document.getElementById('theme-menu');
-    const options = document.querySelectorAll('[data-theme-option]');
-
-    if (!toggle || !menu) return;
-
-    let currentTheme = getThemePreference();
-
-    updateTheme(currentTheme);
-
-    // Update active state
-    const updateActiveOption = () => {
-      options.forEach((option) => {
-        option.setAttribute(
-          'data-active',
-          option.getAttribute('data-theme-option') === currentTheme
-        );
-      });
-    };
-
-    updateActiveOption();
-
-    // Toggle menu
-    toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      menu.classList.toggle('hidden');
-    });
-
-    // Handle theme selection
+  const mark = (theme: Theme) => {
     options.forEach((option) => {
-      option.addEventListener('click', () => {
-        currentTheme = option.getAttribute('data-theme-option');
-
-        try {
-          if (currentTheme === 'system') {
-            localStorage.removeItem('theme');
-          } else {
-            localStorage.setItem('theme', currentTheme);
-          }
-        } catch (e) {}
-
-        updateTheme(currentTheme);
-        updateActiveOption();
-        menu.classList.add('hidden');
-      });
+      option.setAttribute('aria-pressed', String(option.dataset.themeOption === theme));
     });
+  };
 
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!toggle.contains(e.target) && !menu.contains(e.target)) {
-        menu.classList.add('hidden');
-      }
+  const show = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+  };
+
+  const isOpen = () => toggle?.getAttribute('aria-expanded') === 'true';
+
+  mark(stored());
+
+  toggle?.addEventListener('click', () => show(!isOpen()));
+
+  options.forEach((option) => {
+    option.addEventListener('click', () => {
+      const theme = themeFrom(option.dataset.themeOption);
+      store(theme);
+      window.paintTheme(theme);
+      mark(theme);
+      show(false);
+      toggle?.focus();
     });
+  });
 
-    // Update theme on system preference change
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-      if (getThemePreference() === 'system') {
-        updateTheme('system');
-      }
-    });
-  }
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !picker?.contains(event.target as Node)) show(false);
+  });
 
-  document.addEventListener('DOMContentLoaded', initThemeToggle);
-  document.addEventListener('astro:after-swap', initThemeToggle);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    show(false);
+    toggle?.focus();
+  });
 </script>

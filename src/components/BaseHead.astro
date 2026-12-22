@@ -1,6 +1,7 @@
 ---
 import { SITE_TITLE } from '../consts';
 import { organizationRef, personRef } from '@utils/structured-data';
+import { THEME_COLORS, THEME_KEY } from '@utils/theme';
 
 export interface Props {
   title: string;
@@ -114,8 +115,18 @@ const faviconDataUri =
 
 <!-- Theme color -->
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#fdf6e3" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+<meta
+  name="theme-color"
+  content={THEME_COLORS.light}
+  media="(prefers-color-scheme: light)"
+  data-scheme="light"
+/>
+<meta
+  name="theme-color"
+  content={THEME_COLORS.dark}
+  media="(prefers-color-scheme: dark)"
+  data-scheme="dark"
+/>
 
 <!-- JSON-LD -->
 {
@@ -142,33 +153,31 @@ const faviconDataUri =
   )
 }
 
-<!-- Dark mode script -->
-<script is:inline>
-  const getThemePreference = () => {
+<!-- Paints the picked theme before the first frame; the theme picker calls it again -->
+<script is:inline define:vars={{ key: THEME_KEY, colors: THEME_COLORS }}>
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const stored = () => {
     try {
-      const stored = localStorage.getItem('theme');
-      if (stored) return stored;
-    } catch (e) {}
-    return 'system';
-  };
-
-  const isDarkMode = (theme) => {
-    if (theme === 'system') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return localStorage.getItem(key);
+    } catch {
+      return null;
     }
-    return theme === 'dark';
   };
 
-  const applyDark = (isDark) => {
-    document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-  };
+  let picked = stored();
 
-  applyDark(isDarkMode(getThemePreference()));
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (getThemePreference() === 'system') {
-      applyDark(e.matches);
+  window.paintTheme = (theme) => {
+    picked = theme;
+    const fixed = theme === 'light' || theme === 'dark' ? theme : null;
+    const dark = fixed ? fixed === 'dark' : systemDark.matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.content = colors[fixed ?? meta.dataset.scheme];
     }
-  });
+  };
+
+  window.paintTheme(picked);
+  systemDark.addEventListener('change', () => window.paintTheme(picked));
 </script>
