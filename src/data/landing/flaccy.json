@@ -1,5 +1,5 @@
 {
-  "seoTitle": "Flaccy — Lossless FLAC Player: iPhone, iPad, Apple Watch, Mac, Linux",
+  "seoTitle": "Flaccy: Lossless FLAC Player for iPhone, iPad, Watch, Mac, Linux",
   "metaDescription": "Play the music you own at full quality: FLAC, ALAC, WAV, AIFF, MP3 and AAC, gapless, with a real equalizer, synced lyrics and Last.fm scrobbling.",
   "keywords": [
     "flac player iphone",
@@ -24,7 +24,7 @@
     "share song lyrics iphone"
   ],
   "heroHeadline": "Play the music you own, at full quality",
-  "heroSubhead": "Flaccy plays your FLAC, ALAC, WAV, AIFF, MP3 and AAC files exactly as they were mastered — gapless, with a real equalizer, synced lyrics you can share as a video, Last.fm scrobbling, a full iPad layout and an Apple Watch app that works without your phone. No account, no ads, and your files never leave your device.",
+  "heroSubhead": "Flaccy plays your FLAC, ALAC, WAV, AIFF, MP3 and AAC files exactly as they were mastered: gapless, with a real equalizer, synced lyrics you can share as a video, Last.fm scrobbling, a full iPad layout and an Apple Watch app that works without your phone. No account, no ads, and your files never leave your device.",
   "accentColor": "#FF4D6D",
   "highlights": [
     "Codec, bit depth and sample rate on every track, from CD quality to Hi-Res",
@@ -70,8 +70,12 @@
       "glyph": "▤"
     },
     {
+      "title": "Your server, too",
+      "body": "Play from Navidrome, Flaccy Server or any OpenSubsonic server, over your home network or Tailscale. Songs stream without filling your iPhone or iPad, and download for offline when you want them."
+    },
+    {
       "title": "Gapless, as albums were made",
-      "body": "Albums flow track to track with zero silence — exact for FLAC, ALAC, WAV and AIFF. The queue survives relaunches, so the music picks up where you left it.",
+      "body": "Albums flow track to track with zero silence, exact for FLAC, ALAC, WAV and AIFF. The queue survives relaunches, so the music picks up where you left it.",
       "glyph": "∞"
     },
     {
@@ -81,7 +85,7 @@
     },
     {
       "title": "Share Lyrics",
-      "body": "Pick the lines you love from a song's synced lyrics and get a short video of them over the song itself, its real audio, or a still image card. Four templates: Spotlight, one big line at a time; Verse, lines scrolling past; Poster, cover art with every line lighting up as it is sung; and Pulse, a turning disc inside a ring of audio-reactive bars. Choose Story, Post, Square or Wide, colours drawn from the cover (Artwork, Vivid, Dark or Light), one of four fonts, and word-by-word fill when the lyrics carry word timing. Up to 30 seconds, and the preview plays the clip's audio. Long-press a line on iPhone or iPad, right-click one on Mac or Linux. Video export on Linux needs ffmpeg.",
+      "body": "Pick the lines you love from a song's synced lyrics and get a short video of them over the song itself, its real audio, or a still image card. Four templates: Spotlight, one big line at a time; Verse, lines scrolling past; Poster, cover art with every line lighting up as it is sung; and Pulse, a turning disc inside a ring of audio-reactive bars. Choose Story, Post, Square or Wide, colors drawn from the cover (Artwork, Vivid, Dark or Light), one of four fonts, and word-by-word fill when the lyrics carry word timing. Up to 30 seconds, and the preview plays the clip's audio. Long-press a line on iPhone or iPad, right-click one on Mac or Linux. Video export on Linux needs ffmpeg.",
       "glyph": "❝"
     },
     {
@@ -121,12 +125,12 @@
     },
     {
       "title": "Flaccy for Mac",
-      "body": "A native Liquid Glass Mac app that wears the colour of your music, with the equalizer in its own window beside your library (⌥⌘E). Watch a folder and new files appear instantly, control playback from the menu bar player and your media keys, sort a multi-column song list, browse keyboard-first and export full-resolution Year in Music posters. Available on the Mac App Store.",
+      "body": "A native Liquid Glass Mac app that wears the color of your music, with the equalizer in its own window beside your library (⌥⌘E). Watch a folder and new files appear instantly, control playback from the menu bar player and your media keys, sort a multi-column song list, browse keyboard-first and export full-resolution Year in Music posters. Available on the Mac App Store.",
       "glyph": "⌘"
     },
     {
       "title": "Flaccy for Linux",
-      "body": "A native GTK4 app that tints itself with the colour of whatever is playing, with gapless GStreamer playback, MPRIS media keys, Last.fm scrobbling, synced lyrics you can save as a video, listening stats and the same equalizer, in light or dark. Artist pages open on the artist’s photo with your own history beside it: your plays and rank, a bar for every year you have listened and the songs you have never played. Give any song a volume of its own, and keep playlists, loves and plays in step with your other devices through Flaccy Server. Free and open source. Install with one command — curl -fsSL https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/get-flaccy.sh | sh — or from the AUR with yay -S flaccy-bin.",
+      "body": "A native GTK4 app that tints itself with the color of whatever is playing, with gapless GStreamer playback, MPRIS media keys, Last.fm scrobbling, synced lyrics you can save as a video, listening stats and the same equalizer, in light or dark. Artist pages open on the artist’s photo with your own history beside it: your plays and rank, a bar for every year you have listened and the songs you have never played. Give any song a volume of its own, and keep playlists, loves and plays in step with your other devices through Flaccy Server. Free and open source. Install with one command (curl -fsSL https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/get-flaccy.sh | sh) or from the AUR with yay -S flaccy-bin.",
       "glyph": "🐧"
     }
   ],
@@ -199,11 +203,11 @@
     },
     {
       "q": "Is there a Linux app?",
-      "a": "Yes. Flaccy for Linux is a free, open source GTK4 app with gapless playback, MPRIS media keys, Last.fm scrobbling, synced lyrics, a full equalizer, a volume of its own for any song and artist pages that show your own history with each artist, with an adaptive theme that retints the whole app with the colour of whatever you're playing. Install it with the one-line command in the Flaccy for Linux section or from the AUR with yay -S flaccy-bin."
+      "a": "Yes. Flaccy for Linux is a free, open source GTK4 app with gapless playback, MPRIS media keys, Last.fm scrobbling, synced lyrics, a full equalizer, a volume of its own for any song and artist pages that show your own history with each artist, with an adaptive theme that retints the whole app with the color of whatever you're playing. Install it with the one-line command in the Flaccy for Linux section or from the AUR with yay -S flaccy-bin."
     },
     {
       "q": "Can I share song lyrics as a video?",
-      "a": "Yes. Pick lines from a song's synced lyrics and Flaccy makes a short video of them over the song itself, up to 30 seconds with its real audio, or a still image card. Choose a template (Spotlight, Verse, Poster or Pulse), a format (Story 9:16, Post 4:5, Square or Wide 16:9), colours from the cover and a font. On iPhone and iPad use the share button beside the lyrics or long-press a line; on Mac the share menu or right-click a line; on Linux right-click a line and choose Save Video. Video export on Linux needs ffmpeg."
+      "a": "Yes. Pick lines from a song's synced lyrics and Flaccy makes a short video of them over the song itself, up to 30 seconds with its real audio, or a still image card. Choose a template (Spotlight, Verse, Poster or Pulse), a format (Story 9:16, Post 4:5, Square or Wide 16:9), colors from the cover and a font. On iPhone and iPad use the share button beside the lyrics or long-press a line; on Mac the share menu or right-click a line; on Linux right-click a line and choose Save Video. Video export on Linux needs ffmpeg."
     }
   ],
   "screenshotCaptions": {
@@ -241,8 +245,8 @@
       "Light or dark, following your system or your choice."
     ],
     "linux": [
-      "Your whole library, tinted live by the album that's playing — Made For You shelves and gapless playback.",
-      "Now Playing: art, synced lyrics, and the queue side by side over a blurred, accent-washed cover — bring in any one, two, or all three.",
+      "Your whole library, tinted live by the album that's playing: Made For You shelves and gapless playback.",
+      "Now Playing: art, synced lyrics, and the queue side by side over a blurred, accent-washed cover. Bring in any one, two, or all three.",
       "The equalizer: drag the curve, watch the live spectrum move, and hold Compare to hear the difference at the same level.",
       "Advanced mode: up to ten bells, shelves and filters in a table, one profile per output.",
       "Album pages awash in the cover's own color, with year, genre, and quality badges added automatically.",
@@ -250,11 +254,11 @@
       "Artist pages that open on the artist’s photo, or their record when there is none, with your top songs, their latest and your most played release, and the discography by kind.",
       "You & the artist: your plays, hours and rank, how much of their catalogue you have heard, a bar for every year since your first play, and the songs you have never played, one click away.",
       "Playlists with collage covers, built entirely from your own files.",
-      "The queue — history, now playing, and a reorderable Up Next — glowing in the current accent.",
+      "The queue, with history, now playing and a reorderable Up Next, glowing in the current accent.",
       "Synced lyrics that follow the music, the live line lit in your accent. Click any line to seek.",
       "A year of listening: streak heatmap, listening clock, and top charts, drawn in your color.",
-      "The wantlist tracks albums you're hunting — gaps, upgrades, and fresh discoveries.",
-      "Light or dark — plus an accent that adapts to your music, or seven curated themes to choose from."
+      "The wantlist tracks albums you're hunting: gaps, upgrades, and fresh discoveries.",
+      "Light or dark, plus an accent that adapts to your music or seven curated themes to choose from."
     ]
   },
   "ctaLine": "Your music deserves a better player.",
