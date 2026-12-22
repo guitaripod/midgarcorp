@@ -36,6 +36,9 @@ const decode = (text: string): string =>
     .replace(/&#39;|&#x27;/g, "'")
     .replace(/&quot;/g, '"');
 
+/// The markup of a page without its scripts, whose strings can look like tags.
+const withoutScripts = (html: string): string => html.replace(/<script[\s\S]*?<\/script>/g, '');
+
 describe.skipIf(!built)('built site', () => {
   it('links every page with the trailing slash its canonical URL has', () => {
     const offenders = pages.flatMap(({ route, html }) =>
@@ -204,5 +207,132 @@ describe.skipIf(!built)('built site', () => {
       ];
     });
     expect(offenders).toEqual([]);
+  });
+
+  it('gives every id to one element of a page and points every in-page link at one that exists', () => {
+    const offenders = pages.flatMap(({ route, html }) => {
+      const markup = withoutScripts(html);
+      const ids = [...markup.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map((m) => m[1]);
+      const known = new Set(ids);
+      const twice = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))].map(
+        (id) => `${route} has two #${id}`
+      );
+      const dead = [...markup.matchAll(/href="#([^"]+)"/g)]
+        .map((m) => decode(m[1]))
+        .filter((id) => !known.has(id) && !known.has(decodeURIComponent(id)))
+        .map((id) => `${route} -> #${id}`);
+      return [...twice, ...new Set(dead)];
+    });
+    expect(offenders.slice(0, 20)).toEqual([]);
+  });
+
+  it('sets no space between a link and the punctuation after it', () => {
+    const offenders = pages.flatMap(({ route, html }) => {
+      const markup = withoutScripts(html);
+      return [...markup.matchAll(/<\/a>\s+[.,;:!?)](?=[\s<])/g)].map(
+        (m) => `${route}: ${markup.slice(Math.max(0, m.index - 40), m.index + 8)}`
+      );
+    });
+    expect(offenders.slice(0, 20)).toEqual([]);
+  });
+
+  it('ships no scoped-style escape that reached the browser as text', () => {
+    const offenders = files
+      .filter((file) => file.endsWith('.css'))
+      .filter((file) => readFileSync(join(dist, file), 'utf8').includes(':global('))
+      .concat(pages.filter(({ html }) => html.includes(':global(')).map(({ route }) => route));
+    expect(offenders).toEqual([]);
+  });
+
+  it('starts no video by itself: each waits until it is on screen', () => {
+    const offenders = pages
+      .filter(({ html }) => /<video[^>]*\sautoplay/.test(html))
+      .map(({ route }) => route);
+    expect(offenders).toEqual([]);
+  });
+
+  it('serves the icon browsers ask for without being told', () => {
+    expect(fileSet.has('/favicon.ico')).toBe(true);
+  });
+
+  it('shows no picture or clip that lives on another site', () => {
+    const offenders = pages.flatMap(({ route, html }) =>
+      [...withoutScripts(html).matchAll(/<(?:img|source|video|audio|iframe)\b[^>]*>/g)]
+        .flatMap(([tag]) => [...tag.matchAll(/\s(?:src|srcset|poster)="([^"]*)"/g)])
+        .filter(([, address]) => /(?:^|,\s*)(?:https?:)?\/\//.test(address))
+        .map(([, address]) => `${route} ${address}`)
+    );
+    expect([...new Set(offenders)].slice(0, 20)).toEqual([]);
+  });
+
+  /// The width and height a PNG's own header gives.
+  const pngSize = (file: string): string => {
+    const header = readFileSync(join(dist, file)).subarray(16, 24);
+    return `${header.readUInt32BE(0)}x${header.readUInt32BE(4)}`;
+  };
+
+  it('gives every page a share card of the size it declares', () => {
+    const meta = (html: string, property: string): string =>
+      html.match(new RegExp(`<meta property="${property}" content="([^"]*)"`))?.[1] ?? '';
+    const offenders = pages.flatMap(({ route, html }) => {
+      const card = sitePath(meta(html, 'og:image'));
+      const declared = `${meta(html, 'og:image:width')}x${meta(html, 'og:image:height')}`;
+      if (!fileSet.has(card)) return [`${route} has no card at ${card}`];
+      return card.endsWith('.png') && pngSize(card) !== declared
+        ? [`${route} says ${declared}, ${card} is ${pngSize(card)}`]
+        : [];
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  it('serves only faces a page is drawn in, and preloads only faces it serves', () => {
+    const styles = files
+      .filter((file) => file.endsWith('.css'))
+      .map((file) => readFileSync(join(dist, file), 'utf8'))
+      .concat(pages.map(({ html }) => html))
+      .join('');
+    const faces = files.filter((file) => file.startsWith('/fonts/'));
+    expect(faces.length).toBeGreaterThan(0);
+    expect(faces.filter((face) => !styles.includes(`url(${face})`))).toEqual([]);
+    const preloaded = pages.flatMap(({ html }) =>
+      [...html.matchAll(/<link rel="preload"[^>]*href="([^"]*\.woff2)"/g)].map((m) => m[1])
+    );
+    expect([...new Set(preloaded)].filter((face) => !fileSet.has(face))).toEqual([]);
+  });
+
+  it('opens each page with a display face of its own by asking for that face first', () => {
+    const own = ['crucible', 'flaccy', 'masterofflags', 'solarbeam', 'tailscode'];
+    const offenders = own.filter((slug) => {
+      const html = pages.find(({ route }) => route === `/${slug}/`)?.html ?? '';
+      const faces = [...html.matchAll(/<link rel="preload"[^>]*href="(\/fonts\/[^"]*)"/g)];
+      return faces.length < 2;
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  it('shows the Seerr commands whole, wrapping where a slash allows it', () => {
+    const html = pages.find(({ route }) => route === '/crucible/seerr/')?.html ?? '';
+    const boxes = [...html.matchAll(/data-copy="[^"]*"[^>]*>\s*<code class="([^"]*)"/g)];
+    expect(boxes.length).toBeGreaterThan(3);
+    expect(boxes.filter(([, classes]) => !classes.includes('whitespace-pre-wrap'))).toEqual([]);
+    expect(html).toContain('~/<wbr>seerr/<wbr>config');
+  });
+
+  it('leaves the numbers of the flag quiz to readers without scripts', () => {
+    const html = pages.find(({ route }) => route === '/masterofflags/')?.html ?? '';
+    const numbers = [...html.matchAll(/<span class="quiz-index"[^>]*>/g)].map(([tag]) => tag);
+    expect(numbers.length).toBeGreaterThan(0);
+    expect(numbers.filter((tag) => !tag.includes('data-quiz-static'))).toEqual([]);
+  });
+
+  it('keeps the name of the Blackwall axis clear of the numbers above it', () => {
+    const html = pages.find(({ route }) => route === '/blackwall/')?.html ?? '';
+    const heights = (name: string) =>
+      [...html.matchAll(/<text x="[^"]*" y="([^"]*)" text-anchor="middle" class="([^"]*)"/g)]
+        .filter(([, , classes]) => classes.includes(name))
+        .map(([, y]) => Number(y));
+    const ticks = heights('bw-tick');
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(Math.min(...heights('bw-axis')) - Math.max(...ticks)).toBeGreaterThanOrEqual(16);
   });
 });
