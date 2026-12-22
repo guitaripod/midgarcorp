@@ -1,36 +1,40 @@
 import { describe, it, expect } from 'vitest';
-import { transformToBionicText } from '../../src/utils/bionic-reading';
+import { bionicParts } from '../../src/utils/bionic-reading';
+
+/// The parts written out with the bold in brackets, which is easier to read in a test.
+const shown = (text: string): string =>
+  bionicParts(text)
+    .map(({ bold, rest }) => (bold ? `[${bold}]${rest}` : rest))
+    .join('');
 
 describe('Bionic Reading', () => {
-  it('should bold the first 40% of each word', () => {
-    const input = 'hello world';
-    const expected = '<b>he</b>llo <b>wo</b>rld';
-    expect(transformToBionicText(input)).toBe(expected);
+  it('sets the first 40% of each word in bold', () => {
+    expect(shown('Hello world')).toBe('[He]llo [wo]rld');
   });
 
-  it('should handle single character words', () => {
-    const input = 'I am a developer';
-    const expected = '<b>I</b> <b>a</b>m <b>a</b> <b>deve</b>loper';
-    expect(transformToBionicText(input)).toBe(expected);
+  it('sets a one-letter word in bold', () => {
+    expect(shown('I a')).toBe('[I] [a]');
   });
 
-  it('should preserve whitespace', () => {
-    const input = 'hello  world   test';
-    const expected = '<b>he</b>llo  <b>wo</b>rld   <b>te</b>st';
-    expect(transformToBionicText(input)).toBe(expected);
+  it('keeps every space and line break', () => {
+    expect(shown('Hello   world\n\ntest')).toBe('[He]llo   [wo]rld\n\n[te]st');
   });
 
-  it('should handle empty strings', () => {
-    expect(transformToBionicText('')).toBe('');
+  it('has nothing to say about an empty text and leaves blank text blank', () => {
+    expect(bionicParts('')).toEqual([]);
+    expect(shown('   ')).toBe('   ');
   });
 
-  it('should handle strings with only whitespace', () => {
-    expect(transformToBionicText('   ')).toBe('   ');
+  it('rounds up for words of odd length', () => {
+    expect(shown('testing')).toBe('[tes]ting');
   });
 
-  it('should round up for odd length words', () => {
-    const input = 'cat'; // 3 letters, 40% = 1.2, should round to 2
-    const expected = '<b>ca</b>t';
-    expect(transformToBionicText(input)).toBe(expected);
+  it('gives back the same text when its parts are joined, angle brackets included', () => {
+    const text = 'Use <T> where a < b, not &lt;T&gt;.';
+    expect(
+      bionicParts(text)
+        .map(({ bold, rest }) => bold + rest)
+        .join('')
+    ).toBe(text);
   });
 });

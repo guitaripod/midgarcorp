@@ -1,14 +1,10 @@
----
-
----
-
 <button
   id="bionic-toggle"
   type="button"
-  class="flex items-center gap-2 px-3 py-1.5 text-sm rounded-sm border border-paper-border dark:border-term-border text-paper-muted dark:text-term-muted hover:text-paper-green dark:hover:text-term-green hover:border-paper-green dark:hover:border-term-green transition-colors"
-  aria-label="Toggle bionic reading"
+  aria-pressed="false"
+  class="flex items-center gap-2 px-3 py-1.5 text-sm rounded-sm border border-paper-border dark:border-term-border text-paper-muted dark:text-term-muted hover:text-paper-green dark:hover:text-term-green hover:border-paper-green dark:hover:border-term-green aria-pressed:text-paper-green dark:aria-pressed:text-term-green aria-pressed:bg-paper-panel dark:aria-pressed:bg-term-panel aria-pressed:border-paper-green dark:aria-pressed:border-term-green transition-colors"
 >
-  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
     <path
       stroke-linecap="round"
       stroke-linejoin="round"
@@ -25,163 +21,56 @@
 </button>
 
 <script>
-  function initBionicToggle() {
-    const toggle = document.getElementById('bionic-toggle');
-    const articleContent = document.querySelector('.prose');
+  import { bionicParts } from '@utils/bionic-reading';
 
-    if (!toggle || !articleContent) return;
+  const leftAlone = 'code, pre, h1, h2, h3, h4, h5, h6, a, button';
 
-    // Check localStorage for bionic reading preference
-    const bionicEnabled = localStorage.getItem('bionicReading') === 'true';
-    if (bionicEnabled) {
-      enableBionicReading();
-      toggle.classList.add(
-        'text-paper-green',
-        'dark:text-term-green',
-        'bg-paper-panel',
-        'dark:bg-term-panel',
-        'border-paper-green',
-        'dark:border-term-green'
-      );
-    }
-
-    toggle.addEventListener('click', () => {
-      const isEnabled = articleContent.classList.contains('bionic-reading');
-
-      if (isEnabled) {
-        disableBionicReading();
-        toggle.classList.remove(
-          'text-paper-green',
-          'dark:text-term-green',
-          'bg-paper-panel',
-          'dark:bg-term-panel',
-          'border-paper-green',
-          'dark:border-term-green'
-        );
-        localStorage.setItem('bionicReading', 'false');
-      } else {
-        enableBionicReading();
-        toggle.classList.add(
-          'text-paper-green',
-          'dark:text-term-green',
-          'bg-paper-panel',
-          'dark:bg-term-panel',
-          'border-paper-green',
-          'dark:border-term-green'
-        );
-        localStorage.setItem('bionicReading', 'true');
-      }
-    });
-
-    function enableBionicReading() {
-      articleContent.classList.add('bionic-reading');
-
-      // Process all text nodes in the article
-      const walker = document.createTreeWalker(articleContent, NodeFilter.SHOW_TEXT, {
-        acceptNode: function (node) {
-          // Skip nodes inside code blocks, headings, links, and interactive elements
-          let element = node.parentElement;
-          while (element) {
-            const tagName = element.tagName?.toLowerCase();
-
-            // Skip if any ancestor is a restricted element
-            if (
-              [
-                'code',
-                'pre',
-                'h1',
-                'h2',
-                'h3',
-                'h4',
-                'h5',
-                'h6',
-                'a',
-                'button',
-                'input',
-                'select',
-                'textarea',
-                'label',
-              ].includes(tagName)
-            ) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            // Skip if inside a code block wrapper or button text
-            if (
-              element.classList.contains('bionic-wrapper') ||
-              element.classList.contains('code-block') ||
-              element.classList.contains('code-wrapper') ||
-              element.classList.contains('expand-button') ||
-              element.classList.contains('collapse-button') ||
-              element.classList.contains('copy-button') ||
-              element.classList.contains('expand-text') ||
-              element.classList.contains('copy-text') ||
-              element.classList.contains('font-size-btn') ||
-              element.classList.contains('font-size-controls')
-            ) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            // Skip if ancestor already has bionic spans
-            if (element.querySelector('.bionic-text')) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            element = element.parentElement;
-          }
-
-          return NodeFilter.FILTER_ACCEPT;
-        },
-      });
-
-      const textNodes = [];
-      let node;
-      while ((node = walker.nextNode())) {
-        textNodes.push(node);
-      }
-
-      textNodes.forEach((textNode) => {
-        const text = textNode.textContent;
-        if (!text || text.trim() === '') return;
-
-        const words = text.split(/(\s+)/);
-        const bionicText = words
-          .map((word) => {
-            if (word.trim() === '') return word;
-
-            // Calculate 40% of word length
-            const boldLength = Math.max(1, Math.ceil(word.length * 0.4));
-            const boldPart = word.slice(0, boldLength);
-            const normalPart = word.slice(boldLength);
-
-            return `<span class="bionic-text"><b>${boldPart}</b>${normalPart}</span>`;
-          })
-          .join('');
-
-        const span = document.createElement('span');
-        span.className = 'bionic-wrapper';
-        span.innerHTML = bionicText;
-        textNode.parentNode.replaceChild(span, textNode);
-      });
-    }
-
-    function disableBionicReading() {
-      articleContent.classList.remove('bionic-reading');
-
-      // Remove all bionic spans
-      const bionicWrappers = articleContent.querySelectorAll('.bionic-wrapper');
-      bionicWrappers.forEach((span) => {
-        const parent = span.parentNode;
-        const text = span.textContent;
-        const textNode = document.createTextNode(text);
-        parent.replaceChild(textNode, span);
-      });
-
-      // Normalize text nodes
-      articleContent.normalize();
-    }
+  /// The running text of the article, without its code, headings, links and buttons.
+  function runningText(article: HTMLElement): Text[] {
+    const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, (node) =>
+      node.textContent?.trim() && !node.parentElement?.closest(leftAlone)
+        ? NodeFilter.FILTER_ACCEPT
+        : NodeFilter.FILTER_REJECT
+    );
+    const nodes: Text[] = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+    return nodes;
   }
 
-  document.addEventListener('DOMContentLoaded', initBionicToggle);
-  document.addEventListener('astro:after-swap', initBionicToggle);
+  /// Rebuilds a piece of text with the start of each word in bold. It is made of text nodes, never
+  /// HTML, so an angle bracket in the prose stays one.
+  function embolden(node: Text) {
+    const wrapper = document.createElement('span');
+    wrapper.className = 'bionic-wrapper';
+    bionicParts(node.data).forEach(({ bold, rest }) => {
+      if (bold) wrapper.appendChild(document.createElement('b')).textContent = bold;
+      wrapper.append(rest);
+    });
+    node.replaceWith(wrapper);
+  }
+
+  function restore(article: HTMLElement) {
+    article
+      .querySelectorAll('.bionic-wrapper')
+      .forEach((wrapper) => wrapper.replaceWith(wrapper.textContent ?? ''));
+    article.normalize();
+  }
+
+  const toggle = document.getElementById('bionic-toggle');
+  const article = document.querySelector<HTMLElement>('.prose');
+
+  function set(on: boolean) {
+    if (!toggle || !article) return;
+    toggle.setAttribute('aria-pressed', String(on));
+    article.classList.toggle('bionic-reading', on);
+    if (on) runningText(article).forEach(embolden);
+    else restore(article);
+  }
+
+  if (localStorage.getItem('bionicReading') === 'true') set(true);
+  toggle?.addEventListener('click', () => {
+    const on = toggle.getAttribute('aria-pressed') !== 'true';
+    set(on);
+    localStorage.setItem('bionicReading', String(on));
+  });
 </script>
