@@ -10,7 +10,7 @@ const label = `Rated ${rating.toFixed(1)} out of 5 from ${count} ratings`;
 const fill = Math.max(0, Math.min(100, (rating / 5) * 100)).toFixed(1);
 ---
 
-<span class:list={['hero-rating', className]} aria-label={label}>
+<span class:list={['hero-rating', className]} role="img" aria-label={label}>
   <span class="hero-stars" aria-hidden="true" style={`--fill:${fill}%`}>★★★★★</span>
   <span aria-hidden="true">{rating.toFixed(1)} · {count} ratings</span>
 </span>

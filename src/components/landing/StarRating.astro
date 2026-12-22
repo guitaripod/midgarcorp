@@ -26,7 +26,11 @@ const label = count > 0 ? `Rated ${rating.toFixed(1)} out of 5 from ${count} rat
 
 {
   count > 0 ? (
-    <span class:list={['inline-flex items-center gap-1.5 text-sm', className]} aria-label={label}>
+    <span
+      class:list={['inline-flex items-center gap-1.5 text-sm', className]}
+      role="img"
+      aria-label={label}
+    >
       <span
         class="flex items-center gap-0.5 text-paper-amber dark:text-term-amber"
         aria-hidden="true"
