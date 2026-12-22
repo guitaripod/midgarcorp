@@ -1,5 +1,5 @@
 {
-  "seoTitle": "Living Dex — Bird, Plant, Bug & Mushroom Identifier",
+  "seoTitle": "Living Dex: Bird, Plant, Bug & Mushroom Identifier",
   "metaDescription": "Point your iPhone at a bird, bug, plant or mushroom and Living Dex names it, rates how rare it is where you are and adds it to your Dex. 30 free IDs, no account.",
   "keywords": [
     "animal identifier app",
@@ -97,9 +97,9 @@
       "Point at anything alive",
       "Pick a starter to open your Dex",
       "Every catch is a card",
-      "Sort your finds by realm",
+      "Your Dex, sorted by realm of life",
       "Locked slots show what lives near you",
-      "An illustrated Field Guide, free to read",
+      "The Field Guide: how a catch is named and checked",
       "Field entries, calls and conservation status",
       "Share a catch as a trading card",
       "Streaks, XP and levels"
@@ -108,7 +108,7 @@
   "ctaLine": "Step outside and catch your first species.",
   "pricingNote": "Free to download with 30 free identifications. Then Living Dex Pro, an auto-renewing subscription, for unlimited identifications, or one-time credit packs. Browsing your Dex, Nearby and the Field Guide is always free.",
   "pricing": {
-    "heading": "Browsing is free. Identifications start with 30 on us.",
+    "heading": "Browsing is free. So are your first 30 identifications.",
     "free": {
       "title": "Free",
       "price": "$0",
@@ -122,7 +122,10 @@
     "premium": {
       "title": "Living Dex Pro",
       "price": "$4.99/mo · $29.99/yr",
-      "items": ["Unlimited identifications", "Recognised on all your devices"]
+      "items": [
+        "Unlimited identifications",
+        "Recognised on all your devices"
+      ]
     },
     "tiers": [
       {
