@@ -70,7 +70,7 @@ const currentFor = ({ href, section }: { href: string; section?: string }) => {
         <Search />
         <ThemeToggle />
 
-        <div class="lg:hidden">
+        <div class="lg:hidden" data-site-menu>
           <input type="checkbox" id="mobile-menu-toggle" class="sr-only" aria-label="Toggle menu" />
           <label
             for="mobile-menu-toggle"
@@ -122,8 +122,9 @@ const currentFor = ({ href, section }: { href: string; section?: string }) => {
 </header>
 
 <script>
+  import { closeOnOutsideClick } from '@utils/dismiss';
+
   const toggle = document.getElementById('mobile-menu-toggle') as HTMLInputElement | null;
-  const menu = document.querySelector('.mobile-menu');
 
   const close = () => {
     if (toggle) toggle.checked = false;
@@ -135,11 +136,11 @@ const currentFor = ({ href, section }: { href: string; section?: string }) => {
     toggle.focus();
   });
 
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    if (!toggle?.checked || !(target instanceof Element)) return;
-    if (!menu?.contains(target) && !target.closest('#mobile-menu-toggle, .menu-label')) close();
-  });
+  closeOnOutsideClick(
+    document.querySelector('[data-site-menu]'),
+    () => toggle?.checked === true,
+    close
+  );
 </script>
 
 <style>

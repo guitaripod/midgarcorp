@@ -71,6 +71,7 @@ const icons: Record<(typeof THEMES)[number], string> = {
 </style>
 
 <script>
+  import { closeOnOutsideClick } from '@utils/dismiss';
   import { THEME_KEY, themeFrom, type Theme } from '@utils/theme';
 
   const picker = document.querySelector<HTMLElement>('[data-theme-picker]');
@@ -124,9 +125,7 @@ const icons: Record<(typeof THEMES)[number], string> = {
     });
   });
 
-  document.addEventListener('click', (event) => {
-    if (isOpen() && !picker?.contains(event.target as Node)) show(false);
-  });
+  closeOnOutsideClick(picker, isOpen, () => show(false));
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !isOpen()) return;
