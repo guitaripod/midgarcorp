@@ -159,6 +159,26 @@
       }
     },
     {
+      "id": "retention_base",
+      "title": "New installs retention is measured on",
+      "purpose": "How many of a week's new installs the retention shares are measured on.",
+      "unit": "installs",
+      "source": "signals",
+      "grain": "week",
+      "rollup": "sum",
+      "suppress": true,
+      "good": "up",
+      "matters": 0.2,
+      "evidence": "count",
+      "owner": "marcus",
+      "caveat": "The week's new installs, without those on a platform the app began counting that same week or later. An install made that week with a version that did not count yet turns up once it has updated, active in a later week and never counted as new, so the share would pass what is true.",
+      "kind": "cohort",
+      "cohort": {
+        "week": 0,
+        "measure": "base"
+      }
+    },
+    {
       "id": "retention_w1",
       "title": "Week-1 retention",
       "purpose": "The share of a week's new installs that are active again the next week.",
@@ -171,7 +191,8 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, the latest cohort has no week 1 yet, and a month is the share of all its installs. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, the latest cohort has no week 1 yet, and a month is the share of all its installs. A platform is in it from the first install week after the app began counting there (retention_base). It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "late_days": 7,
       "kind": "cohort",
       "cohort": {
         "week": 1,
@@ -191,7 +212,8 @@
       "matters": 0.2,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "The period is the install week. A cohort under 5 installs is hidden, cohorts younger than four weeks have no value, and a month is the share of all its installs. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "caveat": "The period is the install week. A cohort under 5 installs is hidden, cohorts younger than four weeks have no value, and a month is the share of all its installs. A platform is in it from the first install week after the app began counting there (retention_base). It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "late_days": 28,
       "kind": "cohort",
       "cohort": {
         "week": 4,
@@ -774,7 +796,7 @@
     {
       "id": "first_value_installs",
       "title": "Installs that reached first value",
-      "purpose": "How many installs got what the app is for, for the first time, in a week.",
+      "purpose": "How many of a week's new installs got what the app is for within a week of being installed.",
       "unit": "installs",
       "source": "signals",
       "grain": "week",
@@ -784,9 +806,10 @@
       "matters": 0.2,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Each app names one value moment in its registry entry. An install counts once, ever, in the week the moment came. An install that was already in use when its app began reporting counts on its next value moment, so an app's first weeks run high.",
+      "caveat": "Each app names one value moment in its registry entry. The period is the install week, and it fills in for a week more, while its last installs have their first week. An install whose moment came later than that is left out, which is most of those that were already in use when their app began reporting; time_to_value has them as later.",
+      "late_days": 7,
       "kind": "sql",
-      "sql": "SELECT date(day, '-6 days', 'weekday 1') AS period, app, '' AS dim, SUM(count) AS value FROM daily WHERE event = 'value.first' AND day BETWEEN :since AND :until GROUP BY period, app"
+      "sql": "SELECT date(substr(cohort, 1, 4) || '-01-04', '-6 days', 'weekday 1', '+' || (7 * (substr(cohort, 7) - 1)) || ' days') AS period, app, '' AS dim, SUM(count) AS value FROM daily WHERE event = 'value.first' AND dim != 'later' AND cohort LIKE '____-W__' AND day BETWEEN :since AND :until GROUP BY period, app"
     },
     {
       "id": "activation",
@@ -801,7 +824,8 @@
       "matters": 0.15,
       "evidence": "share",
       "owner": "marcus",
-      "caveat": "First-value installs of the week over installs new that week. Nearly every value moment comes in the install week, but a late one counts in its own week, so a single week can pass 1; read several weeks together. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "caveat": "Installs that reached the moment within a week of being installed over the installs new in their week. A week fills in for a week more, while its last installs have their first week. It falls when an app ships MidgarKit 4.26, which also counts the installs that opened the app once for under a minute.",
+      "late_days": 7,
       "kind": "ratio",
       "ratio": [
         "first_value_installs",
