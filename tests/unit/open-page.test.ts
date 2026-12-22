@@ -257,7 +257,7 @@ describe('built /open page', () => {
   it.skipIf(!built)('explains the privacy rules and links the open code', () => {
     const text = mainText('open/index.html');
     expect(has(text, 'Counts, not people')).toBe(true);
-    expect(has(text, 'No identifier leaves a device')).toBe(true);
+    expect(has(text, 'No user or device identifier is ever sent')).toBe(true);
     expect(has(text, `Anything under ${stats.rules.min_count}`)).toBe(true);
     expect(
       has(
