@@ -132,7 +132,8 @@ def asc_get(path):
 
 
 def itunes(track_id):
-    url = f"https://itunes.apple.com/lookup?id={track_id}&country=us"
+    """The store's current record of an app, asked with a new address each time: Apple's edge servers keep an answer for a day."""
+    url = f"https://itunes.apple.com/lookup?id={track_id}&country=us&fresh={time.time_ns()}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     d = json.loads(urllib.request.urlopen(req, timeout=45).read())
     return d["results"][0] if d.get("resultCount") else None

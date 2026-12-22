@@ -337,7 +337,7 @@ func FetchData() error {
 }
 
 func fetchAppStoreData() ([]App, error) {
-	body, err := getWithRetry(fmt.Sprintf(apiURL, developerID))
+	body, err := getWithRetry(uncached(fmt.Sprintf(apiURL, developerID)))
 	if err != nil {
 		return nil, err
 	}
@@ -497,6 +497,12 @@ var deviceFamilies = []struct {
 	{"Watch", "Apple Watch"},
 }
 
+// / uncached makes a lookup address nobody has asked for before. Apple's edge servers each keep an
+// / answer for a day, so the plain address can still name the release before the one on the store.
+func uncached(url string) string {
+	return fmt.Sprintf("%s&fresh=%d", url, time.Now().UnixNano())
+}
+
 // / getWithRetry retries transient failures from the iTunes lookup API, which
 // / intermittently returns 5xx or truncated result sets.
 func getWithRetry(url string) ([]byte, error) {
@@ -624,11 +630,10 @@ type liveFacts struct {
 const liveLookupURL = "https://itunes.apple.com/lookup?id=%d&country=us"
 
 // / refreshLiveFacts rewrites src/data/landing-live.json from a per-app iTunes
-// / lookup for every live landing page. The per-app endpoint is used instead of
-// / the developer-wide lookup behind apps.json because the latter is edge-cached
-// / and lags real version bumps by days. Last-good values are preserved for any
-// / app whose lookup fails, so a transient API hiccup never blanks the data, and an
-// / app that no longer has a live landing page drops out of the file.
+// / lookup for every live landing page. An app whose lookup fails, or names an older
+// / release than the newest one seen, keeps the facts of that release, so an API
+// / hiccup never blanks a page or takes it back a version. An app that no longer has
+// / a live landing page drops out of the file.
 func refreshLiveFacts() (int, error) {
 	factsPath := filepath.Join("src", "data", "landing-facts.json")
 	raw, err := os.ReadFile(factsPath)
@@ -639,6 +644,7 @@ func refreshLiveFacts() (int, error) {
 		Apps []struct {
 			TrackID int    `json:"trackId"`
 			Status  string `json:"status"`
+			liveFacts
 		} `json:"apps"`
 	}
 	if err := json.Unmarshal(raw, &facts); err != nil {
@@ -658,15 +664,14 @@ func refreshLiveFacts() (int, error) {
 			continue
 		}
 		key := fmt.Sprintf("%d", a.TrackID)
+		last := newestSeen(a.liveFacts, previous[key])
 		it, err := lookupApp(a.TrackID)
 		if err != nil {
 			fmt.Printf("  ⚠️  keeping last-good facts for %d: %v\n", a.TrackID, err)
-			if last, ok := previous[key]; ok {
-				live[key] = last
-			}
+			live[key] = last
 			continue
 		}
-		if last, ok := previous[key]; ok && versionOlder(it.Version, last.Version) {
+		if versionOlder(it.Version, last.Version) {
 			live[key] = last
 			continue
 		}
@@ -704,6 +709,15 @@ func liveFactsFrom(it *iTunesApp) liveFacts {
 	}
 }
 
+// / newestSeen returns the facts of the newest release this repository holds for an app: the last
+// / refresh's, unless there was none or the facts committed beside the screenshots are newer.
+func newestSeen(committed, refreshed liveFacts) liveFacts {
+	if refreshed.Version == "" || versionOlder(refreshed.Version, committed.Version) {
+		return committed
+	}
+	return refreshed
+}
+
 // / versionOlder reports whether a is older than b, comparing each numeric
 // / component so a stale App Store edge cache never moves a page backwards.
 func versionOlder(a, b string) bool {
@@ -725,7 +739,7 @@ func versionOlder(a, b string) bool {
 
 // / lookupApp fetches a single app's current store metadata by track id.
 func lookupApp(trackID int) (*iTunesApp, error) {
-	body, err := getWithRetry(fmt.Sprintf(liveLookupURL, trackID))
+	body, err := getWithRetry(uncached(fmt.Sprintf(liveLookupURL, trackID)))
 	if err != nil {
 		return nil, err
 	}

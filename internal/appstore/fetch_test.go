@@ -2,7 +2,9 @@ package appstore
 
 import (
 	"encoding/json"
+	"fmt"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -21,6 +23,29 @@ func TestVersionOlder(t *testing.T) {
 		if got := versionOlder(c.a, c.b); got != c.want {
 			t.Errorf("versionOlder(%q, %q) = %v, want %v", c.a, c.b, got, c.want)
 		}
+	}
+}
+
+func TestNewestSeen(t *testing.T) {
+	cases := []struct{ name, committed, refreshed, want string }{
+		{"the last refresh is behind the committed facts", "1.8.1", "1.8.0", "1.8.1"},
+		{"the last refresh is ahead", "5.2.0", "5.3.0", "5.3.0"},
+		{"an app never refreshed", "1.0", "", "1.0"},
+		{"the same release", "2.1", "2.1", "2.1"},
+	}
+	for _, c := range cases {
+		got := newestSeen(liveFacts{Version: c.committed, Price: "committed"}, liveFacts{Version: c.refreshed, Price: "refreshed"})
+		if got.Version != c.want {
+			t.Errorf("%s: newestSeen = %s, want %s", c.name, got.Version, c.want)
+		}
+	}
+}
+
+func TestUncachedAsksAnewEachTime(t *testing.T) {
+	url := fmt.Sprintf(liveLookupURL, 1)
+	first, second := uncached(url), uncached(url)
+	if first == second || !strings.HasPrefix(first, url+"&") {
+		t.Errorf("uncached gave %q, then %q", first, second)
 	}
 }
 
