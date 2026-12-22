@@ -9,19 +9,16 @@ import LinuxShipLog from '@components/LinuxShipLog.astro';
 import LinuxShowcaseCard from '@components/LinuxShowcaseCard.astro';
 import LinuxStats from '@components/LinuxStats.astro';
 import { LINUX_NOW, LINUX_SHOWCASE, linuxApps, linuxSections, linuxStats } from '@data/linux';
+import { listed } from '@utils/listed';
 import { WEBSITE_ID, canonicalLink, organizationRef, personRef } from '@utils/structured-data';
+import { plural } from '../utils/count';
 
 const pageTitle = 'Linux Apps & Tools | guitaripod';
 const now = LINUX_NOW;
 
-const langList =
-  linuxStats.languages.length > 1
-    ? `${linuxStats.languages.slice(0, -1).join(', ')} and ${linuxStats.languages.at(-1)}`
-    : linuxStats.languages.join('');
+const langList = listed(linuxStats.languages);
 
 const ogDescription = `${linuxStats.appCount} Linux apps and tools, ${linuxStats.commitCount.toLocaleString('en-US')} commits and ${linuxStats.releaseCount} releases: GTK4 desktop apps, local-AI servers and benchmarks, Plasma and Steam utilities and single-binary CLIs.`;
-
-const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? '' : 's'}`;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -63,7 +60,7 @@ const structuredData = {
       class="text-base sm:text-lg text-paper-muted dark:text-term-muted max-w-3xl mb-3 leading-relaxed"
     >
       {linuxStats.appCount} open-source apps and tools built on and for Linux, with {
-        linuxStats.commitCount
+        linuxStats.commitCount.toLocaleString('en-US')
       } commits and {linuxStats.releaseCount} tagged releases across {langList}. Native GTK4 desktop
       apps, the servers and benchmarks behind a local-AI setup, Plasma and Steam utilities — and a
       deep bench of single-binary CLIs.

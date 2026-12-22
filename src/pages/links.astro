@@ -8,6 +8,7 @@ import AppIcon from '../components/landing/AppIcon.astro';
 import { getLandingApp } from '../data/landing';
 import appsData from '../data/apps.json';
 import openSourceData from '../data/opensource.json';
+import { listed } from '../utils/listed';
 
 const links = [
   {
@@ -70,9 +71,7 @@ const links = [
 
 const sortedLinks = links.sort((a, b) => a.priority - b.priority);
 const crucible = getLandingApp('crucible');
-const cruciblePlatforms = crucible?.platforms?.length
-  ? crucible.platforms.join(', ').replace(/, ([^,]*)$/, ' and $1')
-  : 'iPhone, iPad and Apple TV';
+const cruciblePlatforms = listed(crucible?.platforms ?? ['iPhone', 'iPad', 'Apple TV']);
 ---
 
 <BaseLayout

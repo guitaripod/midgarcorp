@@ -2,6 +2,7 @@
 import type { LinuxApp } from '@data/linux';
 import { FORM_GLYPHS, FRESHNESS_STYLE, ageLabel, freshness } from '../lib/linux-insights';
 import LanguageMix from './LanguageMix.astro';
+import { plural } from '../utils/count';
 
 export interface Props {
   app: LinuxApp;
@@ -44,8 +45,7 @@ const linkClass =
       <LanguageMix languages={app.languages} size="sm" />
     </span>
     <span class="text-xs text-paper-muted dark:text-term-faint tabular-nums">
-      {app.commitCount} commits · {app.releaseCount}
-      {app.releaseCount === 1 ? 'release' : 'releases'}
+      {plural(app.commitCount, 'commit')} · {plural(app.releaseCount, 'release')}
     </span>
   </div>
   <p class="text-sm text-paper-muted dark:text-term-muted mt-1">{app.description}</p>

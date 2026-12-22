@@ -14,6 +14,7 @@ import {
   appRest,
   appStats,
 } from '@data/apps';
+import { listed } from '@utils/listed';
 import {
   WEBSITE_ID,
   absoluteUrl,
@@ -21,15 +22,12 @@ import {
   operatingSystems,
   organizationRef,
 } from '@utils/structured-data';
+import { plural } from '../utils/count';
 
 const pageTitle = 'iPhone, iPad, Mac and Apple TV Apps | guitaripod';
 const now = APPS_NOW;
 const { storeCount, shippedRecently } = appStats;
 const cards = appEntries;
-
-const listed = (items: string[]): string =>
-  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items.join('');
-const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? '' : 's'}`;
 
 const applePlatforms = appStats.platforms.filter((platform) => platform !== 'Linux');
 const freeCount = appEntries.filter((entry) => entry.app.price === 'Free').length;

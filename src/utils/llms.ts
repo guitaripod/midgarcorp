@@ -4,6 +4,7 @@ import type { OssProject } from '../data/oss';
 import type { ProductPage } from '../data/product-pages';
 import { cleanAppStoreDescription } from './app-description';
 import { privacyUrlFor, supportPath, SUPPORT_EMAIL } from './app-links';
+import { listed } from './listed';
 import { SITE, absoluteUrl, canonicalLink } from './site-url';
 import { APP_STORE_DEVELOPER_URL } from './structured-data';
 
@@ -218,10 +219,6 @@ export function postMarkdown(post: LlmsPost): string {
   ].join('\n');
 }
 
-/// Items as a sentence lists them: "a, b and c".
-const listOf = (items: string[]): string =>
-  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
-
 const APP_STORE_PLATFORMS = ['iPhone', 'iPad', 'Mac', 'Apple Watch', 'Apple TV', 'Vision Pro'];
 
 /// True when a project's homepage is an app or product page already listed in its own section.
@@ -265,11 +262,11 @@ export function llmsIndex(site: LlmsSite): string {
   return [
     '# Midgar Corp',
     '',
-    `> Midgar Corp (legal name Midgar Oy) is an independent software studio in Finland run by the developer guitaripod. It makes ${site.apps.length} apps on the App Store for ${listOf(platforms)}, ${site.linux.length} Linux apps and command-line tools, and ${site.oss.length} open-source projects.`,
+    `> Midgar Corp (legal name Midgar Oy) is an independent software studio in Finland run by the developer guitaripod. It makes ${site.apps.length} apps on the App Store for ${listed(platforms)}, ${site.linux.length} Linux apps and command-line tools, and ${site.oss.length} open-source projects.`,
     '',
     `Every App Store app has a page at ${SITE}/<app>/ with its features, pricing, FAQ, support and privacy policy; each app and post below links to the Markdown version of its page (the page URL plus \`index.html.md\`). The apps are published on the App Store by Midgar Oy: ${APP_STORE_DEVELOPER_URL}. Support for any app: ${SUPPORT_EMAIL}.`,
     '',
-    `## Apps for ${listOf(platforms)}`,
+    `## Apps for ${listed(platforms)}`,
     '',
     ...site.apps.map(appLine),
     '',

@@ -3,6 +3,7 @@ import type { OssProject } from '@data/oss';
 import { FRESHNESS_STYLE, ageLabel, freshness } from '../lib/work';
 import LanguageMix from './LanguageMix.astro';
 import { languageRows } from '@data/oss';
+import { plural } from '../utils/count';
 
 export interface Props {
   project: OssProject;
@@ -36,8 +37,7 @@ const releases = project.releaseCount ?? 0;
       <span class={style.text}>{ageLabel(project.updatedAt ?? null, now)}</span>
     </span>
     <span class="text-xs text-paper-muted dark:text-term-faint tabular-nums">
-      {commits} commits · {releases}
-      {releases === 1 ? 'release' : 'releases'}
+      {plural(commits, 'commit')} · {plural(releases, 'release')}
     </span>
   </div>
   <p class="text-sm text-paper-muted dark:text-term-muted mt-1">{project.description}</p>

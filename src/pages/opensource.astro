@@ -11,6 +11,7 @@ import { OSS_LEADERS, OSS_NOW, languageRows, ossProjects, ossSections, ossStats 
 import { languageColor } from '../lib/work';
 import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
 import { tallyLanguages, tallyWithRest } from '../lib/languages';
+import { plural } from '../utils/count';
 
 const now = OSS_NOW;
 const leaders = ossProjects.slice(0, OSS_LEADERS);
@@ -32,7 +33,6 @@ const languages = languageTallies.map((entry) => ({
 const pageTitle = 'Open Source | guitaripod';
 const pageDescription = `${ossStats.repos} shipped open-source projects with ${ossStats.commits.toLocaleString('en-US')} commits and ${ossStats.releases} releases — apps, AI agents, Linux tools, CLIs and Swift packages, ordered by the work behind them.`;
 
-const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? '' : 's'}`;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} image="/og/opensource.png">

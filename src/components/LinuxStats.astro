@@ -9,6 +9,7 @@ import {
 } from '../lib/linux-insights';
 import { LANG_ID_BY_LABEL } from '../lib/lang-icons';
 import { tallyLanguages, tallyWithRest } from '../lib/languages';
+import { formatCount } from '../utils/count';
 import ShareBar from './ShareBar.astro';
 import StatCell from './StatCell.astro';
 
@@ -92,7 +93,7 @@ const bars = months.map((month, index) => ({
       </p>
     </StatCell>
 
-    <StatCell label="commits_on_linux" value={commitCount}>
+    <StatCell label="commits_on_linux" value={formatCount(commitCount)}>
       {
         commitLeader && commitLeader.commitCount > 0 && (
           <p class="text-[0.6875rem] text-paper-muted dark:text-term-muted">
@@ -104,7 +105,7 @@ const bars = months.map((month, index) => ({
               {commitLeader.name}
             </a>
             <span class="text-paper-green dark:text-term-green">
-              {` ${commitLeader.commitCount}`}
+              {` ${formatCount(commitLeader.commitCount)}`}
             </span>
           </p>
         )
