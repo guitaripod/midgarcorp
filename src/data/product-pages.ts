@@ -12,7 +12,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
   {
     slug: 'unrager',
     name: 'unrager',
-    seoTitle: 'unrager — keep x.com, lose the rage',
+    seoTitle: 'unrager: keep x.com, lose the rage',
     metaDescription:
       'A browser extension that takes the rage-bait out of your x.com timeline, judged by a model on your own computer. Free, open source, and nothing leaves your machine.',
   },
@@ -26,21 +26,21 @@ export const PRODUCT_PAGES: ProductPage[] = [
   {
     slug: 'recview',
     name: 'recview',
-    seoTitle: 'recview — review a screen recording the second it ends',
+    seoTitle: 'recview: review a screen recording the second it ends',
     metaDescription:
       'A GTK4 review window that opens when a capture stops: scrub on the GPU, trim, crop, export upload-ready H.264 or bin it. Built for gpu-screen-recorder.',
   },
   {
     slug: 'imago',
     name: 'imago',
-    seoTitle: 'imago — archive Instagram profiles completely',
+    seoTitle: 'imago: archive Instagram profiles completely',
     metaDescription:
       'Agent-native CLI that archives every photo, video, and carousel slide from an Instagram profile. Drop a URL, walk away, watch for more weekly without duplicates.',
   },
   {
     slug: 'yoink',
     name: 'Yoink',
-    seoTitle: 'Yoink — grab thumbnails and videos from YouTube',
+    seoTitle: 'Yoink: grab thumbnails and videos from YouTube',
     metaDescription:
       'A Chromium extension that adds a toolbar to every YouTube thumbnail: save the full-res thumbnail, or download the video in up to 4K, ready to post to X.',
   },

@@ -24,7 +24,7 @@ const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a));
 <BaseLayout
   searchable={false}
   title="Archive | guitaripod"
-  description="All blog posts organized by year"
+  description={`${posts.length} posts since ${years.at(-1)}, by year: building iOS apps and command-line tools, system design, Swift, Go and Rust.`}
   image="/og/archive.png"
 >
   <div class="py-6 sm:py-8">

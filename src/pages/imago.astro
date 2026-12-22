@@ -32,7 +32,7 @@ const firstArchive = [
 ];
 
 const heroHighlights = [
-  'One-command login — reads your session from the browser',
+  'One-command login, reading your session from the browser',
   'Photos, videos/reels, every carousel slide',
   'Watchlist + weekly sync skips what you already have',
   'Agent-native: --json, guide, file logs, exit codes',
@@ -46,7 +46,7 @@ const features = [
   },
   {
     title: 'Walk away',
-    body: 'Auto-resumes interrupted jobs, resumes truncated videos, and waits out soft rate limits. A checkpoint or dead session stops with a clear re-auth message instead of spinning — and the final report tells you exactly how many posts it got.',
+    body: 'Auto-resumes interrupted jobs, resumes truncated videos, and waits out soft rate limits. A checkpoint or dead session stops with a clear re-auth message instead of spinning, and the final report tells you exactly how many posts it got.',
     glyph: '↻',
   },
   {
@@ -61,7 +61,7 @@ const features = [
   },
   {
     title: 'Your session, your disk',
-    body: 'imago auth login reads the session straight from your logged-in browser (Chrome, Chromium, Brave, Vivaldi, Edge, Opera) — no devtools copy-paste, no shared cloud, no Meta app review. Media stays in ./downloads/<user>/ on your machine.',
+    body: 'imago auth login reads the session straight from your logged-in browser (Chrome, Chromium, Brave, Vivaldi, Edge, Opera): no devtools copy-paste, no shared cloud, no Meta app review. Media stays in ./downloads/<user>/ on your machine.',
     glyph: '⌂',
   },
   {
@@ -78,11 +78,11 @@ const faq = [
   },
   {
     q: 'How does login work?',
-    a: 'Log into Instagram in your browser, then run imago auth login — it reads and decrypts the session cookies from your browser profile automatically (Chrome, Chromium, Brave, Vivaldi, Edge, Opera). No manual copy-paste. On a headless box you can still pass --session-id / --csrf-token by hand.',
+    a: 'Log into Instagram in your browser, then run imago auth login. It reads and decrypts the session cookies from your browser profile automatically (Chrome, Chromium, Brave, Vivaldi, Edge, Opera). No manual copy-paste. On a headless box you can still pass --session-id / --csrf-token by hand.',
   },
   {
     q: 'Why do I need to log in at all?',
-    a: 'Anonymous requests only return a profile’s first 12 posts — Instagram gates deeper pagination behind a logged-in session. imago reuses your own session, exactly like your browser does; it never sees your password.',
+    a: 'Anonymous requests only return a profile’s first 12 posts, because Instagram gates deeper pagination behind a logged-in session. imago reuses your own session, exactly like your browser does; it never sees your password.',
   },
   {
     q: 'Does it download stories?',

@@ -25,16 +25,16 @@ const videoDownloads = [
 
 const heroHighlights = [
   'Save, copy, or open the full-res thumbnail in one click',
-  'Download the whole video — up to 4K, or audio-only',
-  'Clips come out X-ready — H.264 / AAC, ready to post',
+  'Download the whole video, up to 4K or audio-only',
+  'Clips come out X-ready: H.264 / AAC, ready to post',
   'Live progress, cancel, and Show in folder',
-  'Local and open source — no account, no cloud',
+  'Local and open source: no account, no cloud',
 ];
 
 const features = [
   {
     title: 'Five one-click actions',
-    body: 'A frosted pill on every thumbnail: save the image, copy the bitmap, copy its link, open full size — and download the video. Styled to match YouTube’s own overlay chips, revealed on hover.',
+    body: 'A frosted pill on every thumbnail: save the image, copy the bitmap, copy its link, open full size, or download the video. Styled to match YouTube’s own overlay chips, revealed on hover.',
     glyph: '◱',
   },
   {
@@ -49,7 +49,7 @@ const features = [
   },
   {
     title: 'Clips X.com will actually take',
-    body: 'x.com ingests H.264 in yuv420p with AAC and nothing else — hand it YouTube’s AV1 or Opus and the upload is accepted, then fails. Yoink asks yt-dlp for an H.264 rendition, then checks the finished file and stream-copies it when it already complies, or re-encodes once when it doesn’t. Drop it straight into the composer.',
+    body: 'x.com ingests H.264 in yuv420p with AAC and nothing else: hand it YouTube’s AV1 or Opus and the upload is accepted, then fails. Yoink asks yt-dlp for an H.264 rendition, then checks the finished file and stream-copies it when it already complies, or re-encodes once when it doesn’t. Drop it straight into the composer.',
     glyph: '✕',
   },
   {
@@ -59,7 +59,7 @@ const features = [
   },
   {
     title: 'Everywhere on YouTube',
-    body: 'Home, search, subscriptions, channels, the watch-page sidebar, and Shorts — anywhere a video shows up. Works on Chrome, Chromium, Edge, Brave, and Vivaldi.',
+    body: 'Home, search, subscriptions, channels, the watch-page sidebar, and Shorts: anywhere a video shows up. Works on Chrome, Chromium, Edge, Brave, and Vivaldi.',
     glyph: '▦',
   },
   {
@@ -75,7 +75,7 @@ const shots = [
     w: 1936,
     h: 985,
     alt: 'The Yoink toolbar on every thumbnail across a YouTube grid',
-    caption: 'On every thumbnail — home, search, subscriptions, channels, Shorts.',
+    caption: 'On every thumbnail: home, search, subscriptions, channels, Shorts.',
     span: true,
   },
   {
@@ -83,7 +83,7 @@ const shots = [
     w: 1168,
     h: 466,
     alt: 'A live video download progress toast showing the title, percent, size, speed, ETA and a cancel button',
-    caption: 'Live progress for the download and the X-ready pass — size, speed, ETA, cancel.',
+    caption: 'Live progress for the download and the X-ready pass: size, speed, ETA, cancel.',
     span: true,
   },
   {
@@ -91,7 +91,7 @@ const shots = [
     w: 1303,
     h: 426,
     alt: 'A green result toast reading Saved 1080p, X-ready, with a Show in folder action',
-    caption: 'Every clip lands X-ready — post it without touching HandBrake.',
+    caption: 'Every clip lands X-ready. Post it without touching HandBrake.',
     span: true,
   },
   {
@@ -99,7 +99,7 @@ const shots = [
     w: 605,
     h: 1528,
     alt: 'The Yoink settings popup with toggles, resolution, helper status and video quality',
-    caption: 'Settings — toggles, live helper status, and video quality.',
+    caption: 'Settings: toggles, live helper status, and video quality.',
     span: false,
   },
   {
@@ -115,7 +115,7 @@ const shots = [
 const faq = [
   {
     q: 'Is it on the Chrome Web Store?',
-    a: 'Not yet — grab the latest release zip, unzip it, and Load unpacked from chrome://extensions. It works on Chrome, Chromium, Edge, Brave, and Vivaldi.',
+    a: 'Not yet. Grab the latest release zip, unzip it, and Load unpacked from chrome://extensions. It works on Chrome, Chromium, Edge, Brave, and Vivaldi.',
   },
   {
     q: 'Do I need anything for the thumbnail actions?',
@@ -127,11 +127,11 @@ const faq = [
   },
   {
     q: 'What quality can I download?',
-    a: 'Up to 4K — best video and audio merged to mp4 — down to 480p, or audio-only (m4a). 1080p is the default. Merging 1080p/4K needs ffmpeg installed alongside yt-dlp.',
+    a: 'Up to 4K (best video and audio merged to mp4), down to 480p, or audio-only (m4a). 1080p is the default. Merging 1080p/4K needs ffmpeg installed alongside yt-dlp.',
   },
   {
     q: 'Why does my downloaded clip fail to upload to X?',
-    a: 'Because YouTube serves AV1 video and Opus audio, and x.com only processes H.264 in yuv420p with AAC — it accepts the upload and then fails it. Yoink handles this for you: X-ready clips is on by default, so every download comes out as an mp4 X takes. Compliant files are stream-copied in seconds; anything else is re-encoded once, at up to 4K60.',
+    a: 'Because YouTube serves AV1 video and Opus audio, and x.com only processes H.264 in yuv420p with AAC. It accepts the upload and then fails it. Yoink handles this for you: X-ready clips is on by default, so every download comes out as an mp4 X takes. Compliant files are stream-copied in seconds; anything else is re-encoded once, at up to 4K60.',
   },
   {
     q: 'Is it private?',
@@ -139,7 +139,7 @@ const faq = [
   },
   {
     q: 'Does it work on Shorts?',
-    a: 'Yes — anywhere YouTube shows a video, including Shorts, the watch-page sidebar, and channel pages.',
+    a: 'Yes, anywhere YouTube shows a video, including Shorts, the watch-page sidebar, and channel pages.',
   },
 ];
 
@@ -185,7 +185,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
           </h1>
           <p class="mb-6 max-w-xl text-base text-paper-muted dark:text-term-muted sm:text-lg">
             A subtle, YouTube-native toolbar on every thumbnail. Save the full-res image in one
-            click — or download the whole video at up to 4K with yt-dlp, with a live progress bar,
+            click, or download the whole video at up to 4K with yt-dlp, with a live progress bar,
             finished X-ready so it posts straight to x.com. Open source, fully local, no account.
           </p>
           <ul class="mb-8 grid max-w-xl gap-2 sm:grid-cols-2 lg:grid-cols-1">
@@ -205,7 +205,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
               href={releasesUrl}
               class="inline-flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-semibold border border-paper-green dark:border-term-green text-paper-green dark:text-term-green hover:bg-paper-green/10 dark:hover:bg-term-green/10 transition-colors"
             >
-              Get it — Releases ↗
+              Get the latest release ↗
             </a>
             <a
               href={githubUrl}
@@ -229,7 +229,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
           loading="eager"
           decoding="async"
           class="w-full rounded-sm border border-paper-border dark:border-term-border"
-          alt="The Yoink toolbar — a frosted pill with five icons (save image, copy image, copy link, open full size, download video) at the top-left of a YouTube thumbnail."
+          alt="The Yoink toolbar: a frosted pill with five icons (save image, copy image, copy link, open full size, download video) at the top-left of a YouTube thumbnail."
         />
       </div>
     </header>

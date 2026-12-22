@@ -77,7 +77,7 @@ const homeJsonLd = {
 <BaseLayout
   width="wide"
   markdown={markdownPath('')}
-  title="Midgar Corp — iPhone, Mac and Linux Apps by guitaripod"
+  title="Midgar Corp | iPhone, Mac and Linux Apps by guitaripod"
   description={`Independent engineer: seven years of production iOS, backend and AI. ${appsData.apps.length} apps on the App Store and ${ossStats.repos} open-source projects with ${ossStats.commits.toLocaleString('en-US')} commits.`}
 >
   <!-- Hero: live GitHub activity board -->
@@ -134,7 +134,7 @@ const homeJsonLd = {
                 class="relative inline-flex rounded-full h-1.5 w-1.5 bg-paper-green dark:bg-term-green"
               ></span>
             </span>
-            STATUS: available — open to new engagements
+            STATUS: available, open to new engagements
           </p>
           <div class="flex flex-wrap gap-3">
             <a
@@ -183,7 +183,7 @@ const homeJsonLd = {
             engagements.map((entry) => (
               <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm">
                 <span class="text-paper-amber dark:text-term-amber whitespace-nowrap sm:w-44 shrink-0">
-                  {entry.dateRange.replace(' — ', '→')}
+                  {entry.dateRange.replace(' – ', '→')}
                 </span>
                 <span class="text-paper-text dark:text-term-text font-semibold">
                   {entry.headline}
@@ -196,7 +196,7 @@ const homeJsonLd = {
 
         <p class="mt-5 text-sm text-paper-muted dark:text-term-muted leading-relaxed">
           From a multi-billion-dollar wearable health platform to a NASDAQ-listed cybersecurity
-          company to an AI-native health startup — engineering services shipped to category-leading
+          company to an AI-native health startup: engineering services shipped to category-leading
           consumer products.
         </p>
       </a>

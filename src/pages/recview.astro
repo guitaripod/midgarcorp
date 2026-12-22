@@ -35,14 +35,14 @@ const heroHighlights = [
   'Opens on its own when the recording stops',
   'Scrub rides keyframes, settles frame-exact on release',
   'Filmstrip + waveform timeline, selection loops as you refine it',
-  'Exports land upload-ready — no HandBrake pass before posting',
+  'Exports land upload-ready, with no HandBrake pass before posting',
 ];
 
 const features = [
   {
     title: 'No window to go find',
     body: 'The companion rec script records a slurp-selected region or a whole monitor, and hands the file straight to recview when you stop. Nothing to open, nothing to name, nothing sitting in a folder you forget about.',
-    glyph: '⏺',
+    glyph: '●',
   },
   {
     title: 'Scrub without waiting',
@@ -61,12 +61,12 @@ const features = [
   },
   {
     title: 'Five ways out, all visible',
-    body: 'Cut copies the selection losslessly. 9:16 renders a vertical 1080×1920. WebP makes an animated copy. ≤10 MB sizes itself for a chat box. Save re-encodes trim and crop over the original and trashes the old file. No menus — they are buttons on the surface.',
+    body: 'Cut copies the selection losslessly. 9:16 renders a vertical 1080×1920. WebP makes an animated copy. ≤10 MB sizes itself for a chat box. Save re-encodes trim and crop over the original and trashes the old file. No menus: they are buttons on the surface.',
     glyph: '⇥',
   },
   {
     title: 'Upload-ready by default',
-    body: 'Every MP4 preset writes H.264 High in limited-range yuv420p with AAC-LC stereo at 48 kHz and +faststart, fitted inside 4K without upscaling, and starting at timestamp zero. X accepts AV1, Opus or a late timeline and then silently fails to process it — so nothing here emits one.',
+    body: 'Every MP4 preset writes H.264 High in limited-range yuv420p with AAC-LC stereo at 48 kHz and +faststart, fitted inside 4K without upscaling, and starting at timestamp zero. X accepts AV1, Opus or a late timeline and then silently fails to process it, so nothing here emits one.',
     glyph: '↑',
   },
 ];
@@ -91,7 +91,7 @@ const presets = [
 const faq = [
   {
     q: 'Do I need an NVIDIA GPU?',
-    a: 'For three of the five exports, yes — Save, 9:16 and ≤10 MB encode with h264_nvenc and there is no software fallback. Cut is a stream copy and WebP goes through libwebp, so both run on any GPU. Playback uses mpv’s hwdec=auto-safe, which picks whatever your machine offers.',
+    a: 'For three of the five exports, yes: Save, 9:16 and ≤10 MB encode with h264_nvenc and there is no software fallback. Cut is a stream copy and WebP goes through libwebp, so both run on any GPU. Playback uses mpv’s hwdec=auto-safe, which picks whatever your machine offers.',
   },
   {
     q: 'Does it work outside KDE and Wayland?',
@@ -99,7 +99,7 @@ const faq = [
   },
   {
     q: 'Do I need gpu-screen-recorder?',
-    a: 'Only for rec. recview opens any video file — pass it a path, drop it on the desktop entry, or wire it into whatever recorder you already use.',
+    a: 'Only for rec. recview opens any video file: pass it a path, drop it on the desktop entry, or wire it into whatever recorder you already use.',
   },
   {
     q: 'Is ≤10 MB a guarantee?',
@@ -107,7 +107,7 @@ const faq = [
   },
   {
     q: 'Is Cut frame-exact?',
-    a: 'No — it copies packets, so the in-point lands on the nearest preceding keyframe and the crop is ignored. That is the trade for an instant, generation-loss-free export. Use Save when the frame matters.',
+    a: 'No. It copies packets, so the in-point lands on the nearest preceding keyframe and the crop is ignored. That is the trade for an instant, generation-loss-free export. Use Save when the frame matters.',
   },
   {
     q: 'What happens to the original when I hit Save?',
@@ -158,7 +158,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
           </h1>
           <p class="mb-6 max-w-xl text-base text-paper-muted dark:text-term-muted sm:text-lg">
             Stop the capture and the clip is already on screen, decoded on the GPU. Scrub it, trim
-            it, crop it, then keep it, export it, or send it to the trash — every action is a button
+            it, crop it, then keep it, export it, or send it to the trash. Every action is a button
             you can see, and what comes out is ready to post.
           </p>
           <ul class="mb-8 grid max-w-xl gap-2 sm:grid-cols-2 lg:grid-cols-1">

@@ -176,7 +176,7 @@ function appOffers(app: LandingApp): Record<string, unknown> | Record<string, un
       const duration = billingDuration(tier.period);
       return {
         '@type': 'Offer',
-        name: `${pricing.premium.title} — ${tier.name}`,
+        name: `${app.shortName} ${tier.name}`,
         price: String(tier.amount),
         priceCurrency: 'USD',
         url,

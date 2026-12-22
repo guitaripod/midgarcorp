@@ -26,7 +26,7 @@ const renews = hasSubscription(app.content.pricing?.tiers);
 
 <BaseLayout
   title={`${name} Support`}
-  description={`Help with ${name}: email ${SUPPORT_EMAIL} and the developer answers.`}
+  description={`Help with ${name}: email ${SUPPORT_EMAIL} and I answer, since I make it myself. Refunds, subscriptions and the privacy policy are here too.`}
 >
   <div style={`--accent:${accent}`}>
     <nav aria-label="Breadcrumb" class="pt-8 text-xs text-paper-faint dark:text-term-faint">
@@ -67,9 +67,8 @@ const renews = hasSubscription(app.content.pricing?.tiers);
         <div class="term-frame p-5 sm:p-6">
           <h2 class="accent-text mb-2 text-xs font-bold uppercase tracking-[0.16em]">Email</h2>
           <p class="mb-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
-            Questions, problems, ideas or purchases: write to the developer and you get an answer
-            from the person who makes {name}. Say which device you use and the app version from
-            {name}'s settings.
+            Questions, problems, ideas or purchases: write to me and I answer, since I make {name}
+            myself. Say which device you use and the app version from {name}'s settings.
           </p>
           <a
             href={mailto}

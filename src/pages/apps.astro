@@ -48,11 +48,15 @@ const readout = [
     value: `${storeCount} on the App Store${firstYear ? `, since ${firstYear}` : ''}`,
   },
   { key: 'commits', value: appStats.commits.toLocaleString('en-US') },
-  {
-    key: 'updated',
-    value: `${plural(shippedRecently, 'app')} in the last ${RECENT_DAYS} days`,
-    href: appReleases.length > 0 ? '#releases' : undefined,
-  },
+  ...(shippedRecently > 0
+    ? [
+        {
+          key: 'updated',
+          value: `${plural(shippedRecently, 'app')} in the last ${RECENT_DAYS} days`,
+          href: '#releases',
+        },
+      ]
+    : []),
   ...(newest?.app.releaseDate
     ? [
         {
@@ -72,7 +76,7 @@ const readout = [
   },
 ];
 
-const ogDescription = `${storeCount} apps on the App Store for ${listed(applePlatforms)}, designed, built and shipped solo; ${shippedRecently} updated in the last ${RECENT_DAYS} days.`;
+const ogDescription = `${storeCount} apps on the App Store for ${listed(applePlatforms)}, designed, built and shipped solo${shippedRecently > 0 ? `; ${shippedRecently} updated in the last ${RECENT_DAYS} days` : ''}.`;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -127,8 +131,10 @@ const structuredData = {
         class="text-base sm:text-lg text-paper-muted dark:text-term-muted max-w-2xl mb-6 leading-relaxed"
       >
         {storeCount} apps for {listed(applePlatforms)}, designed, built and shipped solo. Each one
-        does one job properly, and none of them is finished: {plural(shippedRecently, 'app')} shipped
-        an update in the last {RECENT_DAYS} days.
+        does one job properly, and none of them is finished{
+          shippedRecently > 0 &&
+            `: ${plural(shippedRecently, 'app')} shipped an update in the last ${RECENT_DAYS} days`
+        }.
       </p>
       <dl class="readout">
         {
