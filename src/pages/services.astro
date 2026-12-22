@@ -439,7 +439,10 @@ const dedicatedFeatures = [
         });
         Cal('ui', {
           theme: calTheme(),
-          styles: { branding: { brandColor: '#3fb950' } },
+          cssVarsPerTheme: {
+            light: { 'cal-brand': '#005f00', 'cal-brand-text': '#fdf6e3' },
+            dark: { 'cal-brand': '#33ff66', 'cal-brand-text': '#0d1117' },
+          },
           hideEventTypeDetails: false,
           layout: 'month_view',
         });
