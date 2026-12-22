@@ -29,8 +29,8 @@
       "glyph": "◉"
     },
     {
-      "title": "Soon: every deadline on one timeline",
-      "body": "Warranties ending and return windows closing, filtered by warranty or returns, with reminders at the time of day you choose.",
+      "title": "Every deadline on one timeline",
+      "body": "The Soon tab lists warranties ending and return windows closing, filtered by warranty or returns, with reminders at the time of day you choose.",
       "glyph": "⌗"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "title": "A record that holds up",
-      "body": "Each item carries coverage rings, multi-page receipts, serial numbers, locations and a record-strength meter. Organize with colour and icon categories, in a grid or a list, and search by name, brand, serial number, store or notes.",
+      "body": "Each item carries coverage rings, multi-page receipts, serial numbers, locations and a record-strength meter. Organize with color and icon categories, in a grid or a list, and search by name, brand, serial number, store or notes.",
       "glyph": "▰"
     },
     {
@@ -70,10 +70,11 @@
     },
     "premium": {
       "title": "Master of Inventory Pro",
-      "price": "$4.99/mo · $29.99/yr · $59.99 once",
+      "price": "$4.99/mo · $24.99 once",
       "items": [
         "Unlimited items",
         "Whole-inventory PDF report and CSV export",
+        "Every item on a receipt listed at once, to add the ones you tick",
         "Free forever if you bought the app when it was paid"
       ]
     },
@@ -86,29 +87,22 @@
         "note": "per month, auto-renewing"
       },
       {
-        "name": "Yearly",
-        "price": "$29.99",
-        "amount": 29.99,
-        "period": "P1Y",
-        "note": "per year"
-      },
-      {
         "name": "Lifetime",
-        "price": "$59.99",
-        "amount": 59.99,
+        "price": "$24.99",
+        "amount": 24.99,
         "note": "once, never renews"
       }
     ],
-    "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings, and the lifetime unlock never renews. If you bought Master of Inventory when it was paid up front, Pro is yours, free."
+    "footnote": "US prices shown; your local price appears in the App Store. The monthly plan renews automatically until you cancel in your Apple Account settings; the lifetime unlock never renews. If you bought Master of Inventory when it was paid up front, Pro is yours, free."
   },
   "faq": [
     {
       "q": "How much does Master of Inventory cost?",
-      "a": "It is free for up to 15 items with every core feature. Pro removes the limit and adds the whole-inventory PDF report and CSV export: $4.99 a month, $29.99 a year, or $59.99 once. Apple handles refunds and cancellations."
+      "a": "It is free for up to 15 items with every core feature. Pro removes the limit, adds the whole-inventory PDF report and CSV export, and lists every item on a receipt at once: $4.99 a month, or $24.99 once. Apple handles refunds and cancellations."
     },
     {
       "q": "Where is my data, and is it private?",
-      "a": "Your records live on your device and sync through your own iCloud account when you are signed in. There is no account and no server of ours that holds your inventory. Only a random Midgar ID, your Pro purchase records and anonymous usage counts leave your phone, never your items, photos or receipts."
+      "a": "Your records live on your device and sync through your own iCloud account when you are signed in. There is no account and no server of mine that holds your inventory. A random Midgar ID, your Pro purchase records and anonymous usage counts leave your phone. Photos and receipts are read on your iPhone; only when you ask Pro to list a receipt's items do its lines with a price go to an AI service, without card or loyalty numbers, and nothing is stored."
     },
     {
       "q": "Does it work offline?",
@@ -124,7 +118,7 @@
     },
     {
       "q": "Which devices and languages are supported?",
-      "a": "iPhone and iPad with iOS 18 or later, in 16 languages: English, Danish, German, Spanish, Finnish, French, Italian, Japanese, Korean, Norwegian, Dutch, Polish, Brazilian Portuguese, Swedish, and Simplified and Traditional Chinese."
+      "a": "iPhone and iPad with iOS 18 or later, in 17 languages: English, Danish, Dutch, Finnish, French, German, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Spanish, Swedish, and Simplified and Traditional Chinese."
     }
   ],
   "screenshotCaptions": {
@@ -132,16 +126,16 @@
       "Home: protected value and what needs attention",
       "Items in a grid or list, filtered by category",
       "An item with coverage rings, receipt and serial number",
-      "Soon: warranties ending and returns closing",
+      "The Soon tab: warranties ending and returns closing",
       "Add an item with photos, a receipt and a warranty"
     ],
     "ipad": [
       "Your whole inventory on a bigger screen",
-      "Soon: warranties ending and returns closing"
+      "The Soon tab: warranties ending and returns closing"
     ]
   },
-  "trustNote": "Records stay on your device and sync through your own iCloud account. Receipt text is read on your iPhone. Purchases are handled by Apple and RevenueCat, which see purchase history and anonymous product usage, never your items.",
+  "trustNote": "Records stay on your device and sync through your own iCloud account. Photos and receipts are read on your iPhone. Apple handles purchases. A random Midgar ID, your Pro purchase records and anonymous usage counts reach my server, never your items; the priced lines of a receipt go to an AI service only when you ask Pro to list them, and are not stored.",
   "hideAbout": true,
   "ctaLine": "Five minutes today can save a claim and a refund later.",
-  "pricingNote": "Free for 15 items. Pro is $4.99 a month, $29.99 a year, or $59.99 once."
+  "pricingNote": "Free for 15 items. Pro is $4.99 a month, or $24.99 once."
 }

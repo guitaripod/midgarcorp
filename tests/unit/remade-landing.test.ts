@@ -66,6 +66,6 @@ describe.each(Object.keys(pages))('%s landing page', (slug) => {
 
 describe('subscription disclosure', () => {
   it.each(['dreameater', 'masterofinventory'])('%s says subscriptions auto-renew', (slug) => {
-    expect(pages[slug].pricing.footnote).toMatch(/renew automatically/);
+    expect(pages[slug].pricing.footnote).toMatch(/renews? automatically/);
   });
 });
