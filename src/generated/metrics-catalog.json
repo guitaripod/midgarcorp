@@ -151,7 +151,7 @@
       "matters": 0.2,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Only installs that ran a version with Lifestream and left usage counts on. App Store downloads are the downloads metric. Before MidgarKit 4.26 a first visit under a minute was lost unless another followed, and about 72% of downloads were seen, so an app's line steps up when it ships it.",
+      "caveat": "Only installs that ran a version with Lifestream and left usage counts on; installs_counted says what share of the App Store's installs they are. Before MidgarKit 4.26 a first visit under a minute was lost unless another followed, so an app's line steps up when it ships it.",
       "kind": "cohort",
       "cohort": {
         "week": 0,
@@ -333,7 +333,7 @@
       "matters": 0.3,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "A tap opens the App Store page; the install, if any, is the downloads metric's campaign.",
+      "caveat": "A tap opens the App Store page. Whether an install followed is not known, because Apple's campaign report leaves out rows this small.",
       "kind": "sql",
       "sql": "SELECT day AS period, app, dim, SUM(count) AS value FROM daily WHERE event = 'tap' AND day BETWEEN :since AND :until GROUP BY day, app, dim"
     },
@@ -564,7 +564,7 @@
     {
       "id": "downloads",
       "title": "Downloads",
-      "purpose": "First-time App Store downloads, from Apple's sales reports.",
+      "purpose": "First-time App Store downloads, as App Store Connect counts them.",
       "unit": "downloads",
       "source": "appstore",
       "grain": "day",
@@ -574,14 +574,14 @@
       "matters": 0.2,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Apple's reports arrive a day or two late. Read on the machine that has the Apple report warehouse.",
-      "kind": "local",
-      "local": "downloads"
+      "caveat": "Apple Watch's are counted too, as in App Store Connect's All view. They come from Apple's Analytics, by UTC day; the newest day, and the days before 2026-11-10, come from its sales report, by Pacific day. A refunded paid download takes one back.",
+      "kind": "pushed",
+      "pushed": "push"
     },
     {
       "id": "proceeds",
       "title": "Proceeds",
-      "purpose": "What Apple pays out after its commission, from Apple's sales reports.",
+      "purpose": "What Apple pays out after its commission and refunds, in euros.",
       "unit": "EUR",
       "source": "appstore",
       "grain": "day",
@@ -591,9 +591,9 @@
       "matters": 0.2,
       "evidence": "none",
       "owner": "marcus",
-      "caveat": "Euro proceeds only; the warehouse keeps every currency apart and never converts, so other currencies are named beside the answer. Apple's reports arrive a day or two late. Read on the machine that has the Apple report warehouse.",
-      "kind": "local",
-      "local": "proceeds"
+      "caveat": "Every currency is converted at the European Central Bank's rate of its day, so this is close to Apple's payout and not equal to it. A day with more refunds than sales is below zero. Apple dates a sale in Pacific time and reports it a day or two late.",
+      "kind": "pushed",
+      "pushed": "push"
     },
     {
       "id": "store_impressions",
@@ -642,7 +642,7 @@
       "matters": 0.25,
       "evidence": "count",
       "owner": "marcus",
-      "caveat": "Apple's Analytics count, which can differ by a few from the sales reports the downloads metric reads. Redownloads and updates are left out.",
+      "caveat": "Apple's Analytics leaves Apple Watch out, so the downloads metric, which counts it, is a little higher. Redownloads and updates are left out.",
       "kind": "pushed",
       "pushed": "analytics"
     },
@@ -664,6 +664,43 @@
       "ratio": [
         "store_downloads",
         "store_impressions"
+      ]
+    },
+    {
+      "id": "store_installs",
+      "title": "App Store installs",
+      "purpose": "First-time downloads and redownloads in a week, which Lifestream's new installs are held against.",
+      "unit": "installs",
+      "source": "appstore",
+      "grain": "week",
+      "rollup": "sum",
+      "suppress": false,
+      "good": "up",
+      "matters": 0.2,
+      "evidence": "count",
+      "owner": "marcus",
+      "caveat": "Apple Watch's are left out, because a Watch app installs itself with its iPhone app and counts nothing. A week appears once Apple has reported all seven of its days. Redownloads are dated in Pacific time, so a few move across a week's edge.",
+      "kind": "pushed",
+      "pushed": "push"
+    },
+    {
+      "id": "installs_counted",
+      "title": "App Store installs counted",
+      "purpose": "The share of a week's App Store installs that Lifestream counted, which tells how much its other counts can miss.",
+      "unit": "ratio",
+      "source": "derived",
+      "grain": "week",
+      "rollup": "mean",
+      "suppress": true,
+      "good": "up",
+      "matters": 0.1,
+      "evidence": "share",
+      "owner": "marcus",
+      "caveat": "New installs over App Store installs. One that was never opened, or was opened with usage counts off, is not counted, and one first opened a week later counts in that week, so a small app can pass 100%. Versions before MidgarKit 4.26 lost first visits under a minute.",
+      "kind": "ratio",
+      "ratio": [
+        "new_installs",
+        "store_installs"
       ]
     },
     {
