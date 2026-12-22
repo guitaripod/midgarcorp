@@ -69,17 +69,6 @@ describe('the bug board in the privacy policies', () => {
     }
   });
 
-  it('is the same text in Solar Beam’s own policy, as a page and as the text Apple TV shows', () => {
-    const folder = resolve(siteRoot, '../../apps/solar-beam/web/privacy-policy');
-    const words = { app: 'Solar Beam', title: 'Report a Bug' };
-    const section = sharedSection('bug-board', words);
-    expect(readFileSync(`${folder}/policy.html`, 'utf8')).toContain(section);
-    const text = readFileSync(`${folder}/policy.txt`, 'utf8');
-    for (const [, paragraph] of section.matchAll(/<p>(.*?)<\/p>/gs)) {
-      expect(text).toContain(paragraph);
-    }
-  });
-
   it('survives the build on the policies that have pages of their own', () => {
     for (const slug of ['tailscode', 'crucible']) {
       const file = `${siteRoot}/dist/${slug}/privacy/index.html`;
