@@ -1,5 +1,5 @@
 ---
-import { thresholdBars } from '../../lib/open-page.mjs';
+import { formatDay, thresholdBars } from '../../lib/open-page.mjs';
 import { formatCell, formatEur, formatMonth, formatWeek } from '../../lib/open-stats.mjs';
 import type { Cell } from '@data/open';
 
@@ -48,6 +48,9 @@ const peak = values.reduce<(typeof values)[number] | undefined>(
   undefined
 );
 const LABEL_CLEARANCE = 14;
+const LINE_LABEL_LEAD = 0.36;
+const heldBack = chart.bars.some((bar) => bar.kind === 'hidden');
+const lineLabelled = size === 'tall' && chart.lead >= LINE_LABEL_LEAD;
 const dense = cells.length > LABEL_ALL_MAX;
 const labelled = (index: number) =>
   !compact &&
@@ -59,6 +62,7 @@ const periodLabel = (period: string) =>
   grain === 'month' ? formatMonth(period) : formatWeek(period);
 const first = periods[0];
 const last = periods[lastIndex];
+const firstLabel = first && (dense && grain === 'week' ? formatDay(first) : periodLabel(first));
 const eraStart = era && era.from >= 0 && era.from < cells.length ? era.from : null;
 ---
 
@@ -77,9 +81,9 @@ const eraStart = era && era.from >= 0 && era.from < cells.length ? era.from : nu
         )
       }
       {
-        !money && (
+        !money && heldBack && (
           <div class="oc-line" style={`bottom:${chart.band}%`}>
-            {!compact && <span class="oc-line__label">publish line · {minCount}</span>}
+            {lineLabelled && <span class="oc-line__label">publish line · {minCount}</span>}
           </div>
         )
       }
@@ -108,9 +112,9 @@ const eraStart = era && era.from >= 0 && era.from < cells.length ? era.from : nu
   {
     !compact && first && last && (
       <figcaption class="oc-axis" aria-hidden="true">
-        <span>{periodLabel(first)}</span>
+        <span>{firstLabel}</span>
         <span>
-          {grain === 'month' ? '' : 'week of '}
+          {grain === 'week' && <span class="oc-axis__unit">week of </span>}
           {periodLabel(last)}
           {dense && lastValue?.index === lastIndex && ` · ${show(lastValue.value)}`}
         </span>
@@ -331,6 +335,28 @@ const eraStart = era && era.from >= 0 && era.from < cells.length ? era.from : nu
 
   @container oc (max-width: 40rem) {
     .oc-era__label {
+      display: none;
+    }
+  }
+
+  @container oc (max-width: 13rem) {
+    .oc-plot {
+      height: 6.5rem;
+    }
+
+    .oc--compact .oc-plot {
+      height: var(--oc-height);
+    }
+
+    .oc--normal .oc-bars {
+      inset: 0.25rem 0 0 0;
+    }
+
+    .oc--normal .oc-bar__value {
+      display: none;
+    }
+
+    .oc-axis__unit {
       display: none;
     }
   }

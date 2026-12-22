@@ -1,0 +1,178 @@
+---
+import AppIcon from '@components/landing/AppIcon.astro';
+import { formatEur, formatWeek } from '../../lib/open-stats.mjs';
+import { agoLabel, bestOf } from '../../lib/open-page.mjs';
+import type { OpenApp, Row } from '@data/open';
+
+export interface QuietApp {
+  app: OpenApp;
+  weeks: Row[];
+  releasedDaysAgo: number | null;
+  earned?: number;
+}
+
+export interface Props {
+  apps: QuietApp[];
+  title: string;
+  text: string;
+}
+
+const { apps, title, text } = Astro.props;
+const rows = apps.map((entry) => ({ ...entry, best: bestOf(entry.weeks, 'wau') }));
+---
+
+<section class="qa term-frame">
+  <h3 class="term-label">{title}</h3>
+  <p class="qa-text">{text}</p>
+  <ul class="qa-list">
+    {
+      rows.map(({ app, best, earned, releasedDaysAgo }) => (
+        <li class="qa-row" id={`app-${app.slug}`}>
+          {app.icon && (
+            <AppIcon src={app.icon} width={44} height={44} displayWidths={[44]} class="qa-icon" />
+          )}
+          <span class="qa-main">
+            {app.href ? (
+              <a href={app.href} class="qa-name">
+                {app.name}
+              </a>
+            ) : (
+              <span class="qa-name">{app.name}</span>
+            )}
+            <span class="qa-note">
+              {best
+                ? `best week ${best.value} active, ${formatWeek(best.period)}`
+                : 'no week above the line yet'}
+            </span>
+          </span>
+          <span class="qa-side">
+            {earned !== undefined && earned > 0 && (
+              <span class="qa-earned">≈ {formatEur(earned)}</span>
+            )}
+            <span class="qa-note">{agoLabel(releasedDaysAgo)}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .qa {
+    --qa-text: theme('colors.paper.text');
+    --qa-muted: theme('colors.paper.muted');
+    --qa-green: theme('colors.paper.green');
+    --qa-border: theme('colors.paper.border');
+    --qa-money: theme('colors.paper.amber');
+    container: qa / inline-size;
+    margin-top: 1rem;
+    padding: 1rem 1.1rem 0.4rem;
+  }
+
+  :global(.dark) .qa {
+    --qa-text: theme('colors.term.text');
+    --qa-muted: theme('colors.term.muted');
+    --qa-green: theme('colors.term.green');
+    --qa-border: theme('colors.term.border');
+    --qa-money: theme('colors.term.amber');
+  }
+
+  @media (min-width: 40rem) {
+    .qa {
+      margin-top: 1.25rem;
+    }
+  }
+
+  .qa-text {
+    margin-top: 0.35rem;
+    max-width: 42rem;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--qa-muted);
+  }
+
+  .qa-list {
+    display: grid;
+    column-gap: 2rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @container qa (min-width: 46rem) {
+    .qa-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container qa (min-width: 72rem) {
+    .qa-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .qa-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 3.5rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--qa-border);
+  }
+
+  .qa :global(.qa-icon) {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--qa-border);
+    border-radius: 0.55rem;
+    object-fit: cover;
+  }
+
+  .qa-main,
+  .qa-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .qa-main {
+    flex: 1;
+  }
+
+  .qa-side {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .qa-name {
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--qa-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  a.qa-name:hover {
+    color: var(--qa-green);
+  }
+
+  .qa-note {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    color: var(--qa-muted);
+  }
+
+  .qa-earned {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--qa-money);
+  }
+</style>

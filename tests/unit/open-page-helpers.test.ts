@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   agoLabel,
+  bestOf,
   describeMoney,
   sumMoney,
+  daysOutsideMonths,
   daysSince,
   firstPublished,
   formatDay,
+  formatDays,
   indexFrom,
+  isPublishedNow,
   rankApps,
   sumPublished,
   trimLeading,
@@ -136,6 +140,15 @@ describe('threshold bars', () => {
     expect(thresholdBars([13], { minCount: 10, height: 100, headroom: 1 }).top).toBe(13);
   });
 
+  it('says over how much of the chart, from the left, nothing rises off the line', () => {
+    const lead = (cells: (number | string | null)[]) =>
+      thresholdBars(cells, { minCount: 10, height: 100 }).lead;
+    expect(lead(['<10', null, 11, 900])).toBe(0.75);
+    expect(lead([900, '<10'])).toBe(0);
+    expect(lead(['<10', '<10'])).toBe(1);
+    expect(lead([])).toBe(0);
+  });
+
   it('shares a scale when given a top', () => {
     const chart = thresholdBars([10, '<10'], { minCount: 10, height: 100, top: 100 });
     expect(chart.top).toBe(100);
@@ -161,13 +174,13 @@ describe('the quoted JSON', () => {
     metrics: [],
   };
 
-  it('quotes the stamp, the rule and the newest weeks and marks what it leaves out', () => {
-    const text = statsExcerpt(stats, 2);
+  it('quotes the stamp and the newest week and marks what it leaves out', () => {
+    const text = statsExcerpt(stats);
     expect(text).toContain('"generated_at": "2026-11-06T08:47:11.838Z"');
-    expect(text).toContain('"min_count": 10');
     expect(text).toContain('"wau": 197');
-    expect(text).toContain('/* 1 earlier weeks */');
-    expect(text).not.toContain('2026-10-12');
+    expect(text).toContain('/* 2 earlier weeks */');
+    expect(text).not.toContain('2026-10-19');
+    expect(statsExcerpt(stats, 2)).toContain('2026-10-19');
   });
 
   it('marks nothing when every week fits', () => {
@@ -181,6 +194,50 @@ describe('Apple history helpers', () => {
     expect(formatDay('nonsense')).toBe('nonsense');
   });
 
+  it('writes two days as one range, without repeating a month or a year', () => {
+    expect(formatDays('2025-11-13', '2025-11-30')).toBe('Nov 13 to 30, 2025');
+    expect(formatDays('2025-11-13', '2025-12-02')).toBe('Nov 13 to Dec 2, 2025');
+    expect(formatDays('2025-12-30', '2026-01-04')).toBe('Dec 30, 2025 to Jan 4, 2026');
+    expect(formatDays('2026-12-01', '2026-12-01')).toBe('Dec 1, 2026');
+  });
+
+  it('finds the days a total holds that no full month covers', () => {
+    const months = [{ period: '2025-12-01' }, { period: '2026-11-01' }];
+    expect(daysOutsideMonths('2025-11-13', '2026-12-20', months)).toEqual([
+      { from: '2025-11-13', to: '2025-11-30' },
+      { from: '2026-12-01', to: '2026-12-20' },
+    ]);
+    expect(daysOutsideMonths('2025-12-01', '2026-11-30', months)).toEqual([]);
+    expect(daysOutsideMonths('2025-12-01', '2027-01-01', [{ period: '2026-12-01' }])).toEqual([
+      { from: '2025-12-01', to: '2026-11-30' },
+      { from: '2027-01-01', to: '2027-01-01' },
+    ]);
+    expect(daysOutsideMonths('2025-11-13', '2025-11-20', [])).toEqual([]);
+  });
+
+  it('knows an app with a number in its newest week from one that is held back', () => {
+    const downloads = [
+      { period: 'a', downloads: 40 },
+      { period: 'b', downloads: '<10' },
+    ];
+    expect(isPublishedNow(downloads, [{ period: 'b', wau: '<10' }])).toBe(false);
+    expect(isPublishedNow(downloads, [{ period: 'b', wau: 12 }])).toBe(true);
+    expect(isPublishedNow([{ period: 'b', downloads: 10 }], [])).toBe(true);
+    expect(isPublishedNow(null, [])).toBe(false);
+  });
+
+  it('finds the best published week, the first on a tie', () => {
+    const weeks = [
+      { period: 'a', wau: '<10' },
+      { period: 'b', wau: 17 },
+      { period: 'c', wau: 17 },
+      { period: 'd', wau: 11 },
+    ];
+    expect(bestOf(weeks, 'wau')).toEqual({ period: 'b', value: 17 });
+    expect(bestOf(weeks.slice(0, 1), 'wau')).toBeNull();
+    expect(bestOf([], 'wau')).toBeNull();
+  });
+
   it('sums published numbers and counts the held-back cells', () => {
     expect(sumPublished([12, '<10', null, 30, '<10'])).toEqual({ total: 42, hidden: 2 });
     expect(sumPublished([])).toEqual({ total: 0, hidden: 0 });
@@ -192,7 +249,10 @@ describe('Apple history helpers', () => {
       { period: '2025-11-01', downloads: '<10', purchases: null },
       { period: '2025-12-01', downloads: null, purchases: null },
     ];
-    expect(trimLeading(rows).map((row: { period: string }) => row.period)).toEqual(['2025-11-01', '2025-12-01']);
+    expect(trimLeading(rows).map((row: { period: string }) => row.period)).toEqual([
+      '2025-11-01',
+      '2025-12-01',
+    ]);
     expect(trimLeading([{ period: '2025-10-01', downloads: null }])).toEqual([]);
   });
 
@@ -261,7 +321,7 @@ describe('money helpers', () => {
     );
   });
 
-  it('quotes the money note in the JSON excerpt when there is one', () => {
+  it("quotes Apple's totals in the JSON excerpt, money among them", () => {
     const stats = {
       generated_at: '2026-11-06T08:47:11.838Z',
       rules: { min_count: 10, weeks: 12 },
@@ -271,11 +331,10 @@ describe('money helpers', () => {
         first_day: '2025-11-13',
         through: '2026-11-04',
         totals: { downloads: 2627, proceeds_eur: 484.48 },
-        money: { currency: 'EUR', approximate: true, basis: 'developer proceeds' },
       },
     };
-    const text = statsExcerpt(stats, 2);
+    const text = statsExcerpt(stats);
     expect(text).toContain('"proceeds_eur": 484.48');
-    expect(text).toContain('"approximate": true');
+    expect(text).toContain('/* weeks, months and apps elided */');
   });
 });

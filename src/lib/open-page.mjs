@@ -8,7 +8,7 @@
  * @typedef {{ shortName: string, platforms?: string[], currentVersionReleaseDate?: string, version?: string }} StoreApp
  */
 
-import { formatEur, isHidden, isNumber, isOpenPeriod } from './open-stats.mjs';
+import { formatEur, isHidden, isNumber, isOpenPeriod, latestOf } from './open-stats.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -128,7 +128,8 @@ export function firstPublished(rows, fields) {
  * clearing it and the band never fills the chart; `top` shares one scale across several charts.
  * Money is drawn with `minCount` and `floorMin` at zero: no band, no publish line. A zero or
  * negative number (a week with no sales, or only refunds) has no height; any positive number
- * stands at least `minBar` units above the band.
+ * stands at least `minBar` units above the band. `lead` is the share of the chart, from its left
+ * edge, over which every bar stays near the line, so a label can sit on the line there.
  *
  * @param {Cell[]} cells
  * @param {{ minCount: number, height: number, floorMin?: number, top?: number, headroom?: number, minBar?: number }} box
@@ -152,30 +153,21 @@ export function thresholdBars(
     }
     return { index, kind: 'none', value: null, h: 0, y: height };
   });
-  return { top, band: round(band), lineY: round(height - band), bars };
+  const clearance = height * 0.04;
+  const tall = bars.findIndex((bar) => bar.h > band + clearance);
+  const lead = bars.length === 0 ? 0 : (tall === -1 ? bars.length : tall) / bars.length;
+  return { top, band: round(band), lineY: round(height - band), bars, lead };
 }
 
 /**
- * The opening of the public JSON as the page quotes it: the stamp, the rule, the newest `weeks`
- * portfolio rows and, when the answer has one, the head of the Apple section. The rest is elided
- * with a marker, never invented.
+ * The opening of the public JSON as the page quotes it: the stamp, the newest `weeks` portfolio
+ * rows and, when the answer has one, Apple's totals. The rest is elided with a marker, never
+ * invented.
  */
-export function statsExcerpt(stats, weeks = 2) {
+export function statsExcerpt(stats, weeks = 1) {
   const recent = stats.portfolio.weeks.slice(-weeks);
-  const body = {
-    generated_at: stats.generated_at,
-    rules: { min_count: stats.rules.min_count, weeks: stats.rules.weeks },
-    portfolio: { weeks: recent },
-  };
-  if (stats.apple) {
-    body.apple = {
-      source: stats.apple.source,
-      first_day: stats.apple.first_day,
-      through: stats.apple.through,
-      totals: stats.apple.totals,
-      ...(stats.apple.money ? { money: stats.apple.money } : {}),
-    };
-  }
+  const body = { generated_at: stats.generated_at, portfolio: { weeks: recent } };
+  if (stats.apple) body.apple = { source: stats.apple.source, totals: stats.apple.totals };
   let text = JSON.stringify(body, null, 2);
   const elided = stats.portfolio.weeks.length - recent.length;
   if (elided > 0) {
@@ -192,6 +184,51 @@ export function formatDay(day) {
   const [year, month, date] = (day ?? '').split('-').map(Number);
   if (!year || !month || !date) return day ?? '';
   return `${MONTHS[month - 1] ?? '?'} ${date}, ${year}`;
+}
+
+/** Two days as one range: "Nov 13 to 30, 2025", "Nov 13 to Dec 2, 2025" or "Dec 30, 2025 to Jan 4, 2026". */
+export function formatDays(from, to) {
+  const [fromYear, fromMonth] = from.split('-');
+  const [toYear, toMonth] = to.split('-');
+  if (from === to) return formatDay(from);
+  if (fromYear !== toYear) return `${formatDay(from)} to ${formatDay(to)}`;
+  const start = formatDay(from).split(',')[0];
+  const end = fromMonth === toMonth ? `${Number(to.slice(8))}, ${toYear}` : formatDay(to);
+  return `${start} to ${end}`;
+}
+
+/**
+ * The days Apple's totals hold that no listed month does, as `{ from, to }` in order: the ones before the first full
+ * month and the ones since the last. A month is listed only when the reports cover all of it, so without this a reader
+ * who adds the months up gets less than the total and cannot tell why.
+ */
+export function daysOutsideMonths(firstDay, through, months) {
+  if (months.length === 0) return [];
+  const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const last = new Date(Date.parse(months.at(-1).period));
+  const before = isoDay(Date.parse(months[0].period) - DAY_MS);
+  const after = isoDay(Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 1));
+  return [
+    ...(firstDay <= before ? [{ from: firstDay, to: before }] : []),
+    ...(after <= through ? [{ from: after, to: through }] : []),
+  ];
+}
+
+/** True when an app's newest week shows a number: its first-time downloads or its active installs. */
+export function isPublishedNow(downloads, weeks) {
+  return [latestOf(downloads ?? [], 'downloads'), latestOf(weeks, 'wau')].some(
+    (latest) => latest !== null && isNumber(latest.cell)
+  );
+}
+
+/** The row with the highest published number of a column, as `{ period, value }`; null when every cell is held back. */
+export function bestOf(rows, key) {
+  return rows.reduce((best, row) => {
+    const value = row[key];
+    return isNumber(value) && (best === null || value > best.value)
+      ? { period: row.period, value }
+      : best;
+  }, null);
 }
 
 /** The sum of the published numbers in a list and how many of its cells were held back. */

@@ -23,10 +23,10 @@ export interface Props {
   activeTop: number;
   downloadsTop: number;
   open: boolean;
-  quiet?: string;
+  /** The week every card's numbers are from; a card names its own only when it differs. */
+  newest: string;
   earned?: number;
   earnedRecent?: number;
-  earnedSince?: string;
 }
 
 const {
@@ -40,20 +40,24 @@ const {
   activeTop,
   downloadsTop,
   open,
-  quiet,
+  newest,
   earned,
   earnedRecent,
-  earnedSince = '',
 } = Astro.props;
 const active = latestOf(weeks, 'wau');
 const fetched = downloads ? latestOf(downloads, 'downloads') : null;
-const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(period)}` : '');
+const cents = (amount: number) => Math.round(amount * 100);
+const recentEarnings =
+  earned === undefined || earnedRecent === undefined || earnedRecent <= 0
+    ? null
+    : cents(earnedRecent) === cents(earned)
+      ? `all in ${weeks.length} weeks`
+      : `${formatEur(earnedRecent)} in ${weeks.length} weeks`;
+const otherWeek = (period: string | undefined) =>
+  period && period !== newest ? `week of ${formatWeek(period)}` : null;
 ---
 
-<article
-  class="acc term-frame term-frame-hover"
-  id={quiet ? `quiet-${app.slug}` : `app-${app.slug}`}
->
+<article class="acc term-frame term-frame-hover" id={`app-${app.slug}`}>
   <header class="acc-head">
     {
       app.icon && (
@@ -85,7 +89,7 @@ const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(p
           <p class="acc-number">
             <Value cell={fetched?.cell ?? null} minCount={minCount} />
           </p>
-          <p class="acc-when">{weekOf(fetched?.period)}</p>
+          {otherWeek(fetched?.period) && <p class="acc-when">{otherWeek(fetched?.period)}</p>}
           <ThresholdChart
             cells={seriesOf(downloads, 'downloads')}
             periods={downloads.map((row) => row.period)}
@@ -103,27 +107,19 @@ const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(p
         <span class="acc-mark acc-mark--midgar" aria-hidden="true"></span>
         weekly active
       </p>
-      {
-        quiet ? (
-          <p class="acc-quiet">{quiet}</p>
-        ) : (
-          <>
-            <p class="acc-number">
-              <Value cell={active?.cell ?? null} minCount={minCount} />
-            </p>
-            <p class="acc-when">{weekOf(active?.period)}</p>
-            <ThresholdChart
-              cells={seriesOf(weeks, 'wau')}
-              periods={weeks.map((row) => row.period)}
-              minCount={minCount}
-              top={activeTop}
-              open={open}
-              size="compact"
-              label={describeSeries(`${app.name} weekly active installs`, weeks, 'wau')}
-            />
-          </>
-        )
-      }
+      <p class="acc-number">
+        <Value cell={active?.cell ?? null} minCount={minCount} />
+      </p>
+      {otherWeek(active?.period) && <p class="acc-when">{otherWeek(active?.period)}</p>}
+      <ThresholdChart
+        cells={seriesOf(weeks, 'wau')}
+        periods={weeks.map((row) => row.period)}
+        minCount={minCount}
+        top={activeTop}
+        open={open}
+        size="compact"
+        label={describeSeries(`${app.name} weekly active installs`, weeks, 'wau')}
+      />
     </section>
   </div>
 
@@ -134,13 +130,11 @@ const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(p
         {earned > 0 ? (
           <>
             <span class="acc-earned__total">≈ {formatEur(earned)}</span>
-            <span>earned {earnedSince}</span>
-            {earnedRecent !== undefined && earnedRecent > 0 && (
-              <span class="acc-earned__recent">{formatEur(earnedRecent)} in 12 weeks</span>
-            )}
+            <span>earned</span>
+            {recentEarnings && <span class="acc-earned__recent">{recentEarnings}</span>}
           </>
         ) : (
-          <span>nothing earned {earnedSince}</span>
+          <span>nothing earned yet</span>
         )}
       </p>
     )
@@ -219,6 +213,12 @@ const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(p
     overflow: hidden;
   }
 
+  @media (min-width: 40rem) {
+    .acc-head {
+      min-height: 3.6rem;
+    }
+  }
+
   .acc-cols {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -250,8 +250,9 @@ const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(p
     align-items: center;
     gap: 0.4rem;
     font-size: 0.625rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--acc-muted);
   }
 
@@ -302,7 +303,7 @@ const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(p
   }
 
   .acc-number {
-    margin-top: 0.35rem;
+    margin: 0.35rem 0 0.6rem;
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1;
@@ -312,15 +313,8 @@ const weekOf = (period: string | undefined) => (period ? `week of ${formatWeek(p
   }
 
   .acc-when {
-    margin: 0.2rem 0 0.6rem;
+    margin: -0.35rem 0 0.6rem;
     font-size: 0.625rem;
-    color: var(--acc-muted);
-  }
-
-  .acc-quiet {
-    margin-top: 0.4rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
     color: var(--acc-muted);
   }
 

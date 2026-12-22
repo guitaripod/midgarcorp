@@ -6,18 +6,13 @@ import metricsCatalog from '../../src/generated/metrics-catalog.json';
 import stats from '../../src/data/open-stats.json';
 import { landingApps } from '../../src/data/landing';
 import {
-  activityApps,
   apple,
-  COUNTS_FROM_VERSION,
-  KIDS_APP_SLUG,
   landingFor,
-  NO_USAGE_COUNTS,
   nameFromSlug,
   openAppFor,
   preview,
   sample,
   statsApps,
-  versionAtLeast,
 } from '../../src/data/open';
 import {
   LISTED_VALUES_MAX,
@@ -28,6 +23,7 @@ import {
   type MetricsCatalog,
   type SignalsCatalog,
 } from '../../src/lib/open-catalog';
+import { daysOutsideMonths, formatDays, trimLeading } from '../../src/lib/open-page.mjs';
 import { appsWithData, moneyOf } from '../../src/lib/open-stats.mjs';
 
 const siteRoot = resolve(process.cwd());
@@ -200,21 +196,18 @@ describe('built /open page', () => {
     expect(/NaN|undefined|\[object Object\]/.test(text)).toBe(false);
   });
 
-  it.skipIf(!built)('names the apps that send counts, with their landing pages', () => {
-    const text = mainText('open/index.html');
-    for (const slug of activityApps) {
-      const app = openAppFor(slug);
-      expect(has(text, app.name), slug).toBe(true);
-      if (app.href) expect(has(html(), `href="${app.href}"`), slug).toBe(true);
+  it.skipIf(!built)(
+    'shows every live app once, as a card or under the publish line, with its landing page',
+    () => {
+      const text = mainText('open/index.html');
+      for (const slug of statsApps.filter((name) => landingFor(name)?.status === 'live')) {
+        const app = openAppFor(slug);
+        expect(has(text, app.name), slug).toBe(true);
+        expect(html().split(`id="app-${slug}"`).length - 1, slug).toBe(1);
+        if (app.href) expect(has(html(), `href="${app.href}"`), slug).toBe(true);
+      }
     }
-  });
-
-  it.skipIf(!built)('leaves apps that send no counts out of the activity table', () => {
-    for (const slug of NO_USAGE_COUNTS) {
-      expect(activityApps).not.toContain(slug);
-      expect(has(html(), `id="app-${slug}"`), slug).toBe(false);
-    }
-  });
+  );
 
   it.skipIf(!built)('says the data is a sample only while the snapshot is one', () => {
     expect(has(mainText('open/index.html'), 'sample numbers')).toBe(sample);
@@ -226,15 +219,35 @@ describe('built /open page', () => {
     const money = moneyOf(apple);
     expect(has(text, 'Earned, week by week')).toBe(money !== null);
     expect(has(text, 'Money is published as totals.')).toBe(money !== null);
-    if (money) expect(has(text, money.basis)).toBe(true);
+    if (money)
+      expect(text.split(money.basis).length - 1, 'what the euros are is said once').toBe(1);
     expect(has(text, 'Anything under 10')).toBe(true);
   });
 
   it.skipIf(!built)("shows Apple's year only when the stats carry it", () => {
     const text = mainText('open/index.html');
-    expect(has(text, 'A year on the App Store')).toBe(apple !== null);
+    expect(has(text, 'On the App Store')).toBe(apple !== null);
     expect(has(text, 'Month by month, as Apple reports it')).toBe(apple !== null);
     expect(has(text, "Midgar's own counts, week by week")).toBe(true);
+  });
+
+  it.skipIf(!built)('names the days its totals hold that no month below them covers', () => {
+    if (!apple) return;
+    const text = mainText('open/index.html');
+    for (const { from, to } of daysOutsideMonths(
+      apple.first_day,
+      apple.through,
+      trimLeading(apple.months)
+    )) {
+      expect(has(text, formatDays(from, to)), `${from} to ${to}`).toBe(true);
+    }
+  });
+
+  it.skipIf(!built)("tells Apple's purchases, renewals in them, from the ledger's new ones", () => {
+    const text = mainText('open/index.html');
+    if (apple) expect(has(text, 'Purchases and renewals')).toBe(true);
+    expect(has(text, 'no renewals or free trials')).toBe(true);
+    expect(has(text, 'Paid purchases')).toBe(false);
   });
 
   it.skipIf(!built)('says the page is a work in progress only while it is unreleased', () => {
@@ -256,31 +269,6 @@ describe('built /open page', () => {
     expect(
       has(html(), 'https://github.com/guitaripod/MidgarKit/tree/master/Sources/MidgarCore/Signals')
     ).toBe(true);
-  });
-
-  it.skipIf(!built)(
-    'notes that Master of Flags sends no usage counts until its next version, and only then',
-    () => {
-      const text = mainText('open/index.html');
-      const waiting = NO_USAGE_COUNTS.includes(KIDS_APP_SLUG);
-      expect(has(text, 'sends no usage counts yet: they begin with its next version')).toBe(waiting);
-    }
-  );
-
-  it('compares dotted versions number by number', () => {
-    expect(versionAtLeast('5.0.1', '5.0.1')).toBe(true);
-    expect(versionAtLeast('5.1', '5.0.1')).toBe(true);
-    expect(versionAtLeast('5.0.10', '5.0.9')).toBe(true);
-    expect(versionAtLeast('5.0.0', '5.0.1')).toBe(false);
-    expect(versionAtLeast('2.15.1', '2.15.2')).toBe(false);
-    expect(versionAtLeast(undefined, '1.0')).toBe(false);
-  });
-
-  it('keeps an app out of the activity table only until the App Store serves its first counting version', () => {
-    for (const [slug, first] of Object.entries(COUNTS_FROM_VERSION)) {
-      const live = landingFor(slug)?.version;
-      expect(NO_USAGE_COUNTS.includes(slug), `${slug} at ${live}`).toBe(!versionAtLeast(live, first));
-    }
   });
 
   it.skipIf(!built)('uses no em dash', () => {

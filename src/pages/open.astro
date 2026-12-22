@@ -6,6 +6,7 @@ import AppCountCard from '@components/open/AppCountCard.astro';
 import BigStat from '@components/open/BigStat.astro';
 import CountTrail from '@components/open/CountTrail.astro';
 import MetricCard from '@components/open/MetricCard.astro';
+import QuietApps from '@components/open/QuietApps.astro';
 import SourceTag from '@components/open/SourceTag.astro';
 import ThresholdChart from '@components/open/ThresholdChart.astro';
 import Value from '@components/open/Value.astro';
@@ -13,17 +14,15 @@ import githubActivity from '@data/github-activity.json';
 import {
   apple,
   events,
-  kidsApp,
   KIT_SIGNALS,
   landingFor,
   metrics,
-  NO_USAGE_COUNTS,
   openAppFor,
   preview,
   SITE_REPO,
   sample,
   stats,
-  activityApps,
+  statsApps,
   statsUrl,
   storeApps,
 } from '@data/open';
@@ -42,10 +41,13 @@ import {
 import {
   describeMoney,
   sumMoney,
+  daysOutsideMonths,
   daysSince,
   firstPublished,
   formatDay,
+  formatDays,
   indexFrom,
+  isPublishedNow,
   latestFinished,
   monthName,
   platformsOf,
@@ -58,7 +60,7 @@ import {
 
 const pageTitle = 'Midgar in the open | guitaripod';
 const pageDescription =
-  "A year of Midgar's apps in public: Apple's downloads and sales, Midgar's own counts and its purchase ledger, small numbers held back, code open.";
+  "Midgar's apps in public: what Apple reports they sold and earned, what Midgar counts itself, small numbers held back and the code open.";
 
 const now = Date.now();
 const minCount = stats.rules.min_count;
@@ -77,6 +79,12 @@ const eraIndex = indexFrom(appleWeeks, firstWeek);
 const era = eraIndex > 0 ? { from: eraIndex, label: "Midgar's own counts begin" } : undefined;
 const money = moneyOf(apple);
 const moneyLine = money ? `Earned means ${money.basis}, so it is approximate (≈).` : '';
+const outside = apple ? daysOutsideMonths(apple.first_day, apple.through, appleMonths) : [];
+const outsideMoney = money ? money.total - (sumMoney(appleMonths) ?? 0) : 0;
+const outsideNote =
+  outside.length > 0
+    ? ` The totals above also hold ${outside.map(({ from, to }) => formatDays(from, to)).join(' and ')}, which no full month covers${outsideMoney > 0 ? ` (≈ ${formatEur(outsideMoney)})` : ''}.`
+    : '';
 
 interface YearTile {
   key: 'proceeds_eur' | 'downloads' | 'countries_downloaded' | 'purchases' | 'countries_purchased';
@@ -90,7 +98,7 @@ const countTiles: YearTile[] = [
   {
     key: 'downloads',
     label: 'First-time downloads',
-    caption: 'Every app, every storefront, redownloads not included.',
+    caption: 'Every app and storefront, no redownloads.',
     lead: !money,
   },
   {
@@ -101,10 +109,10 @@ const countTiles: YearTile[] = [
   },
   {
     key: 'purchases',
-    label: 'Paid purchases',
+    label: 'Purchases and renewals',
     caption: money
-      ? `Paid downloads, in-app purchases and renewals, from ${formatCell(apple?.totals.countries_purchased ?? null)} countries.`
-      : 'Paid downloads, in-app purchases and renewals.',
+      ? `Everything paid for, from ${formatCell(apple?.totals.countries_purchased ?? null)} countries.`
+      : 'Everything paid for.',
     lead: false,
   },
 ];
@@ -113,7 +121,7 @@ const yearTiles: YearTile[] = money
       {
         key: 'proceeds_eur',
         label: 'Earned',
-        caption: "After Apple's commission and taxes, in euros.",
+        caption: "After Apple's commission and taxes.",
         lead: true,
         money: true,
       },
@@ -133,22 +141,22 @@ const appleCards = [
   {
     field: 'downloads',
     title: 'First-time downloads',
-    blurb: 'Downloads by people who never had the app, as Apple reports them.',
+    blurb: 'By people who never had the app.',
   },
   {
     field: 'redownloads',
     title: 'Redownloads',
-    blurb: 'People installing an app again on a device they own.',
+    blurb: 'By people who had it before.',
   },
   {
     field: 'purchases',
-    title: 'Paid purchases',
-    blurb: 'Paid downloads, in-app purchases and subscription renewals.',
+    title: 'Purchases and renewals',
+    blurb: 'Paid downloads included, free trials not.',
   },
   {
     field: 'active_subscriptions',
     title: 'Active subscriptions',
-    blurb: 'Paid subscriptions running at the end of the month.',
+    blurb: 'Paid and running when the month ended.',
   },
 ];
 
@@ -156,7 +164,7 @@ const appleColumns = [
   ...(money ? [{ field: 'proceeds_eur', label: 'Earned ≈', money: true }] : []),
   { field: 'downloads', label: 'Downloads', money: false },
   { field: 'redownloads', label: 'Redownloads', money: false },
-  { field: 'purchases', label: 'Paid purchases', money: false },
+  { field: 'purchases', label: 'Purchases and renewals', money: false },
   { field: 'active_subscriptions', label: 'Subscriptions', money: false },
 ];
 
@@ -165,24 +173,17 @@ const sources = [
     ? [
         {
           source: 'apple' as const,
-          title: "Apple's reports",
-          text: money
-            ? `Downloads, paid purchases, subscriptions and what they earned, from App Store Connect's daily reports, for every app since ${formatDay(apple.first_day)}. A day behind, as Apple publishes them.`
-            : `Downloads, paid purchases and subscriptions from App Store Connect's daily reports, for every app since ${formatDay(apple.first_day)}. A day behind, as Apple publishes them.`,
+          text: `Downloads, purchases${money ? ', earnings' : ''} and subscriptions from App Store Connect's daily reports, for every app. A day behind, as Apple publishes them.`,
         },
       ]
     : []),
   {
     source: 'midgar' as const,
-    title: "Midgar's own counts",
-    text: firstWeek
-      ? `Installs that open an app, counted on the device with no identifier. Exact, and only from app versions released since ${monthName(firstWeek)}.`
-      : 'Installs that open an app, counted on the device with no identifier, from app versions that send usage counts.',
+    text: `Installs that open an app, counted on the device, by app versions released since ${firstWeek ? monthName(firstWeek) : 'the counts began'}.`,
   },
   {
     source: 'ledger' as const,
-    title: 'The purchase ledger',
-    text: 'Every purchase and subscription as Apple notifies Midgar of it, the moment it happens, from the day the ledger began.',
+    text: 'Every purchase and subscription, recorded the moment Apple tells Midgar of it.',
   },
 ];
 
@@ -200,21 +201,21 @@ const heroTiles = [
   {
     field: 'new_installs',
     label: publicTitle('new_installs', 'New installs'),
-    caption: 'Installs seen in the week they were installed.',
+    caption: 'Installs seen in their first week.',
     lead: false,
     mark: 'midgar' as const,
   },
   {
     field: 'purchases',
-    label: publicTitle('purchases', 'Purchases'),
-    caption: 'First and one-time purchases. Renewals are not counted.',
+    label: publicTitle('purchases', 'New purchases'),
+    caption: 'First and one-time purchases, no renewals or free trials.',
     lead: false,
     mark: 'ledger' as const,
   },
   {
     field: 'active_subscriptions',
     label: publicTitle('active_subscriptions', 'Active subscriptions'),
-    caption: 'Paid-up subscriptions, from the purchase ledger.',
+    caption: 'Paid up when the week ended.',
     lead: false,
     mark: 'ledger' as const,
   },
@@ -222,7 +223,11 @@ const heroTiles = [
 
 const monthTiles = [
   { field: 'mau', label: publicTitle('mau', 'Monthly active installs'), mark: 'midgar' as const },
-  { field: 'purchases', label: publicTitle('purchases', 'Purchases'), mark: 'ledger' as const },
+  {
+    field: 'purchases',
+    label: publicTitle('purchases', 'New purchases'),
+    mark: 'ledger' as const,
+  },
   {
     field: 'ai_requests',
     label: publicTitle('ai_requests', 'AI requests'),
@@ -239,29 +244,29 @@ const weeklyCards = [
   {
     field: 'wau',
     title: publicTitle('wau', 'Weekly active installs'),
-    blurb: 'Installs that opened an app during the week.',
+    blurb: 'Opened an app that week.',
   },
   {
     field: 'new_installs',
     title: publicTitle('new_installs', 'New installs'),
-    blurb: 'Installs first seen that week.',
+    blurb: 'Seen in their first week.',
   },
   {
     field: 'purchases',
-    title: publicTitle('purchases', 'Purchases'),
-    blurb: 'Purchases recorded that week, across every app.',
+    title: publicTitle('purchases', 'New purchases'),
+    blurb: 'First and one-time purchases.',
   },
   {
     field: 'ai_requests',
     title: publicTitle('ai_requests', 'AI requests'),
-    blurb: 'AI chat requests answered that week.',
+    blurb: 'Chat requests answered.',
   },
 ];
 
 const weeklyColumns = [
   { field: 'wau', label: 'Active installs' },
   { field: 'new_installs', label: 'New installs' },
-  { field: 'purchases', label: 'Purchases' },
+  { field: 'purchases', label: 'New purchases' },
   { field: 'refunds', label: 'Refunds' },
   { field: 'ai_requests', label: 'AI requests' },
   { field: 'active_subscriptions', label: 'Subscriptions' },
@@ -269,7 +274,7 @@ const weeklyColumns = [
 
 const monthlyColumns = [
   { field: 'mau', label: 'Active installs' },
-  { field: 'purchases', label: 'Purchases' },
+  { field: 'purchases', label: 'New purchases' },
   { field: 'refunds', label: 'Refunds' },
   { field: 'ai_requests', label: 'AI requests' },
   { field: 'active_subscriptions', label: 'Subscriptions' },
@@ -279,9 +284,7 @@ const numbersOf = (rows: { [key: string]: unknown }[], field: string) =>
   rows.map((row) => row[field]).filter((cell): cell is number => isNumber(cell));
 
 const cardSlugs = rankApps(
-  [...activityApps, ...NO_USAGE_COUNTS].filter(
-    (slug, index, list) => list.indexOf(slug) === index && landingFor(slug)?.status === 'live'
-  ),
+  statsApps.filter((slug) => landingFor(slug)?.status === 'live'),
   apple?.apps ?? {},
   stats.apps
 );
@@ -295,13 +298,6 @@ const downloadsTop = Math.max(
   ...cardSlugs.flatMap((slug) => numbersOf(apple?.apps[slug]?.weeks ?? [], 'downloads'))
 );
 
-const quietNote = (slug: string) =>
-  slug === kidsApp.slug
-    ? 'Sends anonymous counts from its next version on, with nothing that identifies a child.'
-    : NO_USAGE_COUNTS.includes(slug)
-      ? 'Sends anonymous counts from its next version on.'
-      : undefined;
-
 const appCards = cardSlugs.map((slug) => {
   const lifestream = stats.apps[slug]?.weeks ?? [];
   const landing = landingFor(slug);
@@ -309,44 +305,22 @@ const appCards = cardSlugs.map((slug) => {
   return {
     app: openAppFor(slug),
     weeks: lifestream,
-    downloads: apple ? (apple.apps[slug]?.weeks ?? []) : null,
+    downloads: apple?.apps[slug]?.weeks ?? null,
     platforms: landing?.platforms ?? [],
     version: landing?.version,
     releasedDaysAgo: daysSince(landing?.currentVersionReleaseDate, now),
     open: lastRow !== undefined && isOpenPeriod(lastRow.period, 'week', generatedAt),
-    quiet: quietNote(slug),
     earned: money ? (apple?.apps[slug]?.proceeds_eur ?? 0) : undefined,
     earnedRecent: money ? (sumMoney(apple?.apps[slug]?.weeks ?? []) ?? 0) : undefined,
   };
 });
 
-const familyApps = [
-  ...[...activityApps, ...NO_USAGE_COUNTS].map((slug) => landingFor(slug)),
-  ...storeApps,
-]
+const shownCards = appCards.filter((card) => isPublishedNow(card.downloads, card.weeks));
+const quietCards = appCards.filter((card) => !isPublishedNow(card.downloads, card.weeks));
+
+const familyApps = [...statsApps.map((slug) => landingFor(slug)), ...storeApps]
   .filter((app): app is NonNullable<typeof app> => app !== undefined && app.status === 'live')
   .filter((app, index, list) => list.findIndex((other) => other.slug === app.slug) === index);
-
-const principles = [
-  ['Counts, not people.', 'An install reports that it was active, never whose.'],
-  [
-    'No identifier leaves a device.',
-    'No user, device or Midgar ID rides along, and no IP address is kept.',
-  ],
-  [
-    `Anything under ${minCount} shows as <${minCount},`,
-    'so no figure points at a handful of people.',
-  ],
-  ['The code is open.', 'Every event is declared in one public registry.'],
-  ...(money
-    ? [
-        [
-          'Money is published as totals.',
-          'Earnings show as sums per week, month and app, never purchase by purchase. Euros are not held back, so a week with one sale shows what it earned.',
-        ],
-      ]
-    : []),
-];
 
 const activeEvent = events.find((event) => event.name === 'app.active');
 const carryFields = [
@@ -375,7 +349,7 @@ const codeLinks = [
   { href: statsUrl, label: 'public stats JSON', blurb: 'the numbers on this page' },
 ];
 
-const excerpt = statsExcerpt(stats, 2);
+const excerpt = statsExcerpt(stats);
 const proof = [
   {
     value: cadence.total,
@@ -386,11 +360,6 @@ const proof = [
     value: cadence.updated7,
     label: 'shipped an update in the last 7 days',
     note: `${cadence.updated30} of ${cadence.total} in the last 30 days`,
-  },
-  {
-    value: events.length,
-    label: 'kinds of count, declared in public',
-    note: 'An app can send nothing that is not in the registry.',
   },
   ...(contributionsYear
     ? [
@@ -434,13 +403,13 @@ const link =
     }
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
       <p class="prompt-line">curl -s api.midgarcorp.cc/v1/ops/public/stats</p>
-      <p class="open-live text-xs text-paper-muted dark:text-term-muted">
+      <p class="open-live text-xs text-paper-muted dark:text-term-muted" data-freshness>
         <span class="open-live__dot" aria-hidden="true"></span>
-        <span class="text-paper-green dark:text-term-green font-bold tracking-[0.16em]"
-          >LIVE DATA</span
+        <span class="open-live__promise font-bold tracking-[0.16em]" data-promise
+          >UPDATED DAILY</span
         >
         <span aria-hidden="true">·</span>
-        updated <time datetime={generatedAt} data-ago>{formatStamp(generatedAt)}</time>
+        <time datetime={generatedAt} data-ago>{formatStamp(generatedAt)}</time>
       </p>
     </div>
     <h1
@@ -453,9 +422,7 @@ const link =
     >
       {
         apple
-          ? money
-            ? `A year of Midgar's ${cadence.total} apps in public: every download, sale and euro Apple reports, and what Midgar's own counts and purchase ledger see, published as it is. Small counts stay private.`
-            : `A year of Midgar's ${cadence.total} apps in public: every download and sale Apple reports, and what Midgar's own counts and purchase ledger see, published as it is. Small numbers stay private.`
+          ? `Midgar's ${cadence.total} apps in public: every download${money ? ', sale and euro' : ' and sale'} Apple has reported since ${monthName(apple.first_day)}, beside what Midgar counts itself. Small counts stay private.`
           : `How many people use Midgar's ${cadence.total} apps, counted without identifiers and published as it is, straight from the same numbers Midgar runs on. Small numbers stay private.`
       }
     </p>
@@ -498,8 +465,8 @@ const link =
           aria-labelledby="year-title"
         >
           <div class="open-board__head">
-            <h2 id="year-title" class="term-label">
-              A year on the App Store
+            <h2 id="year-title" class="term-label open-board__title">
+              <span>On the App Store</span>
               <span class="open-board__range">
                 {formatDay(apple.first_day)} – {formatDay(apple.through)}
               </span>
@@ -525,7 +492,7 @@ const link =
                 <p class="open-year__title">
                   <span class="open-year__key open-year__key--money" aria-hidden="true" />
                   Earned, week by week
-                  <span class="open-year__span">≈ euros, never held back</span>
+                  <span class="open-year__span">≈ euros</span>
                 </p>
                 <ThresholdChart
                   cells={seriesOf(appleWeeks, 'proceeds_eur')}
@@ -543,10 +510,6 @@ const link =
               <p class="open-year__title">
                 <span class="open-year__key open-year__key--apple" aria-hidden="true" />
                 First-time downloads, week by week
-                <span class="open-year__span">
-                  {appleWeeks.length} finished weeks, from the week of{' '}
-                  {formatWeek(appleWeeks[0]?.period ?? apple.first_day)}
-                </span>
               </p>
               <ThresholdChart
                 cells={seriesOf(appleWeeks, 'downloads')}
@@ -558,17 +521,23 @@ const link =
                 label={describeSeries('First-time downloads', appleWeeks, 'downloads')}
               />
             </div>
-            {(era || money) && (
-              <div class="open-year__notes">
-                {money && <p class="open-year__note open-year__note--money">{moneyLine}</p>}
+            <div class="open-year__notes">
+              <ul class="open-legend">
+                <li>
+                  <span class="open-legend__key open-legend__key--hidden" /> under {minCount}, held
+                  back
+                </li>
+                <li>
+                  <span class="open-legend__key open-legend__key--line" /> publish line
+                </li>
                 {era && (
-                  <p class="open-year__note">
-                    <span class="open-year__era" aria-hidden="true" /> The shaded weeks are the ones
-                    Midgar also counts itself, exactly and without identifiers, below.
-                  </p>
+                  <li>
+                    <span class="open-legend__key open-legend__key--era" /> Midgar counts too, below
+                  </li>
                 )}
-              </div>
-            )}
+              </ul>
+              {money && <p class="open-year__note">{moneyLine}</p>}
+            </div>
           </div>
         </section>
       )
@@ -576,8 +545,8 @@ const link =
 
     <section class="open-board term-frame mt-6" aria-labelledby="board-title">
       <div class="open-board__head">
-        <h2 id="board-title" class="term-label">
-          Latest full week, counted by Midgar
+        <h2 id="board-title" class="term-label open-board__title">
+          <span>Latest full week, counted by Midgar</span>
           {week && <span class="open-board__range">{weekRange(week.period)}</span>}
         </h2>
         <p class="open-board__tags">
@@ -629,7 +598,6 @@ const link =
         sources.map((entry) => (
           <li class="open-sources__item">
             <SourceTag source={entry.source} />
-            <p class="open-sources__title">{entry.title}</p>
             <p class="open-sources__text">{entry.text}</p>
           </li>
         ))
@@ -649,17 +617,32 @@ const link =
     </dl>
 
     <ul class="open-rules">
+      <li class="open-rules__item">
+        <span aria-hidden="true" class="open-rules__mark">&gt;</span>
+        <span>
+          <strong>Counts, not people.</strong> No identifier leaves a device:
+          <a href="#how" class={link}>how a count travels</a>.
+        </span>
+      </li>
+      <li class="open-rules__item">
+        <span aria-hidden="true" class="open-rules__mark">&gt;</span>
+        <span>
+          <strong>Anything under {minCount} shows as &lt;{minCount},</strong> so no count points at a
+          handful of people.
+        </span>
+      </li>
       {
-        principles.map(([lead, rest]) => (
+        money && (
           <li class="open-rules__item">
             <span aria-hidden="true" class="open-rules__mark">
               &gt;
             </span>
             <span>
-              <strong class="font-bold text-paper-text dark:text-term-text">{lead}</strong> {rest}
+              <strong>Money is published as totals.</strong> Sums per week, month and app, never
+              held back: a week with one sale shows what it earned.
             </span>
           </li>
-        ))
+        )
       }
     </ul>
   </header>
@@ -670,22 +653,20 @@ const link =
         id="apple"
         command="open stats --source apple --months"
         title="Month by month, as Apple reports it"
-        blurb={`Every finished month since ${monthName(appleMonths[0]?.period ?? apple.first_day)}, from App Store Connect's sales and subscription reports, across every app.${appleMonths[0]?.period.slice(0, 7) === apple.first_day.slice(0, 7) ? ` The reports begin on ${formatDay(apple.first_day)}, so that first month is partial.` : ''} A hatched bar is a month under the publish line.`}
+        blurb={`Every full month since ${monthName(appleMonths[0]?.period ?? apple.first_day)}, across every app.${outsideNote}`}
       >
         {money && (
-          <div class="mb-5">
-            <MetricCard
-              title="Earned, month by month"
-              blurb={`${moneyLine} Refunds count against the month Apple reports them in.`}
-              rows={appleMonths}
-              field="proceeds_eur"
-              generatedAt={generatedAt}
-              minCount={minCount}
-              grain="month"
-              tone="money"
-              money
-            />
-          </div>
+          <MetricCard
+            title="Earned"
+            blurb="Refunds count against the month Apple reports them in."
+            rows={appleMonths}
+            field="proceeds_eur"
+            generatedAt={generatedAt}
+            minCount={minCount}
+            grain="month"
+            tone="money"
+            money
+          />
         )}
         <div class="open-grid open-grid--metrics">
           {appleCards.map((card) => (
@@ -808,7 +789,7 @@ const link =
     id="portfolio"
     command={`open stats --weeks ${weeks.length}`}
     title="Midgar's own counts, week by week"
-    blurb={`The last ${weeks.length} finished weeks, newest on the right, counted by the apps themselves and the purchase ledger: exact, but only from the app versions that send usage counts, so the earlier weeks sit under the publish line. A hatched bar is a week under it: something happened, fewer than ${minCount}, so it is held back. Purchases and AI requests cover every app.`}
+    blurb={`The last ${weeks.length} finished weeks. Installs are counted only by app versions that send counts, so the earliest weeks are low; purchases and AI requests cover every version.`}
   >
     {
       weeks.length > 0 ? (
@@ -825,10 +806,7 @@ const link =
               />
             ))}
           </div>
-          <ul class="open-legend mt-4">
-            <li>
-              <span class="open-legend__key open-legend__key--value" /> published
-            </li>
+          <ul class="open-legend">
             <li>
               <span class="open-legend__key open-legend__key--hidden" /> under {minCount}, held back
             </li>
@@ -944,13 +922,13 @@ const link =
     command="open stats --by app"
     title="Every app"
     blurb={apple
-      ? `Each app's first-time downloads from Apple's reports beside its weekly active installs from Midgar's own counts, over the last ${weeks.length} weeks, each on one scale shared by every app, the most downloaded first. Each card also says when the app last shipped an update.`
-      : `Weekly active installs per app over the last ${weeks.length} weeks, the busiest first, on one shared scale. Each card also says when the app last shipped an update, from the App Store.`}
+      ? `Apple's first-time downloads beside Midgar's weekly active installs${week ? ` in the week of ${formatWeek(week.period)}` : ''} and the ${weeks.length - 1} weeks before it, on one scale for every app.${money ? ` Earnings are since ${monthName(apple.first_day)}.` : ''}`
+      : `Weekly active installs per app over the last ${weeks.length} weeks, the busiest first, on one scale for every app.`}
   >
     {
       appCards.length > 0 ? (
         <div class="open-grid open-grid--apps">
-          {appCards.map((card) => (
+          {shownCards.map((card) => (
             <AppCountCard
               app={card.app}
               weeks={card.weeks}
@@ -962,10 +940,9 @@ const link =
               activeTop={activeTop}
               downloadsTop={downloadsTop}
               open={card.open}
-              quiet={card.quiet}
+              newest={week?.period ?? ''}
               earned={card.earned}
               earnedRecent={card.earnedRecent}
-              earnedSince={apple ? `since ${formatMonth(apple.first_day)}` : ''}
             />
           ))}
         </div>
@@ -975,18 +952,26 @@ const link =
         </p>
       )
     }
+    {
+      quietCards.length > 0 && (
+        <QuietApps
+          apps={quietCards}
+          title="Under the publish line"
+          text={`Fewer than ${minCount} first-time downloads and fewer than ${minCount} active installs in the newest week. At the right, ${money ? 'what each has earned and ' : ''}when it was last updated.`}
+        />
+      )
+    }
   </PageSection>
 
   <PageSection
     id="how"
     command="midgar signals --explain"
     title="How a count travels"
-    blurb="From a tap on someone's phone to a number on this page, in four steps. Nothing on the way can tell who it was."
+    blurb="From a tap on someone's phone to a number on this page. Nothing on the way can tell who it was."
   >
     <CountTrail
       eventName={activeEvent?.name ?? 'app.active'}
       fields={carryFields}
-      eventsCount={events.length}
       minCount={minCount}
     />
   </PageSection>
@@ -995,20 +980,8 @@ const link =
     id="measure"
     command="cat registry/signals.yaml"
     title="What is counted"
-    blurb={`The apps can send ${events.length} kinds of count and nothing else. Each carries only the app, the platform, the app version and, for some, the week the app was installed. The server keeps daily totals, never a log of what an install did, and the country read at Cloudflare's edge stays in identifier-free data points for 90 days.`}
+    blurb="The whole registry: an app can send nothing that is not in it."
   >
-    {
-      NO_USAGE_COUNTS.includes(kidsApp.slug) && (
-        <p class="mb-4 max-w-2xl text-sm text-paper-muted dark:text-term-muted">
-          {kidsApp.name}, in Apple's Kids Category, sends no usage counts yet: they begin with its
-          next version, with no identifier and no third-party software. Read Master of Flags'
-          <a href="/legal/master-of-flags/privacy/" class={link}>
-            privacy policy
-          </a>
-          .
-        </p>
-      )
-    }
     <div class="open-grid open-grid--catalog">
       <details class="open-catalog term-frame">
         <summary class="open-catalog__summary">
@@ -1074,7 +1047,7 @@ const link =
     id="code"
     command="git clone github.com/guitaripod/midgarkit"
     title="Check it yourself"
-    blurb="The numbers are one request away and the counting is open source. This is the start of what the API answered when this page was built."
+    blurb="The numbers are one request away and the counting is open source. This is the start of the answer this page was built from."
   >
     <div class="open-verify">
       <figure class="open-terminal">
@@ -1131,6 +1104,17 @@ const link =
     node.title = node.textContent ?? '';
     node.textContent = label;
   }
+
+  /** Stops the page from promising daily numbers when the ones it holds are more than two days old. */
+  function admitLateNumbers(line: HTMLElement | null) {
+    const promise = line?.querySelector('[data-promise]');
+    const at = Date.parse(line?.querySelector('time')?.dateTime ?? '');
+    if (!line || !promise || !(Date.now() - at > 2 * 24 * 3600 * 1000)) return;
+    promise.textContent = 'LAST UPDATED';
+    line.classList.add('open-live--late');
+  }
+
+  admitLateNumbers(document.querySelector<HTMLElement>('[data-freshness]'));
 </script>
 
 <style>
@@ -1158,6 +1142,10 @@ const link =
     gap: 0.5rem;
   }
 
+  .open-live__promise {
+    color: var(--oh-green);
+  }
+
   .open-live__dot {
     width: 0.5rem;
     height: 0.5rem;
@@ -1176,6 +1164,16 @@ const link =
     }
   }
 
+  :global(.open-live--late) .open-live__promise {
+    color: var(--oh-text);
+  }
+
+  :global(.open-live--late) .open-live__dot {
+    background: var(--oh-muted);
+    box-shadow: none;
+    animation: none;
+  }
+
   @keyframes open-pulse {
     0%,
     100% {
@@ -1187,8 +1185,8 @@ const link =
   }
 
   .open-family {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 2.75rem));
     gap: 0.6rem;
     margin: 1.75rem 0 0;
     padding: 0;
@@ -1208,17 +1206,17 @@ const link =
 
   .open-family :global(.open-family__icon) {
     display: block;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
     border-radius: 0.65rem;
     border: 1px solid var(--oh-border);
     object-fit: cover;
   }
 
-  @media (min-width: 40rem) {
-    .open-family :global(.open-family__icon) {
-      width: 2.75rem;
-      height: 2.75rem;
+  @media (min-width: 52rem) {
+    .open-family {
+      grid-template-columns: repeat(auto-fill, 2.75rem);
     }
   }
 
@@ -1251,8 +1249,13 @@ const link =
     border-bottom: 1px solid var(--oh-border);
   }
 
+  .open-board__title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+  }
+
   .open-board__range {
-    margin-left: 0.75rem;
     color: var(--oh-text);
     letter-spacing: 0.08em;
   }
@@ -1260,9 +1263,13 @@ const link =
   .open-board__tiles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 1.25rem;
+    gap: 0 1.25rem;
     margin: 0;
-    padding: 1.5rem 1.25rem 1.75rem;
+    padding: 1.5rem 1.25rem 0.25rem;
+  }
+
+  .open-board__tiles > :global(.bs) {
+    margin-bottom: 1.5rem;
   }
 
   .open-board__month {
@@ -1276,14 +1283,18 @@ const link =
   .open-board__month-tiles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 1.25rem;
-    margin: 0;
+    gap: 0 1.25rem;
+    margin: 0 0 -1rem;
+  }
+
+  .open-board__month-tiles > :global(.bs) {
+    margin-bottom: 1rem;
   }
 
   @container board (min-width: 46rem) {
     .open-board__tiles {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding: 2rem 1.75rem 2.25rem;
+      padding: 2rem 1.75rem 0.5rem;
     }
 
     .open-board__tiles > :global(.bs + .bs) {
@@ -1381,28 +1392,15 @@ const link =
 
   .open-year__notes {
     display: grid;
-    gap: 0.35rem;
-  }
-
-  .open-year__note--money {
-    display: block;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
   }
 
   .open-year__note {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
+    max-width: 60rem;
     font-size: 0.75rem;
+    line-height: 1.55;
     color: var(--oh-muted);
-  }
-
-  .open-year__era {
-    display: inline-block;
-    width: 0.9rem;
-    height: 0.6rem;
-    border-left: 1px dashed var(--oh-green);
-    background: color-mix(in srgb, var(--oh-green) 14%, transparent);
   }
 
   @container board (min-width: 46rem) {
@@ -1431,15 +1429,8 @@ const link =
     border-top: 1px solid var(--oh-border);
   }
 
-  .open-sources__title {
-    margin-top: 0.6rem;
-    font-weight: 700;
-    font-size: 0.875rem;
-    color: var(--oh-text);
-  }
-
   .open-sources__text {
-    margin-top: 0.3rem;
+    margin-top: 0.55rem;
     font-size: 0.75rem;
     line-height: 1.55;
     color: var(--oh-muted);
@@ -1462,6 +1453,12 @@ const link =
     flex-direction: column;
     padding: 1rem 1.1rem;
     background: var(--oh-panel);
+  }
+
+  @media (max-width: 47.99rem) {
+    .open-proof__cell:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 
   .open-proof__label {
@@ -1490,9 +1487,9 @@ const link =
     color: var(--oh-muted);
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 48rem) {
     .open-proof {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     }
   }
 
@@ -1506,9 +1503,14 @@ const link =
     color: var(--oh-muted);
   }
 
+  .open-rules strong {
+    font-weight: 700;
+    color: var(--oh-text);
+  }
+
   @media (min-width: 48rem) {
     .open-rules {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     }
   }
 
@@ -1534,17 +1536,21 @@ const link =
     }
   }
 
-  .open-grid--metrics,
-  .open-grid--catalog {
-    grid-template-columns: minmax(0, 1fr);
+  .open-grid--metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
   }
 
+  .open-grid--catalog,
   .open-grid--apps {
     grid-template-columns: minmax(0, 1fr);
   }
 
   @media (min-width: 40rem) {
-    .open-grid--metrics,
+    .open-grid--metrics {
+      column-gap: 1.25rem;
+    }
+
     .open-grid--apps,
     .open-grid--catalog {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1558,7 +1564,7 @@ const link =
     }
   }
 
-  @media (min-width: 112rem) {
+  @media (min-width: 84rem) {
     .open-grid--apps {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -1598,14 +1604,6 @@ const link =
     height: 0.6rem;
   }
 
-  .open-legend__key--value {
-    background: theme('colors.paper.green');
-  }
-
-  :global(.dark) .open-legend__key--value {
-    background: theme('colors.term.green');
-  }
-
   .open-legend__key--hidden {
     background-image: repeating-linear-gradient(
       135deg,
@@ -1631,27 +1629,9 @@ const link =
     border-top-color: theme('colors.term.amber');
   }
 
-  .open-quiet {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.5rem;
-  }
-
-  .open-quiet__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .open-quiet__app {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.875rem;
+  .open-legend__key--era {
+    border-left: 1px dashed var(--oh-green);
+    background: color-mix(in srgb, var(--oh-green) 14%, transparent);
   }
 
   .open-catalog {
@@ -1749,7 +1729,8 @@ const link =
     border-radius: 0;
     background: theme('colors.term.bg');
     padding: 1rem 1.1rem 1.2rem;
-    overflow-x: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
     font-size: 0.75rem;
     line-height: 1.6;
     color: theme('colors.term.text');

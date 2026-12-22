@@ -21,7 +21,6 @@ export interface Props {
   generatedAt: string;
   minCount: number;
   grain?: 'week' | 'month';
-  wide?: boolean;
   tone?: 'midgar' | 'apple' | 'money';
   money?: boolean;
 }
@@ -34,7 +33,6 @@ const {
   generatedAt,
   minCount,
   grain = 'week',
-  wide = false,
   tone = 'midgar',
   money = false,
 } = Astro.props;
@@ -43,33 +41,40 @@ const latest = latestOf(rows, field);
 const open = latest !== null && isOpenPeriod(latest.period, grain, generatedAt);
 const lastRowOpen =
   rows.length > 0 && isOpenPeriod(rows[rows.length - 1].period, grain, generatedAt);
-const when = latest
-  ? `${grain === 'month' ? formatMonth(latest.period) : `week of ${formatWeek(latest.period)}`}${open ? ', so far' : ''}`
-  : 'no data yet';
+const newest = rows[rows.length - 1]?.period;
+const when = !latest
+  ? 'no data yet'
+  : latest.period !== newest || open
+    ? `${grain === 'month' ? formatMonth(latest.period) : `week of ${formatWeek(latest.period)}`}${open ? ', so far' : ''}`
+    : null;
 const hiddenAll = latest !== null && !cells.some(isNumber);
 const label = describeSeries(title, rows, field, grain === 'month' ? 'months' : 'weeks');
 ---
 
-<article class:list={['term-frame p-4 sm:p-5 flex flex-col', { 'card-grid__wide': wide }]}>
+<article class="mc term-frame p-4 sm:p-5">
   <h3 class="term-label">{title}</h3>
   <p class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
     {
       latest && isNumber(latest.cell) ? (
-        <span class="text-4xl font-bold tracking-tight tabular-nums text-paper-text dark:text-term-text">
+        <span class="mc-number text-paper-text dark:text-term-text">
           {money ? `≈ ${formatEur(latest.cell)}` : latest.cell.toLocaleString('en-US')}
         </span>
       ) : latest && isHidden(latest.cell) ? (
-        <span class="text-4xl font-bold tracking-tight tabular-nums text-paper-muted dark:text-term-muted">
+        <span class="mc-number text-paper-muted dark:text-term-muted">
           {latest.cell}
           <span class="sr-only"> (hidden: fewer than {minCount})</span>
         </span>
       ) : (
-        <span class="text-4xl font-bold tracking-tight text-paper-faint dark:text-term-faint">
+        <span class="mc-number text-paper-faint dark:text-term-faint">
           –<span class="sr-only">not yet</span>
         </span>
       )
     }
-    <span class="text-xs text-paper-muted dark:text-term-muted whitespace-nowrap">{when}</span>
+    {
+      when && (
+        <span class="text-xs text-paper-muted dark:text-term-muted whitespace-nowrap">{when}</span>
+      )
+    }
   </p>
   <div class="mt-4">
     <ThresholdChart
@@ -84,10 +89,37 @@ const label = describeSeries(title, rows, field, grain === 'month' ? 'months' : 
     />
   </div>
   <p class="mt-3 text-xs leading-relaxed text-paper-muted dark:text-term-muted">
-    {
-      hiddenAll
-        ? `Every ${grain} so far is under the publish line, so none is shown yet. ${blurb}`
-        : blurb
-    }
+    {hiddenAll ? `${blurb} Every ${grain} so far is under ${minCount}.` : blurb}
   </p>
 </article>
+
+<style>
+  .mc {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+    row-gap: 0;
+    min-width: 0;
+    margin-bottom: 1rem;
+  }
+
+  .mc-number {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 40rem) {
+    .mc {
+      margin-bottom: 1.25rem;
+    }
+
+    .mc-number {
+      font-size: 2.25rem;
+    }
+  }
+</style>

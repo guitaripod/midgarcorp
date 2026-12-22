@@ -7,32 +7,31 @@ export interface Field {
 export interface Props {
   eventName: string;
   fields: Field[];
-  eventsCount: number;
   minCount: number;
 }
 
-const { eventName, fields, eventsCount, minCount } = Astro.props;
+const { eventName, fields, minCount } = Astro.props;
 
 const steps = [
   {
     where: 'on the device',
     title: 'An app counts a moment',
-    text: `Opened this week, finished the introduction, saw the purchase screen. ${eventsCount} kinds of count are declared, and an app can send nothing else.`,
+    text: 'Opened this week, finished the introduction, saw the purchase screen. Only what the public registry declares can be sent.',
   },
   {
     where: 'on the wire',
     title: 'Only the count travels',
-    text: 'The app, the platform, the app version and, for some counts, the week it was installed. No user, device or Midgar ID, and no IP address is kept.',
+    text: 'The app, its version, the platform and, for some counts, the week it was installed.',
   },
   {
     where: 'on the server',
     title: 'Kept as daily totals',
-    text: 'Each count becomes one more in a total per app and day. There is never a log of what one install did.',
+    text: 'Each count becomes one more in a total per app and day, never a log of what one install did.',
   },
   {
     where: 'on this page',
     title: 'Summed, then held back',
-    text: `Weeks and months are summed from the totals. Anything under ${minCount} is published as <${minCount}, and when it could be worked out from a total, one more figure is held back with it.`,
+    text: `Weeks and months are summed from the totals. When an app's count under ${minCount} could be worked out from the total, another app's is held back with it.`,
   },
 ];
 
@@ -86,8 +85,8 @@ const never = ['user or account', 'device identifier', 'Midgar ID', 'IP address'
         }
       </ul>
       <p class="trail-note">
-        A count names an app, never a person. The {eventsCount} kinds of count and every value they may
-        hold are listed below and in the public registry.
+        The country is read at Cloudflare's edge and stays for 90 days in data points that carry no
+        identifier.
       </p>
     </div>
   </div>
@@ -209,28 +208,51 @@ const never = ['user or account', 'device identifier', 'Midgar ID', 'IP address'
     font-weight: 700;
   }
 
+  @container trail (max-width: 39.99rem) {
+    .trail-steps {
+      gap: 0;
+    }
+
+    .trail-step {
+      padding: 0 0 1.1rem 1.1rem;
+      border: 0;
+      border-left: 1px dashed var(--tr-border);
+      background: none;
+    }
+
+    .trail-step:last-child {
+      padding-bottom: 0.25rem;
+    }
+
+    .trail-step::before {
+      content: '';
+      position: absolute;
+      left: -0.25rem;
+      top: 0.35rem;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: var(--tr-green);
+    }
+
+    .trail-title {
+      margin-top: 0.25rem;
+    }
+  }
+
   @container trail (min-width: 40rem) {
     .trail-steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .trail-carry {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
   }
 
   @container trail (min-width: 64rem) {
-    .trail {
-      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-      align-items: stretch;
-    }
-
-    .trail-steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @container trail (min-width: 84rem) {
-    .trail {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     .trail-steps {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -252,12 +274,6 @@ const never = ['user or account', 'device identifier', 'Midgar ID', 'IP address'
       color: var(--tr-green);
       font-size: 0.875rem;
       font-weight: 700;
-    }
-
-    .trail-carry {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 2rem;
     }
   }
 </style>
