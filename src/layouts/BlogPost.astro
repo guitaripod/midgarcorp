@@ -5,19 +5,21 @@ import TableOfContents from '@components/TableOfContents.astro';
 import BionicToggle from '@components/BionicToggle.astro';
 import EnhanceCodeBlocks from '@components/EnhanceCodeBlocks.astro';
 import { calculateReadingTime } from '@utils/reading-time';
-import { generateTableOfContents } from '@utils/toc';
+import { contentsOf } from '@utils/toc';
 import { markdownPath } from '@utils/llms';
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 
 export interface Props {
   post: CollectionEntry<'blog'>;
+  headings: MarkdownHeading[];
 }
 
-const { post } = Astro.props;
+const { post, headings } = Astro.props;
 const { title, seoTitle, description, pubDate, updatedDate, tags = [], image } = post.data;
 
 const readingTime = calculateReadingTime(post.body);
-const toc = generateTableOfContents(post.body);
+const contents = contentsOf(headings);
 
 const formattedPubDate = pubDate.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -88,15 +90,30 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
     </header>
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
-      <div class="lg:order-2">
-        {
-          toc.length > 0 && (
-            <aside class="sticky top-20">
-              <TableOfContents items={toc} />
-            </aside>
-          )
-        }
-      </div>
+      {
+        contents.length > 0 && (
+          <>
+            <details class="toc-fold term-frame lg:hidden" data-pagefind-ignore>
+              <summary class="term-label cursor-pointer px-4 py-3">
+                <span class="text-paper-green dark:text-term-green">##</span> on this page
+              </summary>
+              <nav class="px-4 pb-4" aria-label="On this page">
+                <TableOfContents items={contents} />
+              </nav>
+            </details>
+            <nav
+              class="sticky top-20 hidden max-h-[calc(100vh-6rem)] self-start overflow-y-auto lg:order-2 lg:block"
+              aria-label="On this page"
+              data-pagefind-ignore
+            >
+              <h2 class="term-label mb-4">
+                <span class="text-paper-green dark:text-term-green">##</span> on this page
+              </h2>
+              <TableOfContents items={contents} />
+            </nav>
+          </>
+        )
+      }
 
       <div class="min-w-0 lg:order-1">
         <div class="prose dark:prose-invert max-w-[46rem]">

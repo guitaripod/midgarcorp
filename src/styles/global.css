@@ -76,6 +76,10 @@
     font-family: theme('fontFamily.mono');
   }
 
+  .prose :where(h2, h3, h4)[id] {
+    scroll-margin-top: 5rem;
+  }
+
   .bionic-reading b {
     font-weight: 800;
   }

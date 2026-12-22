@@ -1,25 +1,6 @@
-export interface TocItem {
-  depth: number;
-  text: string;
-  slug: string;
-}
+import type { MarkdownHeading } from 'astro';
 
-export function generateTableOfContents(content: string): TocItem[] {
-  const headingRegex = /^(#{2,3})\s+(.+)$/gm;
-  const toc: TocItem[] = [];
-  let match;
-
-  while ((match = headingRegex.exec(content)) !== null) {
-    const depth = match[1].length;
-    const text = match[2];
-    const slug = text
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .trim();
-
-    toc.push({ depth, text, slug });
-  }
-
-  return toc;
-}
+/// The headings a post's contents list names: its sections and their subsections, with the ids
+/// Astro gave them.
+export const contentsOf = (headings: MarkdownHeading[]): MarkdownHeading[] =>
+  headings.filter(({ depth }) => depth === 2 || depth === 3);

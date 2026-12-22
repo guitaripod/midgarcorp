@@ -1,83 +1,44 @@
 ---
-import type { TocItem } from '@utils/toc';
+import type { MarkdownHeading } from 'astro';
 
 export interface Props {
-  items: TocItem[];
+  items: MarkdownHeading[];
 }
 
 const { items } = Astro.props;
 ---
 
-<nav class="toc" aria-label="Table of contents">
-  <h2 class="term-label mb-4">
-    <span class="text-paper-green dark:text-term-green">##</span> on this page
-  </h2>
-  <ul class="space-y-2 text-sm">
-    {
-      items.map((item) => (
-        <li style={`padding-left: ${(item.depth - 2) * 1}rem`}>
-          <a href={`#${item.slug}`} class="toc-link block py-1" data-toc-link>
-            {item.text}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</nav>
+<ul class="space-y-2 text-sm">
+  {
+    items.map((item) => (
+      <li style={`padding-left: ${item.depth - 2}rem`}>
+        <a href={`#${item.slug}`} class="toc-link block py-1" data-toc-link={item.slug}>
+          {item.text}
+        </a>
+      </li>
+    ))
+  }
+</ul>
 
 <script>
-  function initTableOfContents() {
-    const tocLinks = document.querySelectorAll('[data-toc-link]');
-    if (tocLinks.length === 0) return;
-
-    // Get all headings
-    const headings = Array.from(document.querySelectorAll('h2[id], h3[id]'));
-
-    // Set up intersection observer
+  /// Marks the section being read in every copy of the list: the folded one and the sidebar.
+  function followHeadings() {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const id = entry.target.getAttribute('id');
-          const tocLink = document.querySelector(`[data-toc-link][href="#${id}"]`);
-
-          if (entry.isIntersecting) {
-            // Remove active class from all links
-            tocLinks.forEach((link) => link.classList.remove('active'));
-            // Add active class to current link
-            if (tocLink) tocLink.classList.add('active');
-          }
-        });
-      },
-      {
-        rootMargin: '-80px 0px -70% 0px',
-        threshold: 1,
-      }
+      (entries) =>
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }) =>
+            links.forEach((link) =>
+              link.classList.toggle('active', link.dataset.tocLink === target.id)
+            )
+          ),
+      { rootMargin: '-80px 0px -70% 0px', threshold: 1 }
     );
-
-    // Observe all headings
-    headings.forEach((heading) => observer.observe(heading));
-
-    // Smooth scroll behavior
-    tocLinks.forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href').slice(1);
-        const targetElement = document.getElementById(targetId);
-
-        if (targetElement) {
-          const offset = 80;
-          const targetPosition = targetElement.offsetTop - offset;
-
-          window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth',
-          });
-          history.replaceState(null, '', `#${targetId}`);
-        }
-      });
-    });
+    document
+      .querySelectorAll('.prose :is(h2, h3)[id]')
+      .forEach((heading) => observer.observe(heading));
   }
 
-  document.addEventListener('DOMContentLoaded', initTableOfContents);
-  document.addEventListener('astro:after-swap', initTableOfContents);
+  document.addEventListener('DOMContentLoaded', followHeadings);
 </script>
