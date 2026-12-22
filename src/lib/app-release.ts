@@ -34,6 +34,31 @@ export function releaseHeadline(notes: string | null | undefined): string | null
   return clip(sentence, HEADLINE_MAX);
 }
 
+const versionParts = (version: string): number[] =>
+  version.split('.').map((part) => Number.parseInt(part, 10) || 0);
+
+/// Whether a dotted version is at or past another, comparing each number in turn; a missing
+/// version is never past anything.
+export function versionAtLeast(version: string | undefined, first: string): boolean {
+  if (!version) return false;
+  const have = versionParts(version);
+  const need = versionParts(first);
+  for (let index = 0; index < Math.max(have.length, need.length); index += 1) {
+    const difference = (have[index] ?? 0) - (need[index] ?? 0);
+    if (difference !== 0) return difference > 0;
+  }
+  return true;
+}
+
+/// "New in 7.0" while the App Store serves 7.0 or one of its fixes, and nothing before or after,
+/// so a page never calls a feature new once the app has moved on.
+export function newIn(release: string, live: string | undefined): string | null {
+  if (!live) return null;
+  const [major = 0, minor = 0] = versionParts(live);
+  const [releaseMajor = 0, releaseMinor = 0] = versionParts(release);
+  return major === releaseMajor && minor === releaseMinor ? `New in ${release}` : null;
+}
+
 /// Whether a release landed within the last `days` days of `now`.
 export function shippedWithin(iso: string | null | undefined, days: number, now: Date): boolean {
   if (!iso) return false;

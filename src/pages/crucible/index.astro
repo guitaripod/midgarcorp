@@ -9,6 +9,7 @@ import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
+import { newIn } from '../../lib/app-release';
 
 export const prerender = true;
 
@@ -262,7 +263,7 @@ const siblings = siblingApps(landingApps, 'crucible');
 
     <section class="feature feature-wide" aria-labelledby="community-title">
       <div class="feature-text">
-        <p class="new">New in 2.12</p>
+        <p class="new">{newIn('2.12', app.version) ?? 'With Trakt'}</p>
         <h2 id="community-title" class="display feature-title">See what people say.</h2>
         <p>
           With Trakt connected, every movie, show and episode has its community: Trakt’s score and

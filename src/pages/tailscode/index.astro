@@ -13,6 +13,7 @@ import appWork from '@data/app-work.json';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
+import { newIn } from '../../lib/app-release';
 
 export const prerender = true;
 
@@ -30,14 +31,6 @@ const ogImage = `/og/tailscode.png?v=${OG_REV}`;
 const subtitle = app.name.includes(':')
   ? app.name.split(':').slice(1).join(':').trim()
   : (app.category ?? '');
-
-/// Whether the App Store's live version is 2.0 or later. The page reads the version from the store
-/// facts the site refreshes, so what speaks of 2.0 appears by itself once 2.0 is out and never before.
-const [major, minor] = (app.version ?? '').split('.').map((part) => Number.parseInt(part, 10) || 0);
-const isTwo = (major ?? 0) >= 2;
-
-/// Whether the store's live version is 2.1 or later, which brings model peers to iPhone, iPad and Mac.
-const isTwoOne = (major ?? 0) > 2 || ((major ?? 0) === 2 && (minor ?? 0) >= 1);
 
 /// The store's header line, with its last word apart so the page can light it.
 const headlineBreak = c.heroHeadline.lastIndexOf(' ');
@@ -440,16 +433,10 @@ const siblings = siblingApps(landingApps, 'tailscode');
             {subtitle && <span>{subtitle}</span>}
           </div>
           {
-            isTwoOne ? (
+            newIn('2.1', app.version) && (
               <p class="kicker edition">
                 <a href="#peers">New · Tailscode 2.1: model peers →</a>
               </p>
-            ) : (
-              isTwo && (
-                <p class="kicker edition">
-                  <a href="#masters">New · Tailscode 2.0: Masters →</a>
-                </p>
-              )
             )
           }
           <p class="display hero-title">

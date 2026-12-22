@@ -12,6 +12,7 @@ import { duoCombo } from '@data/duo';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
+import { newIn } from '../../lib/app-release';
 import { privacyUrlFor, supportPath } from '../../utils/app-links';
 import {
   daysInSpace,
@@ -149,18 +150,9 @@ const duo = duoCombo('solarbeam');
 
 const showsRating = app.ratingCount >= 5;
 
-/// Whether the App Store already carries `version` or later, read from the live store facts the build fetched,
-/// so a feature waiting in review is announced as coming rather than as here.
-const storeHas = (version: string) => {
-  const parts = (v: string) => v.split('.').map((n) => Number.parseInt(n, 10) || 0);
-  const [have, want] = [parts(app.version ?? '0'), parts(version)];
-  for (let i = 0; i < Math.max(have.length, want.length); i++) {
-    if ((have[i] ?? 0) !== (want[i] ?? 0)) return (have[i] ?? 0) > (want[i] ?? 0);
-  }
-  return true;
-};
-const toursLive = storeHas('6.3.0');
-const asteroidsLive = storeHas('7.0.0');
+/// A section's kicker, which calls what it shows new while the store still serves the release that brought it.
+const kicker = (topic: string, release: string) =>
+  [topic, newIn(release, app.version)].filter(Boolean).join(' · ');
 
 /// Solar Beam 7.0's Asteroids tab as its own renderer draws it, cropped from the phone renders to
 /// one frame: the live board, a Flyby closing on the Earth, The Record and the fireballs.
@@ -277,21 +269,11 @@ const siblings = siblingApps(landingApps, 'solarbeam');
             </p>
           )
         }
-        {
-          toursLive ? (
-            <p class="hero-note">
-              <span class="readout">New in 6.3</span>A guided tour of every Picture of the Day: the
-              camera flies to each place worth a closer look while a guide tells you what you are
-              seeing. <a href="#guided-tour">Watch one</a>
-            </p>
-          ) : (
-            <p class="hero-note">
-              <span class="readout">New in 6.0</span>
-              The Planetarium on Apple TV: ten spheres of pictures around a sun, drawn live in
-              Metal.
-            </p>
-          )
-        }
+        <p class="hero-note">
+          <span class="readout">{newIn('6.3', app.version) ?? 'Every day'}</span>A guided tour of
+          the Picture of the Day: the camera flies to each place worth a closer look while a guide
+          tells you what you are seeing. <a href="#guided-tour">Watch one</a>
+        </p>
       </div>
     </section>
 
@@ -303,7 +285,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
       <div class="scene-inner">
         <div class="tour-head">
           <div>
-            <p class="kicker">Asteroids, live · {asteroidsLive ? 'New in 7.0' : 'Coming in 7.0'}</p>
+            <p class="kicker">{kicker('Asteroids, live', '7.0')}</p>
             <h2 id="asteroids-live-title" class="display scene-title">
               Everything passing the Earth, <em>live</em>.
             </h2>
@@ -354,7 +336,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
       <div class="scene-inner">
         <div class="tour-head">
           <div>
-            <p class="kicker">Guided tours · {toursLive ? 'New in 6.3' : 'Coming in 6.3'}</p>
+            <p class="kicker">{kicker('Guided tours', '6.3')}</p>
             <h2 id="tour-title" class="display scene-title">Every picture, <em>guided</em>.</h2>
           </div>
           <p class="scene-lede">

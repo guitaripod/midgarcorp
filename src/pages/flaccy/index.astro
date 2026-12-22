@@ -10,6 +10,7 @@ import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
+import { newIn, versionAtLeast } from '../../lib/app-release';
 import { privacyUrlFor, supportPath } from '../../utils/app-links';
 import { duoCombo } from '@data/duo';
 import { eqPath, EQ_BANDS, EQ_START } from '../../lib/eq-curve';
@@ -109,20 +110,9 @@ const asks = ['Rainy Sunday morning, calm, about 40 minutes', 'Upbeat, for a 30 
 
 const versionLabel = app.version ? `Version ${app.version}` : null;
 
-/// Whether the App Store's live version is 2.0 or later. The page reads the version from the store facts the site
-/// refreshes, so what speaks of 2.0 appears by itself once 2.0 is out and never before.
-const isTwo = Number.parseInt((app.version ?? '').split('.')[0] ?? '', 10) >= 2;
-
-/// Whether the App Store's live version is at least `major.minor`, so what a release adds appears once it is out.
-const liveAtLeast = (major: number, minor: number) => {
-  const [liveMajor = Number.NaN, liveMinor = 0] = (app.version ?? '')
-    .split('.')
-    .map((part) => Number.parseInt(part, 10));
-  return liveMajor > major || (liveMajor === major && liveMinor >= minor);
-};
-
-/// Whether Behind the Song and Play On are out: the release after 2.3 carries them.
-const isTwoFour = liveAtLeast(2, 4);
+/// Whether Behind the Song and Play On are out: the release after 2.3 carries them. The page reads the version from
+/// the store facts the site refreshes, so what 2.4 adds appears by itself once it is out and never before.
+const isTwoFour = versionAtLeast(app.version, '2.4');
 
 /// The question 2.0 adds to the page's own, after the equalizer's.
 const themesQuestion = {
@@ -134,10 +124,7 @@ const playOnQuestion = {
   q: 'Can I move what is playing to another device?',
   a: 'Yes, with Play On. Tap Play On in the player, where the AirPlay button sits until a Flaccy Server is connected, or in the transport bar on Mac, and choose a device: the music carries on there from the same moment, with its queue, shuffle and repeat. Or take control of a device that is already playing and run it from the one in your hand: play, pause, skip, seek, volume, Up Next and the sleep timer. Play On works between iPhone, iPad, Mac and Linux through your own Flaccy Server, at home or over Tailscale. On Apple devices it comes with Lifetime, the yearly plan and the trial; on Linux it is free.',
 };
-const releaseQuestions = [
-  ...(isTwo ? [themesQuestion] : []),
-  ...(isTwoFour ? [playOnQuestion] : []),
-];
+const releaseQuestions = [themesQuestion, ...(isTwoFour ? [playOnQuestion] : [])];
 const faq = [...c.faq.slice(0, 2), ...releaseQuestions, ...c.faq.slice(2)];
 
 /// What 2.4 brought, in the words of its release notes.
@@ -160,7 +147,7 @@ const twoFourPoints = [
   },
 ];
 
-/// What 2.0 brought, in the words of its release notes.
+/// What makes up the player since 2.0, in the words of its release notes.
 const twoPoints = [
   {
     title: 'Themes',
@@ -237,7 +224,6 @@ const siblings = siblingApps(landingApps, 'flaccy');
             <h1 id="app-name">Flaccy</h1>
             <span>Lossless FLAC Player</span>
           </div>
-          {isTwo && <p class="kicker edition">New · Flaccy 2.0</p>}
           <p class="display hero-title">Hear what you <span class="glow">own.</span></p>
           <p class="hero-sub">
             Flaccy plays the music you own at full quality, FLAC, ALAC, WAV, AIFF, MP3 and AAC, with
@@ -279,7 +265,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
     {
       isTwoFour && (
         <section class="band two" aria-labelledby="two-four-title">
-          <p class="kicker-band">New in 2.4</p>
+          <p class="kicker-band">{newIn('2.4', app.version) ?? 'Behind the Song and Play On'}</p>
           <h2 id="two-four-title" class="display band-title">
             The story of every song, on every device.
           </h2>
@@ -295,24 +281,20 @@ const siblings = siblingApps(landingApps, 'flaccy');
       )
     }
 
-    {
-      isTwo && (
-        <section class="band two" aria-labelledby="two-title">
-          <p class="kicker-band">New in 2.0</p>
-          <h2 id="two-title" class="display band-title">
-            The whole player, grown up.
-          </h2>
-          <ul class="two-points">
-            {twoPoints.map((point) => (
-              <li>
-                <h3>{point.title}</h3>
-                <p>{point.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    <section class="band two" aria-labelledby="two-title">
+      <p class="kicker-band">The player</p>
+      <h2 id="two-title" class="display band-title">The whole player, grown up.</h2>
+      <ul class="two-points">
+        {
+          twoPoints.map((point) => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
     <section class="scene formats bleed" aria-labelledby="formats-title">
       <div class="scene-inner formats-grid">
@@ -442,9 +424,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
           </figcaption>
         </figure>
         <div class="describe">
-          <p class="kicker kicker-teal">
-            {isTwo ? 'Describe the Sound' : 'New in 1.19 · Describe the Sound'}
-          </p>
+          <p class="kicker kicker-teal">Describe the Sound</p>
           <p class="ask" aria-hidden="true">Warmer, with softer cymbals</p>
           <p>
             Or say how you want your music to sound, and Flaccy shapes the curve for what you are
@@ -455,49 +435,46 @@ const siblings = siblingApps(landingApps, 'flaccy');
       </div>
     </section>
 
-    {
-      isTwo && (
-        <section id="themes" class="scene themes bleed" aria-labelledby="themes-title">
-          <div class="scene-inner">
-            <div class="themes-head">
-              <p class="kicker kicker-violet">Themes</p>
-              <h2 id="themes-title" class="display scene-title">
-                Make it look like <span class="glow">yours.</span>
-              </h2>
-              <p class="scene-lede">
-                Six themes come with Flaccy, and each one changes the type, the shapes and the
-                layout, not only the colors. See your albums as a grid, a wall of covers, a list or
-                a carousel, on iPhone, iPad, Mac and Linux, with your Apple Watch following your
-                iPhone.
-              </p>
-              <p class="themes-fine">
-                A theme is a folder holding one text file. Copy any of the six, change a line, and
-                it is yours; your own cover shape, corners and font sit over whichever theme is on.
-              </p>
-            </div>
-            <ul class="theme-strip">
-              {themes.map((theme) => (
-                <li>
-                  <img
-                    class="theme-phone"
-                    src={theme.shot.src}
-                    srcset={theme.shot.srcset}
-                    sizes="(min-width: 1024px) min(17vw, 300px), 60vw"
-                    width={theme.shot.w}
-                    height={theme.shot.h}
-                    alt={theme.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <h3>{theme.name}</h3>
-                  <p>{theme.line}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )
-    }
+    <section id="themes" class="scene themes bleed" aria-labelledby="themes-title">
+      <div class="scene-inner">
+        <div class="themes-head">
+          <p class="kicker kicker-violet">Themes</p>
+          <h2 id="themes-title" class="display scene-title">
+            Make it look like <span class="glow">yours.</span>
+          </h2>
+          <p class="scene-lede">
+            Six themes come with Flaccy, and each one changes the type, the shapes and the layout,
+            not only the colors. See your albums as a grid, a wall of covers, a list or a carousel,
+            on iPhone, iPad, Mac and Linux, with your Apple Watch following your iPhone.
+          </p>
+          <p class="themes-fine">
+            A theme is a folder holding one text file. Copy any of the six, change a line, and it is
+            yours; your own cover shape, corners and font sit over whichever theme is on.
+          </p>
+        </div>
+        <ul class="theme-strip" data-strip aria-label="The six themes">
+          {
+            themes.map((theme) => (
+              <li>
+                <img
+                  class="theme-phone"
+                  src={theme.shot.src}
+                  srcset={theme.shot.srcset}
+                  sizes="(min-width: 1024px) min(17vw, 300px), 60vw"
+                  width={theme.shot.w}
+                  height={theme.shot.h}
+                  alt={theme.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>{theme.name}</h3>
+                <p>{theme.line}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
 
     <section class="scene lyrics bleed" aria-labelledby="lyrics-title">
       <div class="scene-inner lyrics-grid">
@@ -553,7 +530,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
 
     <section class="band playlist" aria-labelledby="playlist-title">
       <div class="playlist-head">
-        <p class="kicker-band">{isTwo ? 'Make a Playlist' : 'New in 1.19 · Make a Playlist'}</p>
+        <p class="kicker-band">Make a Playlist</p>
         <h2 id="playlist-title" class="display band-title">Say what you want to hear.</h2>
         <div class="asks" aria-hidden="true">
           {asks.map((a) => <p class="ask ask-band">{a}</p>)}
@@ -1032,11 +1009,6 @@ const siblings = siblingApps(landingApps, 'flaccy');
 
   .kicker-violet {
     color: var(--violet);
-  }
-
-  .edition {
-    color: #ff9fb6;
-    margin-bottom: 0.6rem;
   }
 
   .two-points {

@@ -10,6 +10,7 @@ import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
+import { newIn } from '../../lib/app-release';
 import { privacyUrlFor, supportPath } from '../../utils/app-links';
 
 export const prerender = true;
@@ -211,7 +212,7 @@ const siblings = siblingApps(landingApps, 'masterofflags');
           <h1 id="app-name">Master of Flags</h1>
           <span>World Quiz</span>
         </div>
-        <p class="kicker">New in 5.0 · The Atlas</p>
+        <p class="kicker">{[newIn('5.0', app.version), 'The Atlas'].filter(Boolean).join(' · ')}</p>
         <p class="display hero-title">Paint the world with every flag you <em>learn.</em></p>
         <p class="hero-sub">
           A flag and capitals quiz played on a 3D globe that becomes yours: every country you get
