@@ -368,7 +368,6 @@
       if (dialog.open) return;
       lastFocused = document.activeElement;
       dialog.showModal();
-      document.documentElement.style.overflow = 'hidden';
       input.focus();
       input.select();
       if (input.value.trim()) {
@@ -384,7 +383,6 @@
     };
 
     dialog.addEventListener('close', () => {
-      document.documentElement.style.overflow = '';
       requestId++;
       if (lastFocused instanceof HTMLElement) lastFocused.focus();
     });

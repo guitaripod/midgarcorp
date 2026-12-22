@@ -21,6 +21,11 @@
     background: theme('colors.term.bg') var(--scanlines) 0 0 / 100% 3px;
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
   @font-face {
     font-family: 'JetBrains Mono';
     font-style: normal;
@@ -287,6 +292,14 @@ body[data-shell='wide'] {
 
 .dark .act-sparksvg-lg {
   filter: drop-shadow(0 0 3px rgba(51, 255, 102, 0.35));
+}
+
+@media (max-width: 639px) {
+  .strip-bleed {
+    margin-inline: calc(-1 * var(--shell-gutter));
+    padding-inline: var(--shell-gutter);
+    scroll-padding-inline: var(--shell-gutter);
+  }
 }
 
 .act-hm-label {

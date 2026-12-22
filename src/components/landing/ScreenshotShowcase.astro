@@ -60,6 +60,7 @@ const panelCss = multi
   aria-label={`${app.shortName} screenshots`}
   class="screenshot-showcase"
   data-showcase={name}
+  data-gallery={JSON.stringify(gallery)}
   style={`--accent:${app.content.accentColor}`}
 >
   {
@@ -94,7 +95,7 @@ const panelCss = multi
       devices.map((device, di) => (
         <div data-panel={device} class="device-panel">
           <ul
-            class="no-scrollbar flex snap-x snap-mandatory items-start gap-5 overflow-x-auto pb-4"
+            class="no-scrollbar strip-bleed flex snap-x snap-mandatory items-start gap-5 overflow-x-auto pb-4"
             tabindex="0"
             aria-label={`${app.shortName} screenshots, scroll sideways`}
           >
@@ -114,7 +115,7 @@ const panelCss = multi
                       w={shot.w}
                       h={shot.h}
                       framed={shot.framed}
-                      alt={`${app.shortName} — ${captionFor(device, i)}`}
+                      alt={`${app.shortName}: ${captionFor(device, i)}`}
                       eager={di === 0 && i === 0}
                       heights={heights[device]}
                     />
@@ -137,7 +138,7 @@ const panelCss = multi
                     </svg>
                   </span>
                 </button>
-                <p class="max-w-[16rem] text-center text-xs text-paper-muted dark:text-term-muted">
+                <p class="shot-caption text-center text-xs text-paper-muted dark:text-term-muted">
                   {captionFor(device, i)}
                 </p>
               </li>
@@ -212,6 +213,13 @@ const panelCss = multi
 
   .device-panel ul > li:last-child {
     margin-inline-end: auto;
+  }
+
+  .shot-caption {
+    contain: inline-size;
+    width: 100%;
+    max-width: 24rem;
+    text-wrap: balance;
   }
 
   .shot-btn {
@@ -390,118 +398,86 @@ const panelCss = multi
   }
 </style>
 
-<script is:inline define:vars={{ name, devices, gallery }}>
-  (function () {
-    const root = document.querySelector('[data-showcase="' + name + '"]');
-    if (!root) return;
+<script>
+  import { onSwipe, preloadAround } from '@utils/picture-viewer';
 
-    const radios = devices.map((d) => root.querySelector('#' + name + '-' + d));
-    const panels = devices.map((d) => root.querySelector('[data-panel="' + d + '"]'));
-    const labels = devices.map((d) => root.querySelector('label[data-device="' + d + '"]'));
-    function sync() {
-      radios.forEach((r, i) => {
-        const on = !r || r.checked;
-        if (panels[i]) panels[i].style.display = on ? '' : 'none';
-        if (labels[i]) {
-          labels[i].classList.toggle('border-paper-green', on);
-          labels[i].classList.toggle('text-paper-green', on);
-          labels[i].classList.toggle('dark:border-term-green', on);
-          labels[i].classList.toggle('dark:text-term-green', on);
-        }
+  interface Shot {
+    src: string;
+    caption: string;
+  }
+
+  const CHOSEN = [
+    'border-paper-green',
+    'text-paper-green',
+    'dark:border-term-green',
+    'dark:text-term-green',
+  ];
+
+  /// Colours the chosen device's tab; which device's pictures show is up to the stylesheet.
+  function startTabs(root: HTMLElement) {
+    const radios = Array.from(root.querySelectorAll<HTMLInputElement>('.device-radio'));
+    const sync = () =>
+      radios.forEach((radio) => {
+        const label = root.querySelector(`label[data-device="${radio.value}"]`);
+        CHOSEN.forEach((name) => label?.classList.toggle(name, radio.checked));
       });
-    }
-    radios.forEach((r) => r && r.addEventListener('change', sync));
+    radios.forEach((radio) => radio.addEventListener('change', sync));
     sync();
+  }
 
-    const dialog = root.querySelector('.lightbox');
-    if (!dialog || typeof dialog.showModal !== 'function') return;
-    const img = dialog.querySelector('.lb-img');
-    const caption = dialog.querySelector('.lb-caption');
-    const counter = dialog.querySelector('.lb-counter');
-    const prevBtn = dialog.querySelector('.lb-prev');
-    const nextBtn = dialog.querySelector('.lb-next');
-    const closeBtn = dialog.querySelector('.lb-close');
-    let device = devices[0];
+  /// Opens a picture at full size in the section's dialog; buttons, arrow keys and swipes go through
+  /// the pictures of the same device.
+  function startViewer(root: HTMLElement) {
+    const dialog = root.querySelector<HTMLDialogElement>('.lightbox');
+    const image = dialog?.querySelector<HTMLImageElement>('.lb-img');
+    const caption = dialog?.querySelector('.lb-caption');
+    const counter = dialog?.querySelector('.lb-counter');
+    if (!dialog?.showModal || !image || !caption || !counter) return;
+
+    const gallery: Record<string, Shot[]> = JSON.parse(root.dataset.gallery ?? '{}');
+    const steps = dialog.querySelectorAll<HTMLButtonElement>('.lb-nav');
+    let shots: Shot[] = [];
     let index = 0;
 
-    function shots() {
-      return gallery[device] || [];
-    }
-    function render() {
-      const items = shots();
-      const shot = items[index];
-      if (!shot) return;
-      img.src = shot.src;
-      img.alt = shot.caption || '';
-      caption.textContent = shot.caption || '';
-      counter.textContent = index + 1 + ' / ' + items.length;
-      const many = items.length > 1;
-      prevBtn.hidden = !many;
-      nextBtn.hidden = !many;
-    }
-    function step(delta) {
-      const n = shots().length;
-      if (!n) return;
-      index = (index + delta + n) % n;
-      render();
-    }
-    function open(d, i) {
-      device = d;
-      index = i;
-      render();
-      dialog.showModal();
-      document.documentElement.style.overflow = 'hidden';
-    }
+    const show = (at: number) => {
+      index = (at + shots.length) % shots.length;
+      const shot = shots[index];
+      image.src = shot.src;
+      image.alt = shot.caption;
+      caption.textContent = shot.caption;
+      counter.textContent = `${index + 1} / ${shots.length}`;
+      steps.forEach((button) => (button.hidden = shots.length < 2));
+      preloadAround(
+        shots.map(({ src }) => src),
+        index
+      );
+    };
 
-    root.querySelectorAll('.shot-btn').forEach((btn) => {
-      const fire = () => open(btn.dataset.device, parseInt(btn.dataset.index, 10));
-      btn.addEventListener('click', fire);
-      btn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          fire();
-        }
-      });
+    root.querySelectorAll<HTMLButtonElement>('.shot-btn').forEach((button) =>
+      button.addEventListener('click', () => {
+        shots = gallery[button.dataset.device ?? ''] ?? [];
+        if (!shots.length) return;
+        show(Number(button.dataset.index));
+        dialog.showModal();
+      })
+    );
+    dialog.querySelector('.lb-prev')?.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('.lb-next')?.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('.lb-close')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
     });
-    prevBtn.addEventListener('click', () => step(-1));
-    nextBtn.addEventListener('click', () => step(1));
-    closeBtn.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => {
-      document.documentElement.style.overflow = '';
+    dialog.addEventListener('keydown', (event) => {
+      const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!delta) return;
+      event.preventDefault();
+      show(index + delta);
     });
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        step(-1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        step(1);
-      }
-    });
+    onSwipe(dialog, (delta) => show(index + delta));
+  }
 
-    let sx = 0;
-    let sy = 0;
-    dialog.addEventListener(
-      'touchstart',
-      (e) => {
-        const t = e.changedTouches[0];
-        sx = t.clientX;
-        sy = t.clientY;
-      },
-      { passive: true }
-    );
-    dialog.addEventListener(
-      'touchend',
-      (e) => {
-        const t = e.changedTouches[0];
-        const dx = t.clientX - sx;
-        const dy = t.clientY - sy;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
-      },
-      { passive: true }
-    );
-  })();
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
+    startTabs(root);
+    startViewer(root);
+  });
 </script>

@@ -1532,11 +1532,9 @@ const siblings = siblingApps(landingApps, 'tailscode');
     </aside>
   </div>
 
-  <div
+  <dialog
     id="shot-lightbox"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
+    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center border-0 bg-black/90 p-0 backdrop-blur-sm open:flex"
     aria-label="Screenshot at full resolution"
   >
     <img id="shot-lightbox-img" alt="" draggable="false" />
@@ -1564,65 +1562,65 @@ const siblings = siblingApps(landingApps, 'tailscode');
     >
       ›
     </button>
-  </div>
+  </dialog>
 
   <script>
-    const box = document.getElementById('shot-lightbox') as HTMLDivElement;
-    const view = document.getElementById('shot-lightbox-img') as HTMLImageElement;
-    let rail: HTMLImageElement[] = [];
-    let at = -1;
+    import { onSwipe, preloadAround } from '@utils/picture-viewer';
 
-    const visible = () =>
-      Array.from(document.querySelectorAll<HTMLImageElement>('img[data-full]')).filter(
-        (img) => img.offsetParent !== null
-      );
+    /// Opens any picture with a full-resolution twin in a dialog, and goes through the ones showing
+    /// in this theme by button, arrow key or swipe. A press on the open picture zooms to its real size.
+    function startViewer(box: HTMLDialogElement, view: HTMLImageElement) {
+      const pictures = Array.from(document.querySelectorAll<HTMLImageElement>('img[data-full]'));
+      const full = (picture: HTMLImageElement) => picture.dataset.full ?? picture.src;
+      let rail: HTMLImageElement[] = [];
+      let at = 0;
 
-    const show = (index: number) => {
-      at = (index + rail.length) % rail.length;
-      const source = rail[at];
-      view.src = source.dataset.full ?? source.src;
-      view.alt = source.alt;
-      view.classList.remove('zoomed');
-    };
+      const show = (index: number) => {
+        at = (index + rail.length) % rail.length;
+        view.src = full(rail[at]);
+        view.alt = rail[at].alt;
+        view.classList.remove('zoomed');
+        preloadAround(rail.map(full), at);
+      };
 
-    const open = (source: HTMLImageElement) => {
-      rail = visible();
-      box.classList.remove('hidden');
-      box.classList.add('flex');
-      document.documentElement.style.overflow = 'hidden';
-      show(rail.indexOf(source));
-    };
+      const open = (picture: HTMLImageElement) => {
+        rail = pictures.filter((other) => other.offsetParent !== null);
+        show(rail.indexOf(picture));
+        box.showModal();
+      };
 
-    const close = () => {
-      box.classList.add('hidden');
-      box.classList.remove('flex');
-      document.documentElement.style.overflow = '';
-      view.src = '';
-      at = -1;
-    };
+      pictures.forEach((picture) => {
+        picture.tabIndex = 0;
+        picture.setAttribute('role', 'button');
+        picture.setAttribute('aria-haspopup', 'dialog');
+        picture.addEventListener('click', () => open(picture));
+        picture.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          open(picture);
+        });
+      });
 
-    document.addEventListener('click', (event) => {
-      const target = event.target as HTMLElement;
-      if (target instanceof HTMLImageElement && target.dataset.full && !box.contains(target)) {
-        open(target);
-        return;
-      }
-      if (box.classList.contains('hidden')) return;
-      if (target === view) {
-        view.classList.toggle('zoomed');
-        return;
-      }
-      if (target.closest('[data-lightbox-prev]')) show(at - 1);
-      else if (target.closest('[data-lightbox-next]')) show(at + 1);
-      else if (target === box || target.closest('[data-lightbox-close]')) close();
-    });
+      box.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        if (target === view) view.classList.toggle('zoomed');
+        else if (target.closest('[data-lightbox-prev]')) show(at - 1);
+        else if (target.closest('[data-lightbox-next]')) show(at + 1);
+        else if (target === box || target.closest('[data-lightbox-close]')) box.close();
+      });
+      box.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') show(at - 1);
+        else if (event.key === 'ArrowRight') show(at + 1);
+      });
+      box.addEventListener('close', () => view.removeAttribute('src'));
+      onSwipe(box, (delta) => {
+        if (!view.classList.contains('zoomed')) show(at + delta);
+      });
+    }
 
-    document.addEventListener('keydown', (event) => {
-      if (box.classList.contains('hidden')) return;
-      if (event.key === 'Escape') close();
-      else if (event.key === 'ArrowLeft') show(at - 1);
-      else if (event.key === 'ArrowRight') show(at + 1);
-    });
+    const box = document.querySelector<HTMLDialogElement>('#shot-lightbox');
+    const view = document.querySelector<HTMLImageElement>('#shot-lightbox-img');
+    if (box && view) startViewer(box, view);
   </script>
 
   <script>
