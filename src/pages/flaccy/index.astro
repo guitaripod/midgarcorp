@@ -412,6 +412,13 @@ const siblings = siblingApps(landingApps, 'flaccy');
                     {band.label}
                   </text>
                   <circle
+                    class="eq-hit"
+                    data-eq-hit
+                    cx={band.x}
+                    cy={210 - EQ_START[i] * 15}
+                    r="50"
+                  />
+                  <circle
                     class="eq-point"
                     data-eq-point={i}
                     cx={band.x}
@@ -837,7 +844,9 @@ const siblings = siblingApps(landingApps, 'flaccy');
   import { eqPath, EQ_START, clampGain, gainAt } from '../../lib/eq-curve';
 
   /// Lets a reader drag the curve the way Flaccy's Simple equalizer does: each point moves up and
-  /// down in whole decibels between −12 and +12, by pointer or by arrow keys.
+  /// down in whole decibels between −12 and +12, by pointer or by arrow keys. A finger takes hold of
+  /// the wider invisible circle around a point, because the point itself is 14 px on a phone, and
+  /// that circle refuses the touch's scroll itself: browsers ignore touch-action on SVG shapes.
   function startEqualizer(root: HTMLElement) {
     const svg = root.querySelector<SVGSVGElement>('svg');
     const line = root.querySelector<SVGPathElement>('[data-eq-line]');
@@ -845,6 +854,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
     const reset = root.querySelector<HTMLButtonElement>('[data-eq-reset]');
     const caption = root.querySelector<HTMLElement>('[data-eq-caption]');
     const points = Array.from(root.querySelectorAll<SVGCircleElement>('[data-eq-point]'));
+    const hits = Array.from(root.querySelectorAll<SVGCircleElement>('[data-eq-hit]'));
     if (!svg || !line || !area || !reset || !points.length) return;
 
     const gains = [...EQ_START];
@@ -854,7 +864,9 @@ const siblings = siblingApps(landingApps, 'flaccy');
       line.setAttribute('d', eqPath(gains, false));
       area.setAttribute('d', eqPath(gains, true));
       points.forEach((point, i) => {
-        point.setAttribute('cy', String(210 - gains[i] * 15));
+        const y = String(210 - gains[i] * 15);
+        hits[i].setAttribute('cy', y);
+        point.setAttribute('cy', y);
         point.setAttribute('aria-valuenow', String(gains[i]));
         point.setAttribute('aria-valuetext', `${gains[i] > 0 ? '+' : ''}${gains[i]} dB`);
       });
@@ -868,13 +880,17 @@ const siblings = siblingApps(landingApps, 'flaccy');
     };
 
     points.forEach((point, i) => {
+      const hit = hits[i];
       point.setAttribute('tabindex', '0');
-      point.addEventListener('pointerdown', (event) => {
+      hit.addEventListener('touchstart', (event) => event.preventDefault(), { passive: false });
+      hit.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
         dragging = i;
-        point.setPointerCapture(event.pointerId);
+        hit.setPointerCapture(event.pointerId);
+        point.focus({ preventScroll: true });
         point.classList.add('is-active');
       });
-      point.addEventListener('pointermove', (event) => {
+      hit.addEventListener('pointermove', (event) => {
         if (dragging !== i) return;
         gains[i] = toGain(event);
         render();
@@ -883,8 +899,8 @@ const siblings = siblingApps(landingApps, 'flaccy');
         dragging = null;
         point.classList.remove('is-active');
       };
-      point.addEventListener('pointerup', release);
-      point.addEventListener('pointercancel', release);
+      hit.addEventListener('pointerup', release);
+      hit.addEventListener('pointercancel', release);
       point.addEventListener('keydown', (event) => {
         const step = event.key === 'ArrowUp' ? 1 : event.key === 'ArrowDown' ? -1 : 0;
         if (!step) return;
@@ -1431,6 +1447,11 @@ const siblings = siblingApps(landingApps, 'flaccy');
     color: var(--star);
   }
 
+  .eq-reset[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
   .eq-svg {
     display: block;
     width: 100%;
@@ -1468,15 +1489,19 @@ const siblings = siblingApps(landingApps, 'flaccy');
     filter: drop-shadow(0 0 8px rgb(45 212 191 / 0.55));
   }
 
+  .eq-hit {
+    fill: transparent;
+  }
+
+  .eq-panel.is-live .eq-hit {
+    cursor: ns-resize;
+  }
+
   .eq-point {
     fill: #f7eef9;
     stroke: #0c0710;
     stroke-width: 4;
-    touch-action: none;
-  }
-
-  .eq-panel.is-live .eq-point {
-    cursor: ns-resize;
+    pointer-events: none;
   }
 
   .eq-panel .eq-point:focus-visible,
@@ -1953,6 +1978,17 @@ const siblings = siblingApps(landingApps, 'flaccy');
   }
 
   @media (max-width: 639px) {
+    .eq-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 0;
+    }
+
+    .eq-reset {
+      grid-area: 1 / 2 / span 2;
+      align-self: center;
+    }
+
     .eq-grid-line text {
       display: none;
     }
