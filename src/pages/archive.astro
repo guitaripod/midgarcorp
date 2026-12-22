@@ -72,7 +72,7 @@ const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a));
                           {post.data.tags.map((tag) => (
                             <a
                               href={`/tags/${tag}/`}
-                              class="text-xs text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors"
+                              class="py-1 text-xs text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors"
                             >
                               #{tag}
                             </a>

@@ -218,7 +218,7 @@ const trouble = [
             {
               installHosts.map((host) => (
                 <details class="host" open={host.open}>
-                  <summary class="cursor-pointer text-sm font-semibold text-paper-text dark:text-term-text">
+                  <summary class="cursor-pointer py-1 text-sm font-semibold text-paper-text dark:text-term-text">
                     {host.label}
                   </summary>
                   <div class="mt-3 grid gap-3">
@@ -231,7 +231,7 @@ const trouble = [
                         )}
                         {line.link && (
                           <p class="text-sm">
-                            <a class="accent-link" href={line.link.href} rel="noopener">
+                            <a class="accent-link tap" href={line.link.href} rel="noopener">
                               {line.link.label} →
                             </a>
                           </p>
@@ -246,7 +246,7 @@ const trouble = [
                             </code>
                             <button
                               type="button"
-                              class="copy flex-shrink-0 text-xs text-term-faint transition-colors hover:text-term-green"
+                              class="copy tap flex-shrink-0 text-xs text-term-faint transition-colors hover:text-term-green"
                               hidden
                             >
                               copy
@@ -263,7 +263,7 @@ const trouble = [
           <p class="mt-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
             Already run Overseerr or Jellyseerr for Plex? Crucible works with it as it is, so skip
             to step 3. To move to Seerr, their successor, back up its config folder first and follow
-            <a class="accent-link" href="https://docs.seerr.dev/migration-guide/" rel="noopener"
+            <a class="accent-link tap" href="https://docs.seerr.dev/migration-guide/" rel="noopener"
               >Seerr’s migration guide</a
             >.
           </p>
@@ -330,7 +330,7 @@ const trouble = [
             {
               tailscaleHosts.map((host) => (
                 <details class="host" open={host.open}>
-                  <summary class="cursor-pointer text-sm font-semibold text-paper-text dark:text-term-text">
+                  <summary class="cursor-pointer py-1 text-sm font-semibold text-paper-text dark:text-term-text">
                     {host.label}
                   </summary>
                   <div class="mt-3 grid gap-3">
@@ -343,7 +343,7 @@ const trouble = [
                         )}
                         {line.link && (
                           <p class="text-sm">
-                            <a class="accent-link" href={line.link.href} rel="noopener">
+                            <a class="accent-link tap" href={line.link.href} rel="noopener">
                               {line.link.label} →
                             </a>
                           </p>
@@ -358,7 +358,7 @@ const trouble = [
                             </code>
                             <button
                               type="button"
-                              class="copy flex-shrink-0 text-xs text-term-faint transition-colors hover:text-term-green"
+                              class="copy tap flex-shrink-0 text-xs text-term-faint transition-colors hover:text-term-green"
                               hidden
                             >
                               copy
@@ -401,14 +401,14 @@ const trouble = [
             {trouble.map((item) => <li>{item}</li>)}
           </ul>
           <p class="mt-4 text-sm">
-            <a class="accent-link" href="https://docs.seerr.dev/getting-started/" rel="noopener"
+            <a class="accent-link tap" href="https://docs.seerr.dev/getting-started/" rel="noopener"
               >Seerr’s own documentation →</a
             >
           </p>
         </div>
       </div>
       <p class="mt-8 text-xs text-paper-faint dark:text-term-faint">
-        <a href="/crucible/" class="hover:text-paper-green dark:hover:text-term-green"
+        <a href="/crucible/" class="tap hover:text-paper-green dark:hover:text-term-green"
           >← back to Crucible</a
         >
       </p>

@@ -168,9 +168,11 @@ const releasedOn = app.currentVersionReleaseDate
       class="hidden pt-8 text-xs text-paper-faint dark:text-term-faint sm:block"
     >
       <ol class="flex flex-wrap items-center gap-1.5">
-        <li><a href="/" class="hover:text-paper-green dark:hover:text-term-green">home</a></li>
+        <li><a href="/" class="tap hover:text-paper-green dark:hover:text-term-green">home</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/apps/" class="hover:text-paper-green dark:hover:text-term-green">apps</a></li>
+        <li>
+          <a href="/apps/" class="tap hover:text-paper-green dark:hover:text-term-green">apps</a>
+        </li>
         <li aria-hidden="true">/</li>
         <li class="text-paper-muted dark:text-term-muted" aria-current="page">{app.slug}</li>
       </ol>
@@ -689,7 +691,7 @@ const releasedOn = app.currentVersionReleaseDate
                 href={app.appStoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-paper-green dark:hover:text-term-green"
+                class="tap hover:text-paper-green dark:hover:text-term-green"
               >
                 App Store ↗
               </a>
@@ -701,7 +703,7 @@ const releasedOn = app.currentVersionReleaseDate
                 href={c.macAppStoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-paper-green dark:hover:text-term-green"
+                class="tap hover:text-paper-green dark:hover:text-term-green"
               >
                 Mac App Store ↗
               </a>
@@ -713,7 +715,7 @@ const releasedOn = app.currentVersionReleaseDate
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-paper-green dark:hover:text-term-green"
+                class="tap hover:text-paper-green dark:hover:text-term-green"
               >
                 GitHub ↗
               </a>
@@ -725,13 +727,13 @@ const releasedOn = app.currentVersionReleaseDate
                 href={releaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-paper-green dark:hover:text-term-green"
+                class="tap hover:text-paper-green dark:hover:text-term-green"
               >
                 Releases ↗
               </a>
             )
           }
-          <a href={supportUrl} class="hover:text-paper-green dark:hover:text-term-green">
+          <a href={supportUrl} class="tap hover:text-paper-green dark:hover:text-term-green">
             Support
           </a>
           {
@@ -740,7 +742,7 @@ const releasedOn = app.currentVersionReleaseDate
                 href={privacyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-paper-green dark:hover:text-term-green"
+                class="tap hover:text-paper-green dark:hover:text-term-green"
               >
                 Privacy ↗
               </a>

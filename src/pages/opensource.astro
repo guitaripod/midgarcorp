@@ -135,8 +135,8 @@ const plural = (count: number, noun: string): string => `${count} ${noun}${count
           )}
           {section.compact.length > 0 && (
             <details open={section.compact.length <= 4} class="group/compact">
-              <summary class="term-label mb-3 cursor-pointer select-none hover:text-paper-green dark:hover:text-term-green transition-colors">
-                smaller and older · {section.compact.length}
+              <summary class="tap term-label mb-1.5 cursor-pointer select-none hover:text-paper-green dark:hover:text-term-green transition-colors">
+                <span class="ml-1.5">smaller and older · {section.compact.length}</span>
               </summary>
               <ul class="term-frame px-4 sm:px-5">
                 {section.compact.map((project) => (

@@ -320,7 +320,7 @@ export function renderActivityBoard(
       <p class="prompt-line">tail -f ~/activity.log</p>
       ${
         lastPush
-          ? `<a href="${esc(data.profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs text-paper-greendim dark:text-term-greendim ${hoverGreen}">
+          ? `<a href="${esc(data.profileUrl)}" target="_blank" rel="noopener noreferrer" class="tap inline-flex items-center gap-2 text-xs text-paper-greendim dark:text-term-greendim ${hoverGreen}">
               <span class="relative flex w-1.5 h-1.5">
                 <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-paper-green dark:bg-term-green opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-paper-green dark:bg-term-green"></span>

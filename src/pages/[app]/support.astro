@@ -99,12 +99,12 @@ const renews = hasSubscription(app.content.pricing?.tiers);
       </div>
 
       <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-paper-faint dark:text-term-faint">
-        <a href={`/${app.slug}/`} class="hover:text-paper-green dark:hover:text-term-green"
+        <a href={`/${app.slug}/`} class="tap hover:text-paper-green dark:hover:text-term-green"
           >← back to {name}</a
         >
         {
           privacyUrl && (
-            <a href={privacyUrl} class="hover:text-paper-green dark:hover:text-term-green">
+            <a href={privacyUrl} class="tap hover:text-paper-green dark:hover:text-term-green">
               Privacy Policy
             </a>
           )

@@ -12,7 +12,7 @@ const { app, now } = Astro.props;
 const style = FRESHNESS_STYLE[freshness(app.latestReleaseDate, now)];
 const targetUrl = app.homepageUrl ?? app.githubUrl;
 const linkClass =
-  'text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors';
+  'tap text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors';
 ---
 
 <li
