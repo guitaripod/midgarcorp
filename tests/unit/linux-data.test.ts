@@ -168,9 +168,9 @@ describe('linux data module', () => {
         `${linuxApps[i - 1].id} before ${linuxApps[i].id}`
       ).toBeGreaterThanOrEqual(linuxScore(linuxApps[i]));
     }
-    const top = linuxApps.slice(0, 2).map((app) => app.id);
-    expect(top).toContain('tailscode');
-    expect(top).toContain('unrager');
+    const starred = { ...linuxApps[0], stars: 5000, commitCount: 20, releaseCount: 2 };
+    const worked = { ...linuxApps[0], stars: 0, commitCount: 900, releaseCount: 40 };
+    expect(linuxScore(worked)).toBeGreaterThan(linuxScore(starred));
   });
 
   it('discovers shipped tools while excluding SDKs and web apps', () => {

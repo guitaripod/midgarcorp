@@ -1,290 +1,22 @@
 {
-  "generatedAt": "2026-10-16T22:34:48.593Z",
+  "generatedAt": "2026-12-22T03:22:56.200Z",
   "login": "guitaripod",
   "profileUrl": "https://github.com/guitaripod",
   "windowDays": 168,
   "focusWindow": 7,
-  "lastPush": "2026-10-16T22:34:28Z",
+  "lastPush": "2026-12-22T03:00:44Z",
   "calendar": [
     {
-      "date": "2026-05-02",
-      "count": 8
-    },
-    {
-      "date": "2026-05-03",
-      "count": 18
-    },
-    {
-      "date": "2026-05-04",
-      "count": 6
-    },
-    {
-      "date": "2026-05-05",
-      "count": 3
-    },
-    {
-      "date": "2026-05-06",
-      "count": 3
-    },
-    {
-      "date": "2026-05-07",
-      "count": 2
-    },
-    {
-      "date": "2026-05-08",
-      "count": 6
-    },
-    {
-      "date": "2026-05-09",
-      "count": 2
-    },
-    {
-      "date": "2026-05-10",
-      "count": 0
-    },
-    {
-      "date": "2026-05-11",
-      "count": 17
-    },
-    {
-      "date": "2026-05-12",
-      "count": 19
-    },
-    {
-      "date": "2026-05-13",
-      "count": 0
-    },
-    {
-      "date": "2026-05-14",
-      "count": 18
-    },
-    {
-      "date": "2026-05-15",
-      "count": 20
-    },
-    {
-      "date": "2026-05-16",
-      "count": 15
-    },
-    {
-      "date": "2026-05-17",
-      "count": 0
-    },
-    {
-      "date": "2026-05-18",
-      "count": 0
-    },
-    {
-      "date": "2026-05-19",
-      "count": 0
-    },
-    {
-      "date": "2026-05-20",
-      "count": 2
-    },
-    {
-      "date": "2026-05-21",
-      "count": 4
-    },
-    {
-      "date": "2026-05-22",
-      "count": 12
-    },
-    {
-      "date": "2026-05-23",
-      "count": 2
-    },
-    {
-      "date": "2026-05-24",
-      "count": 16
-    },
-    {
-      "date": "2026-05-25",
-      "count": 0
-    },
-    {
-      "date": "2026-05-26",
-      "count": 0
-    },
-    {
-      "date": "2026-05-27",
-      "count": 0
-    },
-    {
-      "date": "2026-05-28",
-      "count": 12
-    },
-    {
-      "date": "2026-05-29",
-      "count": 11
-    },
-    {
-      "date": "2026-05-30",
-      "count": 10
-    },
-    {
-      "date": "2026-05-31",
-      "count": 4
-    },
-    {
-      "date": "2026-06-01",
-      "count": 0
-    },
-    {
-      "date": "2026-06-02",
-      "count": 0
-    },
-    {
-      "date": "2026-06-03",
-      "count": 0
-    },
-    {
-      "date": "2026-06-04",
-      "count": 35
-    },
-    {
-      "date": "2026-06-05",
-      "count": 12
-    },
-    {
-      "date": "2026-06-06",
-      "count": 13
-    },
-    {
-      "date": "2026-06-07",
-      "count": 59
-    },
-    {
-      "date": "2026-06-08",
-      "count": 22
-    },
-    {
-      "date": "2026-06-09",
-      "count": 52
-    },
-    {
-      "date": "2026-06-10",
-      "count": 84
-    },
-    {
-      "date": "2026-06-11",
-      "count": 29
-    },
-    {
-      "date": "2026-06-12",
+      "date": "2026-07-08",
       "count": 26
     },
     {
-      "date": "2026-06-13",
-      "count": 46
-    },
-    {
-      "date": "2026-06-14",
-      "count": 30
-    },
-    {
-      "date": "2026-06-15",
-      "count": 0
-    },
-    {
-      "date": "2026-06-16",
-      "count": 6
-    },
-    {
-      "date": "2026-06-17",
-      "count": 11
-    },
-    {
-      "date": "2026-06-18",
-      "count": 19
-    },
-    {
-      "date": "2026-06-19",
-      "count": 44
-    },
-    {
-      "date": "2026-06-20",
-      "count": 29
-    },
-    {
-      "date": "2026-06-21",
-      "count": 4
-    },
-    {
-      "date": "2026-06-22",
-      "count": 18
-    },
-    {
-      "date": "2026-06-23",
-      "count": 12
-    },
-    {
-      "date": "2026-06-24",
-      "count": 33
-    },
-    {
-      "date": "2026-06-25",
-      "count": 21
-    },
-    {
-      "date": "2026-06-26",
-      "count": 91
-    },
-    {
-      "date": "2026-06-27",
-      "count": 93
-    },
-    {
-      "date": "2026-06-28",
-      "count": 43
-    },
-    {
-      "date": "2026-06-29",
-      "count": 13
-    },
-    {
-      "date": "2026-06-30",
-      "count": 18
-    },
-    {
-      "date": "2026-07-01",
-      "count": 0
-    },
-    {
-      "date": "2026-07-02",
-      "count": 42
-    },
-    {
-      "date": "2026-07-03",
-      "count": 131
-    },
-    {
-      "date": "2026-07-04",
-      "count": 54
-    },
-    {
-      "date": "2026-07-05",
-      "count": 109
-    },
-    {
-      "date": "2026-07-06",
-      "count": 29
-    },
-    {
-      "date": "2026-07-07",
-      "count": 46
-    },
-    {
-      "date": "2026-07-08",
-      "count": 25
-    },
-    {
       "date": "2026-07-09",
-      "count": 13
+      "count": 14
     },
     {
       "date": "2026-07-10",
-      "count": 124
+      "count": 125
     },
     {
       "date": "2026-07-11",
@@ -292,15 +24,15 @@
     },
     {
       "date": "2026-07-12",
-      "count": 13
+      "count": 14
     },
     {
       "date": "2026-07-13",
-      "count": 26
+      "count": 27
     },
     {
       "date": "2026-07-14",
-      "count": 14
+      "count": 15
     },
     {
       "date": "2026-07-15",
@@ -308,15 +40,15 @@
     },
     {
       "date": "2026-07-16",
-      "count": 72
+      "count": 82
     },
     {
       "date": "2026-07-17",
-      "count": 30
+      "count": 34
     },
     {
       "date": "2026-07-18",
-      "count": 30
+      "count": 32
     },
     {
       "date": "2026-07-19",
@@ -324,51 +56,51 @@
     },
     {
       "date": "2026-07-20",
-      "count": 23
+      "count": 26
     },
     {
       "date": "2026-07-21",
-      "count": 17
+      "count": 18
     },
     {
       "date": "2026-07-22",
-      "count": 13
+      "count": 16
     },
     {
       "date": "2026-07-23",
-      "count": 5
+      "count": 7
     },
     {
       "date": "2026-07-24",
-      "count": 29
+      "count": 32
     },
     {
       "date": "2026-07-25",
-      "count": 27
-    },
-    {
-      "date": "2026-07-26",
-      "count": 14
-    },
-    {
-      "date": "2026-07-27",
-      "count": 35
-    },
-    {
-      "date": "2026-07-28",
-      "count": 42
-    },
-    {
-      "date": "2026-07-29",
-      "count": 125
-    },
-    {
-      "date": "2026-07-30",
       "count": 34
     },
     {
+      "date": "2026-07-26",
+      "count": 16
+    },
+    {
+      "date": "2026-07-27",
+      "count": 51
+    },
+    {
+      "date": "2026-07-28",
+      "count": 60
+    },
+    {
+      "date": "2026-07-29",
+      "count": 163
+    },
+    {
+      "date": "2026-07-30",
+      "count": 41
+    },
+    {
       "date": "2026-07-31",
-      "count": 12
+      "count": 14
     },
     {
       "date": "2026-08-01",
@@ -400,7 +132,7 @@
     },
     {
       "date": "2026-08-08",
-      "count": 65
+      "count": 68
     },
     {
       "date": "2026-08-09",
@@ -408,11 +140,11 @@
     },
     {
       "date": "2026-08-10",
-      "count": 36
+      "count": 37
     },
     {
       "date": "2026-08-11",
-      "count": 60
+      "count": 62
     },
     {
       "date": "2026-08-12",
@@ -468,7 +200,7 @@
     },
     {
       "date": "2026-08-25",
-      "count": 17
+      "count": 18
     },
     {
       "date": "2026-08-26",
@@ -480,15 +212,15 @@
     },
     {
       "date": "2026-08-28",
-      "count": 34
+      "count": 35
     },
     {
       "date": "2026-08-29",
-      "count": 58
+      "count": 62
     },
     {
       "date": "2026-08-30",
-      "count": 6
+      "count": 7
     },
     {
       "date": "2026-08-31",
@@ -508,11 +240,11 @@
     },
     {
       "date": "2026-09-04",
-      "count": 53
+      "count": 55
     },
     {
       "date": "2026-09-05",
-      "count": 37
+      "count": 42
     },
     {
       "date": "2026-09-06",
@@ -524,7 +256,7 @@
     },
     {
       "date": "2026-09-08",
-      "count": 38
+      "count": 39
     },
     {
       "date": "2026-09-09",
@@ -540,7 +272,7 @@
     },
     {
       "date": "2026-09-12",
-      "count": 16
+      "count": 17
     },
     {
       "date": "2026-09-13",
@@ -556,11 +288,11 @@
     },
     {
       "date": "2026-09-16",
-      "count": 27
+      "count": 28
     },
     {
       "date": "2026-09-17",
-      "count": 10
+      "count": 11
     },
     {
       "date": "2026-09-18",
@@ -568,7 +300,7 @@
     },
     {
       "date": "2026-09-19",
-      "count": 20
+      "count": 22
     },
     {
       "date": "2026-09-20",
@@ -588,23 +320,23 @@
     },
     {
       "date": "2026-09-24",
-      "count": 80
+      "count": 101
     },
     {
       "date": "2026-09-25",
-      "count": 118
+      "count": 167
     },
     {
       "date": "2026-09-26",
-      "count": 40
+      "count": 48
     },
     {
       "date": "2026-09-27",
-      "count": 44
+      "count": 46
     },
     {
       "date": "2026-09-28",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-09-29",
@@ -624,7 +356,7 @@
     },
     {
       "date": "2026-10-03",
-      "count": 74
+      "count": 83
     },
     {
       "date": "2026-10-04",
@@ -648,27 +380,27 @@
     },
     {
       "date": "2026-10-09",
-      "count": 78
+      "count": 104
     },
     {
       "date": "2026-10-10",
-      "count": 159
+      "count": 180
     },
     {
       "date": "2026-10-11",
-      "count": 585
+      "count": 959
     },
     {
       "date": "2026-10-12",
-      "count": 348
+      "count": 488
     },
     {
       "date": "2026-10-13",
-      "count": 147
+      "count": 175
     },
     {
       "date": "2026-10-14",
-      "count": 61
+      "count": 62
     },
     {
       "date": "2026-10-15",
@@ -676,70 +408,762 @@
     },
     {
       "date": "2026-10-16",
-      "count": 689
+      "count": 806
+    },
+    {
+      "date": "2026-10-17",
+      "count": 434
+    },
+    {
+      "date": "2026-10-18",
+      "count": 82
+    },
+    {
+      "date": "2026-10-19",
+      "count": 29
+    },
+    {
+      "date": "2026-10-20",
+      "count": 57
+    },
+    {
+      "date": "2026-10-21",
+      "count": 40
+    },
+    {
+      "date": "2026-10-22",
+      "count": 44
+    },
+    {
+      "date": "2026-10-23",
+      "count": 908
+    },
+    {
+      "date": "2026-10-24",
+      "count": 426
+    },
+    {
+      "date": "2026-10-25",
+      "count": 664
+    },
+    {
+      "date": "2026-10-26",
+      "count": 168
+    },
+    {
+      "date": "2026-10-27",
+      "count": 32
+    },
+    {
+      "date": "2026-10-28",
+      "count": 14
+    },
+    {
+      "date": "2026-10-29",
+      "count": 76
+    },
+    {
+      "date": "2026-10-30",
+      "count": 262
+    },
+    {
+      "date": "2026-10-31",
+      "count": 176
+    },
+    {
+      "date": "2026-11-01",
+      "count": 162
+    },
+    {
+      "date": "2026-11-02",
+      "count": 241
+    },
+    {
+      "date": "2026-11-03",
+      "count": 150
+    },
+    {
+      "date": "2026-11-04",
+      "count": 467
+    },
+    {
+      "date": "2026-11-05",
+      "count": 163
+    },
+    {
+      "date": "2026-11-06",
+      "count": 527
+    },
+    {
+      "date": "2026-11-07",
+      "count": 355
+    },
+    {
+      "date": "2026-11-08",
+      "count": 244
+    },
+    {
+      "date": "2026-11-09",
+      "count": 222
+    },
+    {
+      "date": "2026-11-10",
+      "count": 119
+    },
+    {
+      "date": "2026-11-11",
+      "count": 135
+    },
+    {
+      "date": "2026-11-12",
+      "count": 34
+    },
+    {
+      "date": "2026-11-13",
+      "count": 657
+    },
+    {
+      "date": "2026-11-14",
+      "count": 505
+    },
+    {
+      "date": "2026-11-15",
+      "count": 505
+    },
+    {
+      "date": "2026-11-16",
+      "count": 556
+    },
+    {
+      "date": "2026-11-17",
+      "count": 202
+    },
+    {
+      "date": "2026-11-18",
+      "count": 56
+    },
+    {
+      "date": "2026-11-19",
+      "count": 6
+    },
+    {
+      "date": "2026-11-20",
+      "count": 444
+    },
+    {
+      "date": "2026-11-21",
+      "count": 471
+    },
+    {
+      "date": "2026-11-22",
+      "count": 157
+    },
+    {
+      "date": "2026-11-23",
+      "count": 71
+    },
+    {
+      "date": "2026-11-24",
+      "count": 143
+    },
+    {
+      "date": "2026-11-25",
+      "count": 83
+    },
+    {
+      "date": "2026-11-26",
+      "count": 52
+    },
+    {
+      "date": "2026-11-27",
+      "count": 209
+    },
+    {
+      "date": "2026-11-28",
+      "count": 221
+    },
+    {
+      "date": "2026-11-29",
+      "count": 265
+    },
+    {
+      "date": "2026-11-30",
+      "count": 263
+    },
+    {
+      "date": "2026-12-01",
+      "count": 63
+    },
+    {
+      "date": "2026-12-02",
+      "count": 118
+    },
+    {
+      "date": "2026-12-03",
+      "count": 95
+    },
+    {
+      "date": "2026-12-04",
+      "count": 311
+    },
+    {
+      "date": "2026-12-05",
+      "count": 372
+    },
+    {
+      "date": "2026-12-06",
+      "count": 193
+    },
+    {
+      "date": "2026-12-07",
+      "count": 222
+    },
+    {
+      "date": "2026-12-08",
+      "count": 111
+    },
+    {
+      "date": "2026-12-09",
+      "count": 62
+    },
+    {
+      "date": "2026-12-10",
+      "count": 82
+    },
+    {
+      "date": "2026-12-11",
+      "count": 580
+    },
+    {
+      "date": "2026-12-12",
+      "count": 268
+    },
+    {
+      "date": "2026-12-13",
+      "count": 158
+    },
+    {
+      "date": "2026-12-14",
+      "count": 31
+    },
+    {
+      "date": "2026-12-15",
+      "count": 65
+    },
+    {
+      "date": "2026-12-16",
+      "count": 111
+    },
+    {
+      "date": "2026-12-17",
+      "count": 26
+    },
+    {
+      "date": "2026-12-18",
+      "count": 298
+    },
+    {
+      "date": "2026-12-19",
+      "count": 268
+    },
+    {
+      "date": "2026-12-20",
+      "count": 244
+    },
+    {
+      "date": "2026-12-21",
+      "count": 169
+    },
+    {
+      "date": "2026-12-22",
+      "count": 136
     }
   ],
+  "year": {
+    "from": "2025-12-22",
+    "counts": [
+      13,
+      7,
+      0,
+      0,
+      14,
+      6,
+      21,
+      14,
+      9,
+      14,
+      24,
+      10,
+      0,
+      10,
+      9,
+      8,
+      23,
+      8,
+      10,
+      0,
+      1,
+      4,
+      21,
+      13,
+      5,
+      13,
+      12,
+      1,
+      12,
+      17,
+      18,
+      10,
+      13,
+      16,
+      4,
+      14,
+      15,
+      9,
+      13,
+      18,
+      20,
+      8,
+      0,
+      16,
+      14,
+      10,
+      9,
+      20,
+      15,
+      9,
+      5,
+      6,
+      13,
+      10,
+      7,
+      12,
+      27,
+      24,
+      22,
+      2,
+      15,
+      11,
+      5,
+      14,
+      27,
+      11,
+      1,
+      21,
+      35,
+      9,
+      7,
+      19,
+      28,
+      51,
+      44,
+      26,
+      31,
+      19,
+      10,
+      12,
+      18,
+      21,
+      13,
+      13,
+      10,
+      6,
+      17,
+      21,
+      12,
+      35,
+      16,
+      12,
+      6,
+      22,
+      8,
+      2,
+      11,
+      9,
+      9,
+      7,
+      39,
+      35,
+      31,
+      11,
+      6,
+      4,
+      17,
+      19,
+      7,
+      17,
+      47,
+      54,
+      44,
+      54,
+      20,
+      46,
+      49,
+      16,
+      29,
+      28,
+      76,
+      41,
+      20,
+      8,
+      14,
+      15,
+      18,
+      17,
+      25,
+      18,
+      5,
+      8,
+      18,
+      6,
+      3,
+      3,
+      2,
+      6,
+      2,
+      0,
+      17,
+      19,
+      0,
+      18,
+      20,
+      15,
+      0,
+      0,
+      0,
+      2,
+      4,
+      12,
+      2,
+      16,
+      0,
+      0,
+      0,
+      12,
+      11,
+      10,
+      7,
+      0,
+      0,
+      0,
+      46,
+      20,
+      23,
+      72,
+      36,
+      68,
+      116,
+      39,
+      27,
+      66,
+      42,
+      0,
+      8,
+      17,
+      25,
+      48,
+      36,
+      5,
+      21,
+      12,
+      33,
+      21,
+      130,
+      106,
+      43,
+      13,
+      18,
+      0,
+      51,
+      144,
+      54,
+      132,
+      52,
+      49,
+      26,
+      14,
+      125,
+      88,
+      14,
+      27,
+      15,
+      30,
+      82,
+      34,
+      32,
+      46,
+      26,
+      18,
+      16,
+      7,
+      32,
+      34,
+      16,
+      51,
+      60,
+      163,
+      41,
+      14,
+      34,
+      78,
+      43,
+      13,
+      14,
+      5,
+      35,
+      68,
+      54,
+      37,
+      62,
+      30,
+      28,
+      41,
+      29,
+      19,
+      11,
+      20,
+      12,
+      12,
+      50,
+      51,
+      67,
+      15,
+      18,
+      2,
+      19,
+      35,
+      62,
+      7,
+      16,
+      5,
+      13,
+      9,
+      55,
+      42,
+      13,
+      5,
+      39,
+      14,
+      5,
+      53,
+      17,
+      7,
+      34,
+      27,
+      28,
+      11,
+      7,
+      22,
+      30,
+      17,
+      12,
+      58,
+      101,
+      167,
+      48,
+      46,
+      3,
+      3,
+      7,
+      5,
+      158,
+      83,
+      27,
+      142,
+      36,
+      0,
+      8,
+      104,
+      180,
+      959,
+      488,
+      175,
+      62,
+      12,
+      806,
+      434,
+      82,
+      29,
+      57,
+      40,
+      44,
+      908,
+      426,
+      664,
+      168,
+      32,
+      14,
+      76,
+      262,
+      176,
+      162,
+      241,
+      150,
+      467,
+      163,
+      527,
+      355,
+      244,
+      222,
+      119,
+      135,
+      34,
+      657,
+      505,
+      505,
+      556,
+      202,
+      56,
+      6,
+      444,
+      471,
+      157,
+      71,
+      143,
+      83,
+      52,
+      209,
+      221,
+      265,
+      263,
+      63,
+      118,
+      95,
+      311,
+      372,
+      193,
+      222,
+      111,
+      62,
+      82,
+      580,
+      268,
+      158,
+      31,
+      65,
+      111,
+      26,
+      298,
+      268,
+      244,
+      169,
+      136
+    ]
+  },
   "totals": {
-    "contributions7d": 2001,
-    "contributions30d": 2977,
-    "contributionsWindow": 6678,
-    "contributionsYear": 9481,
-    "activeRepos7d": 22,
-    "activeRepos30d": 29,
-    "streak": 9,
-    "longestStreak": 97
+    "contributions7d": 1252,
+    "contributions30d": 5290,
+    "contributionsWindow": 21221,
+    "contributionsYear": 25179,
+    "activeRepos7d": 11,
+    "activeRepos30d": 39,
+    "streak": 76,
+    "longestStreak": 91
   },
   "repos": [
     {
       "name": "Tailscode",
       "fullName": "guitaripod/Tailscode",
       "url": "https://github.com/guitaripod/Tailscode",
-      "homepageUrl": "https://midgarcorp.cc/tailscode",
-      "description": "Your AI agents, anywhere",
+      "homepageUrl": "https://midgarcorp.cc/tailscode/",
+      "description": "Claude Code, opencode, Oh My Pi and any ACP agent on your own machines.",
       "language": {
         "name": "Swift",
         "color": "#F05138"
       },
-      "stars": 14,
+      "stars": 22,
       "isFork": false,
-      "pushedAt": "2026-10-16T21:40:36Z",
-      "commits7d": 273,
-      "commits30d": 488,
-      "commitsWindow": 1217,
+      "pushedAt": "2026-12-22T03:00:44Z",
+      "commits7d": 269,
+      "commits30d": 913,
+      "commitsWindow": 2908,
       "spark": [
-        2,
-        17,
-        11,
-        6,
-        13,
-        32,
-        19,
-        0,
-        2,
-        0,
         1,
-        0,
-        0,
-        6,
+        15,
+        43,
+        17,
+        52,
+        34,
         11,
+        25,
+        15,
+        65,
+        44,
+        30,
+        56,
+        13,
+        7,
         9,
-        47,
-        33,
-        0,
-        2,
-        4,
-        96,
-        59,
-        21,
-        10,
-        3,
-        0,
-        84
+        78,
+        52,
+        49,
+        5,
+        17,
+        23,
+        1,
+        71,
+        35,
+        50,
+        79,
+        10
       ],
       "release": {
-        "tag": "v1.78",
-        "url": "https://github.com/guitaripod/Tailscode/releases/tag/v1.78",
-        "publishedAt": "2026-10-16T11:06:41Z",
+        "tag": "v2.1",
+        "url": "https://github.com/guitaripod/Tailscode/releases/tag/v2.1",
+        "publishedAt": "2026-12-19T23:57:43Z",
+        "prerelease": false
+      }
+    },
+    {
+      "name": "flaccy",
+      "fullName": "guitaripod/flaccy",
+      "url": "https://github.com/guitaripod/flaccy",
+      "homepageUrl": "https://midgarcorp.cc/flaccy/",
+      "description": "A multi-platform music player",
+      "language": {
+        "name": "Swift",
+        "color": "#F05138"
+      },
+      "stars": 7,
+      "isFork": false,
+      "pushedAt": "2026-12-20T00:02:22Z",
+      "commits7d": 88,
+      "commits30d": 294,
+      "commitsWindow": 1043,
+      "spark": [
+        0,
+        1,
+        5,
+        7,
+        4,
+        20,
+        1,
+        14,
+        15,
+        21,
+        44,
+        4,
+        2,
+        3,
+        1,
+        1,
+        37,
+        7,
+        10,
+        0,
+        4,
+        12,
+        10,
+        10,
+        48,
+        8,
+        0,
+        0
+      ],
+      "release": {
+        "tag": "server-v1.6.0",
+        "url": "https://github.com/guitaripod/flaccy/releases/tag/server-v1.6.0",
+        "publishedAt": "2026-12-20T00:02:22Z",
         "prerelease": false
       }
     },
@@ -748,104 +1172,157 @@
       "fullName": "guitaripod/Crucible",
       "url": "https://github.com/guitaripod/Crucible",
       "homepageUrl": "https://midgarcorp.cc/crucible/",
-      "description": "A personal Plex client for iOS, built entirely on Arch Linux.",
+      "description": "A native Plex client for Linux, iPhone, iPad and Apple TV",
       "language": {
         "name": "Swift",
         "color": "#F05138"
       },
-      "stars": 2,
+      "stars": 3,
       "isFork": false,
-      "pushedAt": "2026-10-16T12:34:34Z",
-      "commits7d": 210,
-      "commits30d": 266,
-      "commitsWindow": 325,
+      "pushedAt": "2026-12-21T08:13:06Z",
+      "commits7d": 64,
+      "commits30d": 410,
+      "commitsWindow": 1632,
       "spark": [
-        0,
-        0,
-        0,
+        3,
+        6,
+        3,
+        24,
+        12,
+        4,
+        12,
         2,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         1,
+        19,
+        10,
+        55,
+        29,
+        21,
+        8,
+        36,
+        60,
+        7,
+        22,
         0,
-        0,
-        0,
-        0,
-        53,
-        0,
-        0,
-        0,
-        0,
-        0,
-        150,
-        31,
-        17,
-        2,
-        0,
-        10
+        3,
+        7,
+        1,
+        19,
+        19,
+        15,
+        3,
+        0
       ],
       "release": {
-        "tag": "2.1.0",
-        "url": "https://github.com/guitaripod/Crucible/releases/tag/2.1.0",
-        "publishedAt": "2026-10-12T19:25:12Z",
+        "tag": "server-v0.12.0",
+        "url": "https://github.com/guitaripod/Crucible/releases/tag/server-v0.12.0",
+        "publishedAt": "2026-12-07T00:07:53Z",
         "prerelease": false
       }
     },
     {
-      "name": "flaccy",
-      "fullName": "guitaripod/flaccy",
-      "url": "https://github.com/guitaripod/flaccy",
-      "homepageUrl": "https://midgarcorp.cc/flaccy",
-      "description": "A multi-platform music player",
+      "name": "tailscode-server",
+      "fullName": "guitaripod/tailscode-server",
+      "url": "https://github.com/guitaripod/tailscode-server",
+      "homepageUrl": "https://midgarcorp.cc/tailscode/",
+      "description": "The server Tailscode connects to any ACP agent as HTTP sessions with live streams",
       "language": {
         "name": "Swift",
         "color": "#F05138"
       },
-      "stars": 5,
+      "stars": 1,
       "isFork": false,
-      "pushedAt": "2026-10-16T19:30:58Z",
-      "commits7d": 52,
-      "commits30d": 77,
-      "commitsWindow": 300,
+      "pushedAt": "2026-12-22T02:47:44Z",
+      "commits7d": 60,
+      "commits30d": 118,
+      "commitsWindow": 382,
       "spark": [
         0,
+        0,
+        3,
         2,
-        0,
-        0,
-        4,
-        0,
         5,
-        4,
         0,
         0,
         0,
-        0,
-        0,
-        5,
         1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        4,
-        1,
-        1,
-        6,
-        6,
+        7,
         10,
+        8,
+        9,
+        3,
+        0,
+        1,
+        4,
         2,
-        26
+        1,
+        0,
+        2,
+        8,
+        0,
+        23,
+        5,
+        7,
+        3,
+        14
       ],
       "release": {
-        "tag": "linux-v1.18.1",
-        "url": "https://github.com/guitaripod/flaccy/releases/tag/linux-v1.18.1",
-        "publishedAt": "2026-10-14T22:11:12Z",
+        "tag": "1.83.0",
+        "url": "https://github.com/guitaripod/tailscode-server/releases/tag/1.83.0",
+        "publishedAt": "2026-12-22T02:56:19Z",
+        "prerelease": false
+      }
+    },
+    {
+      "name": "CodingAgentKit",
+      "fullName": "guitaripod/CodingAgentKit",
+      "url": "https://github.com/guitaripod/CodingAgentKit",
+      "homepageUrl": null,
+      "description": "Swift package for driving opencode, Claude Code and Oh My Pi over HTTP + SSE",
+      "language": {
+        "name": "Swift",
+        "color": "#F05138"
+      },
+      "stars": 0,
+      "isFork": false,
+      "pushedAt": "2026-12-22T02:48:00Z",
+      "commits7d": 30,
+      "commits30d": 74,
+      "commitsWindow": 352,
+      "spark": [
+        0,
+        0,
+        6,
+        1,
+        3,
+        0,
+        3,
+        7,
+        1,
+        9,
+        2,
+        3,
+        2,
+        0,
+        0,
+        0,
+        3,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        11,
+        2,
+        2,
+        2,
+        11
+      ],
+      "release": {
+        "tag": "0.92.0",
+        "url": "https://github.com/guitaripod/CodingAgentKit/releases/tag/0.92.0",
+        "publishedAt": "2026-12-11T08:34:02Z",
         "prerelease": false
       }
     },
@@ -861,39 +1338,39 @@
       },
       "stars": 0,
       "isFork": false,
-      "pushedAt": "2026-10-16T19:57:17Z",
-      "commits7d": 47,
-      "commits30d": 71,
-      "commitsWindow": 239,
+      "pushedAt": "2026-12-22T02:39:36Z",
+      "commits7d": 27,
+      "commits30d": 105,
+      "commitsWindow": 504,
       "spark": [
         0,
         0,
-        2,
-        0,
-        0,
-        1,
-        2,
-        1,
-        3,
-        0,
-        0,
-        1,
-        1,
-        2,
-        0,
-        0,
-        11,
-        0,
-        0,
-        0,
-        0,
-        11,
+        6,
         5,
+        12,
         3,
-        7,
-        10,
+        0,
+        0,
+        0,
+        4,
+        8,
+        9,
+        2,
+        6,
+        5,
+        0,
+        8,
         1,
-        10
+        2,
+        2,
+        0,
+        3,
+        0,
+        4,
+        5,
+        9,
+        3,
+        3
       ],
       "release": null
     },
@@ -909,193 +1386,39 @@
       },
       "stars": 0,
       "isFork": false,
-      "pushedAt": "2026-10-16T09:51:00Z",
+      "pushedAt": "2026-12-22T02:30:17Z",
       "commits7d": 23,
-      "commits30d": 23,
-      "commitsWindow": 28,
+      "commits30d": 98,
+      "commitsWindow": 239,
       "spark": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        19,
-        0,
-        0,
-        4
-      ],
-      "release": {
-        "tag": "3.1.2",
-        "url": "https://github.com/guitaripod/MidgarKit/releases/tag/3.1.2",
-        "publishedAt": "2026-10-13T20:30:54Z",
-        "prerelease": false
-      }
-    },
-    {
-      "name": "voice-bridge",
-      "fullName": "guitaripod/voice-bridge",
-      "url": "https://github.com/guitaripod/voice-bridge",
-      "homepageUrl": null,
-      "description": "Voice gateway for Tailscode: talk to your coding agent over your own tailnet, with the voice model running on your own NVIDIA GPU",
-      "language": {
-        "name": "Swift",
-        "color": "#F05138"
-      },
-      "stars": 0,
-      "isFork": false,
-      "pushedAt": "2026-10-16T17:13:09Z",
-      "commits7d": 21,
-      "commits30d": 21,
-      "commitsWindow": 21,
-      "spark": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        21
-      ],
-      "release": null
-    },
-    {
-      "name": "gpulens",
-      "fullName": "guitaripod/gpulens",
-      "url": "https://github.com/guitaripod/gpulens",
-      "homepageUrl": null,
-      "description": "GPU monitor, in plain language. NVIDIA Linux native TUI with an optional local-LLM helper.",
-      "language": {
-        "name": "Rust",
-        "color": "#dea584"
-      },
-      "stars": 0,
-      "isFork": false,
-      "pushedAt": "2026-10-16T21:02:16Z",
-      "commits7d": 20,
-      "commits30d": 20,
-      "commitsWindow": 20,
-      "spark": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        20
-      ],
-      "release": {
-        "tag": "0.1.0",
-        "url": "https://github.com/guitaripod/gpulens/releases/tag/0.1.0",
-        "publishedAt": "2026-10-16T21:03:40Z",
-        "prerelease": false
-      }
-    },
-    {
-      "name": "mako",
-      "fullName": "guitaripod/mako",
-      "url": "https://github.com/guitaripod/mako",
-      "homepageUrl": null,
-      "description": "Midgar's shared multi-tenant AI-credits backend",
-      "language": {
-        "name": "Rust",
-        "color": "#dea584"
-      },
-      "stars": 0,
-      "isFork": false,
-      "pushedAt": "2026-10-16T20:46:43Z",
-      "commits7d": 20,
-      "commits30d": 30,
-      "commitsWindow": 81,
-      "spark": [
-        0,
-        0,
-        0,
-        0,
-        0,
         2,
+        0,
+        8,
+        0,
+        3,
+        5,
+        4,
+        0,
+        0,
+        14,
+        5,
+        1,
+        20,
+        1,
+        0,
+        1,
+        9,
         2,
+        0,
+        0,
+        0,
+        0,
+        0,
         6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        13,
-        0,
-        0,
-        0,
-        0,
-        7
+        5,
+        8,
+        4,
+        0
       ],
       "release": null
     }
@@ -1104,20 +1427,14 @@
     {
       "name": "Swift",
       "color": "#F05138",
-      "commits": 579,
-      "share": 0.8693693693693694
+      "commits": 534,
+      "share": 0.9518716577540107
     },
     {
       "name": "Astro",
       "color": "#ff5a03",
-      "commits": 47,
-      "share": 0.07057057057057058
-    },
-    {
-      "name": "Rust",
-      "color": "#dea584",
-      "commits": 40,
-      "share": 0.06006006006006006
+      "commits": 27,
+      "share": 0.0481283422459893
     }
   ]
 }

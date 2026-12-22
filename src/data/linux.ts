@@ -116,6 +116,13 @@ export const LINUX_SHOWCASE: Record<string, LinuxShowcase> = {
         alt: 'Tailscode on Linux: four sessions in tiled splits',
         widths: [480, 960],
       },
+      {
+        src: '/screenshots/tailscode/or-n-desk-models.webp',
+        w: 1920,
+        h: 1080,
+        alt: 'Tailscode on Linux: the model chooser, with the models rising this week beside the list',
+        widths: [480, 960],
+      },
     ],
   },
   flaccy: {
