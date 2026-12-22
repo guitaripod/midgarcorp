@@ -1,6 +1,6 @@
 {
-  "seoTitle": "Embr — Native Twitch Client for iPhone and iPad",
-  "metaDescription": "A fast, native Twitch client for iPhone and iPad: every 7TV, BTTV and FFZ emote, chat translated on your device, and Embr Studio for streamers. Open source.",
+  "seoTitle": "Embr: Native Twitch Client for iPhone and iPad",
+  "metaDescription": "A fast, native Twitch client for iPhone and iPad: every 7TV, BTTV and FFZ emote, on-device chat translation, and Embr Studio for streamers, Apple TV included.",
   "keywords": [
     "native twitch client for iphone",
     "best twitch app ios",
@@ -22,7 +22,7 @@
     "Native AVPlayer with picture-in-picture and background audio",
     "Chat with every 7TV, BetterTTV and FrankerFaceZ emote, reply threads and on-device translation",
     "Favorites as a fire: see who's live, and who just went live, at a glance",
-    "Embr Studio: your stream's control room on iPhone and iPad",
+    "Embr Studio: your stream's control room on iPhone, iPad and Apple TV",
     "Open source, no tracking, your token stays in the Keychain"
   ],
   "features": [
@@ -33,7 +33,7 @@
     },
     {
       "title": "Embr Studio, for streamers",
-      "body": "Keep your own channel on a screen while you're live: chat you can read from across the room, the next ad break counting down with Snooze and Run Ad, and every follow, sub, raid, hype train, poll and prediction as it happens. Moderate from the couch with the Siri Remote, get a recap after every stream, and try it all on a sample stream before you sign in. On iPhone and iPad.",
+      "body": "Keep your own channel on a screen while you're live: chat you can read from across the room, the next ad break counting down with Snooze and Run Ad, and every follow, sub, raid, hype train, poll and prediction as it happens. Moderate from the couch with the Siri Remote, get a recap after every stream, and try it all on a sample stream before you sign in. On iPhone, iPad and Apple TV.",
       "glyph": "◎"
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "title": "Liquid glass, native feel",
-      "body": "Programmatic UIKit with a premium liquid-glass design, symbol effects on live states, and the snappy, gesture-driven feel of an app built for the platform — not a port.",
+      "body": "Programmatic UIKit with a premium liquid-glass design, symbol effects on live states, and the snappy, gesture-driven feel of an app built for the platform, not a port.",
       "glyph": "✦"
     },
     {
@@ -75,7 +75,7 @@
   "howItWorks": [
     {
       "step": "Browse",
-      "body": "Open Embr and explore live channels, top categories, and search straight away — no account needed to watch."
+      "body": "Open Embr and explore live channels, top categories, and search straight away, with no account needed to watch."
     },
     {
       "step": "Watch",
@@ -105,7 +105,7 @@
     },
     {
       "q": "What is Embr Studio?",
-      "a": "A screen for your own Twitch channel while you're live, on iPhone and iPad: your chat, the next ad break, and every follow, sub, raid and hype train. It reads your channel through Twitch's official API and plays no video. Chat, alerts and moderating your own channel are free; Studio Pro adds ad controls, alert sounds, stream recaps, moderator mode and quick messages for $3.99 a month, $29.99 a year or $79.99 once, and every streamer gets a free week of it from their first live stream in Studio."
+      "a": "A screen for your own Twitch channel while you're live, on iPhone, iPad and Apple TV: your chat, the next ad break, and every follow, sub, raid and hype train. It reads your channel through Twitch's official API and plays no video. Chat, alerts and moderating your own channel are free; Studio Pro adds ad controls, alert sounds, stream recaps, moderator mode and quick messages for $3.99 a month, $29.99 a year or $79.99 once, and every streamer gets a free week of it from their first live stream in Studio."
     },
     {
       "q": "Can I moderate my channel from Embr?",
@@ -117,11 +117,11 @@
     },
     {
       "q": "Is Embr open source?",
-      "a": "Yes — Embr is built in the open, and the full source is on GitHub at github.com/guitaripod/embr."
+      "a": "Yes. Embr is built in the open, and the full source is on GitHub at github.com/guitaripod/embr."
     },
     {
       "q": "Which devices does Embr run on?",
-      "a": "Embr runs on iPhone and iPad, and adapts to iPhone Duo's inner and outer displays. On iPad any channel can open in a window of its own, so two streams play side by side. Embr Studio also runs on Apple TV."
+      "a": "Embr runs on iPhone and iPad, and adapts to iPhone Duo's inner and outer displays. On iPad any channel can open in a window of its own, so two streams play side by side. On Apple TV it is Embr Studio, the control room for your own stream."
     },
     {
       "q": "Can I keep several chats open?",
@@ -138,25 +138,36 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "Watch live, with real-time chat",
-      "Star your favorites, no account needed",
-      "Every live channel, at a glance",
-      "Native chat with 7TV, BTTV & FFZ",
-      "Listen in the background",
-      "Browse by category",
-      "Find channels and games instantly",
-      "Make it yours",
-      "A native Twitch client for iPhone"
+      "Watch live, chat native",
+      "Every emote, from every provider",
+      "All your chats in one tab",
+      "Go fullscreen and keep the chat",
+      "Never miss a mention",
+      "Know who's talking",
+      "Favorites, with no account",
+      "Listen with the screen off",
+      "Moderate from your pocket",
+      "Make it yours as a Founding Member"
     ],
     "ipad": [
-      "Watch live, with real-time chat",
-      "Star your favorites, no account needed",
-      "Every live channel, at a glance",
-      "Native chat with 7TV, BTTV & FFZ",
-      "Listen in the background",
-      "Browse by category",
-      "Find channels and games instantly",
-      "Make it yours"
+      "Watch live with chat below the stream",
+      "Three chats side by side",
+      "Every emote, from every provider",
+      "Never miss a mention",
+      "Know who's talking",
+      "Favorites, with no account",
+      "Listen with the screen off",
+      "Moderate the channels you look after",
+      "Make it yours as a Founding Member"
+    ],
+    "tv": [
+      "Embr Studio on Apple TV: a raid lands over chat",
+      "The ad clock with 39 seconds left, Snooze and Run Ad beside it",
+      "A hype train climbing over chat",
+      "A poll and its votes, live",
+      "Pin, shout out, time out or ban from the remote",
+      "The recap after the stream",
+      "An ad break running, with the time left"
     ]
   },
   "ctaLine": "Watch live. Chat native.",
@@ -185,25 +196,27 @@
         "name": "Studio Pro",
         "price": "$3.99",
         "amount": 3.99,
-        "note": "a month"
+        "period": "P1M",
+        "note": "per month, auto-renewing"
       },
       {
         "name": "Studio Pro",
         "price": "$29.99",
         "amount": 29.99,
-        "note": "a year"
+        "period": "P1Y",
+        "note": "per year, auto-renewing"
       },
       {
         "name": "Studio Pro",
         "price": "$79.99",
         "amount": 79.99,
-        "note": "once"
+        "note": "once, never renews"
       },
       {
         "name": "Founding Member",
         "price": "$9.99",
         "amount": 9.99,
-        "note": "once"
+        "note": "once, never renews"
       }
     ],
     "footnote": "US prices shown; your local price appears in the App Store. Studio Pro renews until cancelled, and every streamer gets a free week from their first live stream in Studio. Founding Member adds looks and Hyper Low Latency; watching and chat stay free."

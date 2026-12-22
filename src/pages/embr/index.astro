@@ -97,6 +97,34 @@ const roomShots = [
   },
 ];
 
+/// Embr Studio on an Apple TV, from the sample stream anyone can open before signing in.
+const studioShots = [
+  {
+    ...figure('tv-ads', 1920, 1080),
+    head: 'The ad clock',
+    body: 'The next break counts down beside your chat, with Snooze and Run Ad on the remote.',
+    alt: 'Embr Studio on Apple TV: chat on the left, an ad break in 39 seconds with Snooze and Run Ad on the right, and the newest follows and subs below',
+  },
+  {
+    ...figure('tv-hype', 1920, 1080),
+    head: 'What just happened',
+    body: 'Follows, subs and raids line up as they arrive, and hype trains, polls, predictions and goals show over chat.',
+    alt: 'Embr Studio on Apple TV: a level 3 hype train at 68 percent over chat',
+  },
+  {
+    ...figure('tv-moderate', 1920, 1080),
+    head: 'Moderate from the couch',
+    body: 'Pick a message to pin it, shout out its author, delete it, time out or ban.',
+    alt: 'Embr Studio on Apple TV: a message’s menu with Pin Message, Shout Out, Delete Message, Time Out and Ban',
+  },
+  {
+    ...figure('tv-recap', 1920, 1080),
+    head: 'After the stream',
+    body: 'Peak viewers, time live, new followers, subs, bits and ad breaks, counted for you.',
+    alt: 'Embr Studio on Apple TV while offline: the next stream’s time and the last stream’s recap',
+  },
+];
+
 const yoursShots = [
   {
     ...phone('supporter'),
@@ -137,7 +165,7 @@ const trustFacts = [
     note: 'Sign-in happens on Twitch’s own page; the token it gives back stays in your iPhone’s Keychain.',
   },
   {
-    fact: 'No tracking, no analytics',
+    fact: 'No tracking, no third-party analytics',
     note: 'Settings, history and blocks stay on your device, and favorites sync only through your own iCloud.',
   },
   {
@@ -242,8 +270,8 @@ const siblings = siblingApps(landingApps, 'embr');
           </a>
         </div>
         <p class="text-xs text-paper-faint dark:text-term-faint">
-          iPhone, iPad and iPhone Duo · watching and chat at no cost · Founding Member and Studio
-          Pro are optional
+          iPhone, iPad and iPhone Duo, and your own stream on Apple TV · watching and chat at no
+          cost · Founding Member and Studio Pro are optional
         </p>
       </div>
 
@@ -449,6 +477,42 @@ const siblings = siblingApps(landingApps, 'embr');
 
     <DuoCombo slug="embr" name="Embr" accent={accent} sectionClass={section} />
 
+    <section id="studio" class={section}>
+      <SectionHead prompt="embr --studio" title="Your own stream, on the TV across the room">
+        Embr Studio is for the person streaming: your chat, the next ad break and everything that
+        happens on your channel, on one screen, on Apple TV, iPad and iPhone. It plays no video, and
+        a sample stream shows it all before you sign in.
+      </SectionHead>
+      <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+        {
+          studioShots.map((shot) => (
+            <figure>
+              <img
+                src={shot.src}
+                srcset={shot.srcset}
+                sizes="(min-width: 1280px) 46vw, (min-width: 640px) 47vw, 92vw"
+                width={shot.w}
+                height={shot.h}
+                alt={shot.alt}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full rounded-lg border border-paper-border dark:border-term-border"
+              />
+              <figcaption class="mt-3 text-sm leading-snug text-paper-muted dark:text-term-muted">
+                <span class="font-semibold text-paper-text dark:text-term-text">{shot.head}.</span>{' '}
+                {shot.body}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="mt-6 max-w-2xl text-sm leading-relaxed text-paper-muted dark:text-term-muted">
+        Chat, alerts and moderating your own channel are free. Studio Pro adds ad controls, alert
+        sounds, stream recaps, moderator mode and quick messages for $3.99 a month, $29.99 a year or
+        $79.99 once, and every streamer gets a week of it from their first live stream in Studio.
+      </p>
+    </section>
+
     <section id="yours" class={section}>
       <SectionHead prompt="embr --yours" title="Make it yours">
         Watching and chat are there for everyone. A one-time Founding Member purchase adds looks and
@@ -486,7 +550,7 @@ const siblings = siblingApps(landingApps, 'embr');
     </section>
 
     <section id="trust" class={section}>
-      <SectionHead prompt="embr --privacy" title="Yours, not ours" />
+      <SectionHead prompt="embr --privacy" title="Yours, not mine" />
       <dl class="grid gap-4 sm:grid-cols-2 min-[2400px]:grid-cols-4">
         {
           trustFacts.map((item) => (
