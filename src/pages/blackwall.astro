@@ -428,7 +428,7 @@ const wallLabels = (
                 >
                   better ↗
                 </text>
-                <text x={wall.width / 2} y={wall.height - 2} text-anchor="middle" class="bw-axis">
+                <text x={wall.width / 2} y={wall.height - 6} text-anchor="middle" class="bw-axis">
                   decode speed, one request (tok/s)
                 </text>
                 <text
@@ -791,6 +791,13 @@ const wallLabels = (
     font-size: 12px;
     font-weight: 600;
     fill: currentColor;
+    paint-order: stroke;
+    stroke: theme('colors.paper.panel');
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+  :global(.dark) .bw-label {
+    stroke: theme('colors.term.panel');
   }
   .bw-track {
     position: relative;

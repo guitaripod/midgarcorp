@@ -163,7 +163,7 @@ function niceTicks(low, high, count) {
  * @param {Timed[]} models
  * @param {{ width: number, height: number, pad?: { l: number, r: number, t: number, b: number } }} box
  */
-export function wallLayout(models, { width, height, pad = { l: 44, r: 16, t: 14, b: 34 } }) {
+export function wallLayout(models, { width, height, pad = { l: 48, r: 16, t: 14, b: 48 } }) {
   const timed = models.filter((m) => m.decode != null);
   if (timed.length < 2) return null;
   const speeds = timed.map((m) => m.decode);
