@@ -18,12 +18,12 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - `.github/workflows/test.yml` deploys to Cloudflare Pages on push to master AND on a daily cron (plus `workflow_dispatch`), so new repos and apps appear without a commit. The same workflow runs `ct audit-store` daily.
 - `src/data/opensource.json`: `ct fetch-github` (needs `GITHUB_TOKEN`, else the file is kept). Refresh locally with `GITHUB_TOKEN=$(gh auth token) ./ct fetch-github`; the committed copy goes stale. The fetch also reads each repo's language byte mix (one REST call per repo) into `languages`, so a project written in two languages names both.
 - `src/data/apps.json`: `ct fetch-appstore` every build. Taglines, colors and features come from `appEnhancements` in `internal/appstore/fetch.go`, keyed by track ID; add an entry when shipping a new app. `Platforms` override is used for `solar-beam`.
-- `src/data/landing-live.json`: `ct fetch-appstore` too, from the per-app iTunes lookup; `src/data/landing.ts` overlays it onto `landing-facts.json`.
-- `ct audit-store` fails on structural drift (platform class, category, price) between `landing-facts.json` and the live App Store.
+- `src/data/landing-live.json`: `ct fetch-appstore` too, from the per-app iTunes lookup: everything the store alone decides, the listing's name and description included; `src/data/landing.ts` overlays it onto `landing-facts.json`.
+- `ct audit-store` fails on drift in the platform class, category or price between `landing-facts.json` and the live App Store.
 - `src/data/github-activity.json`: `scripts/fetch-github-activity.mjs` (in `ct prebuild`); live route `src/pages/api/activity.json.ts` uses the Pages `GITHUB_TOKEN` secret. No commit messages, branches or diff sizes on the board. Heatmap classes `.act-c0` to `.act-c4` stay outside `@layer` in `global.css`.
 - `src/data/open-stats.json`: `scripts/fetch-open-stats.mjs` (in `ct prebuild`) writes the body of `https://api.midgarcorp.cc/v1/ops/public/stats` for `/open`; it fails soft and keeps the committed file, and refuses a body of the wrong shape or one still marked as a sample. The committed file is a sample (`rules.note` starts with "SAMPLE DATA", and the page says so) until the first live fetch is committed. `src/generated/signals-catalog.json` and `metrics-catalog.json` are `midgar gen` copies (`site-signals-catalog`, `site-metrics-catalog`) of the registry catalogs, so `/open` builds without the monorepo; never edit them by hand.
 - Other prebuild-generated data: `app-work.json` (`scripts/fetch-app-work.mjs`, add a new app's repo to `APP_REPOS`), `webb-live.json`, `blackwall.json`, `screenshot-variants.json`, `duo-combos.json` (generated manifest). Fetchers fail soft and keep the committed file.
-- `linux-apps.json`: `node scripts/fetch-linux-releases.mjs` (uses `gh`); each row carries a `languages` mix read from the repo's byte counts, lead language first — the language the Linux build is written in, then any other over 8% of the code; `.github/workflows/refresh-linux-apps.yml` runs weekly and opens a reviewable PR. `.github/workflows/refresh-store-assets.yml` (weekly, dormant until repo secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY` are set) opens a PR with the screenshot diff. Both need the repo setting Allow GitHub Actions to create and approve pull requests.
+- `linux-apps.json`: `node scripts/fetch-linux-releases.mjs` (uses `gh`); each row carries a `languages` mix read from the repo's byte counts, lead language first — the language the Linux build is written in, then any other over 8% of the code; `.github/workflows/refresh-linux-apps.yml` runs weekly and opens a PR. `.github/workflows/refresh-store-assets.yml` (weekly, dormant until repo secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY` are set) opens a PR with the screenshot diff. Both PRs land on the mirror: fold their files in here and close them, never merge them there. Both need the repo setting Allow GitHub Actions to create and approve pull requests.
 - Pages compute featured selections from data. Never hardcode project lists.
 
 ## Rules that break things
@@ -31,11 +31,12 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - `public/_redirects`: every rule stays above the `/* /index.html 200` catch-all, every target is a page's canonical trailing-slash URL (a slashless target chains a second 308) or a sibling site `site-quality.test.ts` lists, and the file ends in a newline.
 - Canonical URLs use a trailing slash; internal links must match or every click 308s.
 - `BaseLayout` wraps `<body>` in `<!--email_off-->`: Cloudflare's Email Address Obfuscation otherwise rewrites every `mailto:` link to `/cdn-cgi/l/email-protection`, which Search Console reports as a 404.
-- Free apps with IAP must set `pricing` in their landing copy JSON (the store price chip only knows the download price).
+- Free apps with IAP must set `pricing` in their landing copy JSON (the store price chip only knows the download price). A tier that renews carries a `period`; a changed store price means changing the tier too, or `registry/check.py` fails the monorepo's CI.
+- Pictures are cached for a week or more: changed bytes under the same name need a bump of `SCREENSHOT_REV`, `DUO_REV` or the page's `OG_REV`, and a changed font needs a new filename.
 - Never label Solar Beam's `webb-live` sunshield temperatures as live (frozen commissioning readings).
 - `DuoCombo` copy says only what the picture shows (both displays), never "optimised for iPhone Duo". After regenerating combos with `compose_combo.py`, bump `DUO_REV` in `duo.ts`.
 - `generate-linux-og.js`, `generate-page-og.js` and `generate-apps-og-grid.js` repeat `workScore` without the recency term; keep them in step with `src/lib/work.ts`.
-- Safari color-scheme triad stays in sync: `html`/`html.dark` background in `global.css`, `theme-color` metas in `BaseHead.astro`, the inline pre-paint theme script.
+- Safari color-scheme triad stays in sync: `html`/`html.dark` background in `global.css`, `THEME_COLORS` in `src/utils/theme.ts`, the inline pre-paint script in `BaseHead.astro` that alone applies a theme (`window.paintTheme`).
 - `<body>` carries no background (MatrixRain canvas colour lives on `html`).
 - Cloudflare adapter refuses `node:fs` in bundled code, so components read manifests, not the filesystem. `tests/unit/screenshot-variants.test.ts`, `duo-combos.test.ts` and `linux-data.test.ts` guard those manifests and files.
 - `/cli-tools` is retired. Standalone product pages stay out of the nav; set the repo's GitHub homepage to the page.
@@ -52,8 +53,8 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - Language stats count each language once per app, lead or secondary, through `tallyLanguages`/`tallyWithRest` in `src/lib/languages.ts`: the bar fills, similar languages are not listed twice, and the legend stops at five plus "more".
 - New Linux tool: no page edit; use `FORCE_INCLUDE`, `EXCLUDE`, `OVERRIDES`, `SCOPES`, `THEMES` in `scripts/fetch-linux-releases.mjs` only for exceptions; add a `LINUX_SHOWCASE` screenshot to upgrade its tier.
 - Layout: use `.shell`, `.flow`, `CardGrid.astro` with container queries, never viewport breakpoints inside cards.
-- Design: token classes (`term.*`, `paper.*`) only, never raw `blue-*` or `gray-*`.
-- Search: `BaseLayout` `searchable={false}` keeps a page out of Pagefind.
+- Design: token classes (`term.*`, `paper.*`) only, never raw `blue-*` or `gray-*`. An app's accent as text goes through `.accent-text` or `.accent-btn`; a small link takes `.tap`; a modal is a `<dialog>`.
+- Search: `BaseLayout` `searchable={false}` keeps a page out of Pagefind; ranking and excerpts live in `src/utils/search.ts` and `pagefind.yml`.
 - Progressive enhancement: features work without JavaScript.
 - Tests cover pure functions in `tests/unit/`.
 
