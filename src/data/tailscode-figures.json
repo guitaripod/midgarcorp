@@ -11,6 +11,12 @@
     "full": true,
     "day": true
   },
+  "desk-studio": {
+    "w": 1920,
+    "h": 1080,
+    "full": true,
+    "day": true
+  },
   "desk-terminal": {
     "w": 1920,
     "h": 1080,
@@ -133,6 +139,16 @@
     "day": true
   },
   "phone-steer": {
+    "w": 900,
+    "h": 1865,
+    "day": true
+  },
+  "phone-studio": {
+    "w": 900,
+    "h": 1865,
+    "day": true
+  },
+  "phone-studio-lock": {
     "w": 900,
     "h": 1865,
     "day": true

@@ -13,6 +13,7 @@ import {
   appReleases,
   appRest,
   appStats,
+  appsRating,
 } from '@data/apps';
 import { listed } from '@utils/listed';
 import {
@@ -63,6 +64,14 @@ const readout = [
           key: 'newest',
           value: `${newest.app.displayName ?? newest.app.name}, ${monthYear.format(new Date(newest.app.releaseDate))}`,
           href: `#${newest.slug ?? newest.app.id}`,
+        },
+      ]
+    : []),
+  ...(appsRating
+    ? [
+        {
+          key: 'rated',
+          value: `★ ${appsRating.average.toFixed(1)} from ${plural(appsRating.count, 'rating')} in ${appsRating.countries} countries`,
         },
       ]
     : []),
@@ -210,6 +219,7 @@ const structuredData = {
             version={entry.version}
             updated={entry.release?.date}
             anchor={entry.slug ?? entry.app.id}
+            rating={entry.rating}
           />
         ))
       }

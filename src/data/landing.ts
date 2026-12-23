@@ -1,5 +1,7 @@
 import factsData from './landing-facts.json';
 import liveData from './landing-live.json';
+import ratingsData from './ratings.json';
+import { withWorldRating, type WorldRating } from '../lib/world-ratings.mjs';
 import { withoutTrialOffers } from '../utils/app-description';
 
 export interface Screenshot {
@@ -141,7 +143,9 @@ export interface LandingContent {
   requires?: string;
 }
 
-export type LandingApp = LandingFacts & { content: LandingContent };
+/// `rating` and `ratingCount` are worldwide when `worldRating` says where they came from, and the
+/// American storefront's own without it.
+export type LandingApp = LandingFacts & { content: LandingContent; worldRating?: WorldRating };
 
 const contentModules = import.meta.glob<{ default: LandingContent }>('./landing/*.json', {
   eager: true,
@@ -163,7 +167,10 @@ const facts = (factsData as unknown as { apps: LandingFacts[] }).apps;
 const liveByTrack = liveData as unknown as Record<string, Partial<LandingFacts>>;
 
 function landingAppFrom(committed: LandingFacts): LandingApp {
-  const current = { ...committed, ...liveByTrack[String(committed.trackId)] };
+  const current: LandingFacts & { worldRating?: WorldRating } = withWorldRating(
+    { ...committed, ...liveByTrack[String(committed.trackId)] },
+    ratingsData
+  );
   return {
     ...current,
     description: withoutTrialOffers(current.description),

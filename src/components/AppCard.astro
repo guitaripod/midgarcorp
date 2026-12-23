@@ -2,9 +2,11 @@
 import { cleanAppStoreDescription } from '@utils/app-description';
 import { APPS_NOW, appMax } from '@data/apps';
 import type { Screenshot } from '@data/landing';
+import type { WorldRating } from '../lib/world-ratings.mjs';
 import { iconSrcset } from '../lib/icon-srcset';
 import { ageLabel } from '../lib/work';
 import AppShots from './AppShots.astro';
+import RatingBadge from './RatingBadge.astro';
 import WorkWeight from './WorkWeight.astro';
 
 export interface Props {
@@ -33,6 +35,7 @@ export interface Props {
   updated?: string;
   anchor?: string;
   wide?: boolean;
+  rating?: WorldRating;
 }
 
 const {
@@ -47,6 +50,7 @@ const {
   updated,
   anchor,
   wide = false,
+  rating,
 } = Astro.props;
 const description = cleanAppStoreDescription(app.description);
 const title = app.displayName ?? app.name;
@@ -124,6 +128,7 @@ const srcset = iconSrcset(app.icon);
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             <span class="text-paper-greendim dark:text-term-greendim">[{app.category}]</span>
             <span class="font-semibold text-paper-amber dark:text-term-amber">{app.price}</span>
+            <RatingBadge world={rating} />
             {
               openSource && (
                 <span class="text-paper-greendim dark:text-term-greendim">open source</span>

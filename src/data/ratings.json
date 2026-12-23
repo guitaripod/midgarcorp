@@ -1,0 +1,313 @@
+{
+  "generated_at": "2026-12-23T02:45:39.000Z",
+  "apps": {
+    "1484270248": {
+      "count": 37,
+      "average": 4.54,
+      "countries": [
+        {
+          "country": "US",
+          "count": 7
+        },
+        {
+          "country": "GB",
+          "count": 4
+        },
+        {
+          "country": "AE",
+          "count": 3
+        },
+        {
+          "country": "FI",
+          "count": 3
+        },
+        {
+          "country": "CA",
+          "count": 2
+        },
+        {
+          "country": "DE",
+          "count": 2
+        },
+        {
+          "country": "PH",
+          "count": 2
+        },
+        {
+          "country": "TR",
+          "count": 2
+        },
+        {
+          "country": "AM",
+          "count": 1
+        },
+        {
+          "country": "CO",
+          "count": 1
+        },
+        {
+          "country": "ID",
+          "count": 1
+        },
+        {
+          "country": "IE",
+          "count": 1
+        },
+        {
+          "country": "IQ",
+          "count": 1
+        },
+        {
+          "country": "JP",
+          "count": 1
+        },
+        {
+          "country": "LV",
+          "count": 1
+        },
+        {
+          "country": "MK",
+          "count": 1
+        },
+        {
+          "country": "MY",
+          "count": 1
+        },
+        {
+          "country": "QA",
+          "count": 1
+        },
+        {
+          "country": "SK",
+          "count": 1
+        },
+        {
+          "country": "SV",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "ios",
+          "count": 36
+        },
+        {
+          "platform": "mac",
+          "count": 1
+        }
+      ]
+    },
+    "6661019277": {
+      "count": 5,
+      "average": 4.2,
+      "countries": [
+        {
+          "country": "FI",
+          "count": 2
+        },
+        {
+          "country": "US",
+          "count": 2
+        },
+        {
+          "country": "IT",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "ios",
+          "count": 5
+        }
+      ]
+    },
+    "6705124497": {
+      "count": 5,
+      "average": 5,
+      "countries": [
+        {
+          "country": "CA",
+          "count": 1
+        },
+        {
+          "country": "KR",
+          "count": 1
+        },
+        {
+          "country": "NL",
+          "count": 1
+        },
+        {
+          "country": "NO",
+          "count": 1
+        },
+        {
+          "country": "US",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "ios",
+          "count": 4
+        },
+        {
+          "platform": "mac",
+          "count": 1
+        }
+      ]
+    },
+    "6727000827": {
+      "count": 1,
+      "average": 5,
+      "countries": [
+        {
+          "country": "FI",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "ios",
+          "count": 1
+        }
+      ]
+    },
+    "6777952645": {
+      "count": 1,
+      "average": 5,
+      "countries": [
+        {
+          "country": "PE",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "ios",
+          "count": 1
+        }
+      ]
+    },
+    "6784940198": {
+      "count": 6,
+      "average": 4.33,
+      "countries": [
+        {
+          "country": "US",
+          "count": 3
+        },
+        {
+          "country": "DE",
+          "count": 1
+        },
+        {
+          "country": "FR",
+          "count": 1
+        },
+        {
+          "country": "IN",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "ios",
+          "count": 6
+        }
+      ]
+    },
+    "6787493695": {
+      "count": 15,
+      "average": 4.2,
+      "countries": [
+        {
+          "country": "US",
+          "count": 3
+        },
+        {
+          "country": "EC",
+          "count": 2
+        },
+        {
+          "country": "GB",
+          "count": 2
+        },
+        {
+          "country": "IN",
+          "count": 2
+        },
+        {
+          "country": "MX",
+          "count": 2
+        },
+        {
+          "country": "BR",
+          "count": 1
+        },
+        {
+          "country": "FI",
+          "count": 1
+        },
+        {
+          "country": "GE",
+          "count": 1
+        },
+        {
+          "country": "HK",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "ios",
+          "count": 13
+        },
+        {
+          "platform": "mac",
+          "count": 2
+        }
+      ]
+    },
+    "6791660932": {
+      "count": 9,
+      "average": 4.44,
+      "countries": [
+        {
+          "country": "US",
+          "count": 4
+        },
+        {
+          "country": "DO",
+          "count": 1
+        },
+        {
+          "country": "ES",
+          "count": 1
+        },
+        {
+          "country": "FI",
+          "count": 1
+        },
+        {
+          "country": "FR",
+          "count": 1
+        },
+        {
+          "country": "PL",
+          "count": 1
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "mac",
+          "count": 5
+        },
+        {
+          "platform": "ios",
+          "count": 4
+        }
+      ]
+    }
+  }
+}

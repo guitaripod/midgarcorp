@@ -572,7 +572,7 @@
             "src": "/screenshots/doublekick/iphone-2.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Dish"
+            "label": "Label"
           },
           {
             "src": "/screenshots/doublekick/iphone-3.webp",
@@ -584,20 +584,32 @@
             "src": "/screenshots/doublekick/iphone-4.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Ask"
+            "label": "Dish"
           },
           {
             "src": "/screenshots/doublekick/iphone-5.webp",
+            "w": 1290,
+            "h": 2803,
+            "label": "Ask"
+          },
+          {
+            "src": "/screenshots/doublekick/iphone-6.webp",
+            "w": 1290,
+            "h": 2803,
+            "label": "Profile"
+          },
+          {
+            "src": "/screenshots/doublekick/iphone-7.webp",
             "w": 1290,
             "h": 2803,
             "label": "Order"
           }
         ]
       },
-      "name": "Allergy Card & Menu Translator",
-      "appStoreUrl": "https://apps.apple.com/us/app/allergy-card-menu-translator/id6736581403",
-      "description": "Point your camera at a menu in any language and know, dish by dish, what it is, what it costs at home, and whether you can eat it.\n\nDouble Kick reads the whole menu, food and drinks together, and explains every item the way a well-travelled friend would: what it is, how it is made and what it tastes like. Tell it your allergies and diet once, and every dish gets a clear mark.\n\nKNOW WHAT YOU CAN EAT\n- No sign, Ask first or Avoid on every dish, checked against your allergies and diet\n- The 14 major allergens, plus vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol\n- Spots what dishes usually hide, like fish sauce in a Thai salad, dashi in a Japanese soup or oyster sauce in a stir-fry\n- Set how much heat you enjoy and hot dishes are flagged\n- Your allergies and diet never leave your phone: the checks happen on the device\n\nSHOW THE STAFF\n- A card in the menu's own language says what you are allergic to and asks about the dish you point at, with answers the staff can tap\n- An order card says \"one of this, please\" with the dish name exactly as printed, plus requests like less spicy, no coriander or no ice\n- Both read aloud in the local language\n\nUNDERSTAND EVERY DISH\n- Japanese, Thai, Korean, Chinese, Vietnamese and almost any other language, handwritten boards included\n- What each dish is, its main ingredients and how it tastes\n- Prices converted to your home currency\n- Ask about the menu: what is local, what is mild, what is good to share\n\nBUILT FOR TRAVEL\n- Results arrive in seconds and fill in as you read\n- Every menu is kept on your phone for the whole trip, with favorites\n- Tip calculator for splitting the bill\n\nPRICES THAT MAKE SENSE\nThree free scans to start. Then scan packs from $0.99, or Lifetime Unlimited once for every menu on every trip. No subscription, no ads, no account.\n\nThe menu photo is read by an AI service and not kept. Double Kick is a guide, not a guarantee: kitchens differ, so always confirm allergies with the staff.",
-      "releaseNotes": "A maintenance update: nothing changes on screen, and everything you saved stays as it is.",
+      "name": "Gluten Free Scanner: Menus",
+      "appStoreUrl": "https://apps.apple.com/us/app/gluten-free-scanner-menus/id6736581403",
+      "description": "Can I eat this? Photograph a menu or a food label in any language and see where the gluten is.\n\nDouble Kick reads every dish and every ingredient, checks them for gluten and anything else you avoid, and marks them No sign, Ask first or Avoid. It is for anyone with celiac disease, a food allergy or a special diet, at home and abroad.\n\nMENUS\n- Gluten and 13 other allergens, plus vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol\n- No sign, Ask first or Avoid on every dish, with the reason\n- Finds what dishes usually hide: fish sauce in a Thai salad, dashi in a Japanese soup, wheat in soy sauce\n- What each dish is, how it is made, how it tastes and what it costs in your own currency\n- About how many calories it has, and how much protein, carbs and fat\n- Choose a goal, such as fewer calories or more protein, and every menu opens with its three best picks\n- Food and drinks together, handwritten boards included\n\nFOOD LABELS\n- One photo of the ingredient list, in almost any language\n- Every ingredient translated next to the original, with the ones you avoid in red\n- Traces, allergen notes and additives such as gelatin or carmine in plain words\n- Calories and nutrients from the printed table\n- No barcode needed, so it reads local products as well as imported ones\n\nSHOW THE STAFF\n- A card in the menu's own language says what you are allergic to and asks about the dish you point at, with answers the staff can point to\n- An order card shows the dish name exactly as printed, plus requests like no onion or sauce on the side\n- Both can be read aloud in the local language\n\nASK THE MENU\n- Say what you can't eat and the whole menu is sorted for you\n- Or ask what is local, what is light and what is good to share\n\nON YOUR PHONE\n- Your allergies and diet never leave your phone: the checks happen there\n- Every menu and label is kept for later and can be searched, and your favorite dishes have their own list\n- Tip calculator for splitting the bill\n\nThree free scans to start. After that, choose a scan pack or unlock unlimited scans once. No subscription, no ads, no account.\n\nDouble Kick is a guide, not a guarantee: recipes and kitchens differ, so always confirm allergies with the staff and check the pack itself. Photos are read by an AI service and not kept.",
+      "releaseNotes": "Scan food labels\n- Photograph the ingredient list on a pack in almost any language: every ingredient is translated next to the original, and the ones you avoid are in red\n- Traces, allergen notes and the nutrition table are read too\n- Labels are kept on your phone, and you can search them by product or ingredient\n\nCalories and nutrients on menus\n- Every dish shows about how many calories, protein, carbs and fat it has, also on menus and favorites you saved earlier\n- Choose a goal (fewer calories, more protein or fewer carbs) and every menu opens with its three best picks\n\nClearer answers\n- Tell Ask what you can't eat and it sorts the whole menu into No sign, Ask first and Avoid, and says what it could not check\n\nAlso\n- Double Kick now speaks Dutch\n- About 190 translations corrected in 21 languages, above all the words for how spicy a dish is\n- The tip calculator's amount per person is no longer hidden while you type\n- The staff card and the order card now follow the reading direction and letter shapes of their own language\n- If Double Kick ever crashes, the next launch tells you that the report reached me, and later that the error is fixed\n- On a Mac, opening one of my other apps from Settings no longer closes Double Kick",
       "category": "Food & Drink",
       "genres": [
         "Food & Drink",
@@ -606,14 +618,15 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "2.1.2",
+      "version": "2.2.0",
       "releaseDate": "2024-12-12T08:00:00Z",
-      "currentVersionReleaseDate": "2026-12-18T16:20:51Z",
+      "currentVersionReleaseDate": "2026-12-22T19:36:47Z",
       "minimumOsVersion": "17.0",
       "contentRating": "4+",
       "languages": [
         "AR",
         "DA",
+        "NL",
         "EN",
         "FI",
         "FR",
@@ -771,10 +784,10 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.doublekick",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a7/83/0d/a7830d72-d60e-384c-bfc0-7d2f55279403/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/67/6d/51/676d5104-b417-c051-5ca8-9f1d6362e7ba/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/doublekick/",
       "supportUrl": "https://midgarcorp.cc/doublekick/support/",
-      "keywords": "restaurant,halal,vegan,gluten,peanut,shellfish,dish,japanese,thai,korean,chinese,diet,kosher,abroad",
+      "keywords": "ingredient,halal,vegan,kosher,dairy,peanut,lactose,calorie,macro,nutrition,translator,restaurant",
       "iconLocal": "/screenshots/doublekick/icon.webp",
       "platforms": [
         "iPhone"
@@ -3936,13 +3949,13 @@
             "src": "/screenshots/livingdex/iphone-2.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Starter"
+            "label": "Reveal"
           },
           {
             "src": "/screenshots/livingdex/iphone-3.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Reveal"
+            "label": "Card"
           },
           {
             "src": "/screenshots/livingdex/iphone-4.webp",
@@ -3960,32 +3973,26 @@
             "src": "/screenshots/livingdex/iphone-6.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Guide"
+            "label": "Cards"
           },
           {
             "src": "/screenshots/livingdex/iphone-7.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Card"
+            "label": "Profile"
           },
           {
             "src": "/screenshots/livingdex/iphone-8.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Cards"
-          },
-          {
-            "src": "/screenshots/livingdex/iphone-9.webp",
-            "w": 1290,
-            "h": 2803,
-            "label": "Profile"
+            "label": "Starter"
           }
         ]
       },
-      "name": "Living Dex: Wildlife Journal",
-      "appStoreUrl": "https://apps.apple.com/us/app/living-dex-wildlife-journal/id6787688416",
-      "description": "Turn the real world into your personal collection. Point your camera at a bird, bug, plant or mushroom, or pick a photo, and Living Dex names it, rates how rare it is where you are, and adds it to your Dex.\n\nNothing alive in sight? Every Dex begins with a starter: choose one real species to open your collection, then go and find the rest.\n\nHOW IT WORKS\n• Spot something alive: a garden bird, a wildflower, a beetle, a toadstool\n• Tap to catch. Cloud AI names the species, then the name is checked against GBIF, the world's biodiversity database, so invented species never reach your Dex\n• Every catch becomes a card with a real rarity, from Common to Legendary\n\nWHAT YOU GET\n• Illustrated realms of life: animals, plants, fungi, protists and more, to sort and filter your Dex by\n• Real rarity: how often a species is recorded near you, plus conservation status for threatened species\n• A Nearby Dex: every species that lives around you, shown as locked slots painted with the realm's art, waiting to be found\n• An illustrated Field Guide that explains each realm and how identification works, free to read\n• Field entries that teach you something, and the sound of the call where a recording exists\n• Daily streaks, XP and levels that reward getting outside\n• Share any catch as a collectible trading card\n• Game Center leaderboard and achievements\n• No account needed\n\nFREE TO START\nEvery device starts with 30 free identifications. After that, go Pro for unlimited identifications or buy a credit pack. Browsing your Dex, the Nearby list, the Field Guide and field entries is always free.\n\nLiving Dex Pro is an auto-renewing subscription, monthly or annual. Payment is charged to your Apple Account at confirmation of purchase. It renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.\n\nIdentifications are AI-generated best guesses and can be wrong. Never eat, touch or handle a wild plant, fungus or animal based on this app.\n\nTerms of Use (EULA): https://midgarcorp.cc/legal/living-dex/terms/\nPrivacy Policy: https://midgarcorp.cc/legal/living-dex/privacy/",
-      "releaseNotes": "A maintenance update: nothing changes on screen, and everything you saved stays as it is.",
+      "name": "Bug Identifier & Dex",
+      "appStoreUrl": "https://apps.apple.com/us/app/bug-identifier-dex/id6787688416",
+      "description": "What's that bug? Point your camera at an insect, spider, bird, plant or mushroom, or pick a photo. Living Dex names it in seconds, tells you how rare it is where you are, and adds it to your Dex.\n\nNothing alive in sight? Every Dex begins with a starter: choose one real species to open your collection, then go and find the rest.\n\nHOW IT WORKS\n• Spot something alive: a garden bird, a wildflower, a beetle, a toadstool\n• Tap to catch. Cloud AI names the species, then the name is checked against GBIF, the world's biodiversity database, so invented species never reach your Dex\n• Every catch becomes a card with a real rarity, from Common to Legendary\n\nWHAT YOU GET\n• Illustrated realms of life: animals, plants, fungi, protists and more, to sort and filter your Dex by\n• Real rarity: how often a species is recorded near you, plus conservation status for threatened species\n• A Nearby Dex: every species that lives around you, shown as locked slots painted with the realm's art, waiting to be found\n• An illustrated Field Guide that explains each realm and how identification works, free to read\n• Field entries that teach you something, and the sound of the call where a recording exists\n• Daily streaks, XP and levels that reward getting outside\n• Share any catch as a collectible trading card\n• Game Center leaderboard and achievements\n• No account needed\n\nFREE TO START\nEvery device starts with 30 free identifications. After that, go Pro for unlimited identifications or buy a credit pack. Browsing your Dex, the Nearby list, the Field Guide and field entries is always free.\n\nLiving Dex Pro is an auto-renewing subscription, monthly or annual. Payment is charged to your Apple Account at confirmation of purchase. It renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.\n\nIdentifications are AI-generated best guesses and can be wrong. Never eat, touch or handle a wild plant, fungus or animal based on this app.\n\nTerms of Use (EULA): https://midgarcorp.cc/legal/living-dex/terms/\nPrivacy Policy: https://midgarcorp.cc/legal/living-dex/privacy/",
+      "releaseNotes": "In German, French, Spanish, Japanese and ten other languages, new catches and the list of species near you now carry the name people use there, with the scientific name beside it.\n\nLong names no longer get cut off in the Dex. On a new catch the share button now sits on the photo, and the text under the name is easier to read.\n\nAbout 300 texts are corrected in the 15 other languages of the app, the starter species have their local names there too, and the scan counter on the camera no longer gets squeezed when the words are long.\n\nLiving Dex has a new name in the App Store, one that says what it does. The app, everything you saved and anything you bought stay the same.\n\nIf the app ever crashes or freezes, it now tells you the next time you open it that the report reached me, and later that it is fixed.\n\nOn a Mac, opening another of my apps from Settings no longer closes this one.",
       "category": "Education",
       "genres": [
         "Education",
@@ -3994,9 +4001,9 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.3.2",
+      "version": "1.4.0",
       "releaseDate": "2026-10-15T07:00:00Z",
-      "currentVersionReleaseDate": "2026-12-18T15:14:45Z",
+      "currentVersionReleaseDate": "2026-12-22T16:07:01Z",
       "minimumOsVersion": "26.0",
       "contentRating": "4+",
       "languages": [
@@ -4153,10 +4160,10 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.livingdex",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/e7/42/f3e74243-d486-c74d-08f9-ea675176b9da/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/50/ad/1550ad60-539a-dd6e-44e0-46fc8ef8ff9a/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/livingdex/",
       "supportUrl": "https://midgarcorp.cc/livingdex/support/",
-      "keywords": "animal,identifier,bird,insect,bug,plant,flower,mushroom,nature,collect,critter,life,list,sightings",
+      "keywords": "animal,mushroom,butterfly,snake,moth,beetle,caterpillar,wildlife,nature,living,flower,tree,finder",
       "iconLocal": "/screenshots/livingdex/icon.webp",
       "platforms": [
         "iPhone"

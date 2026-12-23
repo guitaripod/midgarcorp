@@ -4,12 +4,15 @@ import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import InstallGuide from '@components/landing/InstallGuide.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
+import HeroRating from '@components/landing/HeroRating.astro';
+import WorldRatings from '@components/landing/WorldRatings.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
 import { newIn } from '../../lib/app-release';
+import { showsWorld } from '../../lib/rating-words';
 
 export const prerender = true;
 
@@ -162,6 +165,13 @@ const siblings = siblingApps(landingApps, 'crucible');
             Source on GitHub<span class="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
+        {
+          showsRating && (
+            <p class="mt-6">
+              <HeroRating rating={app.rating} count={app.ratingCount} world={app.worldRating} />
+            </p>
+          )
+        }
         <figure class="hero-now">
           <div class="hero-now-bar" aria-hidden="true"><span></span></div>
           <figcaption>
@@ -424,6 +434,17 @@ const siblings = siblingApps(landingApps, 'crucible');
         }
       </dl>
     </section>
+
+    {
+      showsWorld(app.worldRating) && (
+        <section id="ratings" class="band" aria-labelledby="ratings-title">
+          <h2 id="ratings-title" class="display band-title">
+            Rated in {app.worldRating.countries.length} countries.
+          </h2>
+          <WorldRatings world={app.worldRating} />
+        </section>
+      )
+    }
 
     {
       c.pricing && (

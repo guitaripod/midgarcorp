@@ -12,4 +12,5 @@
 /solar-beam/flyby https://solarbeam.midgarcorp.cc/asteroids 301
 /solar-beam/flyby/ https://solarbeam.midgarcorp.cc/asteroids 301
 /solar-beam/flyby/* https://solarbeam.midgarcorp.cc/flyby/:splat 301
+/flaccy/server.ps1 https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/server/packaging/windows/install.ps1 302
 /* /index.html 200

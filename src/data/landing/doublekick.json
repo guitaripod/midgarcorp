@@ -1,35 +1,40 @@
 {
-  "seoTitle": "Double Kick: Allergy Card & Menu Translator",
-  "metaDescription": "Point your camera at a menu in any language and see what each dish is, what it costs at home and whether you can eat it. With an allergy card for the staff.",
+  "seoTitle": "Double Kick: Gluten Free Scanner for Menus & Food Labels",
+  "metaDescription": "Photograph a menu or a food label in any language and see where the gluten is, and anything else you avoid. With an allergy card for the staff in their own language.",
   "keywords": [
+    "gluten free scanner",
+    "celiac app for travel",
+    "gluten free menu scanner",
+    "food label translator",
+    "ingredient scanner allergy",
     "allergy card app",
     "menu translator app",
-    "food allergy travel card",
     "allergen menu scanner",
-    "translate foreign menu",
-    "menu reader camera",
     "halal menu checker",
-    "vegan menu translator",
-    "dining abroad app",
-    "currency conversion for menus"
+    "calories in restaurant dishes"
   ],
-  "heroHeadline": "Know what you can eat, in any language",
-  "heroSubhead": "Point your camera at a menu you can't read. Double Kick tells you, dish by dish, what it is, how it tastes, what it costs at home and whether it fits your allergies and diet. Then it asks the staff for you, in their own language.",
+  "heroHeadline": "Can I eat this? Any menu, any label",
+  "heroSubhead": "Photograph a menu or a food label you can't read. Double Kick shows where the gluten is, and anything else you avoid, dish by dish and ingredient by ingredient. Then it asks the staff for you, in their own language.",
   "accentColor": "#F97316",
   "highlights": [
-    "Every dish marked No sign, Ask first or Avoid, checked on your iPhone",
-    "A card for the staff in the menu's own language, read aloud",
+    "Every dish and food marked No sign, Ask first or Avoid, checked on your iPhone",
+    "Ingredient lists translated line by line, with what you avoid in red",
     "Three free scans, no subscription, no ads, no account"
   ],
   "features": [
     {
       "title": "What you can eat",
-      "body": "Set your allergies and diet once and every dish gets a clear mark: No sign, Ask first or Avoid. It checks the 14 major allergens, and vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol.",
+      "body": "Set your allergies and diet once and every dish gets a clear mark: No sign, Ask first or Avoid. It checks gluten and the 13 other major allergens, and vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol.",
       "glyph": "◉"
     },
     {
+      "title": "Food labels too",
+      "body": "One photo of the ingredient list on a pack, in almost any language. Every ingredient is translated next to the original, the ones you avoid are in red, and traces, additives and the nutrition table are read as well. No barcode needed, so local products work like imported ones.",
+      "glyph": "▤"
+    },
+    {
       "title": "What dishes hide",
-      "body": "A menu rarely says there is fish sauce in the Thai salad, dashi in the Japanese soup or oyster sauce in the stir-fry. Double Kick knows what a dish is often made with and tells you to ask. Say how much heat you enjoy and hot dishes are flagged too.",
+      "body": "A menu rarely says there is wheat in the soy sauce, fish sauce in the Thai salad or dashi in the Japanese soup. Double Kick knows what a dish is often made with and tells you to ask. Say how much heat you enjoy and hot dishes are flagged too.",
       "glyph": "✶"
     },
     {
@@ -44,12 +49,12 @@
     },
     {
       "title": "Every dish explained",
-      "body": "One photo reads the whole menu, food and drinks together, handwritten boards included. Each item says what it is, its main ingredients and how it tastes, with the price in your home currency.",
+      "body": "One photo reads the whole menu, food and drinks together, handwritten boards included. Each item says what it is, how it tastes and about how many calories, protein, carbs and fat it has, with the price in your home currency.",
       "glyph": "÷"
     },
     {
       "title": "Ask about the menu",
-      "body": "What is local, what is mild, what is good to share? Ask about the menu in front of you. Every menu stays on your phone for the whole trip, with favorites and a tip calculator.",
+      "body": "Say what you can't eat and the whole menu is sorted for you. Or ask what is local, what is light and what is good to share. Every menu stays on your phone for the whole trip, with favorites and a tip calculator.",
       "glyph": "❖"
     }
   ],
@@ -59,8 +64,8 @@
       "body": "Tell Double Kick your allergies, your diet and your home currency. Your allergies and diet never leave your phone."
     },
     {
-      "step": "Photograph the menu",
-      "body": "One photo is enough, food and drinks together. Results arrive in seconds and fill in as you read."
+      "step": "Photograph the menu or the pack",
+      "body": "One photo is enough. Results arrive in seconds and fill in as you read."
     },
     {
       "step": "Ask, then order",
@@ -69,20 +74,32 @@
   ],
   "faq": [
     {
+      "q": "Does it find gluten?",
+      "a": "Yes. Choose gluten and every dish and every ingredient is checked for wheat, barley, rye and what is usually made with them, such as soy sauce or beer. It reads what is printed and knows common recipes, so it can miss what a kitchen adds: ask the staff when it matters."
+    },
+    {
       "q": "How much does Double Kick cost?",
-      "a": "The first three scans are free. After that a pack of 10 scans is $0.99, 30 are $1.99 and 100 are $4.99, or Lifetime Unlimited is $9.99 once for every menu on every trip. There is no subscription."
+      "a": "The first three scans are free, and a menu or a food label takes one each. After that a pack of 10 scans is $0.99, 30 are $1.99 and 100 are $4.99, or Lifetime Unlimited is $9.99 once. There is no subscription."
     },
     {
       "q": "Can I rely on it with a serious allergy?",
-      "a": "Treat it as a guide, not a guarantee. The marks come from what the menu says and what a dish is usually made with, and kitchens differ, so always confirm with the staff. That is what the staff card is for: it asks them in their own language. The best mark a dish can get is No sign, never “safe”."
+      "a": "Treat it as a guide, not a guarantee. The marks come from what the menu or the pack says and what a dish is usually made with, and kitchens differ, so always confirm with the staff and check the pack itself. That is what the staff card is for: it asks them in their own language. The best mark anything can get is No sign, never “safe”."
     },
     {
       "q": "Which allergens and diets does it check?",
-      "a": "The 14 major allergens, plus vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol."
+      "a": "Gluten and the 13 other major allergens, plus vegetarian, vegan, pescatarian, halal, kosher, no pork, no beef and no alcohol."
     },
     {
       "q": "Which menus can it read?",
       "a": "Japanese, Thai, Korean, Chinese, Vietnamese and almost any other language, food and drinks together, handwritten boards included."
+    },
+    {
+      "q": "Can it read food labels?",
+      "a": "Yes. Photograph the ingredient list on the pack, in almost any language. There is no barcode to scan, so it also reads products no database knows."
+    },
+    {
+      "q": "How exact are the calories?",
+      "a": "On a pack they are the printed ones. On a menu they are estimates for a usual portion, so read them as a guide: the kitchen's portion can be larger or smaller."
     },
     {
       "q": "Do I need an account to use it?",
@@ -90,7 +107,7 @@
     },
     {
       "q": "What happens to the photo, and to my allergies?",
-      "a": "The menu photo is read by an AI service and not kept. Your allergies and diet never leave your phone: the checks happen on the device. The menus you scan are kept there too. There are no ads."
+      "a": "The photo is read by an AI service and not kept. Your allergies and diet never leave your phone: the checks happen on the device. The menus and labels you scan are kept there too. There are no ads."
     },
     {
       "q": "Does it convert prices to my currency?",
@@ -98,23 +115,25 @@
     },
     {
       "q": "Does it work offline?",
-      "a": "Reading a new menu needs a connection. Menus you have already scanned stay on your phone, and you can open them without one."
+      "a": "Reading a new menu or label needs a connection. Everything you have already scanned stays on your phone, and you can open it without one."
     },
     {
       "q": "Which devices and languages are supported?",
-      "a": "iPhone with iOS 17 or later, in 22 languages: English, Arabic, Danish, Finnish, French, German, Icelandic, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Russian, Spanish, Swedish, Thai, Turkish, Vietnamese, and Simplified and Traditional Chinese."
+      "a": "iPhone with iOS 17 or later, in 23 languages: English, Arabic, Danish, Dutch, Finnish, French, German, Icelandic, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Russian, Spanish, Swedish, Thai, Turkish, Vietnamese, and Simplified and Traditional Chinese."
     }
   ],
   "screenshotCaptions": {
     "iphone": [
-      "See what you can eat: every dish checked against your allergies and diet",
-      "Know every dish: what it is, how it tastes, what it costs at home",
+      "Spot the gluten: every dish checked against your allergies and diet",
+      "Read any label: every ingredient translated, what you avoid in red",
       "Show the staff: your allergies in the menu's own language",
-      "Ask the menu: what's local, what's mild, what to share",
+      "Know every dish: ingredients, taste, calories and the price at home",
+      "Ask the menu: say what you can't eat and it is sorted for you",
+      "Set it once: 14 allergens and 10 diets, only on your phone",
       "Order like a local: point, tap, and it's said for you"
     ]
   },
-  "ctaLine": "The next menu you can't read will tell you what you can eat.",
+  "ctaLine": "The next menu or label you can't read will tell you what you can eat.",
   "pricingNote": "Three free scans, then packs from $0.99 or Lifetime Unlimited for $9.99 once. No subscription, no ads, no account.",
   "pricing": {
     "heading": "Three scans free. Then packs, or unlimited once.",
@@ -122,8 +141,8 @@
       "title": "Free",
       "price": "$0",
       "items": [
-        "Three menu scans, with every mark, card and answer",
-        "Every menu you scan stays on your phone",
+        "Three scans of menus or food labels, with every mark, card and answer",
+        "Everything you scan stays on your phone",
         "The tip calculator",
         "No ads and no account"
       ]
@@ -132,7 +151,7 @@
       "title": "More scans",
       "price": "$0.99 to $9.99, once",
       "items": [
-        "One scan reads one photo of a menu, food and drinks together",
+        "One scan reads one photo of a menu or a food label",
         "Lifetime Unlimited never runs out",
         "Nothing renews and there is nothing to cancel"
       ]
@@ -160,7 +179,7 @@
         "name": "Lifetime Unlimited",
         "price": "$9.99",
         "amount": 9.99,
-        "note": "once, every menu on every trip"
+        "note": "once, every menu and every label"
       }
     ],
     "footnote": "US prices shown; your local price appears in the App Store. Every option is a one-time purchase; there is no subscription."

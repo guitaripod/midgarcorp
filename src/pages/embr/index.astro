@@ -10,7 +10,10 @@ import ScrollStrips from '@components/ScrollStrips.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
+import StarRating from '@components/landing/StarRating.astro';
+import WorldRatings from '@components/landing/WorldRatings.astro';
 import { appPageJsonLd } from '@utils/structured-data';
+import { showsWorld } from '../../lib/rating-words';
 import { markdownPath } from '@utils/llms';
 
 export const prerender = true;
@@ -20,7 +23,7 @@ const c = app.content;
 const accent = c.accentColor || app.primaryColor;
 const githubUrl = app.githubUrl ?? 'https://github.com/guitaripod/embr';
 
-const OG_REV = '6';
+const OG_REV = '7';
 const ogImage = `/og/embr.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
@@ -269,6 +272,13 @@ const siblings = siblingApps(landingApps, 'embr');
             GitHub
           </a>
         </div>
+        {
+          showsRating && (
+            <p class="mb-3">
+              <StarRating rating={app.rating} count={app.ratingCount} world={app.worldRating} />
+            </p>
+          )
+        }
         <p class="text-xs text-paper-faint dark:text-term-faint">
           iPhone, iPad and iPhone Duo, and your own stream on Apple TV · watching and chat at no
           cost · Founding Member and Studio Pro are optional
@@ -548,6 +558,18 @@ const siblings = siblingApps(landingApps, 'embr');
         }
       </div>
     </section>
+
+    {
+      showsWorld(app.worldRating) && (
+        <section id="ratings" class={section}>
+          <SectionHead
+            prompt="embr --ratings"
+            title={`Rated in ${app.worldRating.countries.length} countries`}
+          />
+          <WorldRatings world={app.worldRating} />
+        </section>
+      )
+    }
 
     <section id="trust" class={section}>
       <SectionHead prompt="embr --privacy" title="Yours, not mine" />

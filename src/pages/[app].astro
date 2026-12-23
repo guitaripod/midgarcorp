@@ -11,7 +11,9 @@ import PricingTable from '@components/landing/PricingTable.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import InstallGuide from '@components/landing/InstallGuide.astro';
 import DuoCombo from '@components/landing/DuoCombo.astro';
+import WorldRatings from '@components/landing/WorldRatings.astro';
 import StoreText from '@components/landing/StoreText.astro';
+import { showsWorld } from '../lib/rating-words';
 import { storeTextBlocks } from '../lib/app-release';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd, operatingSystems } from '@utils/structured-data';
@@ -55,7 +57,7 @@ const releaseUrl = app.latestReleaseUrl ?? app.githubUrl;
 
 // Bump OG_REV when card artwork changes so social scrapers refetch (the image
 // path is otherwise stable and gets cached hard by unfurlers).
-const OG_REV = '14';
+const OG_REV = '15';
 const ogImage = `/og/${app.slug}.png?v=${OG_REV}`;
 
 const subtitle = app.name.includes(':')
@@ -344,6 +346,7 @@ const releasedOn = app.currentVersionReleaseDate
               <StarRating
                 rating={app.rating}
                 count={app.ratingCount}
+                world={app.worldRating}
                 releaseDate={app.releaseDate}
               />
             )
@@ -470,6 +473,21 @@ const releasedOn = app.currentVersionReleaseDate
       </h2>
       <FeatureGrid features={c.features} accent={accent} />
     </section>
+
+    {
+      showsWorld(app.worldRating) && (
+        <section
+          id="ratings"
+          class="scroll-mt-20 border-t border-paper-border py-12 dark:border-term-border sm:py-16"
+        >
+          <p class="prompt-line mb-3">{sectionPrompt(`./${app.slug} --ratings`)}</p>
+          <h2 class="mb-8 text-xl font-bold text-paper-text dark:text-term-text sm:text-2xl">
+            Rated in <span class="accent-text">{app.worldRating.countries.length} countries</span>
+          </h2>
+          <WorldRatings world={app.worldRating} />
+        </section>
+      )
+    }
 
     {
       c.pricing && (
