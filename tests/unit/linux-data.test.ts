@@ -43,6 +43,16 @@ describe('linux data module', () => {
     }
   });
 
+  it('installs Flaccy from its releases, never from the crate that stopped at 1.5.0', () => {
+    const flaccy = linuxApps.find((app) => app.id === 'flaccy');
+    expect(flaccy?.install.primary.command).toBe(
+      'curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh'
+    );
+    expect(flaccy?.install.all.map((channel) => channel.command).join('\n')).not.toContain(
+      'cargo install'
+    );
+  });
+
   it('omits go install (stale/broken module paths post-rename)', () => {
     for (const app of linuxApps) {
       for (const channel of app.install.all) {

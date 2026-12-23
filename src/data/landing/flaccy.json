@@ -130,7 +130,7 @@
     },
     {
       "title": "Flaccy for Linux",
-      "body": "A native GTK4 app that tints itself with the color of whatever is playing, with gapless GStreamer playback, MPRIS media keys, Last.fm scrobbling, synced lyrics you can save as a video, listening stats and the same equalizer, in light or dark. Artist pages open on the artist’s photo with your own history beside it: your plays and rank, a bar for every year you have listened and the songs you have never played. Give any song a volume of its own, and keep playlists, loves and plays in step with your other devices through Flaccy Server. Free and open source. Install with one command (curl -fsSL https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/get-flaccy.sh | sh) or from the AUR with yay -S flaccy-bin.",
+      "body": "A native GTK4 app that tints itself with the color of whatever is playing, with gapless GStreamer playback, MPRIS media keys, Last.fm scrobbling, synced lyrics you can save as a video, listening stats and the same equalizer, in light or dark. Artist pages open on the artist’s photo with your own history beside it: your plays and rank, a bar for every year you have listened and the songs you have never played. Give any song a volume of its own, and keep playlists, loves and plays in step with your other devices through Flaccy Server. Free and open source. Install with one command (curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh) or from the AUR with yay -S flaccy-bin.",
       "glyph": "🐧"
     }
   ],
