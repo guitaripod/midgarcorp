@@ -8,6 +8,7 @@ import PageSection from '@components/PageSection.astro';
 import LinuxShipLog from '@components/LinuxShipLog.astro';
 import LinuxShowcaseCard from '@components/LinuxShowcaseCard.astro';
 import LinuxStats from '@components/LinuxStats.astro';
+import { screenshotUrl } from '@data/landing';
 import { LINUX_NOW, LINUX_SHOWCASE, linuxApps, linuxSections, linuxStats } from '@data/linux';
 import { listed } from '@utils/listed';
 import { WEBSITE_ID, canonicalLink, organizationRef, personRef } from '@utils/structured-data';
@@ -38,7 +39,7 @@ const structuredData = {
     programmingLanguage: app.language,
     softwareVersion: app.latestVersion ?? undefined,
     screenshot: LINUX_SHOWCASE[app.id]
-      ? `https://midgarcorp.cc${LINUX_SHOWCASE[app.id].shot.src}`
+      ? `https://midgarcorp.cc${screenshotUrl(LINUX_SHOWCASE[app.id].shot.src)}`
       : undefined,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     url: canonicalLink(app.homepageUrl ?? app.githubUrl),

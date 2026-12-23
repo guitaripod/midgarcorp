@@ -1,4 +1,5 @@
 ---
+import { screenshotUrl } from '@data/landing';
 import { LINUX_SHOWCASE, shotSrcset, type LinuxApp, linuxMax } from '@data/linux';
 import { FORM_GLYPHS, FRESHNESS_STYLE, ageLabel, freshness } from '../lib/linux-insights';
 import LanguageMix from './LanguageMix.astro';
@@ -30,7 +31,7 @@ const linkClass =
   <div class:list={['lg:col-span-7', flip && 'lg:order-2']}>
     <figure class="flagship-shot">
       <img
-        src={showcase.shot.src}
+        src={screenshotUrl(showcase.shot.src)}
         srcset={shotSrcset(showcase.shot)}
         sizes="(min-width: 1024px) 58vw, 100vw"
         alt={showcase.shot.alt}
@@ -48,7 +49,7 @@ const linkClass =
           {showcase.more.map((shot) => (
             <figure class="flagship-shot flagship-thumb">
               <img
-                src={shot.src}
+                src={screenshotUrl(shot.src)}
                 srcset={shotSrcset(shot)}
                 sizes="(min-width: 1024px) 28vw, 50vw"
                 alt={shot.alt}

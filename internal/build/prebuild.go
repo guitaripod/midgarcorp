@@ -33,6 +33,7 @@ func PreBuild() error {
 		"scripts/fetch-open-stats.mjs",
 		"scripts/fetch-ratings.mjs",
 		"scripts/generate-screenshot-variants.mjs",
+		"scripts/generate-picture-revisions.mjs",
 		"scripts/generate-main-og-image.js",
 		"scripts/generate-apps-og-grid.js",
 		"scripts/generate-app-og.js",

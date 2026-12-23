@@ -14,6 +14,7 @@ import { siblingApps } from '@utils/sibling-apps';
 import WorldRatings from '@components/landing/WorldRatings.astro';
 import { appPageJsonLd } from '@utils/structured-data';
 import { showsWorld } from '../../lib/rating-words';
+import { tagline } from '../../lib/share-card.mjs';
 import { markdownPath } from '@utils/llms';
 import { newIn } from '../../lib/app-release';
 
@@ -30,9 +31,7 @@ const aurUrl = 'https://aur.archlinux.org/packages/tailscode';
 const OG_REV = '16';
 const ogImage = `/og/tailscode.png?v=${OG_REV}`;
 
-const subtitle = app.name.includes(':')
-  ? app.name.split(':').slice(1).join(':').trim()
-  : (app.category ?? '');
+const subtitle = tagline(app);
 
 /// The store's header line, with its last word apart so the page can light it.
 const headlineBreak = c.heroHeadline.lastIndexOf(' ');

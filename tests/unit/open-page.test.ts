@@ -155,7 +155,10 @@ describe('apps on the page', () => {
     for (const slug of statsApps) {
       const app = openAppFor(slug);
       expect(app.name, slug).toBeTruthy();
-      if (app.icon) expect(existsSync(`${siteRoot}/public${app.icon}`), app.icon).toBe(true);
+      if (app.icon) {
+        const file = `${siteRoot}/public${app.icon.split('?')[0]}`;
+        expect(existsSync(file), app.icon).toBe(true);
+      }
     }
     expect(landingApps.length).toBeGreaterThan(0);
   });

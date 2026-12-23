@@ -279,10 +279,10 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.DreamEater",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/cd/42/b4cd427a-fde6-051f-9aa7-15f195f2ad8a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/77/b0/73/77b073c0-b357-e475-a033-afc521b219f7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/dreameater/",
       "supportUrl": "https://midgarcorp.cc/dreameater/support/",
-      "keywords": "interpreter,dictionary,symbols,analysis,analyzer,decoder,diary,lucid,nightmare,voice,moon,sleep,art",
+      "keywords": "analyzer,dictionary,interpreter,symbols,decoder,lucid,nightmare,voice,sleep,eater,analysis,meanings",
       "iconLocal": "/screenshots/dreameater/icon.webp",
       "platforms": [
         "iPhone",
@@ -1855,31 +1855,31 @@
             "src": "/screenshots/masterofinventory/iphone-1.webp",
             "w": 1290,
             "h": 2796,
-            "label": "Home"
+            "label": "Detail"
           },
           {
             "src": "/screenshots/masterofinventory/iphone-2.webp",
             "w": 1290,
             "h": 2796,
-            "label": "Items"
+            "label": "Soon"
           },
           {
             "src": "/screenshots/masterofinventory/iphone-3.webp",
             "w": 1290,
             "h": 2796,
-            "label": "Detail"
+            "label": "Snap"
           },
           {
             "src": "/screenshots/masterofinventory/iphone-4.webp",
             "w": 1290,
             "h": 2796,
-            "label": "Soon"
+            "label": "Home"
           },
           {
             "src": "/screenshots/masterofinventory/iphone-5.webp",
             "w": 1290,
             "h": 2796,
-            "label": "Add"
+            "label": "Items"
           }
         ],
         "ipad": [
@@ -1887,13 +1887,31 @@
             "src": "/screenshots/masterofinventory/ipad-1.webp",
             "w": 1600,
             "h": 2133,
-            "label": "Items"
+            "label": "Detail"
           },
           {
             "src": "/screenshots/masterofinventory/ipad-2.webp",
             "w": 1600,
             "h": 2133,
             "label": "Soon"
+          },
+          {
+            "src": "/screenshots/masterofinventory/ipad-3.webp",
+            "w": 1600,
+            "h": 2133,
+            "label": "Snap"
+          },
+          {
+            "src": "/screenshots/masterofinventory/ipad-4.webp",
+            "w": 1600,
+            "h": 2133,
+            "label": "Home"
+          },
+          {
+            "src": "/screenshots/masterofinventory/ipad-5.webp",
+            "w": 1600,
+            "h": 2133,
+            "label": "Items"
           }
         ]
       },
@@ -2069,10 +2087,10 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.marcusziade.inventory",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0e/ab/da/0eabda95-f92b-4d2a-5f12-7f833d765c60/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/db/7f/91/db7f9126-912e-c895-1d8e-38fb9c880abb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/masterofinventory/",
       "supportUrl": "https://midgarcorp.cc/masterofinventory/support/",
-      "keywords": "tracker,insurance,claim,return,belongings,receipt,serial,home,moving,appliance,valuables,scan",
+      "keywords": "receipt,claim,return,belongings,serial,moving,appliance,valuables,scan,reminder,manual,expiry",
       "iconLocal": "/screenshots/masterofinventory/icon.webp",
       "platforms": [
         "iPhone",
@@ -2714,57 +2732,56 @@
             "src": "/screenshots/payday/iphone-1.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Preview"
+            "label": "Receipt"
           },
           {
             "src": "/screenshots/payday/iphone-2.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Editor"
+            "label": "Quote"
           },
           {
             "src": "/screenshots/payday/iphone-3.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Dashboard"
+            "label": "Business"
           },
           {
             "src": "/screenshots/payday/iphone-4.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Preview Ic"
+            "label": "List"
           },
           {
             "src": "/screenshots/payday/iphone-5.webp",
             "w": 1290,
             "h": 2803,
-            "label": "List"
+            "label": "Deposit"
+          },
+          {
+            "src": "/screenshots/payday/iphone-6.webp",
+            "w": 1290,
+            "h": 2803,
+            "label": "Files"
           }
         ]
       },
       "name": "Pay Day: E-Invoice for Germany",
-      "appStoreUrl": "https://apps.apple.com/us/app/id6779927672",
+      "appStoreUrl": "https://apps.apple.com/us/app/pay-day-e-invoice-for-germany/id6779927672",
       "description": "Germany is making e-invoices mandatory. Every business must be able to receive them since 2025, businesses above €800,000 turnover must issue them from 1 January 2027, and everyone from 1 January 2028. A PDF alone no longer counts. Pay Day makes the e-invoices the law asks for, on your iPhone, with no desktop software and no bookkeeping suite.\n\nFREE, AND GENUINELY GENEROUS\n- Unlimited invoices, estimates and credit notes. No watermark, no export limit.\n- Unlimited clients, your logo, and any currency with European Central Bank reference rates.\n- A real EN 16931 VAT engine: every rate, intra-community reverse charge, zero-rated and exempt lines, with a correctly rounded VAT breakdown on every document.\n- What a German invoice needs: your Steuernummer or VAT ID, the date of supply, and the Kleinunternehmer scheme (§ 19 UStG) with its note on every invoice.\n- Works fully offline. No account needed to start.\n- Check a client's VAT ID against the EU VIES service.\n\nPRO: THE E-INVOICES THE MANDATE REQUIRES\n- ZUGFeRD e-invoices: one PDF that reads like a clean invoice to your client and carries EN 16931 data their accounting software reads by itself. A valid PDF/A-3 with valid EN 16931 XML, also read as Factur-X in France.\n- XRechnung export: the XML file public buyers require with their Leitweg-ID, and more and more businesses ask for. Checked against the official XRechnung 3.0 rules before you share it; if something is missing, Pay Day names it.\n\nOPTIONAL AI HELPERS\n- Snap a photo of a quote or receipt and turn it into line items, or describe the work and let it draft the lines.\n- Payment reminders for overdue invoices in a friendly, firm or final tone, stating the invoice's number, amount and due date exactly.\nAI actions use credits from one-time credit packs and are entirely optional: the app is complete without them.\n\nWHO IT'S FOR\nFreelancers, Kleinunternehmer, consultants, tradespeople and small businesses who invoice businesses in Germany, from Germany or from anywhere else in the EU.\n\nWHAT IT DOESN'T DO\nPay Day makes and checks e-invoices. It doesn't send them over Peppol or to national platforms such as France's accredited platforms, Italy's SDI or Poland's KSeF. You share the file by email or with any app you like.\n\nHONEST PROMISE\nThe free app is a complete invoicing tool, not a trial. I only ask you to pay where it earns you compliance or costs me money: structured e-invoices and AI. No fake urgency, no nagging, no surprise limits.\n\nPay Day Pro is an auto-renewing subscription, monthly or annual. Payment is charged to your Apple Account; subscriptions renew automatically unless cancelled at least 24 hours before the end of the period; manage or cancel anytime in your Apple Account settings. Credit packs are one-time purchases.\n\nTerms of Use (EULA): https://midgarcorp.cc/legal/pay-day/terms/\nPrivacy Policy: https://midgarcorp.cc/legal/pay-day/privacy/",
       "releaseNotes": "Pay Day is now built for Germany's e-invoice mandate.\n- XRechnung export (Pro): the XRechnung 3.0 file public buyers require, checked against the official German rules before you share it. If something is missing, Pay Day says what.\n- ZUGFeRD PDFs now carry the date of supply and your Steuernummer, and pass the German rules too.\n- Your business details take a Steuernummer, a contact person and a phone number, and a Kleinunternehmer (§ 19 UStG) switch that puts the exemption note on every new invoice.\n- Clients keep a Leitweg-ID or order reference, and every invoice has a buyer reference and a date of supply.\n- Peppol sending is gone. Your invoices, clients and credits stay as they are, and credits keep paying for AI drafting.",
       "category": "Business",
-      "price": "Free",
-      "rating": 0,
-      "ratingCount": 0,
-      "version": "1.4.0",
-      "bundleId": "com.guitaripod.payday",
-      "sellerName": "Midgar Oy",
-      "icon": null,
-      "marketingUrl": "https://mako.midgarcorp.cc/payday",
-      "supportUrl": "https://mako.midgarcorp.cc/support/payday",
-      "keywords": "erechnung,xrechnung,zugferd,e-lasku,facturacion,estimate,freelancer,recurring,KSeF,facturae,ubl",
-      "iconLocal": "/screenshots/payday/icon.webp",
-      "platforms": [
-        "iPhone"
-      ],
       "genres": [
         "Business",
         "Finance"
       ],
+      "price": "Free",
+      "rating": 0,
+      "ratingCount": 0,
+      "version": "1.4.0",
+      "releaseDate": "2026-07-14T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-18T14:59:41Z",
+      "minimumOsVersion": "18.0",
       "contentRating": "4+",
       "languages": [
         "DA",
@@ -2785,9 +2802,6 @@
         "SV",
         "ZH"
       ],
-      "minimumOsVersion": "18.0",
-      "currentVersionReleaseDate": "2026-12-18T14:59:41Z",
-      "releaseDate": "2026-07-14T07:00:00Z",
       "supportedDevices": [
         "iPhone5s-iPhone5s",
         "iPadAir-iPadAir",
@@ -2921,6 +2935,16 @@
         "iPhoneDuo-iPhoneDuo",
         "iPadMiniA20Pro-iPadMiniA20Pro",
         "iPadMiniA20ProCellular-iPadMiniA20ProCellular"
+      ],
+      "sellerName": "Midgar Oy",
+      "bundleId": "com.guitaripod.payday",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/41/05/9d410524-113f-974c-e1a5-c98188116052/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg",
+      "marketingUrl": "https://midgarcorp.cc/payday/",
+      "supportUrl": "https://midgarcorp.cc/payday/support/",
+      "keywords": "generator,bill,cash,rent,creator,blank,signature,logo,contractor,payment,deposit,eml,xml,p7m,viewer",
+      "iconLocal": "/screenshots/payday/icon.webp",
+      "platforms": [
+        "iPhone"
       ]
     },
     {
@@ -2935,44 +2959,50 @@
             "src": "/screenshots/helia/iphone-1.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Hero"
+            "label": "Sunscreen"
           },
           {
             "src": "/screenshots/helia/iphone-2.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Enough"
+            "label": "Today"
           },
           {
             "src": "/screenshots/helia/iphone-3.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Trails"
+            "label": "Widget"
           },
           {
             "src": "/screenshots/helia/iphone-4.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Coach"
+            "label": "Skin"
           },
           {
             "src": "/screenshots/helia/iphone-5.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Learn"
+            "label": "Session"
           },
           {
             "src": "/screenshots/helia/iphone-6.webp",
             "w": 1290,
             "h": 2803,
-            "label": "Patterns"
+            "label": "Guide"
+          },
+          {
+            "src": "/screenshots/helia/iphone-7.webp",
+            "w": 1290,
+            "h": 2803,
+            "label": "Plan"
           }
         ]
       },
-      "name": "Helia: UV Index & Sun Safety",
-      "appStoreUrl": "https://apps.apple.com/us/app/helia-uv-index-sun-safety/id6785542220",
-      "description": "How long can you stay in the sun today before you burn? Helia answers that in minutes — for your skin type and the live UV index where you stand — and that answer is free, forever.\n\nMost sun apps show a raw UV number or push you toward a deeper tan. Helia does neither. It treats sunlight as something to enjoy on a budget: the sunburn is the enemy, not the sun.\n\nFREE, FOR EVERYONE\n• Your sunburn budget. A personal estimate of how long today's sun may take before your skin has had enough — from the live UV index, the real sky and your skin type.\n• The Answer. One glance says cover-up day, quick session, or stay out. No colour charts to decode.\n• Hands-free tracking. Helia notices when you step into daylight, meters the session itself, and logs it. No timers to start or stop.\n• Live UV index and forecast. Watch the UV climb and fall through the day and plan around the harshest hours.\n• Cloud- and rain-aware. An overcast day reads honestly, not as full sun.\n• Sunscreen reapply and cover-up reminders, delivered before your budget runs out — with a Live Activity on your Lock Screen while a session runs.\n• Home Screen and Lock Screen widgets with today's answer at a glance.\n• Honest by design. Helia rounds toward caution. When in doubt, it tells you to protect.\n\nPRO — THE COACHING LAYER\n• Morning-light timing: when a little outdoor light may support your daily rhythm and energy.\n• Your vitamin-D plan: a 12-month, season-aware calendar of what sunlight can realistically contribute at your latitude — including the winter months when it can't.\n• The Sun Atlas: every session and every walked Sun Trail on one map.\n• On-device science coach: ask anything about sun, UV, vitamin D and your body clock — answered privately on your phone, from cited sources.\n• History and trends over weeks and seasons.\n\nPRIVATE BY DESIGN\nYour sessions, skin type and location stay on your device wherever possible. Precise location is used only to read your local sun and UV conditions. The coach runs entirely on your phone.\n\nA NOTE ON HEALTH\nHelia provides general wellness estimates and guidance, not medical advice. Sunburn-budget and vitamin-D figures are estimates based on public UV data and the details you provide — they may differ from reality. Helia does not diagnose, treat or prevent any condition. For anything concerning your skin or health, please consult a qualified clinician.\n\nHelia Pro is available as an annual or monthly subscription, or a one-time lifetime purchase.\n• Annual — $9.99 / year (7-day free trial)\n• Monthly — $1.99 / month\n• Lifetime — $29.99 one-time (never renews)\nPrices may vary by region. Payment is charged to your Apple ID at confirmation of purchase. Subscriptions renew automatically unless turned off at least 24 hours before the period ends. A free trial converts to a paid annual subscription unless cancelled at least 24 hours before it ends; no payment is due during the trial. Manage or cancel anytime in your App Store account settings. Any free portion is forfeited when you buy a subscription.\nPrivacy Policy: https://mako.midgarcorp.cc/privacy/helia · Terms: https://mako.midgarcorp.cc/terms/helia",
-      "releaseNotes": "Polish: clearer UV-index-first listing and refined sun-safety guidance.",
+      "name": "Sunscreen Reminder: Helia",
+      "appStoreUrl": "https://apps.apple.com/us/app/sunscreen-reminder-helia/id6785542220",
+      "description": "How long can you stay in the sun today before you burn? Helia answers that in minutes, for your skin type and the live UV index where you stand, and reminds you when to put sunscreen on again. That part is free, forever.\n\nMost sun apps show a raw UV number or push you toward a deeper tan. Helia does neither. It treats sunlight as something to enjoy on a budget: the sunburn is the enemy, not the sun.\n\nFREE, FOR EVERYONE\n• Your sunburn budget. A personal estimate of how long today's sun may take before your skin has had enough, from the live UV index, the real sky and your skin type.\n• The Answer. One glance says cover-up day, quick session, or stay out. No color charts to decode.\n• Hands-free tracking. Helia notices when you step into daylight, meters the session itself, and logs it. No timers to start or stop.\n• Live UV index and forecast. Watch the UV climb and fall through the day and plan around the harshest hours.\n• Cloud- and rain-aware. An overcast day reads honestly, not as full sun.\n• Sunscreen and cover-up reminders, delivered before your budget runs out, with a Live Activity on your Lock Screen while a session runs.\n• Home Screen and Lock Screen widgets with today's answer at a glance.\n• Honest by design. Helia rounds toward caution. When in doubt, it tells you to protect.\n\nPRO, THE COACHING LAYER\n• Morning-light timing: when a little outdoor light may support your daily rhythm and energy.\n• Your vitamin-D plan: a 12-month, season-aware calendar of what sunlight can realistically contribute at your latitude, including the winter months when it can't.\n• The Sun Atlas: every session and every walked Sun Trail on one map.\n• On-device science coach: ask anything about sun, UV, vitamin D and your body clock, answered privately on your phone, from cited sources.\n• History and trends over weeks and seasons.\n\nPRIVATE BY DESIGN\nYour sessions, skin type and location stay on your device wherever possible. Precise location is used only to read your local sun and UV conditions. The coach runs entirely on your phone.\n\nA NOTE ON HEALTH\nHelia provides general wellness estimates and guidance, not medical advice. Sunburn-budget and vitamin-D figures are estimates based on public UV data and the details you provide, and may differ from reality. Helia does not diagnose, treat or prevent any condition. For anything concerning your skin or health, please consult a qualified clinician.\n\nHelia Pro is available as an annual or monthly subscription, or a one-time lifetime purchase.\n• Annual\n• Monthly\n• Lifetime, paid once (never renews)\nPrices may vary by region. Payment is charged to your Apple Account at confirmation of purchase. Subscriptions renew automatically unless turned off at least 24 hours before the period ends. Manage or cancel anytime in your App Store account settings.\nPrivacy Policy: https://mako.midgarcorp.cc/privacy/helia · Terms: https://mako.midgarcorp.cc/terms/helia",
+      "releaseNotes": "Helia has a new name in the App Store, one that says what it does. The app, everything you saved and anything you bought stay the same.\n\nIf the app ever crashes or freezes, it now tells you the next time you open it that the report reached me, and later that it is fixed.\n\nOn a Mac, opening another of my apps from Settings no longer closes this one.",
       "category": "Weather",
       "genres": [
         "Weather",
@@ -2981,9 +3011,9 @@
       "price": "Free",
       "rating": 0,
       "ratingCount": 0,
-      "version": "1.4.3",
+      "version": "1.4.4",
       "releaseDate": "2026-07-21T07:00:00Z",
-      "currentVersionReleaseDate": "2026-12-16T16:39:27Z",
+      "currentVersionReleaseDate": "2026-12-22T16:06:32Z",
       "minimumOsVersion": "18.0",
       "contentRating": "17+",
       "languages": [
@@ -3140,10 +3170,10 @@
       ],
       "sellerName": "Midgar Oy",
       "bundleId": "com.guitaripod.helia",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/82/1f/91/821f9175-c659-9c20-2b57-fdfcdbdb629d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1024x1024bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/40/e0/6540e0aa-d0b5-84f3-554d-2b4734ecc2ab/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1024x1024bb.jpg",
       "marketingUrl": "https://midgarcorp.cc/helia/",
       "supportUrl": "https://midgarcorp.cc/helia/support/",
-      "keywords": "uv,index,sunburn,sunscreen,spf,tan,skin,sun,protection,weather,forecast,timer,tracker,melanoma",
+      "keywords": "sun,sunburn,spf,skin,tan,timer,tracker,uva,safety,weather,forecast,protection,beach,widget,exposure",
       "iconLocal": "/screenshots/helia/icon.webp",
       "platforms": [
         "iPhone"

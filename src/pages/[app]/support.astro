@@ -26,7 +26,7 @@ const renews = hasSubscription(app.content.pricing?.tiers);
 
 <BaseLayout
   title={`${name} Support`}
-  description={`Help with ${name}: email ${SUPPORT_EMAIL} and I answer, since I make it myself. Refunds, subscriptions and the privacy policy are here too.`}
+  description={`Help with ${name}: write to me in its settings or by email and I answer. Refunds, subscriptions and the privacy policy are here too.`}
 >
   <div style={`--accent:${accent}`}>
     <nav aria-label="Breadcrumb" class="pt-8 text-xs text-paper-faint dark:text-term-faint">
@@ -65,10 +65,11 @@ const renews = hasSubscription(app.content.pricing?.tiers);
     <section class="border-t border-paper-border pb-12 pt-10 dark:border-term-border">
       <div class="grid gap-5 lg:grid-cols-2">
         <div class="term-frame p-5 sm:p-6">
-          <h2 class="accent-text mb-2 text-xs font-bold uppercase tracking-[0.16em]">Email</h2>
+          <h2 class="accent-text mb-2 text-xs font-bold uppercase tracking-[0.16em]">Write to me</h2>
           <p class="mb-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
-            Questions, problems, ideas or purchases: write to me and I answer, since I make {name}
-            myself. Say which device you use and the app version from {name}'s settings.
+            Questions, problems, ideas or purchases: I answer, since I make {name} myself. The
+            quickest way is Report a Bug at the top of {name}'s settings, a chat that already knows
+            your version and device. If your version has none yet, or {name} won't open, write here:
           </p>
           <a
             href={mailto}

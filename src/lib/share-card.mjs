@@ -3,10 +3,12 @@ export const MIN_RATINGS = 5;
 
 const NAME_BREAK = /\s*[:—–]\s*/;
 
-/// The line under the app's name: what its store name says beside the brand, or its category when the two are the same.
+/// The line under the app's name: what its store name says before or after the brand, the whole store name when the
+/// brand is not in it, or the category when the two are the same.
 export function tagline(app) {
-  const [, ...rest] = app.name.split(NAME_BREAK);
-  if (rest.length) return rest.join(': ');
+  const parts = app.name.split(NAME_BREAK);
+  const beside = parts.filter((part) => part !== app.shortName);
+  if (beside.length < parts.length) return beside.join(': ') || app.category || '';
   if (!app.name.startsWith(app.shortName)) return app.name;
   return app.name.slice(app.shortName.length).trim() || app.category || '';
 }

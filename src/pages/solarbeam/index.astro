@@ -376,16 +376,22 @@ const siblings = siblingApps(landingApps, 'solarbeam');
           >
             <source
               media="(max-width: 639px)"
-              src="/screenshots/solarbeam/tour-phone.mov"
+              src={screenshotUrl('/screenshots/solarbeam/tour-phone.mov')}
               type='video/mp4; codecs="hvc1"'
             />
             <source
               media="(max-width: 639px)"
-              src="/screenshots/solarbeam/tour-phone.webm"
+              src={screenshotUrl('/screenshots/solarbeam/tour-phone.webm')}
               type="video/webm"
             />
-            <source src="/screenshots/solarbeam/tour-reel.mov" type='video/mp4; codecs="hvc1"' />
-            <source src="/screenshots/solarbeam/tour-reel.webm" type="video/webm" />
+            <source
+              src={screenshotUrl('/screenshots/solarbeam/tour-reel.mov')}
+              type='video/mp4; codecs="hvc1"'
+            />
+            <source
+              src={screenshotUrl('/screenshots/solarbeam/tour-reel.webm')}
+              type="video/webm"
+            />
           </video>
           <figcaption>
             <span class="reel-wide"
@@ -439,7 +445,7 @@ const siblings = siblingApps(landingApps, 'solarbeam');
             placed.map((s) => (
               <span
                 class:list={['sphere', { front: s.front }]}
-                style={`--x:${s.x.toFixed(2)}%;--y:${s.y.toFixed(2)}%;--size:${s.size.toFixed(2)}%;--glow:${s.glow};--tex:url('/screenshots/solarbeam/spheres/${s.id}.webp');--spin:${70 + s.ring * 25}s`}
+                style={`--x:${s.x.toFixed(2)}%;--y:${s.y.toFixed(2)}%;--size:${s.size.toFixed(2)}%;--glow:${s.glow};--tex:url('${screenshotUrl(`/screenshots/solarbeam/spheres/${s.id}.webp`)}');--spin:${70 + s.ring * 25}s`}
               >
                 <span class="sphere-label">{s.name}</span>
               </span>

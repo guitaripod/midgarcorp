@@ -9,6 +9,12 @@ describe('share card text', () => {
       'Live Interpreter'
     );
     expect(tagline({ name: 'Crucible for Plex', shortName: 'Crucible' })).toBe('for Plex');
+    expect(tagline({ name: 'Sunscreen Reminder: Helia', shortName: 'Helia' })).toBe(
+      'Sunscreen Reminder'
+    );
+    expect(tagline({ name: 'Gluten Free Scanner: Menus', shortName: 'Double Kick' })).toBe(
+      'Gluten Free Scanner: Menus'
+    );
     expect(tagline({ name: 'Allergy Card', shortName: 'Double Kick' })).toBe('Allergy Card');
     expect(tagline({ name: 'Nalka', shortName: 'Nalka', category: 'Food' })).toBe('Food');
   });
