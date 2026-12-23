@@ -16,12 +16,15 @@ import { newIn, versionAtLeast } from '../../lib/app-release';
 import { privacyUrlFor, supportPath } from '../../utils/app-links';
 import { duoCombo } from '@data/duo';
 import { eqPath, EQ_BANDS, EQ_START } from '../../lib/eq-curve';
+import { breakable } from '../../utils/breakable';
 
 export const prerender = true;
 
 const app = landingApps.find((a) => a.slug === 'flaccy') as LandingApp;
 const c = app.content;
 const accent = c.accentColor || app.primaryColor;
+
+const LINUX_INSTALL = 'curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh';
 
 const OG_REV = '15';
 const ogImage = `/og/flaccy.png?v=${OG_REV}`;
@@ -662,11 +665,12 @@ const siblings = siblingApps(landingApps, 'flaccy');
         }
         <div class="install">
           <p class="install-label">Install Flaccy for Linux</p>
-          <pre><code><span class="prompt">$</span> cargo install flaccy</code></pre>
+          <pre><code><span class="prompt">$</span> <Fragment set:html={breakable(LINUX_INSTALL)} /></code></pre>
           <p class="install-alt">
-            Or <code>yay -S flaccy-bin</code> on Arch. Your own server too: Flaccy plays from Navidrome,
-            <a href="/flaccy/server/">Flaccy Server</a> or any OpenSubsonic server over your home network
-            or Tailscale.
+            Or <code>yay -S flaccy-bin</code> on Arch. It runs on Ubuntu 25.04, Fedora 42, Debian 13
+            and anything newer, on 64-bit Intel and AMD computers. Your own server too: Flaccy plays
+            from Navidrome, <a href="/flaccy/server/">Flaccy Server</a> or any OpenSubsonic server over
+            your home network or Tailscale.
           </p>
         </div>
       </div>
@@ -1820,6 +1824,8 @@ const siblings = siblingApps(landingApps, 'flaccy');
     border-radius: 0.75rem;
     padding: 1rem 1.25rem;
     font-size: 1.05rem;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
     color: var(--star);
   }
 

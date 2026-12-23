@@ -730,18 +730,18 @@
         {
           "lang": "rust",
           "label": "Rust",
-          "share": 0.42
+          "share": 0.424
         },
         {
           "lang": "swift",
           "label": "Swift",
-          "share": 0.576
+          "share": 0.572
         }
       ],
       "description": "A lossless music player with gapless playback, a real equalizer and Last.fm scrobbling — a native GTK4/libadwaita desktop app.",
       "stars": 7,
-      "commitCount": 364,
-      "releaseCount": 46,
+      "commitCount": 427,
+      "releaseCount": 47,
       "releaseDates": [
         "2026-07-10T13:46:58Z",
         "2026-07-10T13:57:33Z",
@@ -788,7 +788,8 @@
         "2026-12-05T10:02:48Z",
         "2026-12-11T22:31:02Z",
         "2026-12-16T18:54:47Z",
-        "2026-12-19T23:32:59Z"
+        "2026-12-19T23:32:59Z",
+        "2026-12-23T06:14:34Z"
       ],
       "githubUrl": "https://github.com/guitaripod/flaccy",
       "homepageUrl": null,
@@ -813,23 +814,23 @@
         "self-hosted",
         "subsonic"
       ],
-      "latestVersion": "2.4.0",
-      "latestReleaseDate": "2026-12-19T23:32:59Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v2.4.0",
+      "latestVersion": "2.4.1",
+      "latestReleaseDate": "2026-12-23T06:14:34Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v2.4.1",
       "hasLinuxBinary": true,
-      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v2.4.0/flaccy-linux-x86_64.tar.gz",
+      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v2.4.1/flaccy-linux-x86_64.tar.gz",
       "note": "GTK4 / libadwaita",
       "install": {
         "primary": {
-          "channel": "crates.io",
-          "label": "crates.io",
-          "command": "cargo install flaccy"
+          "channel": "script",
+          "label": "install script",
+          "command": "curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh"
         },
         "all": [
           {
-            "channel": "crates.io",
-            "label": "crates.io",
-            "command": "cargo install flaccy"
+            "channel": "script",
+            "label": "install script",
+            "command": "curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh"
           },
           {
             "channel": "aur",
@@ -839,7 +840,7 @@
           {
             "channel": "source",
             "label": "from source",
-            "command": "cargo install --git https://github.com/guitaripod/flaccy"
+            "command": "git clone https://github.com/guitaripod/flaccy && cd flaccy/linux && cargo build --release && ./install.sh"
           }
         ]
       }

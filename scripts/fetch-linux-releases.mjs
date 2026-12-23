@@ -67,7 +67,10 @@ const FORCE_INCLUDE = [
 /** False positives to drop (a backend/library the rule let through). */
 const EXCLUDE = new Set([]);
 
-/** Per-repo corrections when an auto-derived field is wrong. */
+/**
+ * Per-repo corrections when an auto-derived field is wrong. `crate: false` leaves out a crate that
+ * fell behind the releases: Flaccy's stopped at 1.5.0 in July 2026.
+ */
 const OVERRIDES = {
   crucible: {
     lang: 'swift',
@@ -87,13 +90,25 @@ const OVERRIDES = {
   flaccy: {
     lang: 'rust',
     form: 'gui',
-    crate: 'flaccy',
+    crate: false,
     note: 'GTK4 / libadwaita',
     // GitHub homepage points at the iOS App Store landing page; on the Linux
     // card, link to the repo (the Linux app) instead.
     homepageUrl: null,
     description:
       'A lossless music player with gapless playback, a real equalizer and Last.fm scrobbling — a native GTK4/libadwaita desktop app.',
+    install: [
+      {
+        channel: 'script',
+        label: 'install script',
+        command: 'curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh',
+      },
+    ],
+    source: {
+      label: 'from source',
+      command:
+        'git clone https://github.com/guitaripod/flaccy && cd flaccy/linux && cargo build --release && ./install.sh',
+    },
   },
   tailscode: {
     lang: 'swift',
@@ -565,8 +580,9 @@ async function crateInfo(name) {
   }
 }
 
-/** Find the crate we publish for a repo, trying the id and common suffixes. */
+/** Find the crate we publish for a repo, trying the id and common suffixes; `false` names none. */
 async function resolveCrate(id, override) {
+  if (override === false) return null;
   const candidates = override ? [override] : [id, `${id}-cli`, `${id}-rs`];
   for (const candidate of candidates) {
     const info = await crateInfo(candidate);
