@@ -14,6 +14,7 @@ import DuoCombo from '@components/landing/DuoCombo.astro';
 import WorldRatings from '@components/landing/WorldRatings.astro';
 import StoreText from '@components/landing/StoreText.astro';
 import { showsWorld } from '../lib/rating-words';
+import { tagline } from '../lib/share-card.mjs';
 import { storeTextBlocks } from '../lib/app-release';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd, operatingSystems } from '@utils/structured-data';
@@ -57,12 +58,10 @@ const releaseUrl = app.latestReleaseUrl ?? app.githubUrl;
 
 // Bump OG_REV when card artwork changes so social scrapers refetch (the image
 // path is otherwise stable and gets cached hard by unfurlers).
-const OG_REV = '15';
+const OG_REV = '16';
 const ogImage = `/og/${app.slug}.png?v=${OG_REV}`;
 
-const subtitle = app.name.includes(':')
-  ? app.name.split(':').slice(1).join(':').trim()
-  : (app.category ?? '');
+const subtitle = tagline(app);
 
 const platformForBadge =
   app.platforms.includes('Mac') && !app.platforms.includes('iPhone') ? 'mac' : 'ios';
