@@ -57,7 +57,8 @@ APPS = [
     {"slug": "livingdex", "trackId": 6787688416, "shortName": "Living Dex", "color": "#22C55E", "status": "live"},
 ]
 
-ICON_HELD_UNTIL = {}
+# Slugs whose committed icon is the next release's, and the day the store will long have served it too.
+ICON_HELD_UNTIL = {"payday": "2027-01-31"}
 
 # What an in-review app shows until iTunes serves it, by slug: its "category", its "price" and
 # "repoIcon", the folder its AppIcon is taken from. Take the entry out once the app is live.
@@ -81,18 +82,12 @@ DEVICE_ALLOW = {}
 # own convention is a bare screenshot with the caption in HTML underneath. ASC
 # also has no visionOS bucket here, so a re-fetch would drop those shots.
 PINNED_SCREENSHOTS = {"solarbeam", "tailscode"}
-# Slugs whose remade UI is still in review: the page follows the newest submitted
-# version of every platform (its screenshots and keywords) instead of the version the
-# storefront serves today. Empty once each remade version is live, so the pages show
-# what the shipped app does.
-NEWEST_VERSION: set[str] = set()
 # The platform a set of store screenshots stands for, by device bucket.
 SCREENSHOT_PLATFORMS = {"iphone": "iPhone", "ipad": "iPad", "tv": "Apple TV", "mac": "Mac"}
 # Store screenshots the web page leaves out, by slug and filename label. Master of
 # Inventory's store paywall art still reads "Start 7 days free" after 3.1.0 dropped the
-# trial, and no landing page shows a trial (decision D22). Helia's Pro shot carries a yearly
-# price inside the picture that is not the one it sells for.
-SKIP_SHOTS = {"masterofinventory": {"Paywall"}, "helia": {"Pro"}}
+# trial, and no landing page shows a trial (decision D22).
+SKIP_SHOTS = {"masterofinventory": {"Paywall"}}
 # Icons the web keeps as committed: Tailscode's store artwork has the glass edge of its
 # layered icon baked in, and shows it as a pale rim at the sizes the site uses.
 PINNED_ICONS = {"tailscode"}
@@ -190,28 +185,18 @@ def label_from_filename(name, idx):
     return pretty.title() if pretty else f"Screen {idx + 1}"
 
 
-def collect_versions(track_id, newest=False):
-    """Return {platform: versionRecord} choosing live state, else newest.
+def collect_versions(track_id):
+    """Return {platform: versionRecord} with the newest version of each platform.
 
-    With `newest` the live-state preference is dropped and the most recently
-    created version of each platform wins, so a remake that is still in review
-    is what the page shows.
+    A landing page may be ahead of the store, so a version that is still in review
+    is already what the page shows.
     """
     data = asc_get(
         f"/v1/apps/{track_id}/appStoreVersions?limit=200"
         "&fields[appStoreVersions]=versionString,appStoreState,platform,createdDate"
     )["data"]
-    by_plat = {}
-    rank = {"READY_FOR_SALE": 3, "PENDING_DEVELOPER_RELEASE": 2, "PENDING_APPLE_RELEASE": 2}
-    for v in data:
-        plat = v["attributes"]["platform"]
-        cur = by_plat.get(plat)
-        score = (0 if newest else rank.get(v["attributes"]["appStoreState"], 0),
-                 v["attributes"].get("createdDate") or "")
-        if cur is None or score > cur["_score"]:
-            v["_score"] = score
-            by_plat[plat] = v
-    return by_plat
+    oldest_first = sorted(data, key=lambda v: v["attributes"].get("createdDate") or "")
+    return {v["attributes"]["platform"]: v for v in oldest_first}
 
 
 def screenshots_for_version(version_id):
@@ -248,7 +233,7 @@ def process_app(app):
     os.makedirs(out_dir, exist_ok=True)
     tmp = os.path.join(out_dir, "_tmp.png")
 
-    by_plat = collect_versions(track_id, newest=slug in NEWEST_VERSION)
+    by_plat = collect_versions(track_id)
     print("  versions:", {p: f"{v['attributes']['versionString']}/{v['attributes']['appStoreState']}" for p, v in by_plat.items()})
 
     # Merge screenshot buckets across the chosen platform versions.
