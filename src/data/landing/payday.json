@@ -1,101 +1,110 @@
 {
-  "seoTitle": "Pay Day: ZUGFeRD & XRechnung E-Invoices on iPhone",
-  "metaDescription": "Germany's e-invoice mandate on your iPhone: ZUGFeRD PDFs and XRechnung files checked against the official rules, plus a real VAT engine.",
+  "seoTitle": "Pay Day: Receipt, Estimate & Invoice Maker for iPhone",
+  "metaDescription": "Write receipts, estimates and invoices as PDFs with your logo, and open the files you are sent: XRechnung, Peppol, KSeF, CFDI, P7M and EML.",
   "keywords": [
-    "e-rechnung app iphone",
-    "xrechnung app",
+    "receipt maker iphone",
+    "estimate maker app",
+    "invoice maker pdf",
+    "p7m viewer iphone",
+    "eml viewer iphone",
+    "xrechnung viewer app",
     "zugferd invoice app",
-    "e-invoice germany 2027",
-    "en 16931 invoice app",
-    "kleinunternehmer rechnung app",
-    "leitweg-id xrechnung",
-    "factur-x e-invoice iphone",
-    "vat invoice app for freelancers",
-    "estimate and invoice app"
+    "peppol invoice viewer",
+    "ksef xml viewer",
+    "cfdi xml viewer"
   ],
-  "heroHeadline": "E-invoices for Germany, from your iPhone",
-  "heroSubhead": "Germany makes e-invoices mandatory: businesses above €800,000 in turnover issue them from 2027 and everyone from 2028, and a PDF alone no longer counts. Pay Day makes ZUGFeRD PDFs and XRechnung files, checked against the official rules, straight from your iPhone.",
-  "accentColor": "#22C55E",
+  "heroHeadline": "Receipts, estimates and invoices from your iPhone",
+  "heroSubhead": "Write one in a minute, with your logo and in your country's currency and tax. And open what others send you: e-invoices in XML, files signed as P7M, emails saved as EML.",
+  "accentColor": "#E5A11B",
   "highlights": [
-    "Unlimited invoices, estimates and credit notes, free",
-    "ZUGFeRD hybrid e-invoices",
-    "XRechnung export, checked before you share",
-    "Works fully offline, no account to start"
+    "As many receipts, estimates and invoices as you need, free",
+    "Reads XRechnung, ZUGFeRD, Peppol, KSeF, CFDI and FatturaPA",
+    "Shows who signed a P7M file and whether it changed since",
+    "Made and read on your iPhone, no account to start"
   ],
   "features": [
     {
-      "title": "A real VAT engine",
-      "body": "An EN 16931 VAT engine handles every rate, intra-community reverse charge, zero-rated and exempt lines, with a correctly rounded breakdown on every document.",
-      "glyph": "⊹"
-    },
-    {
-      "title": "ZUGFeRD e-invoices",
-      "body": "One PDF looks like a clean invoice to your client and carries embedded EN 16931 data their accounting software reads by itself. Validated as a PDF/A-3 with valid XML, and read as Factur-X in France.",
+      "title": "Receipts in a Minute",
+      "body": "Who paid, how much, for what and how. With your logo, as a PDF or as a picture that opens in any chat.",
       "glyph": "◈"
     },
     {
-      "title": "XRechnung export",
-      "body": "The XML file public buyers require with their Leitweg-ID. Checked against the official XRechnung 3.0 rules before you share it; if something is missing, Pay Day names it.",
-      "glyph": "❖"
+      "title": "Estimates That Become Invoices",
+      "body": "Your client signs the estimate, and one press turns it into an invoice or a receipt. A deposit that was already paid is taken off for you.",
+      "glyph": "⇢"
     },
     {
-      "title": "What German invoices need",
-      "body": "Your Steuernummer or VAT ID, the date of supply, and the Kleinunternehmer scheme (§ 19 UStG) with its note on every invoice. All free.",
-      "glyph": "▰"
+      "title": "Your Country's Page",
+      "body": "Currency, tax, business number and paper follow your country: the registration number and the tax for each rate in Japan, a Pix code in Brazil, a SEPA payment code in the euro countries.",
+      "glyph": "⊹"
     },
     {
-      "title": "Live VAT validation",
-      "body": "Check every client's VAT ID against the EU VIES service before you issue. Validation is advisory, so it never blocks an invoice.",
+      "title": "Reads the E-Invoices You Get",
+      "body": "XRechnung, ZUGFeRD, Factur-X, Peppol, Italy's FatturaPA, Poland's KSeF and Mexico's CFDI open as a plain page: what to pay, to whom and by when, and whether the amounts add up.",
+      "glyph": "▤"
+    },
+    {
+      "title": "A Word Before You Pay",
+      "body": "When a supplier's bank account is not the one on the last invoice, or an invoice number was used before, Pay Day says so before you transfer anything.",
       "glyph": "◉"
     },
     {
-      "title": "AI helpers, optional",
-      "body": "Snap a receipt into line items, draft the lines from a rough description, or write a payment reminder. A few credits each, never required.",
-      "glyph": "✶"
+      "title": "Signed Files and Emails",
+      "body": "A P7M file opens with the names of its signers and whether it changed after they signed. An EML file opens as the email it was, with its attachments.",
+      "glyph": "❖"
+    },
+    {
+      "title": "E-Invoices of Your Own",
+      "body": "With Pro, Pay Day writes ZUGFeRD PDFs and XRechnung files and checks them against the official German rules before you share them.",
+      "glyph": "▰"
     }
   ],
   "howItWorks": [
     {
-      "step": "Build",
-      "body": "Add a client, drop in line items, and Pay Day computes the VAT breakdown and totals as you go."
+      "step": "Write",
+      "body": "Pick a client, add what you did in hours, square feet or a flat rate, and the totals and the tax are worked out as you go."
     },
     {
-      "step": "Check",
-      "body": "Pay Day checks the invoice against EN 16931, and the XRechnung export against the German rules, before anything leaves."
+      "step": "Look",
+      "body": "See the finished page as your client will get it, with your logo and your business details."
     },
     {
       "step": "Share",
-      "body": "Send the ZUGFeRD PDF or the XRechnung file by email or with any app you like."
+      "body": "Send the PDF or a picture of it with any app you like. When the money arrives, one press makes the receipt."
     }
   ],
   "faq": [
     {
       "q": "Is Pay Day really free?",
-      "a": "Yes. The free tier gives you unlimited invoices, estimates and credit notes, unlimited clients, your logo, multi-currency, and the full VAT engine, with no watermark and no per-document limit. It is a complete invoicing tool, not a trial."
+      "a": "Yes. Receipts, estimates, invoices and clients are free without a limit, with your logo on every page, and so is opening the files you are sent. Free pages carry a small line at the foot that names Pay Day."
     },
     {
       "q": "What does Pay Day Pro cost?",
-      "a": "Pro is an auto-renewing subscription, monthly or annual. It unlocks ZUGFeRD e-invoices and the XRechnung export; VAT validation, your logo, the tax number and the date of supply are free. You can cancel anytime in your Apple Account settings."
+      "a": "Pro is an auto-renewing subscription, monthly or annual. It puts your signature or seal on what you send, takes the line that names Pay Day off the page, and writes e-invoices as ZUGFeRD and XRechnung. You can cancel anytime in your Apple Account settings."
     },
     {
       "q": "What are credit packs for?",
-      "a": "Credit packs are one-time purchases for the optional AI helpers: drafting line items from a photo or a description, and payment reminders. Invoices and e-invoices never need credits."
+      "a": "Credit packs are one-time purchases for the optional AI helpers: drafting line items from a photo or a description, and payment reminders. Documents never need credits."
     },
     {
-      "q": "Does Pay Day work offline?",
-      "a": "Yes. You can build invoices and export PDFs, ZUGFeRD e-invoices and XRechnung files fully offline. Only VAT validation and AI actions need a connection."
+      "q": "Which e-invoices can Pay Day open?",
+      "a": "XRechnung, ZUGFeRD, Factur-X and other invoices in the European standard EN 16931 (CII and UBL, which Peppol uses), Italy's FatturaPA, Poland's KSeF FA(1) to FA(3) and Mexico's CFDI. Any other XML opens as a tree you can search."
     },
     {
-      "q": "Where is my business and client data stored?",
-      "a": "On your device. Your business and client data stays on the phone, and invoices never pass through my server; the server only sees what you explicitly send, such as a VAT ID to validate, the photo or words for an AI draft, or, for a payment reminder, the client's name and that invoice's number, amount and due date."
+      "q": "Does it send invoices to a tax office or over Peppol?",
+      "a": "No. Pay Day makes files and pages that you share yourself. It does not submit to KSeF, SDI, SAT or any other platform, and does not send over Peppol."
     },
     {
-      "q": "What is EN 16931 and why does it matter?",
-      "a": "EN 16931 is the EU's structured e-invoice standard. Germany requires every business to receive e-invoices since 2025 and to issue them from 2027 (above €800,000 turnover) and 2028 (everyone), so a normal PDF will no longer do. ZUGFeRD and XRechnung are the German formats built on it, and Pay Day makes both. It does not send over Peppol or to national platforms such as Italy's SDI or Poland's KSeF."
+      "q": "What does Pay Day say about a signature?",
+      "a": "Whether the file changed after it was signed, and which name the certificate carries. It checks this on your iPhone and does not ask the issuer whether the certificate was revoked."
     },
     {
-      "q": "Which platforms does Pay Day support?",
-      "a": "Pay Day runs on iPhone. No desktop software and no separate bookkeeping suite required."
+      "q": "Where are my documents stored?",
+      "a": "On your iPhone. Your business, your clients and the files you open stay there; my server sees only what you send on purpose, such as a VAT ID to check or a prompt for an AI draft."
+    },
+    {
+      "q": "Which devices and languages does Pay Day support?",
+      "a": "iPhone with iOS 18 or later, in 17 languages: English, Danish, Dutch, Finnish, French, German, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Spanish, Swedish, and Simplified and Traditional Chinese. Latin America has a Spanish of its own."
     },
     {
       "q": "How do I cancel or get a refund?",
@@ -104,24 +113,25 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "A ZUGFeRD e-invoice with XRechnung export",
-      "Date of supply, tax number and VAT",
-      "Germany's e-invoice mandate, at a glance",
-      "Reverse charge for clients in other EU countries",
-      "Every invoice and where it stands"
+      "A receipt and the form it came from",
+      "An estimate the client can sign",
+      "Your logo and your signature",
+      "Who has paid and who has not",
+      "A deposit, taken off by itself",
+      "An email saved as a file, with its attachments"
     ]
   },
-  "ctaLine": "Be ready for Germany's e-invoice mandate. Start invoicing free today.",
-  "pricingNote": "Free unlimited invoicing; Pro is a monthly or annual subscription for ZUGFeRD and XRechnung, and optional AI runs on one-time credit packs.",
+  "ctaLine": "Write your first receipt before the client is out the door.",
+  "pricingNote": "Writing and reading are free; Pro is a monthly or annual subscription for your signature, a page of your own and e-invoices, and optional AI runs on one-time credit packs.",
   "pricing": {
-    "heading": "Invoicing is free. Pro adds e-invoices.",
+    "heading": "Writing is free. Pro makes the page yours.",
     "free": {
       "title": "Free",
       "price": "$0",
       "items": [
-        "Unlimited invoices, estimates, credit notes and clients",
-        "Your logo, multi-currency and the full VAT engine",
-        "VAT number validation",
+        "Receipts, estimates, invoices and clients without a limit",
+        "Your logo, your currency and your tax",
+        "Opens e-invoices, P7M files and emails",
         "Works offline, no account to start"
       ]
     },
@@ -129,8 +139,9 @@
       "title": "Pay Day Pro",
       "price": "$4.99/mo · $39.99/yr",
       "items": [
-        "ZUGFeRD hybrid e-invoices",
-        "XRechnung export, checked against the official rules"
+        "Your signature or seal on every page",
+        "No line that names Pay Day",
+        "ZUGFeRD and XRechnung e-invoices"
       ]
     },
     "tiers": [
@@ -150,5 +161,6 @@
       }
     ],
     "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings. The optional AI helpers use one-time credit packs of 30, 110, 300 or 650 credits ($2.99, $9.99, $24.99, $49.99)."
-  }
+  },
+  "hideAbout": true
 }

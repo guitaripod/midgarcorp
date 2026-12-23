@@ -35,7 +35,7 @@
     },
     {
       "title": "Scan, don't type",
-      "body": "Receipt scanning runs on your device and reads the price, date and store. Live Text reads serial numbers, and burst capture lets you photograph several items in a row and fill in the details later.",
+      "body": "A photo suggests the name and the category. Receipt scanning reads the price, date and store on your device, and Live Text reads serial numbers. Burst capture photographs several items in a row, so you can fill in the details later.",
       "glyph": "◈"
     },
     {
@@ -123,15 +123,18 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "Home: protected value and what needs attention",
-      "Items in a grid or list, filtered by category",
-      "An item with coverage rings, receipt and serial number",
+      "An item with its receipt, warranty and return window",
       "The Soon tab: warranties ending and returns closing",
-      "Add an item with photos, a receipt and a warranty"
+      "A photo suggests the name and the category",
+      "Home: protected value and what needs attention",
+      "Items in a grid or a list, filtered by category"
     ],
     "ipad": [
-      "Your whole inventory on a bigger screen",
-      "The Soon tab: warranties ending and returns closing"
+      "An item with its receipt, warranty and return window",
+      "The Soon tab, with everything due this week and this month",
+      "A new item: photos, receipt, warranty and return window",
+      "Home: protected value, recent items and categories",
+      "Your items on one side, the one you picked on the other"
     ]
   },
   "trustNote": "Records stay on your device and sync through your own iCloud account. Photos and receipts are read on your iPhone. Apple handles purchases. A random Midgar ID, your Pro purchase records and anonymous usage counts reach my server, never your items; the priced lines of a receipt go to an AI service only when you ask Pro to list them, and are not stored.",
