@@ -1,25 +1,40 @@
 ---
+import type { WorldRating } from '../../lib/world-ratings.mjs';
+import { ratingSource, showsWorld } from '../../lib/rating-words';
+
 export interface Props {
   rating: number;
   count: number;
+  world?: WorldRating;
   class?: string;
 }
 
-const { rating, count, class: className } = Astro.props;
-const label = `Rated ${rating.toFixed(1)} out of 5 from ${count} ratings`;
+const { rating, count, world, class: className } = Astro.props;
+const source = ratingSource(count, world);
+const label = `Rated ${rating.toFixed(1)} out of 5, ${source}`;
+const Tag = showsWorld(world) ? 'a' : 'span';
 const fill = Math.max(0, Math.min(100, (rating / 5) * 100)).toFixed(1);
 ---
 
-<span class:list={['hero-rating', className]} role="img" aria-label={label}>
+<Tag
+  class:list={['hero-rating', className]}
+  {...Tag === 'a' ? { href: '#ratings' } : { role: 'img' }}
+  aria-label={label}
+>
   <span class="hero-stars" aria-hidden="true" style={`--fill:${fill}%`}>★★★★★</span>
-  <span aria-hidden="true">{rating.toFixed(1)} · {count} ratings</span>
-</span>
+  <span aria-hidden="true">{rating.toFixed(1)} · {source}</span>
+</Tag>
 
 <style>
   .hero-rating {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+  }
+
+  a.hero-rating:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
   }
 
   .hero-stars {

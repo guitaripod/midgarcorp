@@ -2,6 +2,7 @@ import type { LandingApp } from '../data/landing';
 import type { LinuxApp } from '../data/linux';
 import type { OssProject } from '../data/oss';
 import type { ProductPage } from '../data/product-pages';
+import { ratingSource } from '../lib/rating-words';
 import { cleanAppStoreDescription } from './app-description';
 import { privacyUrlFor, supportPath, SUPPORT_EMAIL } from './app-links';
 import { listed } from './listed';
@@ -108,7 +109,7 @@ export function appMarkdown(app: LandingApp): string {
     ...bullet(
       'App Store rating',
       app.ratingCount > 0
-        ? `${app.rating.toFixed(1)} out of 5 from ${app.ratingCount} rating${app.ratingCount === 1 ? '' : 's'}`
+        ? `${app.rating.toFixed(1)} out of 5 from ${ratingSource(app.ratingCount, app.worldRating)}`
         : undefined
     ),
     ...bullet('Age rating', app.contentRating),

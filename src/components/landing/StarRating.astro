@@ -1,12 +1,16 @@
 ---
+import type { WorldRating } from '../../lib/world-ratings.mjs';
+import { ratingSource, showsWorld } from '../../lib/rating-words';
+
 export interface Props {
   rating: number;
   count: number;
+  world?: WorldRating;
   releaseDate?: string;
   class?: string;
 }
 
-const { rating, count, releaseDate, class: className = '' } = Astro.props;
+const { rating, count, world, releaseDate, class: className = '' } = Astro.props;
 
 /// An unrated app is only "new" while that is still true — everything older than
 /// a season says so plainly rather than implying a fresh release.
@@ -21,14 +25,20 @@ const stars = Array.from({ length: 5 }, (_, i) => {
   if (rounded >= v - 0.5) return 'half';
   return 'empty';
 });
-const label = count > 0 ? `Rated ${rating.toFixed(1)} out of 5 from ${count} ratings` : emptyLabel;
+const source = ratingSource(count, world);
+const label = count > 0 ? `Rated ${rating.toFixed(1)} out of 5, ${source}` : emptyLabel;
+const Tag = showsWorld(world) ? 'a' : 'span';
 ---
 
 {
   count > 0 ? (
-    <span
-      class:list={['inline-flex items-center gap-1.5 text-sm', className]}
-      role="img"
+    <Tag
+      class:list={[
+        'inline-flex items-center gap-1.5 text-sm',
+        Tag === 'a' && 'tap underline-offset-4 hover:underline',
+        className,
+      ]}
+      {...(Tag === 'a' ? { href: '#ratings' } : { role: 'img' })}
       aria-label={label}
     >
       <span
@@ -68,8 +78,8 @@ const label = count > 0 ? `Rated ${rating.toFixed(1)} out of 5 from ${count} rat
         ))}
       </span>
       <span class="font-semibold text-paper-text dark:text-term-text">{rating.toFixed(1)}</span>
-      <span class="text-paper-faint dark:text-term-faint">({count.toLocaleString()})</span>
-    </span>
+      <span class="text-paper-faint dark:text-term-faint">{source}</span>
+    </Tag>
   ) : (
     <span
       class:list={[

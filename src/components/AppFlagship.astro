@@ -4,6 +4,7 @@ import { APPS_NOW, appMax, type AppEntry } from '@data/apps';
 import { iconSrcset } from '../lib/icon-srcset';
 import { ageLabel } from '../lib/work';
 import AppShots from './AppShots.astro';
+import RatingBadge from './RatingBadge.astro';
 import WorkWeight from './WorkWeight.astro';
 
 export interface Props {
@@ -13,7 +14,7 @@ export interface Props {
 }
 
 const { entry, flip = false, eager = false } = Astro.props;
-const { app, work, version, shots, device, release } = entry;
+const { app, work, version, shots, device, release, rating } = entry;
 const title = app.displayName ?? app.name;
 const srcset = iconSrcset(app.icon);
 
@@ -78,6 +79,7 @@ const linkClass =
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4 text-xs">
       <span class="text-paper-greendim dark:text-term-greendim">[{app.category}]</span>
       <span class="font-semibold text-paper-amber dark:text-term-amber">{app.price}</span>
+      <RatingBadge world={rating} />
       {
         entry.openSource && (
           <span class="text-paper-greendim dark:text-term-greendim">open source</span>

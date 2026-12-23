@@ -1,0 +1,191 @@
+---
+import type { WorldRating } from '../../lib/world-ratings.mjs';
+import { MAP, mapDots, ratedCountries, ratingSource, storeSplit } from '../../lib/rating-words';
+
+export interface Props {
+  world: WorldRating;
+}
+
+const { world } = Astro.props;
+const countries = ratedCountries(world);
+const dots = mapDots(world);
+const stores = storeSplit(world);
+const average = world.average.toFixed(1);
+const source = ratingSource(world.count, world);
+const fill = ((world.average / 5) * 100).toFixed(1);
+---
+
+<div class="world">
+  <div class="world__score">
+    <p class="world__average" role="img" aria-label={`Rated ${average} out of 5 from ${source}`}>
+      <span class="world__number" aria-hidden="true">{average}</span>
+      <span class="world__stars" aria-hidden="true" style={`--fill:${fill}%`}>★★★★★</span>
+    </p>
+    <p class="world__source">{source}</p>
+    {stores && <p class="world__stores">{stores}</p>}
+  </div>
+
+  <div class="world__map" aria-hidden="true">
+    <div class="world__land"></div>
+    <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} class="world__dots">
+      {
+        dots.map((dot) => (
+          <>
+            <circle cx={dot.x} cy={dot.y} r={(dot.r * 2).toFixed(2)} class="world__glow" />
+            <circle cx={dot.x} cy={dot.y} r={dot.r} />
+          </>
+        ))
+      }
+    </svg>
+  </div>
+
+  <ul class="world__countries" aria-label="Ratings by country">
+    {
+      countries.map((country) => (
+        <li>
+          <span class="world__flag" aria-hidden="true">
+            {country.flag}
+          </span>
+          {country.name}
+          <span class="world__count">{country.count}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="world__note">
+    Added up from every App Store country. The App Store itself shows only the ratings from your
+    own.
+  </p>
+</div>
+
+<style>
+  :global(#ratings) {
+    scroll-margin-top: 5rem;
+  }
+
+  .world {
+    --mark: color-mix(in srgb, var(--accent), #000 18%);
+    --faint: color-mix(in srgb, currentColor 68%, transparent);
+    display: grid;
+    gap: 1.75rem;
+    color: var(--ink, var(--text, theme('colors.paper.text')));
+  }
+
+  :global(.dark) .world {
+    --mark: color-mix(in srgb, var(--accent), #fff 16%);
+    color: var(--ink, var(--text, theme('colors.term.text')));
+  }
+
+  .world__average {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .world__number {
+    font-size: clamp(3.5rem, 9vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .world__stars {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    letter-spacing: 0.08em;
+    background: linear-gradient(
+      90deg,
+      var(--mark) var(--fill),
+      color-mix(in srgb, currentColor 22%, transparent) var(--fill)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .world__source {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .world__stores {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--faint);
+  }
+
+  .world__map {
+    position: relative;
+    aspect-ratio: 144 / 57;
+  }
+
+  .world__land {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0.24;
+    -webkit-mask: url('/world-dots.svg') center / 100% 100% no-repeat;
+    mask: url('/world-dots.svg') center / 100% 100% no-repeat;
+  }
+
+  .world__dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--mark);
+  }
+
+  .world__glow {
+    opacity: 0.24;
+  }
+
+  .world__countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .world__countries li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.875rem;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 999px;
+  }
+
+  .world__flag {
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  .world__count {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .world__note {
+    max-width: none;
+    font-size: 0.8125rem;
+    text-wrap: pretty;
+    color: var(--faint);
+  }
+
+  @media (min-width: 900px) {
+    .world {
+      grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+      column-gap: 3rem;
+      align-items: center;
+    }
+
+    .world__countries,
+    .world__note {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

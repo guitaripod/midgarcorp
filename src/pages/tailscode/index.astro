@@ -11,7 +11,9 @@ import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import figureFacts from '@data/tailscode-figures.json';
 import appWork from '@data/app-work.json';
 import { siblingApps } from '@utils/sibling-apps';
+import WorldRatings from '@components/landing/WorldRatings.astro';
 import { appPageJsonLd } from '@utils/structured-data';
+import { showsWorld } from '../../lib/rating-words';
 import { markdownPath } from '@utils/llms';
 import { newIn } from '../../lib/app-release';
 
@@ -25,7 +27,7 @@ const releaseUrl = app.latestReleaseUrl ?? app.githubUrl;
 const macStoreUrl = c.macAppStoreUrl ?? app.appStoreUrl;
 const aurUrl = 'https://aur.archlinux.org/packages/tailscode';
 
-const OG_REV = '15';
+const OG_REV = '16';
 const ogImage = `/og/tailscode.png?v=${OG_REV}`;
 
 const subtitle = app.name.includes(':')
@@ -506,6 +508,7 @@ const siblings = siblingApps(landingApps, 'tailscode');
                 <StarRating
                   rating={app.rating}
                   count={app.ratingCount}
+                  world={app.worldRating}
                   releaseDate={app.releaseDate}
                 />
               </p>
@@ -1444,6 +1447,17 @@ const siblings = siblingApps(landingApps, 'tailscode');
         </ul>
       </details>
     </section>
+
+    {
+      showsWorld(app.worldRating) && (
+        <section id="ratings" class="scene" style="--c:var(--gold)">
+          <p class="kicker">Ratings</p>
+          <h2 class="display small">Rated in {app.worldRating.countries.length} countries</h2>
+          <span class="blade" aria-hidden="true" />
+          <WorldRatings world={app.worldRating} />
+        </section>
+      )
+    }
 
     {
       c.pricing && (

@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
+	"time"
 )
 
 type auditApp struct {
@@ -46,6 +48,7 @@ func AuditStore() error {
 
 	annotate := os.Getenv("GITHUB_ACTIONS") == "true"
 	checked, drifted, unverified := 0, 0, 0
+	american := map[string]int{}
 
 	fmt.Println("Auditing committed landing facts against the live App Store...")
 	fmt.Println()
@@ -62,6 +65,8 @@ func AuditStore() error {
 			fmt.Printf("  ? %-20s could not verify (%v)\n", a.Slug, err)
 			continue
 		}
+
+		american[strconv.Itoa(a.TrackID)] = it.UserRatingCount
 
 		drifts := diffStoreFacts(a, it)
 		if len(drifts) == 0 {
@@ -82,6 +87,15 @@ func AuditStore() error {
 	fmt.Println()
 	fmt.Printf("Checked %d live app(s): %d in sync, %d need attention, %d unverified.\n",
 		checked, checked-drifted-unverified, drifted, unverified)
+
+	if err := auditRatings(american, time.Now()); err != nil {
+		fmt.Printf("  ⚠ %v\n", err)
+		if annotate {
+			fmt.Printf("::error title=Ratings::%v\n", err)
+		}
+		return err
+	}
+	fmt.Println("Worldwide ratings are fresh and count every American one.")
 
 	if drifted > 0 {
 		return fmt.Errorf("%d app(s) drifted structurally from the live App Store — refresh facts with scripts/fetch-store-assets.py and re-tune the landing copy", drifted)

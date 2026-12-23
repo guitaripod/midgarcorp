@@ -3,6 +3,7 @@ import { workScore } from '../lib/work';
 import appWork from './app-work.json';
 import appsData from './apps.json';
 import { landingApps, primaryDevice, type LandingApp, type Screenshot } from './landing';
+import { combined, type WorldRating } from '../lib/world-ratings.mjs';
 
 type StoreApp = (typeof appsData.apps)[number];
 
@@ -47,6 +48,7 @@ export interface AppEntry {
   device: string | null;
   shots: Screenshot[];
   release: AppRelease | null;
+  rating?: WorldRating;
   score: number;
 }
 
@@ -97,6 +99,7 @@ function entryFor(app: AppCardData, landing: LandingApp | undefined, now: Date):
     device,
     shots,
     release: releaseFor(landing),
+    rating: landing?.worldRating,
     score: workScore(
       { commitCount: work?.commitCount, releaseCount: work?.releaseCount, latestDate: latest },
       now
@@ -204,6 +207,11 @@ export const appStats = {
     shippedWithin(entry.release.date, RECENT_DAYS, APPS_NOW)
   ).length,
 };
+
+/// The stars of every app together, each rating weighing the same; null before the first.
+export const appsRating = combined(
+  appEntries.flatMap((entry) => (entry.rating ? [entry.rating] : []))
+);
 
 export const appMax = {
   commits: Math.max(1, ...appEntries.map((entry) => entry.work?.commitCount ?? 0)),

@@ -5,13 +5,15 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { MIN_RATINGS, clauses, standing, tagline } from '../src/lib/share-card.mjs';
+import { withWorldRating } from '../src/lib/world-ratings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
 
+const ratings = JSON.parse(fs.readFileSync(path.join(root, 'src/data/ratings.json'), 'utf8'));
 const facts = JSON.parse(
   fs.readFileSync(path.join(root, 'src/data/landing-facts.json'), 'utf8')
-).apps;
+).apps.map((app) => withWorldRating(app, ratings));
 
 const W = 1200;
 const H = 630;

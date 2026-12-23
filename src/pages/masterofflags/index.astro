@@ -8,7 +8,9 @@ import HeroRating from '@components/landing/HeroRating.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
+import WorldRatings from '@components/landing/WorldRatings.astro';
 import { appPageJsonLd } from '@utils/structured-data';
+import { showsWorld } from '../../lib/rating-words';
 import { markdownPath } from '@utils/llms';
 import { newIn } from '../../lib/app-release';
 import { privacyUrlFor, supportPath } from '../../utils/app-links';
@@ -19,7 +21,7 @@ const app = landingApps.find((a) => a.slug === 'masterofflags') as LandingApp;
 const c = app.content;
 const accent = c.accentColor || app.primaryColor;
 
-const OG_REV = '15';
+const OG_REV = '16';
 const ogImage = `/og/masterofflags.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
@@ -224,7 +226,11 @@ const siblings = siblingApps(landingApps, 'masterofflags');
           <a href="#play" class="ghost-btn">Play a round here</a>
         </div>
         <div class="hero-proof">
-          {showsRating && <HeroRating rating={app.rating} count={app.ratingCount} />}
+          {
+            showsRating && (
+              <HeroRating rating={app.rating} count={app.ratingCount} world={app.worldRating} />
+            )
+          }
           <span class="promise">No ads. No subscription. Ever.</span>
         </div>
       </div>
@@ -587,6 +593,17 @@ const siblings = siblingApps(landingApps, 'masterofflags');
         </div>
       </div>
     </section>
+
+    {
+      showsWorld(app.worldRating) && (
+        <section id="ratings" class="band" aria-labelledby="ratings-title">
+          <h2 id="ratings-title" class="display band-title">
+            Rated in {app.worldRating.countries.length} countries.
+          </h2>
+          <WorldRatings world={app.worldRating} />
+        </section>
+      )
+    }
 
     {
       c.pricing && (

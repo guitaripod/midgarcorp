@@ -1,0 +1,25 @@
+---
+import type { WorldRating } from '../lib/world-ratings.mjs';
+import { ratingSource, showsWorld } from '../lib/rating-words';
+
+export interface Props {
+  world?: WorldRating;
+}
+
+const { world } = Astro.props;
+---
+
+{
+  showsWorld(world) && (
+    <span
+      class="inline-flex items-baseline gap-1 whitespace-nowrap font-semibold text-paper-text dark:text-term-text"
+      role="img"
+      aria-label={`Rated ${world.average.toFixed(1)} out of 5, ${ratingSource(world.count, world)}`}
+      title={ratingSource(world.count, world)}
+    >
+      <span class="text-paper-amber dark:text-term-amber">★</span>
+      <span>{world.average.toFixed(1)}</span>
+      <span class="font-normal text-paper-muted dark:text-term-muted">({world.count})</span>
+    </span>
+  )
+}
