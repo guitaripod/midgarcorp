@@ -23,7 +23,7 @@ const c = app.content;
 const accent = c.accentColor || app.primaryColor;
 const githubUrl = app.githubUrl ?? 'https://github.com/guitaripod/embr';
 
-const OG_REV = '7';
+const OG_REV = '8';
 const ogImage = `/og/embr.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
@@ -41,15 +41,45 @@ const figure = (name: string, w: number, h: number) => {
 };
 const phone = (name: string) => figure(name, 735, 1500);
 
-const heroPhone = phone('watch');
-const heroPad = figure('ipad-chats', 1100, 1435);
+const heroPhone = phone('hero');
+const heroPad = figure('ipad-said', 1100, 1435);
 const fullscreen = figure('fullscreen', 1500, 735);
 const padShots = [
   {
-    ...figure('ipad-watch', 1100, 1435),
-    alt: 'Embr on iPad: a stream above its chat, with a poll',
+    ...figure('ipad-hearth', 1100, 1435),
+    alt: 'Embr on iPad: Favorites as a fire above the channels that just went live',
   },
-  { ...figure('ipad-chats', 1100, 1435), alt: 'Embr on iPad: three chats side by side' },
+  {
+    ...figure('ipad-chats', 1100, 1435),
+    alt: 'Embr on iPad: three chats side by side, each in a style of its own',
+  },
+];
+
+/// What Embr 2.0 makes of hearing the stream before the viewer does.
+const heardShots = [
+  {
+    ...phone('subtitles'),
+    head: 'Subtitles in your language',
+    body: 'A Spanish stream, read in English. Or as spoken, for a loud room or a quiet train.',
+  },
+  {
+    ...phone('readaloud'),
+    head: 'They read your message',
+    body: 'It gets a tick, and your iPhone buzzes a few seconds before you hear it.',
+  },
+  {
+    ...phone('said'),
+    head: 'What Was Said',
+    body: 'Every line the streamer spoke, with search. Tap one and the stream goes back to it.',
+  },
+];
+
+const heardBullets = [
+  'On live streams and past broadcasts, in full screen, and in picture in picture on live streams.',
+  'Hears English, Spanish, Portuguese, French, German, Italian, Japanese, Korean, Chinese and more.',
+  'Written and translated on your device. The sound never leaves it, and the microphone is never used.',
+  'Missed something? Go back ten seconds, drag the bar, or start from the beginning if the streamer keeps recordings. The chat goes back with the picture.',
+  'Subtitles, the tick and What Was Said need iOS 26 and an iPhone 12 or newer, or an iPad with an A14 or M1 chip or newer. Going back works on every iPhone and iPad Embr runs on.',
 ];
 
 const chatShots = [
@@ -75,10 +105,17 @@ const liveShot = {
   alt: 'Embr on iPhone: Favorites as a fire, live channels burning as orbs above the coals of offline ones',
 };
 
+const libraryShot = {
+  ...phone('library'),
+  alt: 'Embr on iPhone: the Library, with broadcasts to continue and new ones from favorites',
+};
+
 const liveBullets = [
   'Favorites opens on a fire: live favorites burn as orbs sized by their audience, offline ones wait as coals, and a channel that goes live while you look catches fire and rises.',
   'Just Went Live leads Following and Favorites with big cards for channels that started within the hour.',
   'Search shows what each result is: live channels ringed in red with their category and title, first in the list, and your recent searches a tap away.',
+  'The Library keeps the broadcasts you left halfway, new ones from your favorites, saved clips and Watch Later in one place.',
+  'Every category has a page with its live channels, review scores, trailers and how long the game takes, and every streamer a profile with their usual hours.',
   'Favorites need no account and sync between your iPhone and iPad through your own iCloud.',
 ];
 
@@ -132,12 +169,12 @@ const yoursShots = [
   {
     ...phone('supporter'),
     head: 'Founding Member',
-    body: 'Themes, accent colors, chat fonts, icons, a badge everyone in Embr sees, and Hyper Low Latency.',
+    body: 'Themes, accent colors, chat fonts, subtitle looks, icons, a badge everyone in Embr sees, and Hyper Low Latency.',
   },
   {
-    ...phone('settings'),
-    head: 'Settings, searchable',
-    body: 'Laid out like the Settings app, with every option one search away.',
+    ...phone('styles'),
+    head: 'Every chat, its own look',
+    body: 'Seventeen chat styles, from sakura to synthwave, each to try on first.',
   },
 ];
 
@@ -241,7 +278,7 @@ const siblings = siblingApps(landingApps, 'embr');
         <p
           class="mb-4 text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-paper-text dark:text-term-text sm:text-5xl"
         >
-          Watch live.<br /><span class="ember-text">Chat native.</span>
+          Live streams,<br /><span class="ember-text">in your language.</span>
         </p>
         <p
           class="mb-6 max-w-xl text-base leading-relaxed text-paper-muted dark:text-term-muted sm:text-lg"
@@ -294,7 +331,7 @@ const siblings = siblingApps(landingApps, 'embr');
           sizes="(min-width: 1024px) 22vw, 60vw"
           width={heroPad.w}
           height={heroPad.h}
-          alt="Embr on iPad: three chats side by side, with emotes from every provider"
+          alt="Embr on iPad: a Spanish stream with English subtitles, its chat, and the list of what was said"
           loading="eager"
           decoding="async"
           class="absolute right-[4%] top-[5%] w-[60%] drop-shadow-2xl"
@@ -309,7 +346,7 @@ const siblings = siblingApps(landingApps, 'embr');
           poster={heroPhone.src}
           width={heroPhone.w}
           height={heroPhone.h}
-          aria-label="Embr on iPhone: a stream with its poll and chat, emotes arriving live"
+          aria-label="Embr on iPhone: the streamer reads the viewer’s question aloud, and it gets a tick in chat"
         >
           <source
             src={screenshotUrl('/screenshots/embr/hero-phone.mov')}
@@ -319,6 +356,53 @@ const siblings = siblingApps(landingApps, 'embr');
         </video>
       </div>
     </header>
+
+    <section id="subtitles" class={section}>
+      <SectionHead prompt="embr --listen" title="It hears the stream before you do">
+        Embr has the sound a few seconds ahead of the picture. So the subtitles arrive with the
+        voice, and you know when the streamer is about to read your message.
+      </SectionHead>
+      <div
+        data-strip
+        role="group"
+        aria-label="Subtitles screenshots"
+        class={`${rail} sm:grid-cols-3`}
+      >
+        {
+          heardShots.map((shot) => (
+            <figure class="w-[13.75rem] shrink-0 snap-center sm:w-full sm:max-w-[clamp(18.75rem,15vw,26rem)] sm:justify-self-center">
+              <img
+                src={shot.src}
+                srcset={shot.srcset}
+                sizes="(min-width: 640px) clamp(300px, 15vw, 520px), 220px"
+                width={shot.w}
+                height={shot.h}
+                alt={`Embr on iPhone: ${shot.head}`}
+                loading="lazy"
+                decoding="async"
+                class="drop-shadow-xl"
+              />
+              <figcaption class="mt-3 text-sm leading-snug text-paper-muted dark:text-term-muted">
+                <span class="font-semibold text-paper-text dark:text-term-text">{shot.head}.</span>{' '}
+                {shot.body}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <ul
+        class="mt-8 grid gap-3 text-sm leading-relaxed text-paper-muted dark:text-term-muted sm:grid-cols-2"
+      >
+        {
+          heardBullets.map((line) => (
+            <li class="flex gap-2.5">
+              <span class="ember-dot mt-2 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
+              {line}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
     <section id="chat" class={section}>
       <SectionHead prompt="embr --chat" title="Chat, rebuilt for iPhone">
@@ -399,20 +483,26 @@ const siblings = siblingApps(landingApps, 'embr');
         Your favorites as a fire, the channels that just went live up front, and a search that shows
         what each result is.
       </SectionHead>
-      <div class="grid items-center gap-8 lg:grid-cols-[1fr_1.25fr]">
-        <figure class="mx-auto w-[13.75rem] sm:w-full sm:max-w-[clamp(18.75rem,15vw,26rem)]">
-          <img
-            src={liveShot.src}
-            srcset={liveShot.srcset}
-            sizes="(min-width: 640px) clamp(300px, 15vw, 520px), 220px"
-            width={liveShot.w}
-            height={liveShot.h}
-            alt={liveShot.alt}
-            loading="lazy"
-            decoding="async"
-            class="drop-shadow-xl"
-          />
-        </figure>
+      <div class="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr]">
+        <div class="mx-auto grid grid-cols-2 gap-4 sm:gap-6">
+          {
+            [liveShot, libraryShot].map((shot) => (
+              <figure class="w-full sm:max-w-[clamp(18.75rem,15vw,26rem)]">
+                <img
+                  src={shot.src}
+                  srcset={shot.srcset}
+                  sizes="(min-width: 640px) clamp(300px, 15vw, 520px), 45vw"
+                  width={shot.w}
+                  height={shot.h}
+                  alt={shot.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="drop-shadow-xl"
+                />
+              </figure>
+            ))
+          }
+        </div>
         <ul class="grid gap-4 text-sm leading-relaxed text-paper-muted dark:text-term-muted">
           {
             liveBullets.map((line) => (

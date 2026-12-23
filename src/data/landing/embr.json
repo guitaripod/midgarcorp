@@ -1,7 +1,11 @@
 {
-  "seoTitle": "Embr: Native Twitch Client for iPhone and iPad",
-  "metaDescription": "A fast, native Twitch client for iPhone and iPad: every 7TV, BTTV and FFZ emote, on-device chat translation, and Embr Studio for streamers, Apple TV included.",
+  "seoTitle": "Embr: Twitch with Subtitles in Your Language",
+  "metaDescription": "A native Twitch client for iPhone and iPad with subtitles in your language, live rewind, every 7TV, BTTV and FFZ emote, and Embr Studio for streamers.",
   "keywords": [
+    "twitch subtitles iphone",
+    "translate twitch stream",
+    "twitch live captions app",
+    "twitch rewind live stream iphone",
     "native twitch client for iphone",
     "best twitch app ios",
     "twitch picture in picture iphone",
@@ -12,20 +16,36 @@
     "open source twitch client",
     "twitch following without ads app",
     "twitch chat emote autocomplete",
-    "translate twitch chat iphone",
-    "twitch multistream ipad"
+    "twitch multistream ipad",
+    "translate twitch chat iphone"
   ],
-  "heroHeadline": "Watch live. Chat native.",
-  "heroSubhead": "A fast, native Twitch client for iPhone and iPad. Streams play in Apple’s own player and keep going in the background, and chat is drawn natively with every emote from Twitch, 7TV, BetterTTV and FrankerFaceZ, across every room you keep open.",
+  "heroHeadline": "Live streams, in your language.",
+  "heroSubhead": "Embr hears the stream a few seconds before you do, so subtitles arrive with the voice, in the language you read. A native Twitch client for iPhone and iPad, with every emote from Twitch, 7TV, BetterTTV and FrankerFaceZ.",
   "accentColor": "#9147FF",
   "highlights": [
-    "Native AVPlayer with picture-in-picture and background audio",
-    "Chat with every 7TV, BetterTTV and FrankerFaceZ emote, reply threads and on-device translation",
-    "Favorites as a fire: see who's live, and who just went live, at a glance",
+    "Subtitles in your language on live streams, written on your device",
+    "A tick and a buzz when the streamer reads your message aloud",
+    "Go back in a live stream, and the chat goes back with it",
+    "Chat with every 7TV, BetterTTV and FrankerFaceZ emote, in a style of its own for every channel",
     "Embr Studio: your stream's control room on iPhone, iPad and Apple TV",
     "Open source, no tracking, your token stays in the Keychain"
   ],
   "features": [
+    {
+      "title": "Subtitles in your language",
+      "body": "Live streams and past broadcasts with subtitles, as spoken or translated. Embr has the sound a few seconds ahead of the picture, so the words arrive with the voice. They are written and translated on your device: the sound never leaves it, and the microphone is never used. Needs iOS 26 and an iPhone 12 or newer, or an iPad with an A14 or M1 chip or newer.",
+      "glyph": "❝"
+    },
+    {
+      "title": "They read your message",
+      "body": "When the streamer says out loud what you wrote in chat, your message gets a tick, and your iPhone buzzes a few seconds before you hear it.",
+      "glyph": "✓"
+    },
+    {
+      "title": "Go back in a live stream",
+      "body": "Ten seconds at a time, by dragging the bar, or from the beginning if the streamer keeps recordings, and the chat goes back with the picture. What Was Said lists every line the streamer spoke, with search: tap one to hear it again.",
+      "glyph": "↺"
+    },
     {
       "title": "A real native player",
       "body": "Live streams, VODs, and clips play in AVPlayer, not a web wrapper. Picture-in-picture, background audio, spatial audio on AirPods, quality selection, fullscreen with an Overlay chat card each channel remembers, playback speed, latency display, and double-tap to seek. Auto quality steps down while your device runs hot and tells you why, and Hyper Low Latency plays a few seconds behind the streamer for Founding Members, with one stream a day to try it for anyone.",
@@ -48,7 +68,7 @@
     },
     {
       "title": "Find something to watch",
-      "body": "Favorites opens on a fire: live favorites burn as orbs sized by their audience above the coals of the offline ones, and a channel that goes live while you look catches fire and rises. Just Went Live leads Following and Favorites with the channels that started within the hour, and Search shows live channels first with their category and title. Favorites need no account and sync between iPhone and iPad through iCloud.",
+      "body": "Favorites opens on a fire: live favorites burn as orbs sized by their audience above the coals of the offline ones, and a channel that goes live while you look catches fire and rises. Just Went Live leads Following and Favorites with the channels that started within the hour, and Search shows live channels first with their category and title. Favorites need no account and sync between iPhone and iPad through iCloud. The Library keeps the broadcasts you left halfway, saved clips and Watch Later in one place, and every category and streamer has a page.",
       "glyph": "❖"
     },
     {
@@ -90,6 +110,18 @@
     {
       "q": "Is Embr affiliated with Twitch?",
       "a": "No. Embr is an independent, third-party Twitch client. It is not made, endorsed, or affiliated with Twitch or Amazon. Twitch is a trademark of its owner."
+    },
+    {
+      "q": "Can I watch Twitch with subtitles?",
+      "a": "Yes. Tap the picture, then the CC button, and choose As Spoken or a language. Subtitles work on live streams and past broadcasts, in full screen, and on live streams in picture in picture. Embr hears English, Spanish, Portuguese, French, German, Italian, Japanese, Korean, Chinese and more. They need iOS 26 and an iPhone 12 or newer, or an iPad with an A14 or M1 chip or newer, and watching with them costs nothing."
+    },
+    {
+      "q": "Does Embr send the stream's sound anywhere?",
+      "a": "No. Subtitles are written and translated on your device with Apple's own models. Neither the sound nor the words leave it, nothing is saved, and the microphone is never used."
+    },
+    {
+      "q": "Can I rewind a live Twitch stream?",
+      "a": "Yes. Go back ten seconds at a time or drag the bar, up to the last few minutes on any stream and to the very beginning if the streamer keeps recordings. The chat of that moment comes along, and LIVE brings you back."
     },
     {
       "q": "Do I need a Twitch account to use Embr?",
@@ -138,26 +170,27 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "Watch live, chat native",
+      "Subtitles in your language",
+      "They read your message",
       "Every emote, from every provider",
-      "All your chats in one tab",
+      "Missed a line? Hear it again",
+      "Your favorites, on fire",
       "Go fullscreen and keep the chat",
-      "Never miss a mention",
-      "Know who's talking",
-      "Favorites, with no account",
+      "Every chat, its own look",
+      "Pick up where you left off",
       "Listen with the screen off",
-      "Moderate from your pocket",
       "Make it yours as a Founding Member"
     ],
     "ipad": [
-      "Watch live with chat below the stream",
-      "Three chats side by side",
+      "Subtitles in your language",
+      "They read your message",
       "Every emote, from every provider",
-      "Never miss a mention",
-      "Know who's talking",
-      "Favorites, with no account",
+      "Missed a line? Hear it again",
+      "Every chat, its own look",
+      "Your favorites, on fire",
+      "Pick up where you left off",
+      "Three chats side by side",
       "Listen with the screen off",
-      "Moderate the channels you look after",
       "Make it yours as a Founding Member"
     ],
     "tv": [
@@ -170,8 +203,8 @@
       "An ad break running, with the time left"
     ]
   },
-  "ctaLine": "Watch live. Chat native.",
-  "pricingNote": "Watching, chat and browsing are free. Browse and watch as a guest, or sign in with Twitch for Following, chat and moderator tools. No tracking.",
+  "ctaLine": "Live streams, in your language.",
+  "pricingNote": "Watching, subtitles, chat and browsing are free. Browse and watch as a guest, or sign in with Twitch for Following, chat and moderator tools. No tracking.",
   "pricing": {
     "heading": "Watching is free. The extras are yours to pick.",
     "free": {
@@ -179,6 +212,7 @@
       "price": "$0",
       "items": [
         "Live streams, VODs and clips in a native player",
+        "Subtitles in your language, and going back in a live stream",
         "Chat with 7TV, BTTV and FFZ emotes",
         "Browse as a guest, sign in for Following"
       ]
@@ -188,7 +222,7 @@
       "price": "Studio Pro from $3.99 a month · Founding Member $9.99 once",
       "items": [
         "Studio Pro: ad controls, alert sounds, stream recaps, moderator mode and quick messages in Embr Studio",
-        "Founding Member: themes, accent colors, chat fonts, app icons, a flame badge with your founding number that everyone in Embr sees, and Hyper Low Latency"
+        "Founding Member: themes, accent colors, chat styles and fonts, subtitle looks, app icons, a flame badge with your founding number that everyone in Embr sees, and Hyper Low Latency"
       ]
     },
     "tiers": [

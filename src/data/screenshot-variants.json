@@ -1329,6 +1329,9 @@
   "/screenshots/embr/web-hearth.webp": [
     480
   ],
+  "/screenshots/embr/web-hero.webp": [
+    480
+  ],
   "/screenshots/embr/web-inchat.webp": [
     480
   ],
@@ -1336,9 +1339,20 @@
     480,
     960
   ],
+  "/screenshots/embr/web-ipad-hearth.webp": [
+    480,
+    960
+  ],
+  "/screenshots/embr/web-ipad-said.webp": [
+    480,
+    960
+  ],
   "/screenshots/embr/web-ipad-watch.webp": [
     480,
     960
+  ],
+  "/screenshots/embr/web-library.webp": [
+    480
   ],
   "/screenshots/embr/web-mentions.webp": [
     480
@@ -1346,7 +1360,19 @@
   "/screenshots/embr/web-moderate.webp": [
     480
   ],
+  "/screenshots/embr/web-readaloud.webp": [
+    480
+  ],
+  "/screenshots/embr/web-said.webp": [
+    480
+  ],
   "/screenshots/embr/web-settings.webp": [
+    480
+  ],
+  "/screenshots/embr/web-styles.webp": [
+    480
+  ],
+  "/screenshots/embr/web-subtitles.webp": [
     480
   ],
   "/screenshots/embr/web-supporter.webp": [
@@ -1369,9 +1395,6 @@
     960
   ],
   "/screenshots/embr/web-usercard.webp": [
-    480
-  ],
-  "/screenshots/embr/web-watch.webp": [
     480
   ],
   "/screenshots/tailscode/cn-d-desk-terminal.webp": [
