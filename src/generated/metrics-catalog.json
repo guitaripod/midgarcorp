@@ -375,7 +375,7 @@
       "owner": "marcus",
       "caveat": "Production only. Kinds are INITIAL_PURCHASE, RENEWAL and NON_RENEWING_PURCHASE as the ledger maps them. A start at no charge is not a sale (a free trial is in intro_offers) and the first payment after one is a RENEWAL, and a purchase refunded later still counts on its day, with the refund in refunds.",
       "kind": "sql",
-      "sql": "SELECT date(event_at / 1000, 'unixepoch') AS period, slug AS app, kind AS dim, COUNT(*) AS value FROM sale_events WHERE environment = 'Production' AND kind IN ('INITIAL_PURCHASE', 'RENEWAL', 'NON_RENEWING_PURCHASE') AND COALESCE(price, 1) > 0\n  AND date(event_at / 1000, 'unixepoch') BETWEEN :since AND :until\nGROUP BY period, app, dim"
+      "sql": "SELECT date(event_at / 1000, 'unixepoch') AS period, slug AS app, kind AS dim, COUNT(*) AS value FROM sale_events WHERE environment = 'Production' AND kind IN ('INITIAL_PURCHASE', 'RENEWAL', 'NON_RENEWING_PURCHASE') AND COALESCE(price, 1) > 0\n  AND event_at >= unixepoch(:since) * 1000 AND event_at < unixepoch(:until, '+1 day') * 1000\nGROUP BY period, app, dim"
     },
     {
       "id": "refunds",
@@ -392,7 +392,7 @@
       "owner": "marcus",
       "caveat": "Production only; the day Apple told the ledger, not the day of the purchase.",
       "kind": "sql",
-      "sql": "SELECT date(event_at / 1000, 'unixepoch') AS period, slug AS app, '' AS dim, COUNT(*) AS value FROM sale_events WHERE environment = 'Production' AND kind IN ('REFUND', 'REVOCATION') AND date(event_at / 1000, 'unixepoch') BETWEEN :since AND :until GROUP BY period, app"
+      "sql": "SELECT date(event_at / 1000, 'unixepoch') AS period, slug AS app, '' AS dim, COUNT(*) AS value FROM sale_events WHERE environment = 'Production' AND kind IN ('REFUND', 'REVOCATION')\n  AND event_at >= unixepoch(:since) * 1000 AND event_at < unixepoch(:until, '+1 day') * 1000\nGROUP BY period, app"
     },
     {
       "id": "active_subscriptions",
@@ -409,7 +409,7 @@
       "owner": "marcus",
       "caveat": "Production only, counted from the transactions the ledger has; a subscription bought before the ledger existed counts from its first renewal the ledger saw. A free trial is not counted until its first paid period, and neither are Family Sharing copies of a subscription, only the purchase. Every app that ever sold a subscription has a value for every day, zero included.",
       "kind": "sql",
-      "sql": "WITH RECURSIVE days(d) AS (SELECT :since UNION ALL SELECT date(d, '+1 day') FROM days WHERE d < :until), sellers(slug) AS (SELECT DISTINCT slug FROM transactions WHERE environment = 'Production' AND type = 'Auto-Renewable Subscription') SELECT d AS period, s.slug AS app, '' AS dim, COUNT(DISTINCT t.original_transaction_id) AS value FROM days CROSS JOIN sellers s LEFT JOIN transactions t\n  ON t.slug = s.slug AND t.environment = 'Production' AND t.type = 'Auto-Renewable Subscription' AND t.revocation_date IS NULL\n  AND COALESCE(t.ownership_type, 'PURCHASED') = 'PURCHASED' AND COALESCE(t.price, 1) > 0\n  AND t.purchase_date < (unixepoch(d, '+1 day') * 1000) AND t.expires_date >= (unixepoch(d, '+1 day') * 1000)\nGROUP BY d, s.slug"
+      "sql": "WITH RECURSIVE days(d, ends) AS (SELECT :since, unixepoch(:since, '+1 day') * 1000 UNION ALL SELECT date(d, '+1 day'), ends + 86400000 FROM days WHERE d < :until), sellers(slug) AS MATERIALIZED (SELECT DISTINCT slug FROM transactions WHERE environment = 'Production' AND type = 'Auto-Renewable Subscription'), paid AS MATERIALIZED (SELECT slug, original_transaction_id, purchase_date, expires_date FROM transactions\n  WHERE environment = 'Production' AND type = 'Auto-Renewable Subscription' AND revocation_date IS NULL\n    AND COALESCE(ownership_type, 'PURCHASED') = 'PURCHASED' AND COALESCE(price, 1) > 0 AND expires_date >= unixepoch(:since, '+1 day') * 1000)\nSELECT d AS period, s.slug AS app, '' AS dim, COUNT(DISTINCT p.original_transaction_id) AS value FROM days CROSS JOIN sellers s LEFT JOIN paid p ON p.slug = s.slug AND p.purchase_date < days.ends AND p.expires_date >= days.ends GROUP BY d, s.slug"
     },
     {
       "id": "intro_offers",
@@ -426,7 +426,7 @@
       "owner": "marcus",
       "caveat": "Production only. Apple's offer type 1 covers free trials and pay-up-front or pay-as-you-go introductory prices alike.",
       "kind": "sql",
-      "sql": "SELECT date(purchase_date / 1000, 'unixepoch') AS period, slug AS app, '' AS dim, COUNT(DISTINCT original_transaction_id) AS value FROM transactions WHERE environment = 'Production' AND type = 'Auto-Renewable Subscription' AND offer_type = 1\n  AND transaction_id = original_transaction_id AND date(purchase_date / 1000, 'unixepoch') BETWEEN :since AND :until\nGROUP BY period, app"
+      "sql": "SELECT date(purchase_date / 1000, 'unixepoch') AS period, slug AS app, '' AS dim, COUNT(DISTINCT original_transaction_id) AS value FROM transactions WHERE environment = 'Production' AND type = 'Auto-Renewable Subscription' AND offer_type = 1\n  AND transaction_id = original_transaction_id\n  AND purchase_date >= unixepoch(:since) * 1000 AND purchase_date < unixepoch(:until, '+1 day') * 1000\nGROUP BY period, app"
     },
     {
       "id": "ai_requests",
@@ -443,7 +443,7 @@
       "owner": "marcus",
       "caveat": "Chat requests only; image generations are not counted here. Users mako marked as test (a test install or a founder tool) are left out, marked from their first request after 2026-12-05.",
       "kind": "sql",
-      "sql": "SELECT date(c.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), c.app_id) AS app, c.alias AS dim, COUNT(*) AS value FROM chat_requests c LEFT JOIN apps a ON a.app_id = c.app_id WHERE c.created_at >= :since AND c.created_at < date(:until, '+1 day')\n  AND c.user_id NOT IN (SELECT id FROM users WHERE test = 1)\nGROUP BY period, app, dim"
+      "sql": "SELECT date(c.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), c.app_id) AS app, c.alias AS dim, COUNT(*) AS value FROM chat_requests c LEFT JOIN apps a ON a.app_id = c.app_id WHERE c.created_at >= :since AND c.created_at < date(:until, '+1 day')\n  AND NOT EXISTS (SELECT 1 FROM users t WHERE t.id = c.user_id AND t.test = 1)\nGROUP BY period, app, dim"
     },
     {
       "id": "ai_images",
@@ -460,7 +460,7 @@
       "owner": "marcus",
       "caveat": "ok made an image; declined is the model or moderation refusing the request; failed is anything else, a provider outage or billing stop first of all. Before 2026-11-02 mako filed a failed Gemini call under its no-image text, so those rows are told apart by the HTTP error or parse failure they carry. Users mako marked as test (a test install or a founder tool) are left out, marked from their first request after 2026-12-05.",
       "kind": "sql",
-      "sql": "SELECT date(u.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), u.app_id) AS app,\n  CASE WHEN u.error IS NULL THEN 'ok'\n    WHEN u.error LIKE '%moderation%' OR u.error LIKE '%content_policy%' THEN 'declined'\n    WHEN u.error LIKE '%No images returned by Gemini%' AND u.error NOT LIKE '%Gemini API error%' AND u.error NOT LIKE '%Failed to parse%' THEN 'declined'\n    ELSE 'failed' END AS dim,\n  COUNT(*) AS value\nFROM usage_records u LEFT JOIN apps a ON a.app_id = u.app_id WHERE u.created_at >= :since AND u.created_at < date(:until, '+1 day')\n  AND u.user_id NOT IN (SELECT id FROM users WHERE test = 1)\nGROUP BY period, app, dim"
+      "sql": "SELECT date(u.created_at) AS period, COALESCE(NULLIF(a.registry_slug, ''), u.app_id) AS app,\n  CASE WHEN u.error IS NULL THEN 'ok'\n    WHEN u.error LIKE '%moderation%' OR u.error LIKE '%content_policy%' THEN 'declined'\n    WHEN u.error LIKE '%No images returned by Gemini%' AND u.error NOT LIKE '%Gemini API error%' AND u.error NOT LIKE '%Failed to parse%' THEN 'declined'\n    ELSE 'failed' END AS dim,\n  COUNT(*) AS value\nFROM usage_records u LEFT JOIN apps a ON a.app_id = u.app_id WHERE u.created_at >= :since AND u.created_at < date(:until, '+1 day')\n  AND NOT EXISTS (SELECT 1 FROM users t WHERE t.id = u.user_id AND t.test = 1)\nGROUP BY period, app, dim"
     },
     {
       "id": "crashed_installs",
