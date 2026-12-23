@@ -65,6 +65,11 @@
       "glyph": "∿"
     },
     {
+      "title": "Pictures and clips on your own GPU",
+      "body": "The Studio, in alpha, paints on a machine of yours running ComfyUI. Send several pictures and keep writing: they wait in line and go on with the phone locked. Start from a photo of your own and mark what should change, then paint it again, edit it or animate it into a clip. iPhone, iPad, Mac and Linux.",
+      "glyph": "✦"
+    },
+    {
       "title": "Carry it, or swipe to another model",
       "body": "Carry a conversation to another model and it gets a short brief of the chat to pick up the thread. A party of six favourite models and their effort levels sits one tap or one swipe of the model pill away.",
       "glyph": "⊹"

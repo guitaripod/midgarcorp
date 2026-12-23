@@ -281,6 +281,16 @@ const laterBullets = [
   'Repeats keep one conversation that remembers, and stay quiet when nothing changed. A failure always speaks.',
 ];
 
+/// The Studio: what a picture asks of the person, and what it goes on doing without them.
+const studioBullets = [
+  'Send one picture and write the next. They wait in line on the machine, each with its own words, and any of them can be stopped.',
+  'Lock the phone and it goes on painting. The Lock Screen shows the sketch and a clock, and a notice comes when the picture should be ready.',
+  'Start from a photo of your own: circle what should change with a finger or Apple Pencil, then say how.',
+  'Paint again, edit the result, or animate it into a clip. Everything the machine has made is on one shelf.',
+];
+const studioAvailability =
+  'The Studio is in alpha on iPhone, iPad, Mac and Linux. It needs ComfyUI on a machine in your tailnet: Qwen-Image or FLUX 3 Klein for pictures, LTX for clips. The files stay in that machine’s own output folder.';
+
 const moneyBullets = [
   'Every conversation priced, every month totalled across your machines, by model, project and tool.',
   'Plan limits and quotas per provider and account, with the pace and turns left, on Home and in widgets: walls first.',
@@ -714,6 +724,61 @@ const siblings = siblingApps(landingApps, 'tailscode');
           </figure>
         </div>
       </div>
+    </section>
+
+    <section id="studio" class="scene" style="--c:var(--violet)">
+      <div class="split">
+        <div>
+          <p class="kicker">Studio</p>
+          <h2 class="display stack">
+            Say a picture. <span class="lit">Your GPU paints it.</span>
+          </h2>
+          <span class="blade" aria-hidden="true"></span>
+          <p class="lead">
+            Describe it on the phone and put the phone away. The graphics card at home does the
+            work, and you watch the sketch take shape or come back to the finished picture.
+          </p>
+          <ul class="points">
+            {studioBullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+        <div class="pair">
+          <figure class="device device-phone">
+            <RimFigure
+              {...fig('phone-studio')}
+              alt="Tailscode on iPhone: the Studio with a sketch of a fjord at sunrise taking shape, and the next picture waiting behind it"
+              sizes="(min-width: 1024px) 240px, 44vw"
+            />
+            <figcaption>
+              <strong>Studio</strong>
+              One painting, the next in line.
+            </figcaption>
+          </figure>
+          <figure class="device device-phone">
+            <RimFigure
+              {...fig('phone-studio-lock')}
+              alt="The iPhone Lock Screen: a Tailscode card with the sketch of the picture being painted, a clock and a Stop button"
+              sizes="(min-width: 1024px) 240px, 44vw"
+            />
+            <figcaption>
+              <strong>Phone away</strong>
+              The sketch, a clock and Stop.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <figure class="wide">
+        <RimFigure
+          {...fig('desk-studio')}
+          alt="Tailscode on Linux: the Studio with a finished picture of northern lights over a log cabin on the stage, buttons to save it, paint it again, use it as a reference or animate it, the words box below, and a shelf where the next picture is being painted"
+          sizes="(min-width: 1152px) 960px, 96vw"
+        />
+        <figcaption>
+          <strong>The same Studio on the desk, here on Linux</strong>
+          One picture done, the next painting on the shelf beside it.
+        </figcaption>
+      </figure>
+      <p class="fine">{studioAvailability}</p>
     </section>
 
     <section id="money" class="scene" style="--c:var(--gold)">
