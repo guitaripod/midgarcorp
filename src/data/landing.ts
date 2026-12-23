@@ -1,5 +1,6 @@
 import factsData from './landing-facts.json';
 import liveData from './landing-live.json';
+import pictureRevisions from './picture-revisions.json';
 import ratingsData from './ratings.json';
 import { withWorldRating, type WorldRating } from '../lib/world-ratings.mjs';
 import { withoutTrialOffers } from '../utils/app-description';
@@ -173,6 +174,7 @@ function landingAppFrom(committed: LandingFacts): LandingApp {
   );
   return {
     ...current,
+    iconLocal: current.iconLocal && screenshotUrl(current.iconLocal),
     description: withoutTrialOffers(current.description),
     content: contentBySlug[committed.slug],
   };
@@ -188,16 +190,17 @@ export function getLandingApp(slug: string): LandingApp | undefined {
   return landingApps.find((a) => a.slug === slug);
 }
 
-const SCREENSHOT_REV = '21';
-
-/// Cache-busts a committed screenshot the way OG_REV does the card artwork.
+/// The address of a picture or clip in `public/screenshots` or `public/duo`, with a revision taken
+/// from its bytes.
 ///
-/// Shot paths are stable (`<device>-<n>.webp`) but `_headers` caches
-/// `/screenshots/*` for a week, so refreshing an app's gallery in place leaves
-/// the edge serving the previous release's pixels until the TTL lapses. Bump
-/// SCREENSHOT_REV whenever a committed screenshot's bytes change.
+/// Those names are stable (`<device>-<n>.webp`, `icon.webp`) and caches keep them, `/screenshots`
+/// for a week (`_headers`), so a file replaced in place would go on showing the old one.
+/// `scripts/generate-picture-revisions.mjs` writes the revisions in every build. A downscaled copy
+/// carries its original's.
 export function screenshotUrl(src: string): string {
-  return `${src}?v=${SCREENSHOT_REV}`;
+  const revision = (pictureRevisions as Record<string, string>)[src.replace(/@\d+(?=\.\w+$)/, '')];
+  if (!revision) throw new Error(`${src} is not in picture-revisions.json`);
+  return `${src}?v=${revision}`;
 }
 
 export const DEVICE_LABELS: Record<string, string> = {

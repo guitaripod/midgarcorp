@@ -1,4 +1,5 @@
 import manifest from './duo-combos.json';
+import { screenshotUrl } from './landing';
 
 interface DuoEntry {
   w: number;
@@ -13,9 +14,6 @@ export interface DuoCombo {
   h: number;
 }
 
-/// Bump when a combo image is regenerated so browsers refetch the stable path.
-const DUO_REV = '10';
-
 const entries = manifest as Record<string, DuoEntry>;
 
 /// The iPhone Duo picture for an app: its outer display in front of its open inner display.
@@ -23,7 +21,7 @@ const entries = manifest as Record<string, DuoEntry>;
 export function duoCombo(slug: string): DuoCombo | undefined {
   const entry = entries[slug];
   if (!entry) return undefined;
-  const url = (file: string) => `/duo/${file}?v=${DUO_REV}`;
+  const url = (file: string) => screenshotUrl(`/duo/${file}`);
   return {
     src: url(`${slug}.webp`),
     srcset: [

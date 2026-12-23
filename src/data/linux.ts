@@ -1,6 +1,7 @@
 import { workScore } from '../lib/work';
 import { sentenceStart } from '../utils/sentence-start';
 import { canonicalLink } from '../utils/site-url';
+import { screenshotUrl } from './landing';
 import linuxData from './linux-apps.json';
 
 export interface LinuxInstallChannel {
@@ -223,9 +224,9 @@ export const LINUX_SHOWCASE: Record<string, LinuxShowcase> = {
 /// `srcset` for a shot: its `@<width>.webp` variants plus the original.
 export function shotSrcset(shot: LinuxShot): string {
   const variants = shot.widths.map(
-    (width) => `${shot.src.replace(/\.webp$/, `@${width}.webp`)} ${width}w`
+    (width) => `${screenshotUrl(shot.src.replace(/\.webp$/, `@${width}.webp`))} ${width}w`
   );
-  return [...variants, `${shot.src} ${shot.w}w`].join(', ');
+  return [...variants, `${screenshotUrl(shot.src)} ${shot.w}w`].join(', ');
 }
 
 export const HERO_SCORE = 17;

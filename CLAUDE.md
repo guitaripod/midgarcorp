@@ -33,9 +33,9 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - Canonical URLs use a trailing slash; internal links must match or every click 308s.
 - `BaseLayout` wraps `<body>` in `<!--email_off-->`: Cloudflare's Email Address Obfuscation otherwise rewrites every `mailto:` link to `/cdn-cgi/l/email-protection`, which Search Console reports as a 404.
 - Free apps with IAP must set `pricing` in their landing copy JSON (the store price chip only knows the download price). A tier that renews carries a `period`; a changed store price means changing the tier too, or `registry/check.py` fails the monorepo's CI.
-- Pictures are cached for a week or more: changed bytes under the same name need a bump of `SCREENSHOT_REV`, `DUO_REV` or the page's `OG_REV`, and a changed font needs a new filename.
+- Pictures are cached for a week. A picture or clip in `public/screenshots` or `public/duo` is cited through `screenshotUrl` (`src/data/landing.ts`), whose `?v=` comes from the file's bytes (`src/data/picture-revisions.json`, written by `scripts/generate-picture-revisions.mjs` in every build), so nothing is raised by hand. A new share card needs a bump of the page's `OG_REV`, and a changed font needs a new filename.
 - Never label Solar Beam's `webb-live` sunshield temperatures as live (frozen commissioning readings).
-- `DuoCombo` copy says only what the picture shows (both displays), never "optimised for iPhone Duo". After regenerating combos with `compose_combo.py`, bump `DUO_REV` in `duo.ts`.
+- `DuoCombo` copy says only what the picture shows (both displays), never "optimised for iPhone Duo".
 - `generate-linux-og.js`, `generate-page-og.js` and `generate-apps-og-grid.js` repeat `workScore` without the recency term; keep them in step with `src/lib/work.ts`.
 - Safari color-scheme triad stays in sync: `html`/`html.dark` background in `global.css`, `THEME_COLORS` in `src/utils/theme.ts`, the inline pre-paint script in `BaseHead.astro` that alone applies a theme (`window.paintTheme`).
 - `<body>` carries no background (MatrixRain canvas colour lives on `html`).

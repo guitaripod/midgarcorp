@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import manifest from '../../src/data/screenshot-variants.json';
 import factsData from '../../src/data/landing-facts.json';
-import { screenshotUrl } from '../../src/data/landing';
+import revisions from '../../src/data/picture-revisions.json';
+import { landingApps, screenshotUrl } from '../../src/data/landing';
+import { iconSrcset } from '../../src/lib/icon-srcset';
+import { pictureRevisions } from '../../scripts/generate-picture-revisions.mjs';
 
 const PUBLIC = path.join(process.cwd(), 'public');
 const variants = manifest as Record<string, number[]>;
@@ -68,16 +71,19 @@ describe('screenshot variant manifest', () => {
   });
 });
 
-/// `_headers` caches `/screenshots/*` for a week on stable paths, so any shot
-/// URL that skips `screenshotUrl()` keeps serving the previous release's pixels
-/// until the TTL lapses. The rendered `<img>` tags were fixed when the rev was
-/// introduced but the JSON-LD `screenshot` array was not, which left crawlers
-/// reading a structured-data list of stale artwork.
-describe('screenshot cache-busting', () => {
+/// `_headers` lets caches keep `/screenshots` for a week under names that never change, so a picture
+/// replaced in place shows only once its address does. The revisions come from the files' bytes, and
+/// the icons, which had none until December 2026, kept showing the old artwork for days.
+describe('picture revisions', () => {
+  const revised = /^[^?]+\?v=[0-9a-f]{8}$/;
   const landingPage = fs.readFileSync(
     path.join(process.cwd(), 'src', 'pages', '[app].astro'),
     'utf8'
   );
+
+  it('match the files in public/, so run scripts/generate-picture-revisions.mjs after a change', () => {
+    expect(revisions).toEqual(pictureRevisions(PUBLIC));
+  });
 
   it('routes every emitted screenshot path through screenshotUrl', () => {
     const raw = [...landingPage.matchAll(/(?<!screenshotUrl\()\babs\((\w+\.)?src\b/g)].map(
@@ -86,9 +92,24 @@ describe('screenshot cache-busting', () => {
     expect(raw).toEqual([]);
   });
 
-  it('stamps a rev onto a screenshot path', () => {
-    expect(screenshotUrl('/screenshots/solarbeam/mac-1.webp')).toMatch(
-      /^\/screenshots\/solarbeam\/mac-1\.webp\?v=\d+$/
+  it('gives a downscaled copy the revision of its original', () => {
+    const original = screenshotUrl('/screenshots/solarbeam/mac-1.webp');
+    expect(original).toMatch(revised);
+    expect(screenshotUrl('/screenshots/solarbeam/mac-1@480.webp').split('?')[1]).toBe(
+      original.split('?')[1]
     );
+    expect(() => screenshotUrl('/screenshots/solarbeam/nowhere.webp')).toThrow();
+  });
+
+  it('stands on every app icon and each of its copies', () => {
+    const icons = landingApps.flatMap(({ iconLocal }) => (iconLocal ? [iconLocal] : []));
+    expect(icons.length).toBeGreaterThan(10);
+    const copies = icons.flatMap((icon) =>
+      (iconSrcset(icon) ?? '').split(', ').map((entry) => entry.split(' ')[0])
+    );
+    expect(copies.length).toBe(icons.length * 3);
+    expect([...icons, ...copies].filter((address) => !revised.test(address))).toEqual([]);
+    expect(copies.filter((address) => !onDisk(address.split('?')[0]))).toEqual([]);
+    expect(iconSrcset('https://is1-ssl.mzstatic.com/icon.webp')).toBeUndefined();
   });
 });

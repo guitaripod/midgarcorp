@@ -311,8 +311,11 @@ const siblings = siblingApps(landingApps, 'embr');
           height={heroPhone.h}
           aria-label="Embr on iPhone: a stream with its poll and chat, emotes arriving live"
         >
-          <source src="/screenshots/embr/hero-phone.mov" type='video/mp4; codecs="hvc1"' />
-          <source src="/screenshots/embr/hero-phone.webm" type="video/webm" />
+          <source
+            src={screenshotUrl('/screenshots/embr/hero-phone.mov')}
+            type='video/mp4; codecs="hvc1"'
+          />
+          <source src={screenshotUrl('/screenshots/embr/hero-phone.webm')} type="video/webm" />
         </video>
       </div>
     </header>

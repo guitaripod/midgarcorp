@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { screenshotUrl } from '../../src/data/landing';
 import {
   linuxApps,
   linuxSections,
@@ -150,14 +151,18 @@ describe('linux data module', () => {
   });
 
   it('builds a srcset from the variants plus the original', () => {
+    const src = '/screenshots/flaccy/linux-1.webp';
     const srcset = shotSrcset({
-      src: '/a/b.webp',
+      src,
       w: 1920,
       h: 1080,
       alt: 'x',
       widths: [480, 960],
     });
-    expect(srcset).toBe('/a/b@480.webp 480w, /a/b@960.webp 960w, /a/b.webp 1920w');
+    const revision = screenshotUrl(src).slice(src.length);
+    expect(srcset).toBe(
+      `/screenshots/flaccy/linux-1@480.webp${revision} 480w, /screenshots/flaccy/linux-1@960.webp${revision} 960w, ${src}${revision} 1920w`
+    );
   });
 
   it('keeps stats consistent with the app list', () => {

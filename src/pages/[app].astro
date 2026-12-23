@@ -299,8 +299,8 @@ const releasedOn = app.currentVersionReleaseDate
               {c.video ? (
                 <video
                   class="promo-video h-full w-auto rounded-[1.6rem] border border-paper-border dark:border-term-border"
-                  src={c.video.src}
-                  poster={c.video.poster}
+                  src={screenshotUrl(c.video.src)}
+                  poster={screenshotUrl(c.video.poster)}
                   width="720"
                   height="1280"
                   data-on-screen
