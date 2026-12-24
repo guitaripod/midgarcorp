@@ -1,6 +1,6 @@
 {
   "seoTitle": "Flaccy: Lossless FLAC Player for iPhone, iPad, Watch, Mac, Linux",
-  "metaDescription": "Play the music you own at full quality: FLAC, ALAC, WAV, AIFF, MP3 and AAC, gapless, with a real equalizer, synced lyrics and Last.fm scrobbling.",
+  "metaDescription": "Play the music you own at full quality: FLAC, ALAC, WAV, AIFF, MP3, AAC, Ogg and Opus, gapless, with a real equalizer, synced lyrics and Last.fm scrobbling.",
   "keywords": [
     "flac player iphone",
     "lossless music player ios",
@@ -66,7 +66,7 @@
     },
     {
       "title": "Your library, organized",
-      "body": "Bring music in from the Files app, a USB drive, a NAS or any folder, and Flaccy keeps your folder structure. Messy filenames and scene releases are cleaned up automatically with AI cleanup (included in the trial and in Lifetime), duplicate songs are listed once, and you can swap any cover for your own.",
+      "body": "Bring music in from the Files app, a USB drive, a NAS or any folder, and Flaccy keeps your folder structure. Your playlists from other players come along as M3U, M3U8 or PLS files. Messy filenames and scene releases are cleaned up automatically with AI cleanup (included in the trial and in both plans), duplicate songs are listed once, and you can swap any cover for your own.",
       "glyph": "▤"
     },
     {
@@ -151,7 +151,7 @@
   "faq": [
     {
       "q": "What audio formats does Flaccy play?",
-      "a": "FLAC, ALAC, WAV, AIFF, MP3, AAC, M4A and CAF. Playback is gapless for all of them, but only lossless files (FLAC, ALAC, WAV, AIFF) are sample-exact at the seams: MP3 and AAC carry encoder padding that iOS does not strip, so a lossy rip of a segued album can click where the lossless one does not. DSD is not supported."
+      "a": "FLAC, ALAC, WAV, AIFF, MP3, AAC, M4A and CAF, and also Ogg Vorbis and Opus on the Mac, on Linux and on an iPhone or iPad with iOS 27. Playback is gapless for all of them, but only lossless files (FLAC, ALAC, WAV, AIFF) are sample-exact at the seams: MP3 and AAC carry encoder padding that iOS does not strip, so a lossy rip of a segued album can click where the lossless one does not. DSD is not supported."
     },
     {
       "q": "Does Flaccy have an equalizer?",
@@ -159,11 +159,11 @@
     },
     {
       "q": "Can Flaccy make a playlist for me?",
-      "a": "Yes. Under the add button in Library, or in the sidebar on iPad, say what you want to hear, like \"Upbeat, for a 30 minute run\", and Flaccy makes a playlist from the music you own, keeping to the length you asked for and never playing one artist three times in a row. Play it at once, save it as an ordinary playlist, or tap Change It and say what should be different. Your words and a summary of your library, your artists with their genres and years and up to 300 songs' titles, albums and lengths, go to Flaccy's AI to choose them; your music itself never leaves your device. Making playlists is included in the trial and in Lifetime."
+      "a": "Yes. Under the add button in Library, or in the sidebar on iPad, say what you want to hear, like \"Upbeat, for a 30 minute run\", and Flaccy makes a playlist from the music you own, keeping to the length you asked for and never playing one artist three times in a row. Play it at once, save it as an ordinary playlist, or tap Change It and say what should be different. Your words and a summary of your library, your artists with their genres and years and up to 300 songs' titles, albums and lengths, go to Flaccy's AI to choose them; your music itself never leaves your device. Making playlists is included in the trial and in both plans."
     },
     {
       "q": "Can I describe the sound I want instead of dragging the curve?",
-      "a": "Yes. In the equalizer, say something like \"Warmer, with softer cymbals\" or \"Clearer voices\" and Flaccy shapes the curve for the headphones, speaker or car you are listening on. You hear it on what is playing before anything is saved, and every band says what it is for. Your words, the kind of device and output and the curve in use go to Flaccy's AI, and nothing else leaves your device. Describing a sound is included in the trial and in Lifetime."
+      "a": "Yes. In the equalizer, say something like \"Warmer, with softer cymbals\" or \"Clearer voices\" and Flaccy shapes the curve for the headphones, speaker or car you are listening on. You hear it on what is playing before anything is saved, and every band says what it is for. Your words, the kind of device and output and the curve in use go to Flaccy's AI, and nothing else leaves your device. Describing a sound is included in the trial and in both plans."
     },
     {
       "q": "Do I need an account or a streaming subscription?",
@@ -175,7 +175,7 @@
     },
     {
       "q": "How do I get my music into Flaccy?",
-      "a": "Pick files or whole folders in the Files app, copy them over USB, or connect a NAS through Files and import from there. Folders keep their structure, so compilations and multi-disc albums stay together. Messy folder names and scene releases are identified and cleaned up automatically."
+      "a": "Pick files or whole folders in the Files app, copy them over USB, or connect a NAS through Files and import from there. Folders keep their structure, so compilations and multi-disc albums stay together. Playlists from another player come in as M3U, M3U8 or PLS files, and Flaccy finds their songs in your library. Messy folder names and scene releases are identified and cleaned up automatically."
     },
     {
       "q": "Does Flaccy scrobble to Last.fm?",
