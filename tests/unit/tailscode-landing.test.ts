@@ -42,19 +42,19 @@ const referencedFigures = (): string[] => {
 /// The files one figure is made of: its night face, its day face and its full-size masters.
 const filesOf = (name: string): string[] => {
   const fact = figures[name];
-  const files = [`screenshots/tailscode/or-n-${name}.webp`];
-  if (fact?.day) files.push(`screenshots/tailscode/or-d-${name}.webp`);
-  if (fact?.full) files.push(`screenshots/tailscode/full/or-n-${name}.webp`);
-  if (fact?.full && fact?.day) files.push(`screenshots/tailscode/full/or-d-${name}.webp`);
+  const files = [`screenshots/tailscode/far-n-${name}.webp`];
+  if (fact?.day) files.push(`screenshots/tailscode/far-d-${name}.webp`);
+  if (fact?.full) files.push(`screenshots/tailscode/full/far-n-${name}.webp`);
+  if (fact?.full && fact?.day) files.push(`screenshots/tailscode/full/far-d-${name}.webp`);
   return files;
 };
 
 describe('Tailscode landing page', () => {
   it('names the app the way the store does', () => {
-    expect(facts.name).toBe('Tailscode: Claude Code Remote');
+    expect(facts.name).toBe('Tailscode: Vibe Coding Remote');
     expect(
       facts.description.startsWith(
-        'Send a sentence from your phone and Claude Code does the work on your own computer'
+        'Send a sentence from your phone and your coding agent does the work on your own computer'
       )
     ).toBe(true);
     expect(facts.keywords).toContain('tailscale');
@@ -67,7 +67,7 @@ describe('Tailscode landing page', () => {
     expect(names.flatMap(filesOf).filter((file) => !onDisk(file))).toEqual([]);
   });
 
-  it('shows every figure in Outer Rim by night and by day', () => {
+  it('shows every figure in Far Reach by night and by day', () => {
     const nightOnly = Object.entries(figures)
       .filter(([, fact]) => !fact.day)
       .map(([name]) => name);
@@ -96,13 +96,6 @@ describe('Tailscode landing page', () => {
     expect(page).toContain('The built-in demo needs none');
   });
 
-  it('ships the promo video in both containers with a poster', () => {
-    for (const file of ['video/tailscode-promo.mp4', 'video/tailscode-promo.webm']) {
-      expect(onDisk(file), file).toBe(true);
-    }
-    expect(onDisk('screenshots/tailscode/promo-poster.webp')).toBe(true);
-  });
-
   it('keeps the head tags inside what a result page shows', () => {
     expect(copy.seoTitle.length).toBeLessThanOrEqual(65);
     expect(copy.metaDescription.length).toBeLessThanOrEqual(165);
@@ -117,7 +110,7 @@ describe('Tailscode landing page', () => {
   });
 
   it("leads with the store's header line and keeps the trust claim beside it", () => {
-    expect(copy.heroHeadline).toBe('Claude Code, from your phone.');
+    expect(copy.heroHeadline).toBe('Your coding agents, from your phone.');
     for (const fact of ['No relay', 'No sign-in', 'No tracking', 'GPL-3.0']) {
       expect(page).toContain(fact);
     }

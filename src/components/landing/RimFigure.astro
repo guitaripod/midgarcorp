@@ -2,7 +2,7 @@
 import { screenshotUrl } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 
-/// One picture of Tailscode in Outer Rim, in both of the theme's faces: night under the site's
+/// One picture of Tailscode in Far Reach, in both of the theme's faces: night under the site's
 /// dark look, day under its light one. A figure photographed in one face only is one image.
 export interface Props {
   night: string;
@@ -45,8 +45,8 @@ const faces =
   night === day
     ? [{ src: night, face: '', label: '', full }]
     : [
-        { src: night, face: 'rim-night', label: ' (Outer Rim by night)', full },
-        { src: day, face: 'rim-day', label: ' (Outer Rim by day)', full: fullDay },
+        { src: night, face: 'rim-night', label: ' (Far Reach by night)', full },
+        { src: day, face: 'rim-day', label: ' (Far Reach by day)', full: fullDay },
       ];
 ---
 

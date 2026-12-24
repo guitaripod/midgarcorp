@@ -238,9 +238,9 @@
     },
     {
       "id": "tailscode",
-      "name": "Tailscode: Claude Code Remote",
+      "name": "Tailscode: Vibe Coding Remote",
       "tagline": "The Remote for Your Coding Agents",
-      "description": "Send a sentence from your phone and Claude Code does the work on your own computer: fix a crash, ship a build or tune a game. Come back to finished work, with what changed in your pocket.",
+      "description": "Send a sentence from your phone and your coding agent does the work on your own computer: fix a crash, ship a build or tune a game. Come back to finished work, with what changed in your pocket.",
       "platforms": [
         "iPhone",
         "iPad",
@@ -252,7 +252,7 @@
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/6d/34/5c6d3480-ed1d-3780-76d3-99b994afbe53/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
       "primaryColor": "#546BFF",
       "features": [
-        "Drive Claude Code \u0026 opencode from your phone",
+        "Drive your coding agents from your phone",
         "Point-to-point over your own Tailscale network",
         "Watch the turn land on your Lock Screen"
       ],

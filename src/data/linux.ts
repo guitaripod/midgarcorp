@@ -103,7 +103,7 @@ export const LINUX_SHOWCASE: Record<string, LinuxShowcase> = {
       'A native remote for Claude Code, Oh My Pi and opencode on your own machines, over your own tailnet with no relay and no account. The Linux client is a GTK4 / libadwaita app written in Swift: live transcript, file tree, quota gauges, tiled splits, and terminal, video and browser panes.',
     accent: '#546BFF',
     shot: {
-      src: '/screenshots/tailscode/or-n-desk-terminal.webp',
+      src: '/screenshots/tailscode/far-n-desk-terminal.webp',
       w: 1920,
       h: 1080,
       alt: 'Tailscode on Linux: a chat stopped at an approval, with the machine’s own shell in the terminal pane under it',
@@ -111,14 +111,14 @@ export const LINUX_SHOWCASE: Record<string, LinuxShowcase> = {
     },
     more: [
       {
-        src: '/screenshots/tailscode/or-n-desk-split.webp',
+        src: '/screenshots/tailscode/far-n-desk-split.webp',
         w: 1920,
         h: 1080,
         alt: 'Tailscode on Linux: four sessions in tiled splits',
         widths: [480, 960],
       },
       {
-        src: '/screenshots/tailscode/or-n-desk-models.webp',
+        src: '/screenshots/tailscode/far-n-desk-models.webp',
         w: 1920,
         h: 1080,
         alt: 'Tailscode on Linux: the model chooser, with the models rising this week beside the list',
