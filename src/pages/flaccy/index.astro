@@ -55,6 +55,8 @@ const shots = {
   year: phone('year'),
   recap: phone('recap'),
   linuxLibrary: linux(1),
+  discover: figure('/screenshots/flaccy/web-phone-discover.webp', 735, 1523),
+  discoverWide: figure('/screenshots/flaccy/web-discover-wide.webp', 2560, 1440),
 };
 
 /// The formats a track can wear, the way Flaccy badges them on every album and song.
@@ -119,6 +121,9 @@ const versionLabel = app.version ? `Version ${app.version}` : null;
 /// the store facts the site refreshes, so what 2.4 adds appears by itself once it is out and never before.
 const isTwoFour = versionAtLeast(app.version, '2.4');
 
+/// Whether Discover is out: 2.5 carries it.
+const isTwoFive = versionAtLeast(app.version, '2.5');
+
 /// The question 2.0 adds to the page's own, after the equalizer's.
 const themesQuestion = {
   q: 'Can I change how Flaccy looks?',
@@ -129,8 +134,41 @@ const playOnQuestion = {
   q: 'Can I move what is playing to another device?',
   a: 'Yes, with Play On. Tap Play On in the player, where the AirPlay button sits until a Flaccy Server is connected, or in the transport bar on Mac, and choose a device: the music carries on there from the same moment, with its queue, shuffle and repeat. Or take control of a device that is already playing and run it from the one in your hand: play, pause, skip, seek, volume, Up Next and the sleep timer. Play On works between iPhone, iPad, Mac and Linux through your own Flaccy Server, at home or over Tailscale. On Apple devices it comes with Lifetime, the yearly plan and the trial; on Linux it is free.',
 };
-const releaseQuestions = [themesQuestion, ...(isTwoFour ? [playOnQuestion] : [])];
+/// The question 2.5 adds before them.
+const discoverQuestion = {
+  q: 'Does Flaccy help me find new music?',
+  a: 'Yes, with Discover, on iPhone, iPad, Mac and Linux. It is the music you do not have yet: one album a day, what is trending, new and coming, what the critics said, the prize winners, and more than 30,000 albums to browse, search and filter, each with half a minute of every song. Get It shows the places that have an album. All of that is free and needs no account. For You, New from Your Artists, Because You Play and Missing from Your Shelves are picked on your device from the music you play, and nothing you play is sent anywhere for it; on Apple devices they come with Lifetime, the yearly plan and the trial, and on Linux they are free.',
+};
+const releaseQuestions = [
+  ...(isTwoFive ? [discoverQuestion] : []),
+  themesQuestion,
+  ...(isTwoFour ? [playOnQuestion] : []),
+];
 const faq = [...c.faq.slice(0, 2), ...releaseQuestions, ...c.faq.slice(2)];
+
+/// What Discover is made of, in the words of 2.5's release notes.
+const discoverPoints = [
+  {
+    title: 'Today’s Album',
+    text: 'One album a day, picked for you: why it fits, what the critics gave it and how its story begins. It waits on Home, in Discover and on your Apple Watch.',
+  },
+  {
+    title: 'Picked from what you play',
+    text: 'For You, New from Your Artists, Because You Play and Missing from Your Shelves are worked out on your device. They are part of the trial and Flaccy Pro; everything else in Discover is free.',
+  },
+  {
+    title: '30,000 albums to browse',
+    text: 'What is trending and what is coming, the critics’ choice, the best sellers in your country, the prize winners, Hidden Gems and every decade, to search and to filter.',
+  },
+  {
+    title: 'A page for every album',
+    text: 'Its score, every song with half a minute to hear, who wrote and played on it, its story, its charts and its honors.',
+  },
+  {
+    title: 'Get It',
+    text: 'The places that have an album, from lossless files to vinyl. Or put it on your Wantlist: once its files are in your library, it leaves the list by itself.',
+  },
+];
 
 /// What 2.4 brought, in the words of its release notes.
 const twoFourPoints = [
@@ -266,6 +304,63 @@ const siblings = siblingApps(landingApps, 'flaccy');
         />
       </div>
     </section>
+
+    {
+      isTwoFive && (
+        <section id="discover" class="scene discover bleed" aria-labelledby="discover-title">
+          <div class="scene-inner">
+            <div>
+              <p class="kicker kicker-rose">{newIn('2.5', app.version) ?? 'Discover'}</p>
+              <h2 id="discover-title" class="display scene-title">
+                Find what to <span class="glow">own next.</span>
+              </h2>
+              <p class="scene-lede">
+                Discover is the music you don’t have yet: one album a day, and shelves of records
+                picked on your device from the music you play. No account, and nothing you play is
+                sent anywhere for it.
+              </p>
+            </div>
+            <figure class="linux-shot">
+              <img
+                src={shots.discoverWide.src}
+                srcset={shots.discoverWide.srcset}
+                sizes="(min-width: 1280px) 76vw, 100vw"
+                width={shots.discoverWide.w}
+                height={shots.discoverWide.h}
+                alt="Discover in Flaccy for Linux on a large screen: today’s album with its score, its story and what the critics gave it, the trending and the coming albums beside it, and shelves of albums below"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Flaccy for Linux at 2560 × 1440. The bigger the screen, the more of it Discover
+                uses.
+              </figcaption>
+            </figure>
+            <div class="discover-grid">
+              <dl class="platforms">
+                {discoverPoints.map((point) => (
+                  <div>
+                    <dt>{point.title}</dt>
+                    <dd>{point.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <img
+                class="scene-phone"
+                src={shots.discover.src}
+                srcset={shots.discover.srcset}
+                sizes="(min-width: 1024px) clamp(280px, 15vw, 500px), 64vw"
+                width={shots.discover.w}
+                height={shots.discover.h}
+                alt="Discover in Flaccy on iPhone: today’s album, its score and why it was picked, over the first shelves"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     {
       isTwoFour && (
@@ -1069,6 +1164,10 @@ const siblings = siblingApps(landingApps, 'flaccy');
     color: var(--violet);
   }
 
+  .kicker-rose {
+    color: #ff9fb6;
+  }
+
   .two-points {
     display: grid;
     gap: 1.75rem 3rem;
@@ -1275,6 +1374,18 @@ const siblings = siblingApps(landingApps, 'flaccy');
     height: auto;
     justify-self: center;
     filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.6));
+  }
+
+  .discover {
+    background:
+      radial-gradient(50% 45% at 88% 78%, rgb(255 95 134 / 0.16), transparent 70%),
+      radial-gradient(55% 45% at 10% 12%, rgb(167 139 250 / 0.14), transparent 70%), var(--night);
+  }
+
+  .discover .scene-inner,
+  .discover-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
   }
 
   .themes {
@@ -2062,8 +2173,13 @@ const siblings = siblingApps(landingApps, 'flaccy');
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     }
 
-    .formats-grid {
+    .formats-grid,
+    .discover-grid {
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    }
+
+    .discover-grid {
+      align-items: center;
     }
 
     .eq-grid {
