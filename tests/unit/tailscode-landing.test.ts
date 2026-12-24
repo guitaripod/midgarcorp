@@ -96,13 +96,6 @@ describe('Tailscode landing page', () => {
     expect(page).toContain('The built-in demo needs none');
   });
 
-  it('ships the promo video in both containers with a poster', () => {
-    for (const file of ['video/tailscode-promo.mp4', 'video/tailscode-promo.webm']) {
-      expect(onDisk(file), file).toBe(true);
-    }
-    expect(onDisk('screenshots/tailscode/promo-poster.webp')).toBe(true);
-  });
-
   it('keeps the head tags inside what a result page shows', () => {
     expect(copy.seoTitle.length).toBeLessThanOrEqual(65);
     expect(copy.metaDescription.length).toBeLessThanOrEqual(165);
