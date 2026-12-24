@@ -1,51 +1,36 @@
 {
-  "seoTitle": "Tailscode: Claude Code, Codex & opencode from your phone",
-  "metaDescription": "Send a sentence from your phone and Claude Code, Codex, opencode or Hermes works on your own computer. Come back to finished work. No SSH, no relay, no sign-in.",
+  "seoTitle": "Tailscode: vibe coding remote for iPhone, iPad and Mac",
+  "metaDescription": "Send a sentence from your phone and your coding agent does the work on your own computer. Come back to finished work. No SSH, no relay, no sign-in.",
   "keywords": [
-    "claude code ios app",
-    "claude code iphone client",
-    "claude code ipad app",
-    "claude code mac app",
-    "claude code linux client",
-    "claude code live activity",
-    "claude code lock screen",
-    "claude code remote",
-    "claude code from phone",
-    "claude code agents board",
-    "opencode mobile client",
-    "opencode 2 client",
-    "oh my pi ios app",
-    "oh my pi remote",
-    "omp mobile client",
-    "tailscale coding agent",
-    "remote coding agent ios",
+    "vibe coding remote",
+    "vibe coding app",
+    "vibe coding on iphone",
+    "coding agent remote",
+    "coding agent ios app",
+    "coding agent iphone client",
+    "coding agent ipad app",
+    "coding agent mac app",
+    "coding agent linux client",
+    "coding agent live activity",
     "coding agent lock screen",
+    "ai agents from phone",
+    "ai agent board",
+    "remote coding agent ios",
+    "approve agent commands from phone",
     "local llm remote client",
-    "ollama llama.cpp iphone",
-    "claude code usage tracker",
-    "claude code spend",
     "self-hosted ai coding",
     "open source coding agent app",
     "tailscode aur",
-    "claude code arch linux",
-    "hermes agent ios app",
-    "hermes agent iphone",
-    "acp client ios",
     "agent client protocol app",
-    "gemini cli iphone",
-    "codex acp client",
+    "acp client ios",
     "scheduled ai agent tasks",
-    "claude code schedule",
-    "hermes agent app",
-    "hermes agent remote",
-    "hermes agent phone",
-    "nous research hermes app",
-    "openrouter rankings app",
-    "new ai models this week",
-    "openrouter model picker"
+    "agent usage tracker",
+    "agent spend tracker",
+    "tailnet coding agent",
+    "new ai models this week"
   ],
-  "heroHeadline": "Claude Code, from your phone.",
-  "heroSubhead": "Send a sentence from your phone and your coding agent does the work on your own computer: fix a crash, ship a build or tune a game. Come back to finished work, with what changed in your pocket. Codex, opencode, Hermes and any ACP agent too.",
+  "heroHeadline": "Your coding agents, from your phone.",
+  "heroSubhead": "Send a sentence from your phone and your coding agent does the work on your own computer: fix a crash, ship a build or tune a game. Come back to finished work, with what changed in your pocket.",
   "accentColor": "#546BFF",
   "highlights": [
     "Send a sentence, come back to finished work",
@@ -86,7 +71,7 @@
     },
     {
       "title": "A native transcript, not a terminal",
-      "body": "Megatron folds a turn's thinking and tool runs into one head you open for numbered steps, search, the agent's own account and a replay, or share as a poster, while an answer it gives on the way to a bigger job stays in the chat. Diffs, commands and their real output sit inline, and code copies byte-exact. When a turn ends, the empty prompt box holds a dim guess at your next message: press Tab to take it as an editable draft, never sent by itself, and it comes back when you delete the line.",
+      "body": "Ironwit folds a turn's thinking and tool runs into one head you open for numbered steps, search, the agent's own account and a replay, or share as a poster, while an answer it gives on the way to a bigger job stays in the chat. Diffs, commands and their real output sit inline, and code copies byte-exact. When a turn ends, the empty prompt box holds a dim guess at your next message: press Tab to take it as an editable draft, never sent by itself, and it comes back when you delete the line.",
       "glyph": "▣"
     },
     {
@@ -216,7 +201,7 @@
     },
     {
       "q": "Is it only for code?",
-      "a": "No. Your machines know things, so you can ask what is eating the GPU, research a question, tidy a folder or check a price: any agent, any model, from anywhere. A turn shows its steps in Megatron, so you can read how the answer was reached."
+      "a": "No. Your machines know things, so you can ask what is eating the GPU, research a question, tidy a folder or check a price: any agent, any model, from anywhere. A turn shows its steps in Ironwit, so you can read how the answer was reached."
     },
     {
       "q": "Is there a Mac and a Linux client?",
@@ -249,7 +234,7 @@
   ],
   "screenshotCaptions": {
     "iphone": [
-      "All your agents. One pocket. — Claude Code, opencode and Oh My Pi, working on your own computers.",
+      "All your agents. One pocket. — Every one of them working on your own computers.",
       "Leave it on. Watch them work. — Every agent and helper, live and full screen. Hold to approve.",
       "Any model. Even your own GPU. — A cloud model or a local one on your machine, per chat.",
       "Look in on any agent — What it's doing now, its last steps and its helpers.",
@@ -262,7 +247,7 @@
     ],
     "ipad": [
       "The wall: every agent and helper full screen, an approval waiting on its card, the last hour's lane across the foot",
-      "The workspace: places and servers in the sidebar, every chat beside it, a live turn with its Megatron head and steps filling the rest",
+      "The workspace: places and servers in the sidebar, every chat beside it, a live turn with its Ironwit head and steps filling the rest",
       "The terminal: your machine’s own shell as a screen beside the chat list, after git status, swift test and git log"
     ],
     "desktop": [
