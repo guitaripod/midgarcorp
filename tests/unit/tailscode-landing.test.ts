@@ -51,7 +51,7 @@ const filesOf = (name: string): string[] => {
 
 describe('Tailscode landing page', () => {
   it('names the app the way the store does', () => {
-    expect(facts.name).toBe('Tailscode: Vibe Coding Remote');
+    expect(facts.name).toBe('Tailscode: AI Terminal Remote');
     expect(
       facts.description.startsWith(
         'Send a sentence from your phone and your coding agent does the work on your own computer'
