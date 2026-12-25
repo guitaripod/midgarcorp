@@ -206,7 +206,7 @@ var appEnhancements = map[int]struct {
 			"A real equalizer with a setting per output",
 			"Last.fm scrobbling, charts & Year in Music",
 		},
-		Platforms: []string{"iPhone", "Apple Watch", "Mac"},
+		Platforms: []string{"iPhone", "Apple Watch", "Mac", "Apple TV"},
 	},
 	6785542220: {
 		ID:           "helia",

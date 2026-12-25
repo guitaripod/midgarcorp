@@ -4,7 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 const accent = '#FF4D6D';
 const seoTitle = 'Set up Flaccy Server';
 const metaDescription =
-  'Play the music on your Mac, Windows PC, Linux box or NAS with Flaccy on iPhone, with playlists, loves and history in sync. Free, open source, on your own network.';
+  'Play the music on your Mac, Windows PC, Linux box or NAS with Flaccy on iPhone and Apple TV, with playlists, loves and history in sync. Free and open source.';
 
 const releases = 'https://github.com/guitaripod/flaccy/releases?q=server';
 const docker = 'https://github.com/guitaripod/flaccy/tree/master/linux/server/packaging/docker';
@@ -64,9 +64,9 @@ const link =
         Set up Flaccy Server
       </h1>
       <p class="max-w-2xl text-base leading-relaxed text-paper-muted dark:text-term-muted">
-        Hear the music on this computer on your iPhone, and keep playlists, loves and history in
-        sync. It takes a few minutes, it’s free and open source, and your music never leaves your
-        own network.
+        Hear the music on this computer on your iPhone and your TV, and keep playlists, loves and
+        history in sync. It takes a few minutes, it’s free and open source, and your music never
+        leaves your own network.
       </p>
     </header>
 
@@ -127,6 +127,19 @@ const link =
       </li>
 
       <li class="term-frame p-5 sm:p-6">
+        <h2 class="mb-2 text-base font-bold text-paper-text dark:text-term-text">
+          On your Apple TV
+        </h2>
+        <p class="text-sm leading-relaxed text-paper-muted dark:text-term-muted">
+          Open Flaccy on the TV and choose <strong>Connect to Flaccy Server</strong>: it finds the
+          server on your home network and shows four digits. Flaccy on your iPhone, iPad, Mac or
+          Linux computer asks whether to allow it. Check that the digits match and press Allow. With
+          no other device yet, run <code>flaccy-server device allow</code> and the digits on this computer.
+          It needs Flaccy Server 1.9 or newer.
+        </p>
+      </li>
+
+      <li class="term-frame p-5 sm:p-6">
         <h2 class="mb-2 text-base font-bold text-paper-text dark:text-term-text">Away from home</h2>
         <p class="text-sm leading-relaxed text-paper-muted dark:text-term-muted">
           Install <a href="https://tailscale.com/download" class={link}>Tailscale</a> on this computer
@@ -138,10 +151,12 @@ const link =
 
     <section class="border-t border-paper-border pb-16 pt-8 dark:border-term-border">
       <p class="text-sm leading-relaxed text-paper-muted dark:text-term-muted">
-        Playing music from your server is free in every Flaccy. Syncing playlists, loves and history
-        across Apple devices is part of Flaccy Pro; the Linux app is free throughout. Something not
-        working? Run <code>flaccy-server doctor</code> on the computer: it checks the network, the firewall,
-        Tailscale and the disk and says what to fix.
+        The server and Flaccy for Linux are free throughout. On iPhone, iPad, Mac and Apple TV you
+        play from it free for 7 days; after that one Flaccy Pro purchase keeps the music playing on
+        all of them, with playlists, loves and history in sync. Something not working? Run <code
+          >flaccy-server doctor</code
+        > on the computer: it checks the network, the firewall, Tailscale and the disk and says what
+        to fix.
       </p>
     </section>
   </div>

@@ -44,6 +44,8 @@ const figure = (src: string, w: number, h: number) => {
 };
 const phone = (name: string) => figure(`/screenshots/flaccy/web-phone-${name}.webp`, 735, 1500);
 const linux = (index: number) => figure(`/screenshots/flaccy/linux-${index}.webp`, 1920, 1080);
+const tv = (name: string, w: number, h: number) =>
+  figure(`/screenshots/flaccy/web-tv-${name}.webp`, w, h);
 const themePhone = (name: string) =>
   figure(`/screenshots/flaccy/web-phone-theme-${name}.webp`, 735, 1523);
 
@@ -57,6 +59,9 @@ const shots = {
   linuxLibrary: linux(1),
   discover: figure('/screenshots/flaccy/web-phone-discover.webp', 735, 1523),
   discoverWide: figure('/screenshots/flaccy/web-discover-wide.webp', 2560, 1440),
+  tvLyrics: tv('lyrics', 2560, 1440),
+  tvHome: tv('home', 1920, 1080),
+  tvAllow: tv('allow', 1920, 1080),
 };
 
 /// The formats a track can wear, the way Flaccy badges them on every album and song.
@@ -170,6 +175,26 @@ const discoverPoints = [
   },
 ];
 
+/// What Flaccy on Apple TV is made of, in the words of its App Store page.
+const tvPoints = [
+  {
+    title: 'Nothing to type',
+    text: 'Your Flaccy Server shows up by itself on your home network. The TV shows four digits, and you press Allow on an iPhone, iPad, Mac or Linux computer that is already connected.',
+  },
+  {
+    title: 'Lyrics from the sofa',
+    text: 'Synced lyrics beside the cover, large enough to read across the room. Pick a line to jump there.',
+  },
+  {
+    title: 'The remote is all you need',
+    text: 'Play/Pause starts your music from any page. Skip, scrub, shuffle, love a song, change what plays next and set a sleep timer for the evening.',
+  },
+  {
+    title: 'In step with the rest',
+    text: 'Playlists, loved songs and plays are shared with your other devices, and Play On moves the music to the TV or away from it, at the same place in the song.',
+  },
+];
+
 /// What 2.4 brought, in the words of its release notes.
 const twoFourPoints = [
   {
@@ -213,7 +238,7 @@ const twoPoints = [
     text: 'Lyrics and the queue stay inside the Now Playing column so the library is still there to browse, and the controls sit where your thumbs are.',
   },
 ];
-const requires = 'iOS 18.6, macOS 26 or watchOS 11';
+const requires = 'iOS 18.6, macOS 26, tvOS 18 or watchOS 11';
 const privacyUrl = privacyUrlFor(app.slug);
 const macUrl = c.macAppStoreUrl;
 const duo = duoCombo('flaccy');
@@ -287,8 +312,8 @@ const siblings = siblingApps(landingApps, 'flaccy');
           }
           <p class="hero-note">
             <span class="badge">FLAC · 24/96</span>
-            iPhone, iPad, Apple Watch and Mac with one purchase, and free for 7 days from the first time
-            you play your own music.
+            iPhone, iPad, Mac, Apple TV and Apple Watch with one purchase, and free for 7 days from the
+            first time you play your own music.
           </p>
         </div>
         <img
@@ -361,6 +386,73 @@ const siblings = siblingApps(landingApps, 'flaccy');
         </section>
       )
     }
+
+    <section id="tv" class="scene tv bleed" aria-labelledby="tv-title">
+      <div class="scene-inner">
+        <div>
+          <p class="kicker kicker-rose">{newIn('2.6', app.version) ?? 'Apple TV'}</p>
+          <h2 id="tv-title" class="display scene-title">
+            The biggest screen you <span class="glow">own.</span>
+          </h2>
+          <p class="scene-lede">
+            Flaccy on Apple TV plays the music on your own computer, lossless and gapless, from the
+            free <a href="/flaccy/server/">Flaccy Server</a> on your Mac, Windows PC, Linux computer
+            or NAS.
+          </p>
+        </div>
+        <figure class="linux-shot">
+          <img
+            src={shots.tvLyrics.src}
+            srcset={shots.tvLyrics.srcset}
+            sizes="(min-width: 1280px) 76vw, 100vw"
+            width={shots.tvLyrics.w}
+            height={shots.tvLyrics.h}
+            alt="Flaccy on Apple TV: the cover of Slow Machine by Meridian Wolde with its synced lyrics beside it, the current line lit"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Flaccy on Apple TV, playing FLAC from the computer it lives on.</figcaption>
+        </figure>
+        <dl class="platforms">
+          {
+            tvPoints.map((point) => (
+              <div>
+                <dt>{point.title}</dt>
+                <dd>{point.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="tv-pair">
+          <figure class="linux-shot">
+            <img
+              src={shots.tvAllow.src}
+              srcset={shots.tvAllow.srcset}
+              sizes="(min-width: 768px) 38vw, 100vw"
+              width={shots.tvAllow.w}
+              height={shots.tvAllow.h}
+              alt="Flaccy on Apple TV asking to join a Flaccy Server: four large digits, to be allowed on an iPhone, iPad, Mac or Linux computer"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Press Allow on your iPhone.</figcaption>
+          </figure>
+          <figure class="linux-shot">
+            <img
+              src={shots.tvHome.src}
+              srcset={shots.tvHome.srcset}
+              sizes="(min-width: 768px) 38vw, 100vw"
+              width={shots.tvHome.w}
+              height={shots.tvHome.h}
+              alt="Home in Flaccy on Apple TV: the album to go on with, and shelves of what was played lately below"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>And your library is there.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
     {
       isTwoFour && (
@@ -711,6 +803,14 @@ const siblings = siblingApps(landingApps, 'flaccy');
               </dd>
             </div>
             <div>
+              <dt>Apple TV</dt>
+              <dd>
+                Your library on the big screen from your own <a href="/flaccy/server/"
+                  >Flaccy Server</a
+                >, with lyrics to read from the sofa. The same purchase again.
+              </dd>
+            </div>
+            <div>
               <dt>Apple Watch</dt>
               <dd>
                 A standalone player: sync albums and play them offline with gapless playback and
@@ -871,7 +971,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
         }
         <h2 id="closing-title" class="display scene-title">Your collection, in full quality.</h2>
         <p class="scene-lede">
-          On the App Store for iPhone, iPad, Apple Watch and Mac, and free on Linux.
+          On the App Store for iPhone, iPad, Mac, Apple TV and Apple Watch, and free on Linux.
         </p>
         <div class="hero-actions">
           <AppStoreBadge href={app.appStoreUrl} platform="ios" />
@@ -1386,6 +1486,26 @@ const siblings = siblingApps(landingApps, 'flaccy');
   .discover-grid {
     display: grid;
     gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .tv {
+    background:
+      radial-gradient(60% 45% at 20% 8%, rgb(45 212 191 / 0.1), transparent 70%),
+      radial-gradient(50% 45% at 85% 90%, rgb(255 95 134 / 0.13), transparent 70%), var(--night);
+  }
+
+  .tv .scene-inner {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .tv .platforms {
+    margin-top: 0;
+  }
+
+  .tv-pair {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .themes {
@@ -1967,6 +2087,8 @@ const siblings = siblingApps(landingApps, 'flaccy');
     text-underline-offset: 3px;
   }
 
+  .tv .scene-lede a,
+  .platforms dd a,
   .install-alt a {
     color: #ff9fb6;
   }
@@ -2166,6 +2288,10 @@ const siblings = siblingApps(landingApps, 'flaccy');
     .platforms {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .tv-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 1024px) {
@@ -2234,6 +2360,10 @@ const siblings = siblingApps(landingApps, 'flaccy');
 
     .everywhere-head {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .everywhere-head .platforms {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 

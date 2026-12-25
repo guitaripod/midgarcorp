@@ -1,5 +1,5 @@
 {
-  "seoTitle": "Flaccy: Lossless FLAC Player for iPhone, iPad, Watch, Mac, Linux",
+  "seoTitle": "Flaccy: Lossless FLAC Player for iPhone, iPad, Mac & Apple TV",
   "metaDescription": "Play the music you own at full quality: FLAC, ALAC, WAV, AIFF, MP3, AAC, Ogg and Opus, gapless, with a real equalizer, synced lyrics and Last.fm scrobbling.",
   "keywords": [
     "flac player iphone",
@@ -17,6 +17,9 @@
     "offline music player no subscription",
     "synced lyrics music player",
     "apple watch offline music player",
+    "apple tv music player",
+    "flac player apple tv",
+    "play my own music on apple tv",
     "flac player mac",
     "lossless music player macos",
     "mac music player equalizer",
@@ -24,14 +27,14 @@
     "share song lyrics iphone"
   ],
   "heroHeadline": "Play the music you own, at full quality",
-  "heroSubhead": "Flaccy plays your FLAC, ALAC, WAV, AIFF, MP3 and AAC files exactly as they were mastered: gapless, with a real equalizer, synced lyrics you can share as a video, Last.fm scrobbling, a full iPad layout and an Apple Watch app that works without your phone. No account, no ads, and your files never leave your device.",
+  "heroSubhead": "Flaccy plays your FLAC, ALAC, WAV, AIFF, MP3 and AAC files exactly as they were mastered: gapless, with a real equalizer, synced lyrics you can share as a video, Last.fm scrobbling, a full iPad layout, an app for Apple TV and an Apple Watch app that works without your phone. No account, no ads, and your files never leave your device.",
   "accentColor": "#FF4D6D",
   "highlights": [
     "Codec, bit depth and sample rate on every track, from CD quality to Hi-Res",
     "A Home that picks up where you left off, with mixes made from your own listening",
     "A real equalizer: drag the curve, import AutoEq profiles, give every output its own setting",
     "Gapless playback, synced lyrics you can turn into a video, and every play scrobbled to Last.fm, even offline",
-    "A full iPad layout, a standalone Apple Watch app, a native Mac app and a free Linux app"
+    "A full iPad layout, your library on Apple TV, a standalone Apple Watch app, a native Mac app and a free Linux app"
   ],
   "features": [
     {
@@ -134,6 +137,11 @@
       "glyph": "⌘"
     },
     {
+      "title": "Flaccy for Apple TV",
+      "body": "The music on your own computer on the biggest screen you have: lossless and gapless, streamed from Flaccy Server on your Mac, Windows PC, Linux computer or NAS. The TV finds the server by itself and shows four digits, and you press Allow on your iPhone, iPad, Mac or Linux computer. Home picks up where you left off, synced lyrics stand beside the cover, large enough to read from the sofa, and the remote does the rest: skip, scrub, shuffle, love a song, change what plays next, set a sleep timer. Play On moves the music to the TV or away from it, at the same place in the song. Included with the same purchase.",
+      "glyph": "▣"
+    },
+    {
       "title": "Flaccy for Linux",
       "body": "A native GTK4 app that tints itself with the color of whatever is playing, with gapless GStreamer playback, MPRIS media keys, Last.fm scrobbling, synced lyrics you can save as a video, listening stats and the same equalizer, in light or dark. Artist pages open on the artist’s photo with your own history beside it: your plays and rank, a bar for every year you have listened and the songs you have never played. Give any song a volume of its own, and keep playlists, loves and plays in step with your other devices through Flaccy Server. Free and open source. Install with one command (curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh) or from the AUR with yay -S flaccy-bin.",
       "glyph": "🐧"
@@ -176,7 +184,7 @@
     },
     {
       "q": "How much does Flaccy cost?",
-      "a": "Free to download, with a 7-day free trial that starts the first time you play your own music. After that, keep everything with a one-time Lifetime purchase ($34.99), or choose the yearly plan ($14.99 a year, renews until you cancel). One purchase covers iPhone, iPad, Apple Watch and Mac. Flaccy for Linux is free and open source."
+      "a": "Free to download, with a 7-day free trial that starts the first time you play your own music. After that, keep everything with a one-time Lifetime purchase ($34.99), or choose the yearly plan ($14.99 a year, renews until you cancel). One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch. Flaccy for Linux is free and open source."
     },
     {
       "q": "How do I get my music into Flaccy?",
@@ -204,7 +212,11 @@
     },
     {
       "q": "Is there a Mac app?",
-      "a": "Yes. Flaccy for Mac is a native Liquid Glass app on the Mac App Store. Point it at a folder and new files appear instantly, control playback from the menu bar player and your media keys, sort a multi-column song list and export full-resolution Year in Music posters. The same purchase covers iPhone, iPad, Apple Watch and Mac."
+      "a": "Yes. Flaccy for Mac is a native Liquid Glass app on the Mac App Store. Point it at a folder and new files appear instantly, control playback from the menu bar player and your media keys, sort a multi-column song list and export full-resolution Year in Music posters. The same purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch."
+    },
+    {
+      "q": "Is there an Apple TV app?",
+      "a": "Yes. Flaccy for Apple TV plays the music on your own computer through Flaccy Server, a free program for Mac, Windows, Linux and NAS. The TV finds the server on your home network and shows four digits; press Allow on an iPhone, iPad, Mac or Linux computer that is already connected, and your library is there. From somewhere else it reaches the same server over Tailscale. It has Home, albums, artists, songs, playlists and search, synced lyrics beside the cover, Up Next, a sleep timer and Play On. It plays from the server alone: Apple TV has nowhere to keep files of its own. Without a server you can play the sample album. It needs tvOS 18, and the same purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch."
     },
     {
       "q": "Is there a Linux app?",
@@ -267,7 +279,7 @@
     ]
   },
   "ctaLine": "Your music deserves a better player.",
-  "pricingNote": "Free to try for 7 days, then a one-time Lifetime purchase or a yearly plan. No account, no ads, nothing uploaded. One purchase covers iPhone, iPad, Apple Watch and Mac; Flaccy for Linux is free and open source.",
+  "pricingNote": "Free to try for 7 days, then a one-time Lifetime purchase or a yearly plan. No account, no ads, nothing uploaded. One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch; Flaccy for Linux is free and open source.",
   "pricing": {
     "heading": "Free to try. Own it once.",
     "free": {
@@ -285,7 +297,7 @@
       "items": [
         "Keep playing your whole library after the 7 days",
         "AI cleanup, Make a Playlist, Describe the Sound and lyric meanings",
-        "Flaccy Server sync and the Apple Watch app; one purchase covers iPhone, iPad and Mac"
+        "Flaccy Server sync, the Apple TV and Apple Watch apps; one purchase covers iPhone, iPad and Mac too"
       ]
     },
     "tiers": [
@@ -303,7 +315,7 @@
         "note": "Renews until canceled"
       }
     ],
-    "footnote": "US prices shown; your local price appears in the App Store. One purchase covers iPhone, iPad, Apple Watch and Mac. Flaccy for Linux is free and open source."
+    "footnote": "US prices shown; your local price appears in the App Store. One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch. Flaccy for Linux is free and open source."
   },
   "lifestyle": [],
   "macAppStoreUrl": "https://apps.apple.com/us/app/flaccy-lossless-flac-player/id6787493695"
