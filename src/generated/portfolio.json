@@ -107,7 +107,8 @@
       ],
       "platforms": [
         "ios",
-        "macos"
+        "macos",
+        "tvos"
       ],
       "policy": {
         "review_reply": "propose",
