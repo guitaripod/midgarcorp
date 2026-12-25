@@ -68,6 +68,7 @@ const worksWith = [
 ];
 
 const shotBase = '/screenshots/tailscode';
+const castBase = `${shotBase}/cast`;
 
 type FigureFact = { w: number; h: number; day?: boolean; full?: boolean };
 const facts = figureFacts as Record<string, FigureFact>;
@@ -202,10 +203,28 @@ const finishedBullets = [
 ];
 
 const agentsBullets = [
-  'The Agents board shows what needs you, what is working, what runs in the background and what finished in the last hour, with approve and answer on each card.',
-  'Watch turns it into a full-screen wall of every agent. Peek at any agent without opening its chat: its step, its last moves, its context.',
-  'The hour shows, lane by lane, what each agent did while you were away.',
+  'The Colosseum puts every running agent on one live stage: what it is doing, how much context it has left, and an approval or a question you answer right there.',
+  'Leave it on a screen of its own, or look in on one agent without opening its chat: its step, its last moves, its helpers.',
+  'Its second room is the raid: everybody at work fights one boss together, thirteen in turn, to a score of its own.',
 ];
+
+/// The five things a face says, each acted out by one of the cast. The takes are filmed by the app's own
+/// Linux build (`facefilm`, Tailscode's docs/sculpted-icons.md) and cut by `scripts/cast-takes.py` there.
+const acts = [
+  { who: 'wizard', act: 'thinking', says: 'Thinking', body: 'It looks up and wonders.' },
+  { who: 'knight', act: 'working', says: 'Working', body: 'It bobs along at it.' },
+  { who: 'miner', act: 'waiting', says: 'Needs you', body: 'It waves until you look.' },
+  { who: 'frog', act: 'done', says: 'Finished', body: 'Eyes shut, all smiles.' },
+  { who: 'hippo', act: 'asleep', says: 'Quiet', body: 'It nods off.' },
+];
+
+const castBullets = [
+  'The same characters fight in the Colosseum, where every running agent is on one live stage and everything is true: health is the context left, a blow is a tool call, and an approval is answered right there.',
+  'Give any agent, model or service another face, with a small one at its shoulder if you like, in Settings › Icons. Your other devices wear it too.',
+  'In a chat row, a menu or a whole screen, it is one sculpture, moved and lit as it is drawn.',
+];
+const castAvailability =
+  'Keeping your choices the same on every device needs tailscode-server 1.89 or later.';
 
 const mastersPoints = [
   {
@@ -438,6 +457,13 @@ const siblings = siblingApps(landingApps, 'tailscode');
             <h1 id="app-name">{app.shortName}</h1>
             {subtitle && <span>{subtitle}</span>}
           </div>
+          {
+            newIn('2.3', app.version) && (
+              <p class="kicker edition">
+                <a href="#cast">New · Tailscode 2.3: every agent has a face →</a>
+              </p>
+            )
+          }
           {
             newIn('2.1', app.version) && (
               <p class="kicker edition">
@@ -837,14 +863,65 @@ const siblings = siblingApps(landingApps, 'tailscode');
       <figure class="wide">
         <RimFigure
           {...fig('pad-wall')}
-          alt="Tailscode on iPad: the wall, every agent and helper full screen with what each is changing, and the last hour's lane across the foot"
+          alt="Tailscode on iPad: the Colosseum, six running agents as sculpted fighters on their own ground, each over a plate with its task, its context and its latest step"
           sizes="(min-width: 1152px) 960px, 96vw"
         />
         <figcaption>
-          <strong>The wall, on iPad</strong>
-          Every agent and helper full screen, the last hour’s lane across the foot.
+          <strong>The Colosseum, on iPad</strong>
+          Every agent on its own ground, with its task, its context and its latest step.
         </figcaption>
       </figure>
+    </section>
+
+    <section id="cast" class="scene" style="--c:var(--gold)">
+      <p class="kicker">The cast</p>
+      <h2 class="display stack">Every agent <span class="lit">has a face.</span></h2>
+      <span class="signal" aria-hidden="true"></span>
+      <p class="lead">
+        Sixty-four characters stand for the agents, the model makers and the services, and each acts
+        out what its agent is doing. One look down the list says who is thinking, who is done and
+        who is asking for you.
+      </p>
+      <ul class="acts">
+        {
+          acts.map((a) => (
+            <li>
+              <picture>
+                <source
+                  media="(prefers-reduced-motion: reduce)"
+                  srcset={screenshotUrl(`${castBase}/${a.who}-${a.act}-still.webp`)}
+                />
+                <img
+                  src={screenshotUrl(`${castBase}/${a.who}-${a.act}.webp`)}
+                  width="320"
+                  height="320"
+                  alt={`The ${a.who}, ${a.says.toLowerCase()}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <strong>{a.says}</strong>
+              <span>{a.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="points cols3">
+        {castBullets.map((b) => <li>{b}</li>)}
+      </ul>
+      <figure class="family">
+        <img
+          src={screenshotUrl(`${castBase}/family.webp`)}
+          srcset={`${screenshotUrl(`${castBase}/family@1200.webp`)} 1200w, ${screenshotUrl(`${castBase}/family.webp`)} 2400w`}
+          sizes="(min-width: 1152px) 1100px, 96vw"
+          width="2400"
+          height="686"
+          alt="All sixty-four characters in one group photograph: a hippo, a viking, a miner, a frog, a wizard, a koala, a knight and a beetle in front, castles, a balloon and a flying saucer at the back"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <p class="fine">{castAvailability}</p>
     </section>
 
     <section id="masters" class="scene" style="--c:var(--violet)">
@@ -2773,6 +2850,68 @@ const siblings = siblingApps(landingApps, 'tailscode');
     gap: 1.4rem;
     width: min(100%, 34rem);
     margin-inline: auto;
+  }
+
+  .ts .acts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+    margin: 0 0 2.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ts .acts li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ts .acts li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ts .acts picture {
+    display: flex;
+    justify-content: center;
+  }
+
+  .ts .acts img {
+    width: min(100%, 12rem);
+    height: auto;
+  }
+
+  .ts .acts strong {
+    margin-top: 0.4rem;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .ts .acts span {
+    font-size: 0.92rem;
+    color: var(--dim);
+  }
+
+  @media (min-width: 768px) {
+    .ts .acts {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .ts .acts li:last-child {
+      grid-column: auto;
+    }
+  }
+
+  .ts .family {
+    margin: 2.6rem 0 0;
+  }
+
+  .ts .family img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .ts .rail {

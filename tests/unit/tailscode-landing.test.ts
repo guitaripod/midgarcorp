@@ -124,6 +124,7 @@ describe('Tailscode landing page', () => {
       'models',
       'money',
       'agents',
+      'cast',
       'setup',
       'trust',
       'schedules',
@@ -133,6 +134,17 @@ describe('Tailscode landing page', () => {
     expect(found.every((i) => i >= 0)).toBe(true);
     expect([...found].sort((a, b) => a - b)).toEqual(found);
     expect(page).not.toContain('man tailscode');
+  });
+
+  it('has a take and a still behind every act of the cast, and the group photograph', () => {
+    const acts = [...page.matchAll(/who: '(\w+)', act: '(\w+)'/g)].map((m) => `${m[1]}-${m[2]}`);
+    expect(acts).toHaveLength(5);
+    const files = [
+      ...acts.flatMap((a) => [`${a}.webp`, `${a}-still.webp`]),
+      'family.webp',
+      'family@1200.webp',
+    ];
+    expect(files.filter((file) => !onDisk(`screenshots/tailscode/cast/${file}`))).toEqual([]);
   });
 
   it("captions the store's ten iPhone panels, one per role", () => {
