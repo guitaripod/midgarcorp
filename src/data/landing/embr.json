@@ -48,7 +48,7 @@
     },
     {
       "title": "A real native player",
-      "body": "Live streams, VODs, and clips play in AVPlayer, not a web wrapper. Picture-in-picture, background audio, spatial audio on AirPods, quality selection, fullscreen with an Overlay chat card each channel remembers, playback speed, latency display, and double-tap to seek. Auto quality steps down while your device runs hot and tells you why, and Hyper Low Latency plays a few seconds behind the streamer for Founding Members, with one stream a day to try it for anyone.",
+      "body": "Live streams, VODs, and clips play in AVPlayer, not a web wrapper. Picture-in-picture that takes the live chat along, background audio, spatial audio on AirPods, quality selection, fullscreen with an Overlay chat card each channel remembers, playback speed, latency display, and double-tap to seek. Auto quality steps down while your device runs hot and tells you why, and Hyper Low Latency plays a few seconds behind the streamer for Founding Members, with one stream a day to try it for anyone.",
       "glyph": "◉"
     },
     {
@@ -122,6 +122,10 @@
     {
       "q": "Can I rewind a live Twitch stream?",
       "a": "Yes. Go back ten seconds at a time or drag the bar, up to the last few minutes on any stream and to the very beginning if the streamer keeps recordings. The chat of that moment comes along, and LIVE brings you back."
+    },
+    {
+      "q": "Can I see Twitch chat in picture in picture?",
+      "a": "Yes. Leave Embr with a stream or a past broadcast playing and it floats over your other apps with its newest chat messages under the picture, emotes and all. You choose Below, Beside or Off in Settings, on iPhone and iPad, and it costs nothing. The floating window is for reading; tap back into Embr to write."
     },
     {
       "q": "Do I need a Twitch account to use Embr?",
