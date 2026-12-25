@@ -41,7 +41,7 @@
   "features": [
     {
       "title": "Every agent on one board",
-      "body": "The Agents board shows what needs you, what is working, what runs in the background and what finished in the last hour, with approve and answer on each card. Peek at a run, then open, stop or nudge it. Watch turns it into a full-screen wall of every agent and helper, an approval a hold away.",
+      "body": "The Colosseum puts every running agent on one live stage: what it is doing, how much context it has left, and an approval or a question answered right there. Look in on one agent, then open, stop or nudge it, or leave the stage on a spare screen.",
       "glyph": "◈"
     },
     {
@@ -61,12 +61,12 @@
     },
     {
       "title": "Long runs, no babysitting",
-      "body": "One Live Activity on the Lock Screen follows every chat on a machine, ranked as the Agents board ranks them, and with Pro each running conversation can have its own. Notifications say what happened, you can reply from the Lock Screen, and an approval shows the exact command and asks for Face ID or your passcode.",
+      "body": "One Live Activity on the Lock Screen follows every chat on a machine, what needs you first, and with Pro each running conversation can have its own. Notifications say what happened, you can reply from the Lock Screen, and an approval shows the exact command and asks for Face ID or your passcode.",
       "glyph": "❖"
     },
     {
       "title": "Car mode, heard rather than read",
-      "body": "Prop the iPhone on the dashboard and Tailscode says which agent needs you and which turn ended, and takes your answer by voice. While the car moves, the screen is a few big counts with only the answers the road allows, and anything that cannot be undone waits until you park. Start it from the Agents board, Siri, Control Center or a Driving Focus. Steering while the car moves is free.",
+      "body": "Prop the iPhone on the dashboard and Tailscode says which agent needs you and which turn ended, and takes your answer by voice. While the car moves, the screen is a few big counts with only the answers the road allows, and anything that cannot be undone waits until you park. Start it from the Colosseum, Siri, Control Center or a Driving Focus. Steering while the car moves is free.",
       "glyph": "◒"
     },
     {
@@ -189,7 +189,7 @@
     },
     {
       "q": "Can I see every agent at once?",
-      "a": "Yes. The agents board lists what needs you, what is working, what runs in the background and what finished in the last hour, for every session on every machine, with each one's helpers and todos. Watch turns it into a full-screen wall to leave on a spare screen, and an approval is a hold away. It is in the free app on the iPhone, iPad, Mac and Linux."
+      "a": "Yes. The Colosseum puts the running agents of every machine on one stage, with each one's step, helpers and context left. Leave it on a spare screen, and an approval is a hold away. It is in the free app on the iPhone, iPad, Mac and Linux."
     },
     {
       "q": "Can I run a model on my own GPU?",
@@ -246,7 +246,7 @@
       "See what it costs — Every turn priced, every month totalled across machines."
     ],
     "ipad": [
-      "The wall: every agent and helper full screen, an approval waiting on its card, the last hour's lane across the foot",
+      "The Colosseum: every running agent on its own ground, with its task, its context and its latest step",
       "The workspace: places and servers in the sidebar, every chat beside it, a live turn with its Ironwit head and steps filling the rest",
       "The terminal: your machine’s own shell as a screen beside the chat list, after git status, swift test and git log"
     ],
