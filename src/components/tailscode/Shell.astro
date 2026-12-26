@@ -210,6 +210,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     --soft-ink: #55507c;
     --rule: #d6cfe6;
     --side: min(1.25rem, 6.25vw);
+    --ring: var(--lamp);
     color: var(--text);
     font-family: 'Geologica', 'Arial as Geologica', system-ui, sans-serif;
     font-size: 1.125rem;
@@ -251,9 +252,14 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   }
 
   .tc :focus-visible {
-    outline: 3px solid var(--lamp);
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
     border-radius: 0.4rem;
+  }
+
+  .tc:is(.foot, .sheet, [data-over='day'], [data-over='dawn']),
+  .tc :is(.day, .tour) {
+    --ring: #6a4bd0;
   }
 
   .tc .band {
