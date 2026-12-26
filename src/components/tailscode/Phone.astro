@@ -3,7 +3,9 @@ import { screenshotUrl } from '@data/landing';
 import { blank } from '../../lib/blank';
 
 /// An iPhone's real frame with its screen left open for whatever is put in it, in the screen's own
-/// measure: `--pt` is one point of the 402 across, and text starts at the 17 of an app's body.
+/// measure: `--pt` is one point of the 402 across, and text starts at the 17 of an app's body. The
+/// frame's opening is a hair larger than the screen, so the screen wears a black ring under it, or
+/// the page behind the phone shines through as a bright line.
 export interface Props {
   /** Whether the frame goes on a narrow page, where the visitor's own phone is the frame, and how tall the screen is then. */
   sheds?: string;
@@ -56,6 +58,7 @@ const { sheds, priority = false } = Astro.props;
     height: 96.93%;
     overflow: hidden;
     border-radius: 15.6% / 7.2%;
+    box-shadow: 0 0 0 calc(var(--phone) * 0.004) #000;
     background: #000;
     color: #fff;
     container-type: inline-size;
