@@ -191,6 +191,10 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     scroll-padding-top: 5rem;
   }
 
+  html:has(.tour):not(:has([data-sheet][open])) {
+    background: #f8e6da;
+  }
+
   html:has(.tc) body {
     background: none;
   }
