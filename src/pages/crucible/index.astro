@@ -11,7 +11,6 @@ import screenshotVariants from '@data/screenshot-variants.json';
 import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
 import { markdownPath } from '@utils/llms';
-import { newIn } from '../../lib/app-release';
 import { showsWorld } from '../../lib/rating-words';
 
 export const prerender = true;
@@ -27,7 +26,7 @@ const ogImage = `/og/crucible.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
 
-/// A figure of the page: a capture of the demo library from the 2.12 build, device-framed by the frames CLI, with the
+/// A figure of the page: a capture of the demo library from the build of the day it was added, device-framed by the frames CLI, with the
 /// widths the variants script wrote beside it.
 const figure = (name: string, w: number, h: number) => {
   const src = `/screenshots/crucible/web-${name}.webp`;
@@ -39,16 +38,18 @@ const figure = (name: string, w: number, h: number) => {
   ].join(', ');
   return { src: screenshotUrl(src), srcset, w, h };
 };
-const phone = (name: string) => figure(`phone-${name}`, 735, 1500);
+const phone = (name: string) => figure(`phone-${name}`, 724, 1500);
 const pad = (name: string) => figure(`ipad-${name}`, 1500, 1150);
 const tv = (name: string) => figure(`tv-${name}`, 2400, 1374);
 
 const heroArt = figure('hero-salt-road', 1920, 1080);
 const house = { tv: tv('01'), pad: pad('home'), phone: phone('home') };
+const words = phone('own-words');
 const essentials = phone('essentials-offer');
 const watch = phone('what-to-watch');
 const community = { pad: pad('community') };
-const couch = tv('05');
+const covered = phone('covered');
+const couch = tv('own-words');
 const liveTV = tv('livetv');
 const viewing = { stats: phone('stats'), poster: phone('share-preview') };
 const ipad = pad('library');
@@ -56,40 +57,70 @@ const ipad = pad('library');
 /// The rest of the app, one sentence each: what the scenes above leave out.
 const more = [
   {
-    term: 'Discover what’s next',
-    body: 'A tab of what’s trending, popular and picked for you on Trakt, with charts, search and genre filters. Every title opens on Crucible’s own page, with where to watch it. Free.',
-  },
-  {
-    term: 'Trakt, built in',
-    body: 'Scrobbling while you watch, downloads included once you are back online, watched marks, ratings and check-ins, and Trakt’s score beside IMDb and Rotten Tomatoes on every title. Free.',
-  },
-  {
-    term: 'Requests through your Seerr',
-    body: 'Overseerr, Jellyseerr or Seerr beside your server: request what it lacks, watch it arrive, then play it. Approving everyone’s requests is Crucible Pro.',
-  },
-  {
-    term: 'Offline downloads',
-    body: 'Movies, whole seasons or single episodes on iPhone and iPad, at the quality you pick and in the background, with a Live Activity while they run.',
-  },
-  {
-    term: 'Everyone in the cast',
-    body: 'Tap anyone in the cast or crew for their portrait, what they’re known for and their whole filmography, with the titles on your server marked.',
+    term: 'A player that’s ready first',
+    body: 'Instant Start has the picture there as you press Play, scrubbing shows a preview the moment you point at it, and every show can keep its own skip rules. Picture First, in beta, puts nothing over the picture.',
   },
   {
     term: 'Keeps your place',
-    body: 'Back at the exact moment after sleep or a dropped stream, a short rewind after a break, and Still watching? before a season plays on.',
+    body: 'Back at the exact moment after sleep, a dropped stream or on another device, a short rewind after a break, and Still watching? before a season plays on.',
   },
   {
-    term: 'Skips that read your files',
-    body: 'Skip Intro and Credits from Plex markers, Skip Recap and Preview from your files’ own chapters, and Spoiler Shield for what you haven’t seen.',
+    term: 'Rate it while the credits play',
+    body: 'Rate & Comments comes up beside Skip Credits: your stars and what people say about it, with the picture playing on in its corner.',
+  },
+  {
+    term: 'Discover what’s next',
+    body: 'What’s trending, popular and picked for you on Trakt, with charts, search and filters. Every title opens on Crucible’s own page, with where to watch it.',
+  },
+  {
+    term: 'Requests through your Seerr',
+    body: 'Ask for what your server lacks, from Seerr, Overseerr or Jellyseerr, watch it arrive, then play it. Approving everyone’s requests is Crucible Pro.',
+  },
+  {
+    term: 'Send it to someone',
+    body: 'Any title, collection, playlist or watchlist is a link that opens in any browser. In Crucible it opens the copy on your own server.',
+  },
+  {
+    term: 'Offline downloads',
+    body: 'Movies, whole seasons or single episodes on iPhone and iPad, in the background, at the quality you pick. One at a time is free.',
+  },
+  {
+    term: 'Something for tonight',
+    body: 'Say how long you have and Home keeps what finishes in time, or flick through Clips: short scenes from your own library that never spoil.',
+  },
+  {
+    term: 'Arranged your way',
+    body: 'Hold a library’s buttons or Home’s rows and drag them into order, sort by what matters to you, and pick the size of the tiles.',
+  },
+  {
+    term: 'Everyone in the cast',
+    body: 'Anyone in the cast or crew opens on their portrait, their story and their whole filmography, with the titles on your server marked.',
   },
   {
     term: 'Fight night, the whole card',
-    body: 'Every bout of a sports event with both fighters’ photo, record, rank and flag, and a tale of the tape behind each one, with the free Crucible Server.',
+    body: 'Every bout with both fighters’ photo, record, rank and flag, and a tale of the tape behind each one, with the free Crucible Server.',
   },
   {
-    term: 'Crucible Server, optional',
-    body: 'A free companion for the computer that runs Plex: recaps written by your own model from the episodes’ subtitles and, with Crucible Pro, Library Research for the videos Plex has no agent for.',
+    term: 'Yours to run',
+    body: 'For the server’s owner: Fix Match, artwork, Edit Details, a dashboard of who is watching, and Stop Stream, on every device.',
+  },
+];
+
+/// What the companion on the Plex computer adds, in the order most people meet it.
+const serverGives = [
+  { term: 'Search in your own words', body: 'The scene you remember, found and played.' },
+  {
+    term: 'Previously On',
+    body: 'Written from the subtitles of the episodes you’ve seen, and never past them.',
+  },
+  {
+    term: 'Subtitles in your language',
+    body: 'Made in about a minute, from the file’s own or from its speech.',
+  },
+  { term: 'Fight cards', body: 'The whole card of a sports event, bout by bout.' },
+  {
+    term: 'Library Research',
+    body: 'A real title, date, people and poster for the videos Plex can’t name. Crucible Pro.',
   },
 ];
 
@@ -156,7 +187,7 @@ const siblings = siblingApps(landingApps, 'crucible');
         <p class="display hero-title">Plex, done right.</p>
         <p class="hero-sub">
           A native client for your own Plex server on iPhone, iPad and Apple TV. Free on the App
-          Store, open source, and a built-in demo if you have no server yet.
+          Store, open source, with a built-in demo if you have no server yet.
         </p>
         <div class="hero-actions">
           <AppStoreBadge href={app.appStoreUrl} platform="ios" />
@@ -187,7 +218,8 @@ const siblings = siblingApps(landingApps, 'crucible');
         <h2 id="house-title" class="display scene-title">One app for the whole house.</h2>
         <p class="scene-lede">
           iPhone, iPad and Apple TV share one App Store listing, one engine and one Crucible Pro
-          purchase. Each opens on what you were watching.
+          purchase. Each opens on what you were watching. The iPad app runs on a Mac with Apple
+          silicon, and Linux has <a href="/linux/">an app of its own</a>.
         </p>
         <div class="lineup">
           <img
@@ -229,7 +261,34 @@ const siblings = siblingApps(landingApps, 'crucible');
       </div>
     </section>
 
-    <section class="feature" aria-labelledby="essentials-title">
+    <section class="feature" aria-labelledby="words-title">
+      <div class="feature-text">
+        <p class="ask" aria-hidden="true">map hidden in a lighthouse</p>
+        <h2 id="words-title" class="display feature-title">Search for what you remember.</h2>
+        <p>
+          A scene, a plot, half a title, spelt any way you like. Crucible finds the film or the
+          episode, says why it fits, and plays it from that scene. Not on your server? It names the
+          title, and your Seerr can fetch it.
+        </p>
+        <p class="aside">
+          Free, on every device, with <a href="#server">Crucible Server</a> and a model on your own network.
+          Your words and your library stay there.
+        </p>
+      </div>
+      <img
+        class="feature-phone"
+        src={words.src}
+        srcset={words.srcset}
+        sizes="(min-width: 768px) clamp(300px, 15vw, 520px), 70vw"
+        width={words.w}
+        height={words.h}
+        alt="Search on iPhone for map hidden in a lighthouse: the top result is The Salt Road, season 1, episode 3, with the reason it fits and a button that plays the scene"
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+
+    <section class="feature feature-flip" aria-labelledby="essentials-title">
       <div class="feature-text">
         <p class="figure-num" aria-hidden="true"><s>131</s><span>110</span></p>
         <h2 id="essentials-title" class="display feature-title">Skip the filler.</h2>
@@ -239,8 +298,8 @@ const siblings = siblingApps(landingApps, 'crucible');
           episode comes back with a long press.
         </p>
         <p>
-          The guides come from Crucible Guides, an open dataset checked every week. Skip Intro,
-          Recap, Preview and Credits come from Plex markers and your files’ own chapters.
+          Skip Intro, Recap, Preview and Credits come from Plex markers and your files’ own
+          chapters, as a button, on their own, or not at all, for each show.
         </p>
       </div>
       <img
@@ -256,7 +315,7 @@ const siblings = siblingApps(landingApps, 'crucible');
       />
     </section>
 
-    <section class="feature feature-flip" aria-labelledby="watch-title">
+    <section class="feature" aria-labelledby="watch-title">
       <div class="feature-text">
         <p class="ask" aria-hidden="true">Something light for tonight</p>
         <h2 id="watch-title" class="display feature-title">Say what you feel like.</h2>
@@ -265,9 +324,7 @@ const siblings = siblingApps(landingApps, 'crucible');
           have can come back. Previously On catches you up on a show before you press play.
         </p>
         <p class="aside">
-          What to Watch and written recaps are Crucible Pro and run only when you ask; the episode
-          descriptions are free, and Crucible Server writes recaps on your own computer. Both work
-          in the demo.
+          Both are Crucible Pro, after one real answer each to try them, and run only when you ask.
         </p>
       </div>
       <img
@@ -283,18 +340,18 @@ const siblings = siblingApps(landingApps, 'crucible');
       />
     </section>
 
-    <section class="feature feature-wide" aria-labelledby="community-title">
+    <section class="feature feature-wide feature-flip" aria-labelledby="community-title">
       <div class="feature-text">
-        <p class="new">{newIn('2.12', app.version) ?? 'With Trakt'}</p>
+        <p class="new">With Trakt</p>
         <h2 id="community-title" class="display feature-title">See what people say.</h2>
         <p>
-          With Trakt connected, every movie, show and episode has its community: Trakt’s score and
-          how the votes spread, and the reviews and comments people wrote, with their replies and
-          reactions and spoilers hidden until you tap. Write your own, reply and react.
+          Every movie, show and episode has its community: the score and how the votes spread, and
+          the reviews and comments people wrote. Write your own, reply and react. What you watch is
+          recorded on Trakt as you watch it.
         </p>
         <p class="aside">
-          The score and the top comments are free. Crucible Pro opens every comment, What People Say
-          (what people loved and didn’t), who is watching right now and the members behind it all.
+          The score, scrobbling and the top comments are free. Crucible Pro opens every comment,
+          What People Say, who is watching right now and the members behind it all.
         </p>
       </div>
       <img
@@ -310,6 +367,32 @@ const siblings = siblingApps(landingApps, 'crucible');
       />
     </section>
 
+    <section class="feature" aria-labelledby="covered-title">
+      <div class="feature-text">
+        <h2 id="covered-title" class="display feature-title">Keep it unspoiled.</h2>
+        <p>
+          Spoilers & Scores blurs ratings, comments, synopses, and an episode’s title, story and
+          picture until you’ve watched. Start from a ready mix, such as No Spoilers or My Own
+          Opinion First, or choose each one yourself. A tap shows what’s under the blur.
+        </p>
+        <p class="aside">
+          Free. Any show or movie can have its own answer, and Crucible Server keeps it the same on
+          all of your devices.
+        </p>
+      </div>
+      <img
+        class="feature-phone"
+        src={covered.src}
+        srcset={covered.srcset}
+        sizes="(min-width: 768px) clamp(300px, 15vw, 520px), 70vw"
+        width={covered.w}
+        height={covered.h}
+        alt="Ironwood on iPhone with its scores, its synopsis and the pictures and stories of season 3 blurred"
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+
     <section class="scene couch bleed" aria-labelledby="couch-title">
       <div class="scene-inner">
         <img
@@ -319,16 +402,16 @@ const siblings = siblingApps(landingApps, 'crucible');
           sizes="(min-width: 1280px) 76vw, 100vw"
           width={couch.w}
           height={couch.h}
-          alt="Halcyon on Apple TV: the backdrop of an oil platform at night behind Play, Mark Watched, Rate and the audio menu"
+          alt="Search on Apple TV for map hidden in a lighthouse: The Salt Road, season 1, episode 3, with the reason it fits, Play and Play Scene"
           loading="lazy"
           decoding="async"
         />
         <div class="couch-text">
           <h2 id="couch-title" class="display scene-title">Made for the couch.</h2>
           <p class="scene-lede">
-            Built for the Siri Remote: a Home that follows focus, a tab for every library, the
-            system player with Skip Intro and an Up Next card at the credits, and with Crucible Pro,
-            Top Shelf. Liquid Glass on tvOS 26, the same layout on older systems.
+            Built for the Siri Remote: a Home that follows focus, a tab for every library, and the
+            same search in your own words, typed or dictated. The system player brings Skip Intro
+            and Up Next, and Crucible Pro adds Top Shelf.
           </p>
         </div>
       </div>
@@ -343,7 +426,7 @@ const siblings = siblingApps(landingApps, 'crucible');
           sizes="(min-width: 1280px) 76vw, 100vw"
           width={liveTV.w}
           height={liveTV.h}
-          alt="Live TV on Apple TV: the guide with four antenna channels down the side, their airings across the evening and a line at now, with Glasswork on Vale Four focused and its synopsis above"
+          alt="Live TV on Apple TV: the guide with four antenna channels down the side, their airings across the evening and a line at now, with The Keeper on Vale Four focused and its synopsis above"
           loading="lazy"
           decoding="async"
         />
@@ -351,9 +434,8 @@ const siblings = siblingApps(landingApps, 'crucible');
           <h2 id="livetv-title" class="display scene-title">Live TV, with a real guide.</h2>
           <p class="scene-lede">
             Plex’s free channels, the tuner on your Plex server with its recordings, and the channel
-            playlists of a TV provider you subscribe to, in one guide: channels down the side, the
-            evening across, a line at now. Search channels and shows, keep favourites, and change
-            channel from the remote or the lock screen. In beta on iPhone, iPad and Apple TV.
+            playlists of a TV provider you subscribe to, in one guide you can search. Keep
+            favourites, and change channel from the remote or the lock screen. In beta.
           </p>
           <p class="aside">
             Crucible brings no channels of its own: it plays what you already have.
@@ -365,7 +447,7 @@ const siblings = siblingApps(landingApps, 'crucible');
     <section class="feature" aria-labelledby="viewing-title">
       <div class="feature-text">
         <p class="figure-num" aria-hidden="true">
-          <span>483</span><small>hours in the demo’s year</small>
+          <span>588</span><small>hours in the demo’s year</small>
         </p>
         <h2 id="viewing-title" class="display feature-title">Know your viewing.</h2>
         <p>
@@ -382,7 +464,7 @@ const siblings = siblingApps(landingApps, 'crucible');
           sizes="(min-width: 768px) 240px, 45vw"
           width={viewing.stats.w}
           height={viewing.stats.h}
-          alt="Statistics on iPhone: 483 hours watched in 2026, days active, a streak and the longest binge"
+          alt="Statistics on iPhone: 588 hours watched in 2026, days active, a streak and the longest binge"
           loading="lazy"
           decoding="async"
         />
@@ -419,6 +501,34 @@ const siblings = siblingApps(landingApps, 'crucible');
         loading="lazy"
         decoding="async"
       />
+    </section>
+
+    <section id="server" class="band" aria-labelledby="server-title">
+      <h2 id="server-title" class="display band-title">Crucible Server, if you want it.</h2>
+      <p class="band-lede">
+        A free companion for the computer that runs Plex, Linux or macOS. Start it, scan one code
+        with Crucible, and it works with a model on your own network, so nothing leaves your home.
+        Everything else in Crucible works without it.
+      </p>
+      <dl class="more">
+        {
+          serverGives.map((item) => (
+            <div>
+              <dt>{item.term}</dt>
+              <dd>{item.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="band-link">
+        <a
+          href={`${githubUrl}/tree/master/server#readme`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Set up Crucible Server<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
     </section>
 
     <section class="band" aria-labelledby="more-title">
@@ -491,9 +601,9 @@ const siblings = siblingApps(landingApps, 'crucible');
       <p>
         Crucible is free software under GPL-3.0 and I build it in the open: no sign-up, no ads, no
         third-party analytics and no third-party SDK. It talks to plex.tv and the server you choose,
-        keeps Crucible Pro purchases under an anonymous Midgar ID, fetches the episode guides as one
-        file shared by everyone, and reaches Trakt or your Seerr only once you connect them and
-        Crucible’s AI only when you ask it for a pick or a recap.
+        reaches Trakt, your Seerr and Crucible Server only once you connect them, and Crucible’s AI
+        only when you ask it for a pick or a recap. Midgar gets your Crucible Pro purchase under an
+        anonymous ID, and usage counts and crash reports that name nobody and that you can turn off.
         <a href="/crucible/privacy/">Read the privacy policy</a>.
       </p>
     </section>
@@ -1104,6 +1214,17 @@ const siblings = siblingApps(landingApps, 'crucible');
     line-height: 1.45;
   }
 
+  .band-lede {
+    max-width: 42rem;
+    margin: -0.75rem 0 2rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .band-link {
+    margin-top: 2rem;
+  }
+
   .fine {
     margin-top: 2rem;
     max-width: 48rem;
@@ -1119,6 +1240,8 @@ const siblings = siblingApps(landingApps, 'crucible');
   }
 
   .trust a,
+  .band-link a,
+  .feature .aside a,
   .fine a {
     color: var(--link);
     text-decoration: underline;

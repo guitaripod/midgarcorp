@@ -224,8 +224,8 @@ var appEnhancements = map[int]struct {
 		Tagline:      "Plex, Done Right on iPhone, iPad and Apple TV",
 		PrimaryColor: "#F97316",
 		Features: []string{
-			"A Resume-first Home on iPhone, iPad and Apple TV",
-			"Skip Intro, offline downloads and a Year in Review",
+			"Search in your own words, and play the scene it finds",
+			"Skip filler, recaps and intros, and blur what would spoil",
 			"Open source, with a built-in demo to try first",
 		},
 		Platforms: []string{"iPhone", "iPad", "Apple TV"},
