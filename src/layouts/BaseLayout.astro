@@ -15,13 +15,18 @@ export interface Props {
   modifiedTime?: string;
   tags?: string[];
   searchable?: boolean;
-  width?: 'standard' | 'wide';
+  /** How wide the page runs: `full` leaves the width and the margins to the page itself. */
+  width?: 'standard' | 'wide' | 'full';
   noindex?: boolean;
   markdown?: string;
   appStoreId?: number;
   appArgument?: string;
   /** Faces from /public/fonts the first screen draws in, so the page never opens in a fallback. */
   fonts?: string[];
+  /** Whether the first screen has the site's own mono face in it, as the site's header does. */
+  opensInMono?: boolean;
+  /** The browser's own colour round a page that looks the same under both themes. */
+  themeColor?: string;
 }
 
 const {
@@ -39,6 +44,8 @@ const {
   appStoreId,
   appArgument,
   fonts,
+  opensInMono,
+  themeColor,
 } = Astro.props;
 
 const kind = searchKind(Astro.url.pathname, landingSlugs);
@@ -60,6 +67,8 @@ const kind = searchKind(Astro.url.pathname, landingSlugs);
       appStoreId={appStoreId}
       appArgument={appArgument}
       fonts={fonts}
+      opensInMono={opensInMono}
+      themeColor={themeColor}
     />
   </head>
   <body
@@ -73,10 +82,10 @@ const kind = searchKind(Astro.url.pathname, landingSlugs);
     >
       Skip to content
     </a>
-    <Header />
+    <slot name="header"><Header /></slot>
     <main
       id="main"
-      class="shell flex-1"
+      class:list={[width !== 'full' && 'shell', 'flex-1']}
       data-pagefind-body={searchable ? '' : undefined}
       data-pagefind-meta={searchable
         ? 'title[data-search-title], description[data-search-description], kind[data-search-kind]'
@@ -89,7 +98,7 @@ const kind = searchKind(Astro.url.pathname, landingSlugs);
     >
       <slot />
     </main>
-    <Footer />
+    <slot name="footer"><Footer /></slot>
     <!--/email_off-->
   </body>
 </html>

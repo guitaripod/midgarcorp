@@ -16,6 +16,8 @@ export interface Props {
   appStoreId?: number;
   appArgument?: string;
   fonts?: string[];
+  opensInMono?: boolean;
+  themeColor?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -33,6 +35,8 @@ const {
   appStoreId,
   appArgument,
   fonts = [],
+  opensInMono = true,
+  themeColor,
 } = Astro.props;
 
 const ogImage = new URL(image, Astro.site);
@@ -108,25 +112,33 @@ const faviconDataUri =
 
 <!-- Fonts and styles -->
 {
-  ['jetbrains-mono-var-2304', ...fonts].map((font) => (
+  [...(opensInMono ? ['jetbrains-mono-var-2304'] : []), ...fonts].map((font) => (
     <link rel="preload" href={`/fonts/${font}.woff2`} as="font" type="font/woff2" crossorigin />
   ))
 }
 
 <!-- Theme color -->
 <meta name="color-scheme" content="light dark" />
-<meta
-  name="theme-color"
-  content={THEME_COLORS.light}
-  media="(prefers-color-scheme: light)"
-  data-scheme="light"
-/>
-<meta
-  name="theme-color"
-  content={THEME_COLORS.dark}
-  media="(prefers-color-scheme: dark)"
-  data-scheme="dark"
-/>
+{
+  themeColor ? (
+    <meta name="theme-color" content={themeColor} />
+  ) : (
+    <Fragment>
+      <meta
+        name="theme-color"
+        content={THEME_COLORS.light}
+        media="(prefers-color-scheme: light)"
+        data-scheme="light"
+      />
+      <meta
+        name="theme-color"
+        content={THEME_COLORS.dark}
+        media="(prefers-color-scheme: dark)"
+        data-scheme="dark"
+      />
+    </Fragment>
+  )
+}
 
 <!-- JSON-LD -->
 {
@@ -173,7 +185,7 @@ const faviconDataUri =
     const dark = fixed ? fixed === 'dark' : systemDark.matches;
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    for (const meta of document.querySelectorAll('meta[name="theme-color"][data-scheme]')) {
       meta.content = colors[fixed ?? meta.dataset.scheme];
     }
   };
