@@ -6,9 +6,9 @@ import { landingApps, type LandingApp } from '@data/landing';
 
 /// Where the code on Solar Beam's Apple TV paywall leads an iPhone camera. The app's own
 /// address opens its paywall on the phone; the Smart App Banner carries the same address for
-/// a phone that has the app, and the App Store badge serves one that does not. The path sits
-/// under /solar-beam/, which the site's apple-app-site-association already reserves for
-/// Solar Beam, so the code can open the app directly once it claims the domain.
+/// a phone that has the app, and the App Store badge serves one that does not. The site's
+/// apple-app-site-association already lists this path for Solar Beam, so the code can open
+/// the app directly once it claims the domain.
 export const prerender = true;
 
 const app = landingApps.find((a) => a.slug === 'solarbeam') as LandingApp;

@@ -6,40 +6,65 @@
         "appIDs": [
           "P4DQK6SRKR.com.marcusziade.aotd"
         ],
+        "components": [
+          {
+            "/": "/pass/app-of-the-dead/*"
+          }
+        ],
         "paths": [
-          "/app-of-the-dead/*"
+          "/pass/app-of-the-dead/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.guitaripod.crucible"
         ],
+        "components": [
+          {
+            "/": "/pass/crucible/*"
+          }
+        ],
         "paths": [
-          "/crucible/*"
+          "/pass/crucible/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.marcusziade.doublekick"
         ],
+        "components": [
+          {
+            "/": "/pass/double-kick/*"
+          }
+        ],
         "paths": [
-          "/double-kick/*"
+          "/pass/double-kick/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.marcusziade.DreamEater"
         ],
+        "components": [
+          {
+            "/": "/pass/dream-eater/*"
+          }
+        ],
         "paths": [
-          "/dream-eater/*"
+          "/pass/dream-eater/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.guitaripod.embr"
         ],
+        "components": [
+          {
+            "/": "/pass/embr/*"
+          }
+        ],
         "paths": [
-          "/embr/*"
+          "/pass/embr/*"
         ]
       },
       {
@@ -47,96 +72,121 @@
           "P4DQK6SRKR.com.midgarcorp.flaccy",
           "P4DQK6SRKR.com.midgarcorp.flaccy.mac"
         ],
+        "components": [
+          {
+            "/": "/pass/flaccy/*"
+          }
+        ],
         "paths": [
-          "/flaccy/*"
+          "/pass/flaccy/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.guitaripod.helia"
         ],
+        "components": [
+          {
+            "/": "/pass/helia/*"
+          }
+        ],
         "paths": [
-          "/helia/*"
+          "/pass/helia/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.guitaripod.livingdex"
         ],
-        "paths": [
-          "/living-dex/*"
-        ]
-      },
-      {
-        "appIDs": [
-          "P4DQK6SRKR.com.marcusziade.knowtheflag"
+        "components": [
+          {
+            "/": "/pass/living-dex/*"
+          }
         ],
         "paths": [
-          "/master-of-flags/*"
+          "/pass/living-dex/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.marcusziade.inventory"
         ],
+        "components": [
+          {
+            "/": "/pass/master-of-inventory/*"
+          }
+        ],
         "paths": [
-          "/master-of-inventory/*"
+          "/pass/master-of-inventory/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.guitaripod.payday"
         ],
-        "paths": [
-          "/pay-day/*"
-        ]
-      },
-      {
-        "appIDs": [
-          "P4DQK6SRKR.com.guitaripod.Pixie"
+        "components": [
+          {
+            "/": "/pass/pay-day/*"
+          }
         ],
         "paths": [
-          "/pixiepocket/*"
-        ]
-      },
-      {
-        "appIDs": [
-          "P4DQK6SRKR.com.guitaripod.psybeam"
-        ],
-        "paths": [
-          "/psybeam/*"
+          "/pass/pay-day/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.marcusziade.psywave"
         ],
+        "components": [
+          {
+            "/": "/pass/psywave/*"
+          }
+        ],
         "paths": [
-          "/psywave/*"
+          "/pass/psywave/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.marcusziade.sforesight"
         ],
+        "components": [
+          {
+            "/": "/pass/sforesight/*"
+          }
+        ],
         "paths": [
-          "/sforesight/*"
+          "/pass/sforesight/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.marcusziade.solarbeam"
         ],
+        "components": [
+          {
+            "/": "/pass/solar-beam/*"
+          },
+          {
+            "/": "/solar-beam/tv/*"
+          }
+        ],
         "paths": [
-          "/solar-beam/*"
+          "/pass/solar-beam/*",
+          "/solar-beam/tv/*"
         ]
       },
       {
         "appIDs": [
           "P4DQK6SRKR.com.guitaripod.tailscode"
         ],
+        "components": [
+          {
+            "/": "/pass/tailscode/*"
+          }
+        ],
         "paths": [
-          "/tailscode/*"
+          "/pass/tailscode/*"
         ]
       }
     ]
