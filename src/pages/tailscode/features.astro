@@ -80,18 +80,6 @@ const places: Record<
   },
 };
 
-const checks = [
-  ['tailscale status', 'lists the nodes involved: your phone and your computer, both yours.'],
-  [
-    'tailscale ping <computer>',
-    'says whether the path is direct or goes through one of Tailscale’s own relays.',
-  ],
-  [
-    `git clone ${githubUrl.replace('https://', '')}`,
-    'the app, its engine and the server are GPL-3.0. Read what it sends.',
-  ],
-];
-
 /// What the store's list of features has that no topic above is about.
 const rest = c.features.filter(({ title }) => /^(Car mode|A repository|Not only code)/.test(title));
 
@@ -207,14 +195,30 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
               {topic.id === 'trust' && (
                 <Fragment>
                   <dl>
-                    {checks.map(([command, note]) => (
-                      <div>
-                        <dt>
-                          <code>{command}</code>
-                        </dt>
-                        <dd>{note}</dd>
-                      </div>
-                    ))}
+                    <div>
+                      <dt>
+                        <code>tailscale status</code>
+                      </dt>
+                      <dd>lists the nodes involved: your phone and your computer, both yours.</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        <code>tailscale ping &lt;computer&gt;</code>
+                      </dt>
+                      <dd>
+                        says whether the path is direct or goes through one of Tailscale’s own
+                        relays.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>
+                        <code>git clone {githubUrl.replace('https://', '')}</code>
+                      </dt>
+                      <dd>
+                        the app, its engine and the server are <span class="whole">GPL-3.0</span>.
+                        Read what it sends.
+                      </dd>
+                    </div>
                   </dl>
                   <p class="small">
                     And what you should know: Tailscale itself may relay encrypted packets when two
@@ -472,6 +476,10 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
   .rows li p,
   dd {
     margin: 0;
+  }
+
+  .whole {
+    white-space: nowrap;
   }
 
   dt code {
