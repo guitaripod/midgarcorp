@@ -43,8 +43,8 @@ describe('iPhone Duo combo images', () => {
     expect(duoCombo('sforesight')).toBeUndefined();
   });
 
-  it('is rendered by the shared landing template and the bespoke Tailscode page', () => {
+  it("is rendered by the shared landing template and Tailscode's tour", () => {
     expect(pageSource('src/pages/[app].astro')).toContain('<DuoCombo slug={app.slug}');
-    expect(pageSource('src/pages/tailscode/index.astro')).toContain('<DuoCombo slug="tailscode"');
+    expect(pageSource('src/pages/tailscode/features.astro')).toContain("duoCombo('tailscode')");
   });
 });

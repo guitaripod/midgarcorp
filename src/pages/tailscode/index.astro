@@ -1,3526 +1,1036 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
-import StarRating from '@components/landing/StarRating.astro';
-import AppIcon from '@components/landing/AppIcon.astro';
-import RimFigure from '@components/landing/RimFigure.astro';
-import DuoCombo from '@components/landing/DuoCombo.astro';
-import ScrollStrips from '@components/ScrollStrips.astro';
-import QRCore from 'qrcode/lib/core/qrcode.js';
+import Approve from '@components/tailscode/Approve.astro';
+import Asked from '@components/tailscode/Asked.astro';
+import ChatPhone from '@components/tailscode/ChatPhone.astro';
+import CopyLine from '@components/tailscode/CopyLine.astro';
+import GetTailscode from '@components/tailscode/GetTailscode.astro';
+import Lake from '@components/tailscode/Lake.astro';
+import Phone from '@components/tailscode/Phone.astro';
+import Shell from '@components/tailscode/Shell.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
-import figureFacts from '@data/tailscode-figures.json';
 import appWork from '@data/app-work.json';
-import { siblingApps } from '@utils/sibling-apps';
-import WorldRatings from '@components/landing/WorldRatings.astro';
+import { tour } from '@data/tailscode-tour';
 import { appPageJsonLd } from '@utils/structured-data';
-import { showsWorld } from '../../lib/rating-words';
-import { tagline } from '../../lib/share-card.mjs';
-import { markdownPath } from '@utils/llms';
-import { newIn } from '../../lib/app-release';
+import { ratingSource } from '../../lib/rating-words';
 
 export const prerender = true;
 
 const app = landingApps.find((a) => a.slug === 'tailscode') as LandingApp;
 const c = app.content;
-const accent = c.accentColor || app.primaryColor;
-const githubUrl = app.githubUrl;
-const releaseUrl = app.latestReleaseUrl ?? app.githubUrl;
+const githubUrl = app.githubUrl as string;
+const releaseUrl = app.latestReleaseUrl ?? githubUrl;
 const macStoreUrl = c.macAppStoreUrl ?? app.appStoreUrl;
-const aurUrl = 'https://aur.archlinux.org/packages/tailscode';
+const tourUrl = '/tailscode/features/';
+const topics = [...tour.map(({ id }) => id), 'ratings'].join(' ');
 
-const OG_REV = '18';
-const ogImage = `/og/tailscode.png?v=${OG_REV}`;
+const installLine =
+  'curl -fsSL https://raw.githubusercontent.com/guitaripod/tailscode-server/master/install.sh | bash';
 
-const subtitle = tagline(app);
-
-/// The store's header line, with its last word apart so the page can light it.
-const headlineBreak = c.heroHeadline.lastIndexOf(' ');
-const headlineLead = c.heroHeadline.slice(0, headlineBreak);
-const headlineLit = c.heroHeadline.slice(headlineBreak + 1);
-
-/// The App Store link as a QR code, for a visitor reading on a computer with the phone beside it.
-/// Drawn from the code's own modules, so nothing but the page is fetched to show it.
-const qr = QRCore.create(app.appStoreUrl, { errorCorrectionLevel: 'M' });
-const qrSize = qr.modules.size as number;
-const qrPath = Array.from(qr.modules.data as Uint8Array)
-  .map((dark, i) => (dark ? `M${i % qrSize} ${Math.floor(i / qrSize)}h1v1h-1z` : ''))
-  .join('');
+const shots = '/screenshots/tailscode';
+const [yearly, once] = c.pricing?.tiers ?? [];
 
 /// How much work the open repository shows, as the site already counts it.
 const work = (appWork as Record<string, { commitCount?: number; releaseCount?: number }>).tailscode;
-const proof = [
-  'Free',
-  'Open source, GPL-3.0',
-  work?.commitCount ? `${work.commitCount.toLocaleString('en-US')} commits` : null,
-  work?.releaseCount ? `${work.releaseCount} releases` : null,
-  'iPhone · iPad · Mac · Linux',
-].filter(Boolean) as string[];
-
-const worksWith = [
-  'Claude Code',
-  'Codex',
-  'opencode',
-  'Hermes',
-  'Oh My Pi',
-  'Gemini CLI',
-  'goose',
-  'any ACP agent',
-];
-
-const shotBase = '/screenshots/tailscode';
-const castBase = `${shotBase}/cast`;
-
-type FigureFact = { w: number; h: number; day?: boolean; full?: boolean };
-const facts = figureFacts as Record<string, FigureFact>;
-
-/// A picture of the app in Far Reach by its name in `tailscode-figures.json`: the night face, the
-/// day face when it was photographed too, and the full-size master a desk shot opens to.
-const fig = (name: string) => {
-  const fact = facts[name];
-  if (!fact) throw new Error(`tailscode-figures.json has no figure named ${name}`);
-  const night = `${shotBase}/far-n-${name}.webp`;
-  const day = fact.day ? `${shotBase}/far-d-${name}.webp` : night;
-  const full = fact.full ? `${shotBase}/full/far-n-${name}.webp` : undefined;
-  const fullDay = fact.full && fact.day ? `${shotBase}/full/far-d-${name}.webp` : full;
-  return { night, day, w: fact.w, h: fact.h, full, fullDay };
-};
-
-const splitCaption = (text: string) => {
-  const at = text.indexOf(' — ');
-  return at < 0 ? { head: text, body: '' } : { head: text.slice(0, at), body: text.slice(at + 3) };
-};
-
-/// The ten iPhone figures the page captions from the landing copy, one per role.
-const phoneRoles = [
-  'agents',
-  'wall',
-  'models',
-  'peek',
-  'setup',
-  'steer',
-  'gpu',
-  'carry',
-  'party',
-  'costs',
-];
-const phoneCaptions = c.screenshotCaptions?.iphone ?? [];
-const phoneShots = Object.fromEntries(
-  phoneRoles.map((role, i) => [
-    role,
-    { ...fig(`phone-${role}`), ...splitCaption(phoneCaptions[i] ?? '') },
-  ])
-);
-const phonesFor = (...roles: string[]) => roles.map((role) => phoneShots[role]);
-
-/// A seeded scatter of stars, so every build draws the same sky: mostly dust, a few near ones.
-const sky = (seed: number, count: number) => {
-  let state = seed;
-  const next = () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-  return Array.from({ length: count }, () => {
-    const near = next() > 0.9;
-    return {
-      x: (next() * 1600).toFixed(1),
-      y: (next() * 900).toFixed(1),
-      r: (near ? 1.1 + next() * 0.9 : 0.4 + next() * 0.6).toFixed(2),
-      o: (near ? 0.6 + next() * 0.3 : 0.15 + next() * 0.45).toFixed(2),
-      tint: next() > 0.84 ? '#fff1d6' : next() > 0.7 ? '#bcd4ff' : '#dfe8ff',
-    };
-  });
-};
-const heroSky = sky(0x0b17, 150);
-const terminalSky = sky(0x5ec7, 120);
-const closingSky = sky(0xfa12, 90);
-
-/// The five signals of Far Reach, as the theme itself reads them.
-const signals = [
-  { name: 'Blue', tone: 'blue', means: 'motion: a turn that is working' },
-  { name: 'Gold', tone: 'gold', means: 'the one that asks to be read' },
-  { name: 'Green', tone: 'green', means: 'what the agent touched' },
-  { name: 'Red', tone: 'red', means: 'failure, and the line a diff took out' },
-  { name: 'Violet', tone: 'violet', means: 'the rare standing mark' },
-];
-
-/// The five signals of Cloud Nine, each a gel pen where Far Reach has a signal light.
-const pens = [
-  { name: 'Pink', tone: 'pink', means: 'motion: a turn that is working' },
-  { name: 'Butter', tone: 'butter', means: 'the one that asks to be read' },
-  { name: 'Mint', tone: 'mint', means: 'what the agent touched' },
-  { name: 'Cherry', tone: 'cherry', means: 'failure, and the line a diff took out' },
-  { name: 'Lilac', tone: 'lilac', means: 'the rare standing mark' },
-];
-
-/// Cloud Nine's night: glitter in its own tints, a few sparkles and hearts, seeded like the stars.
-const glitterTints = ['#fff4fa', '#ffc9e3', '#f2d4ff', '#fff0d1'];
-const nineGlitter = sky(0xc10d, 140).map((s, i) => ({ ...s, tint: glitterTints[i % 4] }));
-const sparklePath = (x: number, y: number, r: number) =>
-  `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
-const heartPath = (x: number, y: number, r: number) =>
-  `M${x} ${y + r}C${x - 1.6 * r} ${y} ${x - r} ${y - r} ${x} ${y - 0.35 * r}C${x + r} ${y - r} ${x + 1.6 * r} ${y} ${x} ${y + r}Z`;
-const nineSparkles = [
-  [700, 20, 12],
-  [930, 140, 9],
-  [1080, 80, 7],
-  [1500, 260, 11],
-  [600, 600, 8],
-  [1200, 640, 9],
-  [300, 30, 8],
-].map(([x, y, r]) => sparklePath(x, y, r));
-const nineHearts = [
-  [1050, 600, 8],
-  [1530, 110, 9],
-  [760, 660, 7],
-].map(([x, y, r]) => heartPath(x, y, r));
-const cloudBank = (seed: number, base: number, count: number) => {
-  let state = seed;
-  const next = () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-  return Array.from({ length: count }, (_, i) => ({
-    x: ((i + next() * 0.6) * 1700) / count - 50,
-    y: base + next() * 30,
-    r: 60 + next() * 70,
-  }));
-};
-const farClouds = cloudBank(0xc1a0, 830, 13);
-const nearClouds = cloudBank(0xc1a1, 880, 11);
-const rainbow = ['#ffb8c9', '#ffd2b0', '#fff0b3', '#c9f0d2', '#c6e2ff', '#dccbff'];
-
-const approveBullets = [
-  'An approval shows the exact command or the exact edit, and asks for Face ID or your passcode. A question shows its options as buttons.',
-  'One Live Activity on your Lock Screen follows every chat on a machine, what needs you first. A single turn can have its own, with its plan, latest steps and model.',
-  'When the app is closed, iOS holds the wait and the notification still fires, straight over your tailnet.',
-  'In the car, an iPhone on the dashboard says who needs you and takes your answer by voice. What cannot be undone waits until you park, and steering while the car moves is free.',
-];
-
-const finishedBullets = [
-  'Notifications say what happened: how long it took, what it changed and the first of what it said. Reply from the Lock Screen to start the next turn.',
-  'Home is one ranked board: a sentence that says who needs you and what is working, then the chats waiting on you, working, pinned and recent.',
-  'While Tailscode on your Mac or Linux desk sees you at the computer, the phone stays quiet, and a notice goes away once its chat is read anywhere.',
-];
-
-const agentsBullets = [
-  'The Colosseum puts every running agent on one live stage: what it is doing, how much context it has left, and an approval or a question you answer right there.',
-  'Leave it on a screen of its own, or look in on one agent without opening its chat: its step, its last moves, its helpers.',
-  'Its second room is the raid: everybody at work fights one boss together, thirteen in turn, to a score of its own.',
-];
+const counted =
+  work?.commitCount && work?.releaseCount
+    ? `, ${work.commitCount.toLocaleString('en-US')} commits and ${work.releaseCount} releases so far`
+    : '';
 
 /// The five things a face says, each acted out by one of the cast. The takes are filmed by the app's own
 /// Linux build (`facefilm`, Tailscode's docs/sculpted-icons.md) and cut by `scripts/cast-takes.py` there.
 const acts = [
-  { who: 'wizard', act: 'thinking', says: 'Thinking', body: 'It looks up and wonders.' },
-  { who: 'knight', act: 'working', says: 'Working', body: 'It bobs along at it.' },
-  { who: 'miner', act: 'waiting', says: 'Needs you', body: 'It waves until you look.' },
-  { who: 'frog', act: 'done', says: 'Finished', body: 'Eyes shut, all smiles.' },
-  { who: 'hippo', act: 'asleep', says: 'Quiet', body: 'It nods off.' },
+  { who: 'wizard', act: 'thinking', says: 'Thinking' },
+  { who: 'knight', act: 'working', says: 'Working' },
+  { who: 'miner', act: 'waiting', says: 'Needs you' },
+  { who: 'frog', act: 'done', says: 'Finished' },
+  { who: 'hippo', act: 'asleep', says: 'Asleep' },
 ];
 
-const castBullets = [
-  'The same characters fight in the Colosseum, where every running agent is on one live stage and everything is true: health is the context left, a blow is a tool call, and an approval is answered right there.',
-  'Give any agent, model or service another face, with a small one at its shoulder if you like, in Settings › Icons. Your other devices wear it too.',
-  'In a chat row, a menu or a whole screen, it is one sculpture, moved and lit as it is drawn.',
-];
-const castAvailability =
-  'Keeping your choices the same on every device needs tailscode-server 1.89 or later.';
-
-const mastersPoints = [
+/// Real screens of the app, each under the thing it is for.
+const shelf = [
   {
-    head: 'A role that stays',
-    body: 'Give a machine a standing role: a charter, the skills it adopts and a notebook it keeps. iPadOS, Server, Releases: whatever you would hand to a specialist.',
+    shot: 'terminal',
+    title: 'A real terminal on your machine',
+    body: 'Your own shell, with esc, tab and ctrl on the keyboard.',
+    alt: 'A shell on the computer, open on the phone: git status, a test run with 148 tests passed and the last three commits.',
   },
   {
-    head: 'Every task starts briefed',
-    body: 'A task is a fresh session that begins with the charter, the notebook and the last journal entries, so it never works from a conversation that has gone stale.',
+    shot: 'usage',
+    title: 'Every quota, on one screen',
+    body: 'The tightest limit first, and when it resets.',
+    alt: 'The usage screen: a ring at 62 percent for the tightest window, then every limit of each provider with its reset time.',
   },
   {
-    head: 'It ends in a debrief',
-    body: 'What it learned comes back as notebook changes you accept or skip. Nothing is remembered that you did not approve.',
+    shot: 'agents',
+    title: 'Every AI agent, one board',
+    body: 'All of them, from every computer you own.',
+    alt: 'The Colosseum: six agents on pedestals, each with its task, its latest step and one that asks to run a command.',
   },
   {
-    head: 'Guards and a bench it proves',
-    body: 'Checks run on the machine’s own clock and stay quiet while they pass; a guard that starts failing is news. The bench says which devices are really there.',
-  },
-];
-const mastersAvailability = 'Masters is in beta and needs tailscode-server 1.38 or later.';
-
-const modelsBullets = [
-  'Whatever your agent can run, from cloud models to a local model served by Ollama or llama.cpp on your own machine, picked per chat with its reasoning effort.',
-  'Carry a conversation to another model: the next one gets a short brief of the chat and picks up the thread.',
-  'A party of six favourite models and their effort levels, one tap or one swipe of the model pill away.',
-];
-
-/// The desk's model switcher: what the popover and All models do that the phone's sheet does not.
-const switcherBullets = [
-  'Every model your machines run is listed once. Return takes it, Shift-Return files it in the party of six.',
-  'A model several of your servers offer runs on the one you picked it on, or the one you use it on most. Tab turns to the next, and a card’s menu settles it.',
-  'What runs now sits on top with its effort ladder, so a level is one click. All models reads a model before you take it: its context, its levels, every server that runs it and what a pick does to the chat.',
-];
-const switcherAvailability =
-  'The switcher is in the Mac and Linux apps. On iPhone and iPad a held party card says which server runs it.';
-
-/// The week beside the list: what the chooser reads from OpenRouter and what it never sends.
-const discoverBullets = [
-  'Worth a look leads the list: one model your own servers already offer that is rising this week, why, and its figures against the one you use now. One press takes it; “Don’t suggest it” puts it away until you want it back.',
-  'This week’s board, every entry wearing its maker’s mark: what is rising, what is new and what is most used on OpenRouter, and which of them your machines can run today.',
-  'Held wide, the chooser opens over the whole screen on iPad, in the window’s own sheet on the Mac and in the Studio’s sheet on Linux, with the week in a column of its own beside the list.',
-];
-const discoverAvailability =
-  'The week is read from OpenRouter’s public rankings; nothing about your chats, models or machines leaves the device to get it.';
-
-/// Model peers: what an @ in the box brings into a chat.
-const peersBullets = [
-  'Type @ in the box and pick any model on your tailnet, or one from your party. The chat’s model leads and calls each peer where it wants a second hand.',
-  'Each peer answers in a card of its own at the point the lead called it, and its chat nests under the lead’s in the list and goes into the archive with it.',
-  'A provider that refuses a model, from an empty balance to a rate limit, is named in one sentence that says when it takes requests again, and the @ list ranks it below the models that are ready.',
-];
-const peersAvailability =
-  'Model peers are in beta on iPhone, iPad, Mac and Linux, and need tailscode-server 1.72 or later.';
-
-/// What Hermes and the schedules ask of the machine.
-const agentsAvailability = 'Hermes, ACP agents and schedules need tailscode-server 1.17 or later.';
-
-const anyAgentBullets = [
-  'Hermes, Gemini CLI, Codex, goose, Kimi, Qwen Code, Copilot and the rest of the ACP registry, through the tailscode-server already on your machine. Nothing new to install, pair or open.',
-  'Ready means it answered: the machine opens a real session in each agent before calling it ready, and says in its own words what is missing when it is not.',
-  'No model of its own? Give it one tap of the GPU you already run: llama-swap, ollama, LM Studio and vLLM are found and offered first. Keys stay on the machine.',
-];
-
-const transcriptBullets = [
-  'Ironwit folds a turn’s thinking and tool runs into one head you open to read, search and replay every step.',
-  'The agent’s own account sits beside the steps: what it said, its plan, the work between, and the result it can honestly claim.',
-  'Diffs, commands and their real output inline; syntax-highlighted code with byte-exact copy.',
-  'Send screenshots and photos; the pictures the agent shows you gather in one strip under its turn and open from where they sit.',
-];
-
-const laterBullets = [
-  'Hold Send and pick a time, or say it: weekdays 7:30, every 2 hours, fri 17:00. The date it means is shown before anything is saved.',
-  'The machine asks, whether or not your phone or computer is on, with any agent and model.',
-  'Repeats keep one conversation that remembers, and stay quiet when nothing changed. A failure always speaks.',
-];
-
-/// The Studio: what a picture asks of the person, and what it goes on doing without them.
-const studioBullets = [
-  'Send one picture and write the next. They wait in line on the machine, each with its own words, and any of them can be stopped.',
-  'Lock the phone and it goes on painting. The Lock Screen shows the sketch and a clock, and a notice comes when the picture should be ready.',
-  'Start from a photo of your own: circle what should change with a finger or Apple Pencil, then say how.',
-  'Paint again, edit the result, or animate it into a clip. Everything the machine has made is on one shelf.',
-];
-const studioAvailability =
-  'The Studio is in alpha on iPhone, iPad, Mac and Linux. It needs ComfyUI on a machine in your tailnet: Qwen-Image or FLUX 3 Klein for pictures, LTX for clips. The files stay in that machine’s own output folder.';
-
-const moneyBullets = [
-  'Every conversation priced, every month totalled across your machines, by model, project and tool.',
-  'Plan limits and quotas per provider and account, with the pace and turns left, on Home and in widgets: walls first.',
-  'Always marked an estimate: a subscription bills a flat fee, so the figure is API-equivalent value, never a bill.',
-];
-
-const terminalPoints = [
-  {
-    head: 'The shell is the machine’s',
-    body: 'The server holds your login shell, so it outlasts the app: close the window, come back, and the shell is where you left it with its recent output.',
+    shot: 'steer',
+    title: 'Steer it while it works',
+    body: 'Queue the next message, or stop the turn.',
+    alt: 'A turn at work in a chat, with the next message queued under it.',
   },
   {
-    head: 'One engine, drawn natively',
-    body: 'The same terminal engine, libghostty-vt, on every client, drawn by Metal on Apple devices and by GTK on Linux. No web view.',
-  },
-  {
-    head: 'The keys glass leaves out',
-    body: 'Escape, tab, control and the arrows ride above the iPhone keyboard, so vim and a pager work from the couch.',
-  },
-  {
-    head: 'cd aims the next split',
-    body: 'On the desktops a new split opens its chat in the folder the shell is standing in.',
-  },
-];
-const terminalAvailability = 'The terminal needs tailscode-server 1.38 or later.';
-
-/// What the demo machine's shell shows once the three commands have run, as the screenshots show it.
-const tty = [
-  [{ t: 'pulse-ios ❯', k: 'prompt' }, { t: ' git status' }],
-  [{ t: 'On branch ' }, { t: 'fix/reconnect-flake', k: 'green' }],
-  [{ t: 'Changes not staged for commit:' }],
-  [{ t: '        modified:   Sources/Pulse/Socket/Reconnect.swift', k: 'red' }],
-  [{ t: '        modified:   Tests/PulseTests/ReconnectTests.swift', k: 'red' }],
-  [{ t: 'pulse-ios ❯', k: 'prompt' }, { t: ' swift test' }],
-  [{ t: 'Building for debugging...', k: 'dim' }],
-  [{ t: '✔', k: 'green' }, { t: ' Suite ReconnectTests passed after 0.412 seconds.' }],
-  [{ t: '✔', k: 'green' }, { t: ' Test run with 148 tests passed after 2.031 seconds.' }],
-  [{ t: 'pulse-ios ❯', k: 'prompt' }, { t: ' git log --oneline -3' }],
-  [{ t: '4c1d9aa', k: 'gold' }, { t: ' Wait for the server’s close frame before reconnecting' }],
-  [{ t: '9e02b7f', k: 'gold' }, { t: ' Add a jittered backoff to the socket' }],
-  [{ t: '51aa3c0', k: 'gold' }, { t: ' Split the socket’s states into their own type' }],
-];
-
-const checks = [
-  {
-    cmd: 'tailscale status',
-    note: 'lists the nodes involved: your phone and your machine, both yours.',
-  },
-  {
-    cmd: 'tailscale ping <machine>',
-    note: 'says whether the path is direct or goes through one of Tailscale’s own DERP relays.',
-  },
-  {
-    cmd: 'git clone ' + (githubUrl ?? '').replace('https://', ''),
-    note: 'the app, the engine and the server are GPL-3.0. Read what it sends.',
-  },
-];
-
-const clients = [
-  {
-    name: 'iPhone & iPad',
-    stack: 'UIKit · universal · Live Activities',
-    note: 'The pocket remote: send, steer, approve, and watch the turn finish on your Lock Screen. On iPad it becomes a workspace: sidebar, chat list and conversation side by side.',
-  },
-  {
-    name: 'Mac',
-    stack: 'AppKit · Liquid Glass · macOS 26',
-    note: 'The same desk with Apple materials: the Agents window and wall, split panes, the terminal and a global quick-ask key. On the Mac App Store under the same purchase as the iPhone app.',
-  },
-  {
-    name: 'Linux',
-    stack: 'GTK4 · libadwaita · tiling splits',
-    note: 'A full desk: split panes, the terminal, web and video panes, a global quick-ask key. In the AUR and on GitHub.',
+    shot: 'live',
+    title: 'Read every step it took',
+    body: 'What it read, said, changed and ran, in order.',
+    alt: 'A turn’s steps in order: what the agent said, the file it edited and the tests it is running.',
   },
 ];
 
 const showsRating = app.ratingCount >= 5;
+const rated = showsRating
+  ? { average: app.rating, source: ratingSource(app.ratingCount, app.worldRating) }
+  : undefined;
 const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
-
-const siblings = siblingApps(landingApps, 'tailscode');
 ---
 
-<BaseLayout
-  title={c.seoTitle}
-  description={c.metaDescription}
-  image={ogImage}
-  markdown={markdownPath(app.slug)}
-  appStoreId={app.trackId > 0 ? app.trackId : undefined}
-  fonts={['space-grotesk-var-latin']}
->
-  <div class="ts" style={`--accent:${accent}`}>
-    <nav aria-label="Breadcrumb" class="crumbs">
-      <ol>
-        <li><a href="/">home</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href="/apps/">apps</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page">tailscode</li>
-      </ol>
-    </nav>
+<Shell title={c.seoTitle} description={c.metaDescription} page="landing" {jsonLd}>
+  <section class="hero" data-hero>
+    <div class="hero-words">
+      <p class="headline">{c.heroHeadline}</p>
+      <p>
+        They run on your own computer. You send a sentence, see the work and approve what needs you,
+        from wherever you are.
+      </p>
+      <a class="get large" href="#get" data-get>Get Tailscode</a>
+      <p class="terms">
+        For iPhone, iPad, Mac and Linux.
+        <a href="#pricing">Free to watch, {yearly.price} a year to send.</a>
+      </p>
+    </div>
+    <div class="hero-phone">
+      <Lake shape="wide" priority />
+      <Lake shape="tall" priority />
+      <ChatPhone />
+    </div>
+    <button type="button" class="hush" data-hush hidden aria-pressed="false">Pause motion</button>
+  </section>
 
-    <header class="hero bleed">
-      <svg
-        class="sky rim-night"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        {heroSky.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill={s.tint} opacity={s.o} />)}
-      </svg>
-      <svg
-        class="sky rim-day"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMax slice"
-        aria-hidden="true"
-      >
-        <defs>
-          <radialGradient id="sun-high">
-            <stop offset="0" stop-color="#fffaf0"></stop>
-            <stop offset="0.55" stop-color="#ffe9bd"></stop>
-            <stop offset="1" stop-color="#ffe9bd" stop-opacity="0"></stop>
-          </radialGradient>
-        </defs>
-        <circle cx="1210" cy="250" r="150" fill="url(#sun-high)"></circle>
-        <path d="M0 900 V760 Q260 650 560 742 T1120 716 T1600 760 V900 Z" fill="#e9d6b6"></path>
-        <path d="M0 900 V822 Q340 742 720 818 T1600 800 V900 Z" fill="#dfc9a4"></path>
-      </svg>
+  <section class="band works" aria-label="What it works with">
+    <p>
+      It works with Claude Code, Codex, opencode, Hermes, Oh My Pi, Gemini CLI, goose and any agent
+      that speaks ACP.
+    </p>
+  </section>
 
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="hero-app">
-            {
-              app.iconLocal && (
-                <AppIcon
-                  src={app.iconLocal}
-                  width={56}
-                  height={56}
-                  displayWidths={[48, 56]}
-                  priority
-                  class="hero-icon"
-                />
-              )
-            }
-            <h1 id="app-name">{app.shortName}</h1>
-            {subtitle && <span>{subtitle}</span>}
-          </div>
-          {
-            newIn('2.3', app.version) && (
-              <p class="kicker edition">
-                <a href="#cast">New · Tailscode 2.3: every agent has a face →</a>
-              </p>
-            )
-          }
-          {
-            newIn('2.1', app.version) && (
-              <p class="kicker edition">
-                <a href="#peers">New · Tailscode 2.1: model peers →</a>
-              </p>
-            )
-          }
-          <p class="display hero-title">
-            {headlineLead}
-            <span class="lit" style="--c:var(--gold)">{headlineLit}</span>
-          </p>
-          <p class="hero-sub">{c.heroSubhead}</p>
+  <section id="anything" class="band anything">
+    <div class="words">
+      <h2>A third of what I send has nothing to do with code.</h2>
+      <p>
+        It is your whole computer, so ask for what you would do at it. Cap a game from the couch.
+        Have a file sent to you. Or take a screenshot and ask.
+      </p>
+    </div>
+    <Asked />
+  </section>
 
-          <div class="get">
-            <div class="get-main">
-              <div class="hero-actions">
-                <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-                <AppStoreBadge href={macStoreUrl} platform="mac" />
-              </div>
-              <p class="hero-links">
-                <a href={aurUrl} target="_blank" rel="noopener noreferrer">Linux: AUR ↗</a>
-                <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="#setup">How set-up works</a>
-              </p>
-            </div>
-            <a
-              class="qr"
-              href={app.appStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Scan with your iPhone to open Tailscode on the App Store"
-            >
-              <svg viewBox={`-2 -2 ${qrSize + 4} ${qrSize + 4}`} aria-hidden="true">
-                <rect x="-2" y="-2" width={qrSize + 4} height={qrSize + 4} rx="2.4" fill="#fff"
-                ></rect>
-                <path d={qrPath} fill="#05070c"></path>
-              </svg>
-              <span>Scan with your iPhone</span>
-            </a>
-          </div>
+  <section id="approve" class="band">
+    <Approve>
+      <h2><span class="whole">It asks.</span> <span class="whole">You tap Approve.</span></h2>
+      <p>
+        You see the exact command or edit before it happens. One tap and your Face ID let it
+        through, wherever you are. Try it.
+      </p>
+    </Approve>
+  </section>
 
-          <p class="hero-note">
-            Free to watch. No server yet? The built-in demo needs none. Pro is $39.99 a year, yours
-            for good after the third payment, or $79.99 once, for iPhone, iPad and Mac.
-          </p>
-          <ul class="chips" aria-label="What Tailscode does not have">
-            {
-              ['No relay', 'No sign-in', 'No tracking', 'GPL-3.0'].map((fact) => (
-                <li>
-                  <a href="#trust">
-                    <span aria-hidden="true">✓</span>
-                    {fact}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          {
-            showsRating && (
-              <p class="hero-rating">
-                <StarRating
-                  rating={app.rating}
-                  count={app.ratingCount}
-                  world={app.worldRating}
-                  releaseDate={app.releaseDate}
-                />
-              </p>
-            )
-          }
-        </div>
+  <section id="raid" class="raid">
+    <div class="words band">
+      <h2>Real work. Boss fight.</h2>
+      <p>
+        Leave it on a screen and everything your agents do lands on a boss. The boss is invented.
+        Every blow is a step of their work.
+      </p>
+    </div>
+    <video
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="1920"
+      height="1080"
+      data-film
+      data-wide={screenshotUrl(`${shots}/raid-wide.webp`)}
+      data-tall={screenshotUrl(`${shots}/raid-tall.webp`)}
+      style={`--still:url(${screenshotUrl(`${shots}/raid-wide.webp`)})`}
+      aria-label="Six agents fight a black dragon called Deadline in an arena, each with a card that says what it is doing. The dragon falls, and a tally counts 26 calls, 10 files and 8 commands."
+    >
+      <source
+        media="(max-width: 639.98px)"
+        type='video/mp4; codecs="av01.0.05M.10"'
+        src={screenshotUrl(`${shots}/raid-tall.av1.mp4`)}
+      />
+      <source
+        media="(max-width: 639.98px)"
+        type="video/mp4"
+        src={screenshotUrl(`${shots}/raid-tall.mp4`)}
+      />
+      <source
+        type='video/mp4; codecs="av01.0.08M.10"'
+        src={screenshotUrl(`${shots}/raid-wide.av1.mp4`)}
+      />
+      <source type="video/mp4" src={screenshotUrl(`${shots}/raid-wide.mp4`)} />
+    </video>
+  </section>
 
-        <div class="stage">
-          <RimFigure
-            {...fig('mac-ironwit')}
-            alt="Tailscode on a MacBook Pro in the Far Reach theme: a sentence asking to fix a flaky test, the agent working on it under its Ironwit head, and the fix it found below"
-            sizes="(min-width: 1024px) 46vw, 92vw"
-            priority
-            class="stage-mac"
-          />
-          <RimFigure
-            {...fig('phone-home')}
-            alt="Tailscode on iPhone in the Far Reach theme: Home says one task is working, nothing needs you and eight finished today, with the chats under it"
-            sizes="(min-width: 1024px) 15vw, 30vw"
-            priority
-            class="stage-phone"
-          />
-        </div>
-      </div>
-    </header>
-
-    <section class="proof bleed" aria-label="Tailscode at a glance">
-      <div class="inner">
-        <ul class="proof-facts">
-          {proof.map((fact) => <li>{fact}</li>)}
-        </ul>
-        <p class="works">
-          <span>Works with</span>
-          {worksWith.map((name) => <b>{name}</b>)}
-        </p>
-      </div>
-    </section>
-
-    <section id="finished" class="scene first" style="--c:var(--blue)">
-      <div class="split flip">
-        <div>
-          <p class="kicker">Send a sentence</p>
-          <h2 class="display stack">Come back to <span class="lit">finished work.</span></h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            Fix this crash. Ship it to TestFlight. Tune this game. Send it from your phone, put the
-            phone away, and what ran, what changed and what is done waits in your pocket.
-          </p>
-          <ul class="points">
-            {finishedBullets.map((b) => <li>{b}</li>)}
-          </ul>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...fig('phone-home')}
-            alt="Tailscode on iPhone: Home, one sentence that says who needs you and what is working, with the chats under it"
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>Home is one board</strong>
-            Who needs you, what is working, then your chats.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="transcript" class="scene" style="--c:var(--blue)">
-      <div class="split">
-        <div>
-          <p class="kicker">In the chat</p>
-          <h2 class="display stack">Steer it <span class="lit">mid-run.</span></h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            Queue the next message while a turn runs, edit it before it goes, or stop the turn on
-            the server. And read the whole turn, not a scrollback: one head per turn that opens to
-            its numbered steps.
-          </p>
-          <ul class="points">
-            {transcriptBullets.map((b) => <li>{b}</li>)}
-          </ul>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...phoneShots.steer}
-            alt={`Tailscode on iPhone: ${phoneShots.steer.head}. ${phoneShots.steer.body}`}
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>{phoneShots.steer.head}</strong>
-            {phoneShots.steer.body}
-          </figcaption>
-        </figure>
-      </div>
-      <figure class="wide">
-        <RimFigure
-          {...fig('mac-ironwit')}
-          alt="Tailscode on the Mac: a working turn under its Ironwit head, the steps counted by kind, with code the agent wrote below"
-          sizes="(min-width: 1152px) 960px, 96vw"
-        />
-        <figcaption>
-          <strong>Ironwit, on the Mac</strong>
-          A turn’s thinking and tool runs folded into one head you can open.
-        </figcaption>
-      </figure>
-    </section>
-
-    <section id="models" class="scene" style="--c:var(--blue)">
-      <p class="kicker">Models</p>
-      <h2 class="display stack">Any agent. <span class="lit">Any model.</span></h2>
-      <span class="signal" aria-hidden="true"></span>
-      <p class="lead">Hermes or Opus, even on your own GPU, per chat.</p>
-      <div class="rail rail-4" data-strip role="group" aria-label="Model screenshots">
-        {
-          phonesFor('models', 'carry', 'party', 'gpu').map((s) => (
-            <figure class="device device-phone">
-              <RimFigure
-                {...s}
-                alt={`Tailscode on iPhone: ${s.head}. ${s.body}`}
-                sizes="(min-width: 1024px) 260px, 60vw"
+  <section id="faces" class="faces">
+    <div class="words band">
+      <h2>Every agent has a face.</h2>
+      <p>
+        Give each model its own and you know who is thinking, who is working and who needs you
+        before you have read a word. There are 64 to choose from, and Pro adds two chess sets and
+        the paper lanterns you see here.
+      </p>
+    </div>
+    <picture>
+      <source
+        type="image/avif"
+        srcset={`${screenshotUrl(`${shots}/avatar-sets@1440.avif`)} 1440w, ${screenshotUrl(`${shots}/avatar-sets.avif`)} 2880w`}
+        sizes="(max-width: 899.98px) 900px, 100vw"
+      />
+      <img
+        src={screenshotUrl(`${shots}/avatar-sets.webp`)}
+        srcset={`${screenshotUrl(`${shots}/avatar-sets@1440.webp`)} 1440w, ${screenshotUrl(`${shots}/avatar-sets.webp`)} 2880w`}
+        sizes="(max-width: 899.98px) 900px, 100vw"
+        width="2880"
+        height="1620"
+        loading="lazy"
+        decoding="async"
+        alt="Faces from every set side by side on a dark, glossy chessboard: a raccoon, a koala, a frog, a wizard and a chick between chess pieces of jade and glowing metal, with paper lanterns of a crane, an owl, a fish and two dragons in the air above them."
+      />
+    </picture>
+    <ul class="acts band">
+      {
+        acts.map(({ who, act, says }) => (
+          <li>
+            <picture>
+              <source
+                media="(prefers-reduced-motion: reduce)"
+                srcset={screenshotUrl(`${shots}/cast/${who}-${act}-still.webp`)}
               />
-              <figcaption>
-                <strong>{s.head}</strong>
-                {s.body}
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
-      <ul class="points cols3">
-        {modelsBullets.map((b) => <li>{b}</li>)}
-      </ul>
-
-      <div id="switcher" class="sub">
-        <h3 class="display small">On the desk, type to switch.</h3>
-        <p class="lead">
-          Open the model pill on the Mac or on Linux and start typing. The model you want is one
-          Return away, on the server you mean, without leaving the conversation.
-        </p>
-        <figure class="wide">
-          <RimFigure
-            {...fig('mac-switcher')}
-            alt="Tailscode on the Mac: the model switcher open over a conversation, a search field on top, the model that runs now with its effort ladder, six party cards that each name their server, and the recent models below"
-            sizes="(min-width: 1152px) 960px, 96vw"
-          />
-          <figcaption>
-            <strong>The model switcher, on the Mac</strong>
-            Search, what runs now, six favourites and where each one runs.
-          </figcaption>
-        </figure>
-        <ul class="points cols3">
-          {switcherBullets.map((b) => <li>{b}</li>)}
-        </ul>
-        <p class="fine">{switcherAvailability}</p>
-      </div>
-
-      <div id="discover" class="sub">
-        <h3 class="display small">Find your next model.</h3>
-        <p class="lead">
-          New models land every week, and the one worth switching to is rarely the loudest. The
-          chooser reads OpenRouter’s week beside your own list and sets the one worth a look on top:
-          a model your machines already run, and why it is moving.
-        </p>
-        <figure class="wide">
-          <RimFigure
-            {...fig('desk-models')}
-            alt="Tailscode on Linux: the model chooser open in a wide sheet, the list of the machine’s models on the left, the model being read in the middle, and a This week column on the right with a Worth a look card above OpenRouter’s board, each entry wearing its maker’s mark"
-            sizes="(min-width: 1152px) 960px, 96vw"
-          />
-          <figcaption>
-            <strong>The week beside the list, on Linux</strong>
-            Worth a look on top, the board under it, each model with its maker’s mark.
-          </figcaption>
-        </figure>
-        <ul class="points cols3">
-          {discoverBullets.map((b) => <li>{b}</li>)}
-        </ul>
-        <p class="fine">{discoverAvailability}</p>
-      </div>
-
-      <div id="peers" class="sub">
-        <h3 class="display small">Bring another model in.</h3>
-        <p class="lead">
-          One model leads the chat and the others sit beside it as peers: a second opinion, a check
-          on the work, or a cheaper model for the legwork, each answering where the lead asked.
-        </p>
-        <ul class="points cols3">
-          {peersBullets.map((b) => <li>{b}</li>)}
-        </ul>
-        <p class="fine">{peersAvailability}</p>
-      </div>
-
-      <div id="any-agent" class="sub">
-        <div class="split flip">
-          <div>
-            <h3 class="display small">Hermes, and any agent. Nothing new to install.</h3>
-            <p class="lead">
-              Hermes and every other agent that speaks the Agent Client Protocol run on the machine
-              you already connected. The server finds them, proves each with a real session, and
-              puts them in the model pill.
-            </p>
-            <ul class="points">
-              {anyAgentBullets.map((b) => <li>{b}</li>)}
-            </ul>
-            <p class="fine">{agentsAvailability}</p>
-          </div>
-          <figure class="device device-phone solo">
-            <RimFigure
-              {...fig('phone-hermes')}
-              alt="Tailscode on iPhone: Hermes's card on the machine, ready, with the local model it thinks with"
-              sizes="(min-width: 1024px) 260px, 60vw"
-            />
-            <figcaption>
-              <strong>One tap</strong>
-              Hermes thinks with the GPU you already have.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="studio" class="scene" style="--c:var(--violet)">
-      <div class="split">
-        <div>
-          <p class="kicker">Studio</p>
-          <h2 class="display stack">
-            Say a picture. <span class="lit">Your GPU paints it.</span>
-          </h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            Describe it on the phone and put the phone away. The graphics card at home does the
-            work, and you watch the sketch take shape or come back to the finished picture.
-          </p>
-          <ul class="points">
-            {studioBullets.map((b) => <li>{b}</li>)}
-          </ul>
-        </div>
-        <div class="pair">
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-studio')}
-              alt="Tailscode on iPhone: the Studio with a sketch of a fjord at sunrise taking shape, and the next picture waiting behind it"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>Studio</strong>
-              One painting, the next in line.
-            </figcaption>
-          </figure>
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-studio-lock')}
-              alt="The iPhone Lock Screen: a Tailscode card with the sketch of the picture being painted, a clock and a Stop button"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>Phone away</strong>
-              The sketch, a clock and Stop.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-      <figure class="wide">
-        <RimFigure
-          {...fig('desk-studio')}
-          alt="Tailscode on Linux: the Studio with a finished picture of northern lights over a log cabin on the stage, buttons to save it, paint it again, use it as a reference or animate it, the words box below, and a shelf where the next picture is being painted"
-          sizes="(min-width: 1152px) 960px, 96vw"
-        />
-        <figcaption>
-          <strong>The same Studio on the desk, here on Linux</strong>
-          One picture done, the next painting on the shelf beside it.
-        </figcaption>
-      </figure>
-      <p class="fine">{studioAvailability}</p>
-    </section>
-
-    <section id="money" class="scene" style="--c:var(--gold)">
-      <div class="split">
-        <div>
-          <p class="kicker">Spend</p>
-          <h2 class="display stack">See what <span class="lit">it costs.</span></h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            Every turn priced, every month totalled across machines. The numbers come from the
-            machines that hold the transcripts, so nothing about your spend is sent anywhere to be
-            added up.
-          </p>
-          <ul class="points">
-            {moneyBullets.map((b) => <li>{b}</li>)}
-          </ul>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...phoneShots.costs}
-            alt={`Tailscode on iPhone: ${phoneShots.costs.head}. ${phoneShots.costs.body}`}
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>{phoneShots.costs.head}</strong>
-            {phoneShots.costs.body}
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="agents" class="scene" style="--c:var(--blue)">
-      <p class="kicker">Agents</p>
-      <h2 class="display stack">Every agent. <span class="lit">One board.</span></h2>
-      <span class="signal" aria-hidden="true"></span>
-      <p class="lead">
-        Claude Code, Codex, Hermes, opencode and any ACP agent, on your own computers. One screen
-        answers who needs you, what is working and what finished.
-      </p>
-      <div class="rail rail-3" data-strip role="group" aria-label="Agent screenshots">
-        {
-          phonesFor('agents', 'wall', 'peek').map((s) => (
-            <figure class="device device-phone">
-              <RimFigure
-                {...s}
-                alt={`Tailscode on iPhone: ${s.head}. ${s.body}`}
-                sizes="(min-width: 1024px) 260px, 60vw"
+              <img
+                src={screenshotUrl(`${shots}/cast/${who}-${act}.webp`)}
+                data-still={screenshotUrl(`${shots}/cast/${who}-${act}-still.webp`)}
+                alt=""
+                width="320"
+                height="320"
+                loading="lazy"
+                decoding="async"
               />
-              <figcaption>
-                <strong>{s.head}</strong>
-                {s.body}
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
-      <ul class="points cols3">
-        {agentsBullets.map((b) => <li>{b}</li>)}
-      </ul>
-      <figure class="wide">
-        <RimFigure
-          {...fig('pad-wall')}
-          alt="Tailscode on iPad: the Colosseum, six running agents as sculpted fighters on their own ground, each over a plate with its task, its context and its latest step"
-          sizes="(min-width: 1152px) 960px, 96vw"
-        />
-        <figcaption>
-          <strong>The Colosseum, on iPad</strong>
-          Every agent on its own ground, with its task, its context and its latest step.
-        </figcaption>
-      </figure>
-    </section>
+            </picture>
+            {says}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-    <section id="cast" class="scene" style="--c:var(--gold)">
-      <p class="kicker">The cast</p>
-      <h2 class="display stack">Every agent <span class="lit">has a face.</span></h2>
-      <span class="signal" aria-hidden="true"></span>
-      <p class="lead">
-        Sixty-four characters stand for the agents, the model makers and the services, and each acts
-        out what its agent is doing. One look down the list says who is thinking, who is done and
-        who is asking for you.
-      </p>
-      <ul class="acts">
-        {
-          acts.map((a) => (
-            <li>
-              <picture>
-                <source
-                  media="(prefers-reduced-motion: reduce)"
-                  srcset={screenshotUrl(`${castBase}/${a.who}-${a.act}-still.webp`)}
-                />
-                <img
-                  src={screenshotUrl(`${castBase}/${a.who}-${a.act}.webp`)}
-                  width="320"
-                  height="320"
-                  alt={`The ${a.who}, ${a.says.toLowerCase()}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <strong>{a.says}</strong>
-              <span>{a.body}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="points cols3">
-        {castBullets.map((b) => <li>{b}</li>)}
-      </ul>
-      <figure class="family">
-        <img
-          src={screenshotUrl(`${castBase}/family.webp`)}
-          srcset={`${screenshotUrl(`${castBase}/family@1200.webp`)} 1200w, ${screenshotUrl(`${castBase}/family.webp`)} 2400w`}
-          sizes="(min-width: 1152px) 1100px, 96vw"
-          width="2400"
-          height="686"
-          alt="All sixty-four characters in one group photograph: a hippo, a viking, a miner, a frog, a wizard, a koala, a knight and a beetle in front, castles, a balloon and a flying saucer at the back"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-      <p class="fine">{castAvailability}</p>
-    </section>
-
-    <section id="masters" class="scene" style="--c:var(--violet)">
-      <div class="split flip">
-        <div>
-          <p class="kicker">Masters <span class="beta">beta</span></p>
-          <h2 class="display">Give a machine <span class="lit">a standing role.</span></h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            A master is a specialist that lives on your machine. It keeps a charter and a notebook,
-            starts every task briefed with both, and hands back a debrief you approve before
-            anything is remembered.
-          </p>
-          <ul class="cards">
-            {
-              mastersPoints.map((p) => (
-                <li>
-                  <h3>{p.head}</h3>
-                  <p>{p.body}</p>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="fine">{mastersAvailability}</p>
-        </div>
-        <div class="pair">
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-master')}
-              alt="Tailscode on iPhone: a master's page, its charter, its bench of devices and its guards with their last results"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>Its page</strong>
-              The role, the bench it proves and its guards.
-            </figcaption>
-          </figure>
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-debrief')}
-              alt="Tailscode on iPhone: a task's debrief, the notebook changes it proposes with Add, Retire and Skip on each"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>The debrief</strong>
-              Each notebook change is yours to accept or skip.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="setup" class="scene" style="--c:var(--green)">
-      <div class="split">
-        <div>
-          <p class="kicker">Set up</p>
-          <h2 class="display stack">
-            Set up in one line. <span class="lit">No SSH, no tmux.</span>
-          </h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            One line on the computer you code on installs one server for every agent and ends with a
-            QR code. Scan it, confirm, and the app has your machine.
-          </p>
-          <ol class="steps">
-            {
-              c.howItWorks.map((step, i) => (
-                <li>
-                  <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{step.step}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-          <p class="nudge">
-            <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer"
-              >Look before you set anything up: the app’s built-in demo needs no server →</a
-            >
-          </p>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...phoneShots.setup}
-            alt="Tailscode on iPhone: set-up, the server's one-line installer and the QR code to scan, with the tailnet already checked"
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>{phoneShots.setup.head}</strong>
-            {phoneShots.setup.body}
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="trust" class="scene" style="--c:var(--green)">
-      <p class="kicker">Trust</p>
-      <h2 class="display stack">
-        No relay. No sign-in. <span class="lit">Just your machines.</span>
-      </h2>
-      <span class="signal" aria-hidden="true"></span>
-      <p class="lead">
-        Your iPhone talks to your computer over your own Tailscale. Nothing sits in between, and
-        your chats and code go nowhere else. Three facts you can check, and a licence that lets you.
-      </p>
-      <div class="trust-grid">
-        <svg
-          class="tailnet"
-          viewBox="0 0 680 250"
-          role="img"
-          aria-labelledby="tailnet-title tailnet-desc"
-          xmlns="http://www.w3.org/2000/svg"
+  <section id="more" class="more">
+    <div class="words band head">
+      <h2>What you would walk back to the desk for.</h2>
+      <div class="turns" data-turns hidden>
+        <button type="button" aria-label="Earlier screens" value="-1"
+          ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.4 4 6.6 10l5.8 6"></path></svg
+          ></button
         >
-          <title id="tailnet-title">Two devices of yours joined by your tailnet</title>
-          <desc id="tailnet-desc">
-            Tailscode on your iPhone, iPad, Mac or Linux desk connects directly to the machine
-            running your agent through your own Tailscale network. A dashed box labelled Tailscode
-            cloud is struck out: there is no such server.
-          </desc>
-          <rect class="node" x="8" y="96" width="220" height="92" rx="14"></rect>
-          <rect class="node" x="452" y="96" width="220" height="92" rx="14"></rect>
-          <text class="node-name" x="118" y="134" text-anchor="middle">Tailscode</text>
-          <text class="node-note" x="118" y="158" text-anchor="middle"
-            >iPhone · iPad · Mac · Linux</text
-          >
-          <text class="node-name" x="562" y="134" text-anchor="middle">Your machine</text>
-          <text class="node-note" x="562" y="158" text-anchor="middle"
-            >tailscode-server · agents</text
-          >
-          <line class="beam" x1="228" y1="142" x2="452" y2="142"></line>
-          <text class="beam-name" x="340" y="128" text-anchor="middle">your tailnet</text>
-          <text class="node-note" x="340" y="166" text-anchor="middle"
-            >WireGuard, device to device</text
-          >
-          <rect class="ghost" x="258" y="14" width="164" height="50" rx="12"></rect>
-          <text class="ghost-name" x="340" y="45" text-anchor="middle">Tailscode cloud</text>
-          <line class="strike" x1="252" y1="66" x2="428" y2="12"></line>
-          <text class="node-note" x="340" y="226" text-anchor="middle"
-            >The path is phone to machine. Tailscode adds no hop.</text
-          >
-        </svg>
-        <ol class="checks">
-          {
-            checks.map((check) => (
-              <li>
-                <code>{check.cmd}</code>
-                <span>{check.note}</span>
-              </li>
-            ))
-          }
-        </ol>
+        <button type="button" aria-label="Later screens" value="1"
+          ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 4l5.8 6-5.8 6"></path></svg
+          ></button
+        >
       </div>
-      <ul class="cards three">
-        {
-          [
-            ['No relay', 'Nothing of mine sits between you and the machine.'],
-            ['No sign-in', 'Nothing to sign up for, nothing to leak.'],
-            ['Your code stays home', 'Chats and code never reach me.'],
-          ].map(([head, body]) => (
-            <li>
-              <h3>{head}</h3>
-              <p>{body}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="fine footnotes">
-        The honest footnotes: Tailscale itself may relay encrypted packets when two devices cannot
-        reach each other directly, and Tailscode adds no hop of its own. Your agent still talks to
-        its own model provider. And a tailscode-server that holds an Apple push key sends Lock
-        Screen updates through Apple's push service, carrying the conversation's title, its phase
-        and tool counts. The App Store apps also keep a random Midgar ID for your Pro purchase and
-        send anonymous More Apps counts, none of it near your chats or code. Read the
-        <a href="/tailscode/privacy/">privacy policy</a>.
+    </div>
+    <ul class="shelf" tabindex="0" aria-label="Screens of the app" data-shelf>
+      {
+        shelf.map(({ shot, title, body, alt }) => (
+          <li>
+            <Phone>
+              <img
+                src={screenshotUrl(`${shots}/screen-${shot}.webp`)}
+                width="880"
+                height="1912"
+                loading="lazy"
+                decoding="async"
+                {alt}
+              />
+            </Phone>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="band on"><a href={tourUrl} data-topics={topics}>See everything it does</a></p>
+  </section>
+
+  <section id="desk" class="desk">
+    <div class="words band">
+      <h2>And at the desk, all of it at once.</h2>
+      <p>
+        The Mac and Linux apps are native and tile your chats side by side. Start a turn on one
+        screen and carry on from another.
+      </p>
+    </div>
+    <figure>
+      <img
+        src={screenshotUrl(`${shots}/desk-grid.webp`)}
+        width="2560"
+        height="1440"
+        loading="lazy"
+        decoding="async"
+        alt="The Linux app with four chats tiled in one window: a test being fixed, an edit waiting for approval, a finished migration and an answer about token refresh, with every other chat listed beside them."
+      />
+    </figure>
+  </section>
+
+  <section id="finished" class="morning">
+    <div class="words">
+      <h2>Come back to finished work.</h2>
+      <p>What ran, what changed and what is done, waiting in your pocket.</p>
+    </div>
+    <div class="morning-phone">
+      <div class="stand">
+        <Lake shape="wide" time="morning" />
+        <Lake shape="tall" time="morning" />
+        <Phone>
+          <img
+            src={screenshotUrl(`${shots}/screen-home.webp`)}
+            width="880"
+            height="1912"
+            loading="lazy"
+            decoding="async"
+            alt="The home screen in the morning: one agent working, nothing needs you, seven finished today."
+          />
+        </Phone>
+      </div>
+    </div>
+  </section>
+
+  <div class="day" data-day>
+    <section id="setup" class="band setup">
+      <h2>Set up in one line.</h2>
+      <ol>
+        <li>
+          <h3>Run this on the computer your agents live on</h3>
+          <CopyLine line={installLine} />
+          <p>It installs one small server for every agent you have, and prints a code.</p>
+        </li>
+        <li>
+          <h3>Join the two with Tailscale</h3>
+          <p>
+            Sign in to it on the computer and on the phone. It is free for personal use and links
+            them directly.
+          </p>
+        </li>
+        <li>
+          <h3>Scan the code</h3>
+          <p>
+            The app finds your agents, and you can send the first sentence. The built-in demo needs
+            none of this.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="trust" class="band trust">
+      <h2>Nothing of mine sits in between.</h2>
+      <p>
+        Your phone talks to your computer over your own Tailscale network. No relay, no sign-in, no
+        tracking. All of it is open source under <span class="whole">GPL-3.0</span>{counted}. <a
+          href={githubUrl}
+          rel="noopener">Read the code</a
+        > or <a href={`${tourUrl}#trust`}>check what travels where</a>.
       </p>
     </section>
 
-    <section id="schedules" class="scene" style="--c:var(--violet)">
-      <div class="split flip">
+    <section id="pricing" class="band pricing">
+      <h2>{c.pricing?.heading}</h2>
+      <div class="plans">
         <div>
-          <p class="kicker">Schedules</p>
-          <h2 class="display stack">
-            Ask every morning. <span class="lit">Your machine does.</span>
-          </h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            Say when: weekdays 7:30. Schedules live on the machine, not the phone, so it asks with
-            your phone off.
-          </p>
-          <ul class="points">
-            {laterBullets.map((b) => <li>{b}</li>)}
-          </ul>
+          <h3>{c.pricing?.free.title}</h3>
+          <p class="price">{c.pricing?.free.price}</p>
+          <p class="term">On iPhone, iPad and Mac, for as long as you like.</p>
+          <ul>{c.pricing?.free.items.map((item) => <li>{item}</li>)}</ul>
         </div>
-        <div class="pair">
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-later')}
-              alt="Tailscode on iPhone: Ask later, a time said in words and the date it means shown before it is saved"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>Say when</strong>
-              And see the date it means.
-            </figcaption>
-          </figure>
-          <figure class="device device-phone">
-            <RimFigure
-              {...fig('phone-scheduled')}
-              alt="Tailscode on iPhone: Scheduled, every machine's schedules with the soonest first"
-              sizes="(min-width: 1024px) 240px, 44vw"
-            />
-            <figcaption>
-              <strong>Scheduled</strong>
-              Every machine’s schedules, soonest first.
-            </figcaption>
-          </figure>
+        <div class="pro">
+          <h3>{c.pricing?.premium.title}</h3>
+          <p class="price">{yearly.price}<span> a year</span></p>
+          <p class="term">{yearly.note}. Or {once.price} once.</p>
+          <ul>{c.pricing?.premium.items.map((item) => <li>{item}</li>)}</ul>
         </div>
       </div>
+      <p class="small">{c.pricing?.footnote}</p>
     </section>
 
-    <section id="lockscreen" class="scene" style="--c:var(--gold)">
-      <div class="split">
-        <div>
-          <p class="kicker">Approvals</p>
-          <h2 class="display stack">When you want a say, <span class="lit">it asks.</span></h2>
-          <span class="signal" aria-hidden="true"></span>
-          <p class="lead">
-            Run it in a mode that asks first, and risky commands wait for you and your Face ID,
-            wherever you are.
-          </p>
-          <ul class="points">
-            {approveBullets.map((b) => <li>{b}</li>)}
-          </ul>
-        </div>
-        <figure class="device device-phone solo">
-          <RimFigure
-            {...fig('phone-approval')}
-            alt="Tailscode on iPhone: a chat stopped at an approval, the edit shown as a diff, with Allow once, Always and Deny"
-            sizes="(min-width: 1024px) 300px, 60vw"
-          />
-          <figcaption>
-            <strong>The exact edit</strong>
-            Shown as a diff before you allow it.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band bleed" style="--c:var(--gold)" aria-label="Get Tailscode">
-      <div class="inner">
-        <p class="display small">That is the app. <span class="lit">It is free.</span></p>
-        <div class="hero-actions">
-          <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-          <AppStoreBadge href={macStoreUrl} platform="mac" />
-          <a href={aurUrl} target="_blank" rel="noopener noreferrer" class="ghost-btn"
-            >Linux: AUR ↗</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <section id="terminal" class="scene bleed terminal" style="--c:var(--green)">
-      <svg
-        class="sky rim-night"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        {terminalSky.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill={s.tint} opacity={s.o} />)}
-      </svg>
-      <div class="inner">
-        <p class="kicker">Terminal</p>
-        <h2 class="display">A real terminal. <span class="lit">On every screen.</span></h2>
-        <span class="signal" aria-hidden="true"></span>
-        <p class="lead">
-          When you want the shell itself, it is there: your machine’s own login shell, kept by the
-          server and drawn natively on the phone, the iPad, the Mac and Linux.
-        </p>
-
-        <div class="lineup">
-          <figure class="lineup-desk">
-            <RimFigure
-              {...fig('display-terminal')}
-              alt="Tailscode for Linux on a desktop display: the terminal pane under the transcript, after git status, swift test and git log"
-              sizes="(min-width: 1024px) 44vw, 92vw"
-            />
-            <figcaption><strong>Linux</strong> desktop</figcaption>
-          </figure>
-          <figure class="lineup-mac">
-            <RimFigure
-              {...fig('mac-terminal')}
-              alt="Tailscode on a MacBook Pro: the same terminal pane under the transcript"
-              sizes="(min-width: 1024px) 38vw, 92vw"
-            />
-            <figcaption><strong>macOS</strong> MacBook Pro</figcaption>
-          </figure>
-          <figure class="lineup-pad">
-            <RimFigure
-              {...fig('pad-terminal')}
-              alt="Tailscode on iPad: the terminal as its own screen beside the chat list"
-              sizes="(min-width: 1024px) 28vw, 70vw"
-            />
-            <figcaption><strong>iPadOS</strong> iPad Pro</figcaption>
-          </figure>
-          <figure class="lineup-phone">
-            <RimFigure
-              {...fig('phone-terminal')}
-              alt="Tailscode on iPhone: the terminal with a bar of escape, tab, control and arrow keys above the keyboard"
-              sizes="(min-width: 1024px) 12vw, 34vw"
-            />
-            <figcaption><strong>iOS</strong> iPhone</figcaption>
-          </figure>
-        </div>
-
-        <div class="split tty-row">
-          <div
-            class="tty"
-            data-strip
-            role="img"
-            aria-label="The shell on the demo machine after three commands"
-          >
-            <p class="tty-caption">bash · ~/dev/pulse-ios on studio</p>
-            <div class="tty-lines">
-              {
-                tty.map((line) => (
-                  <div>
-                    {line.map((part) => (
-                      <span class={part.k ? `tty-${part.k}` : undefined}>{part.t}</span>
-                    ))}
-                  </div>
-                ))
-              }
-              <div>
-                <span class="tty-prompt">pulse-ios ❯</span>
-                <span class="tty-cursor"></span>
-              </div>
-            </div>
-          </div>
-          <div>
-            <ul class="cards two">
-              {
-                terminalPoints.map((p) => (
-                  <li>
-                    <h3>{p.head}</h3>
-                    <p>{p.body}</p>
-                  </li>
-                ))
-              }
-            </ul>
-            <p class="fine">{terminalAvailability}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="desks" class="scene first" style="--c:var(--blue)">
-      <p class="kicker">Desks</p>
-      <h2 class="display">Three desks. <span class="lit">One vocabulary.</span></h2>
-      <span class="signal" aria-hidden="true"></span>
-      <p class="lead">
-        The phone is the remote. On iPad, the Mac and Linux it is a desk: panes tile with the keys
-        you already know, and every one of them shows the same conversations.
-      </p>
-      <figure class="wide full">
-        <RimFigure
-          {...fig('desk-split')}
-          alt="Tailscode for Linux: four panes tiled in one window, a live turn in one, a debrief waiting in another and two more conversations beside them"
-          sizes="(min-width: 1152px) 1100px, 96vw"
-        />
-        <figcaption>
-          <strong>Linux</strong>
-          Four panes, four sessions, the live count in the title bar.
-        </figcaption>
-      </figure>
-      <div class="duo-wide">
-        <figure class="wide">
-          <RimFigure
-            {...fig('mac-split')}
-            alt="Tailscode on the Mac: three conversations in tiled panes in one window with Liquid Glass chrome"
-            sizes="(min-width: 1152px) 540px, 96vw"
-          />
-          <figcaption>
-            <strong>Mac</strong>
-            The same splits under Apple’s glass.
-          </figcaption>
-        </figure>
-        <figure class="wide">
-          <RimFigure
-            {...fig('pad-live')}
-            alt="Tailscode on iPad: the workspace, places and servers in the sidebar, every chat beside it, a live turn with its Ironwit head filling the rest"
-            sizes="(min-width: 1152px) 540px, 96vw"
-          />
-          <figcaption>
-            <strong>iPad</strong>
-            A workspace, not a stretched phone.
-          </figcaption>
-        </figure>
-      </div>
-      <ul class="cards three clients">
+    <section id="faq" class="band questions">
+      <h2>Questions</h2>
+      <div>
         {
-          clients.map((cl) => (
-            <li>
-              <h3>{cl.name}</h3>
-              <p class="stack">{cl.stack}</p>
-              <p>{cl.note}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <DuoCombo slug="tailscode" name={app.shortName} accent={accent} sectionClass="duo" />
-    </section>
-
-    <section id="far-reach" class="scene bleed rim" style="--c:var(--gold)">
-      <div class="inner">
-        <div class="split">
-          <div>
-            <p class="kicker">The look</p>
-            <h2 class="display">Far Reach. <span class="lit">A theme that is a place.</span></h2>
-            <span class="signal" aria-hidden="true"></span>
-            <p class="lead">
-              Signal lights over deep space by night, one sun over the dunes by day. Every picture
-              on this page wears it, and the page turns with your own light and dark. It is one of
-              ten themes, each with two faces.
-            </p>
-            <ul class="legend">
-              {
-                signals.map((b) => (
-                  <li style={`--c:var(--${b.tone})`}>
-                    <span class="signal mini" aria-hidden="true" />
-                    <strong>{b.name}</strong>
-                    <span>{b.means}</span>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-          <figure class="faces">
-            <img
-              src={screenshotUrl(`${shotBase}/far-n-desk-terminal.webp`)}
-              width={facts['desk-terminal'].w}
-              height={facts['desk-terminal'].h}
-              alt="Tailscode for Linux in Far Reach by night: stars behind the transcript"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="face-day"
-              src={screenshotUrl(`${shotBase}/far-d-desk-terminal.webp`)}
-              width={facts['desk-terminal'].w}
-              height={facts['desk-terminal'].h}
-              alt="The same window by day: sand, ink and one sun on the horizon"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              <strong>One window, both faces</strong>
-              Night on the left, day on the right.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="cloud-nine" class="scene bleed nine" style="--c:var(--pink)">
-      <svg
-        class="sky rim-night"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMax slice"
-        aria-hidden="true"
-      >
-        <defs>
-          <mask id="nine-crescent">
-            <rect width="1600" height="900" fill="#fff"></rect>
-            <circle cx="1352" cy="148" r="44" fill="#000"></circle>
-          </mask>
-          <radialGradient id="nine-moon-glow">
-            <stop offset="0" stop-color="#ffb3d9" stop-opacity="0.35"></stop>
-            <stop offset="1" stop-color="#ffb3d9" stop-opacity="0"></stop>
-          </radialGradient>
-        </defs>
-        {nineGlitter.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill={s.tint} opacity={s.o} />)}
-        {nineSparkles.map((d) => <path d={d} fill="#fff8fc" opacity="0.85" />)}
-        {nineHearts.map((d) => <path d={d} fill="#ffc9e3" opacity="0.55" />)}
-        <circle cx="1330" cy="170" r="140" fill="url(#nine-moon-glow)"></circle>
-        <circle cx="1330" cy="170" r="50" fill="#fff3e3" mask="url(#nine-crescent)"></circle>
-        <g fill="#d9b8ff" opacity="0.07">
-          <rect x="0" y="840" width="1600" height="60"></rect>
-          {farClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
-        </g>
-        <g fill="#ffb8dc" opacity="0.09">
-          <rect x="0" y="890" width="1600" height="10"></rect>
-          {nearClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
-        </g>
-      </svg>
-      <svg
-        class="sky rim-day"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMax slice"
-        aria-hidden="true"
-      >
-        {
-          rainbow.map((tint, i) => (
-            <circle
-              cx="1240"
-              cy="940"
-              r={420 - i * 22}
-              fill="none"
-              stroke={tint}
-              stroke-width="22"
-              opacity="0.7"
-            />
-          ))
-        }
-        <path d={heartPath(1500, 330, 16)} fill="#ffa6cf" opacity="0.8"></path>
-        <g fill="#ffffff" opacity="0.6">
-          <rect x="0" y="840" width="1600" height="60"></rect>
-          {farClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
-        </g>
-        <g fill="#ffd6ea" opacity="0.7">
-          <rect x="0" y="890" width="1600" height="10"></rect>
-          {nearClouds.map((b) => <circle cx={b.x} cy={b.y} r={b.r} />)}
-        </g>
-      </svg>
-      <div class="inner">
-        <div class="split">
-          <div>
-            <p class="kicker">Another place</p>
-            <h2 class="display">
-              Cloud Nine. <span class="lit">A place in the clouds.</span>
-            </h2>
-            <span class="signal" aria-hidden="true"></span>
-            <p class="lead">
-              Sparkles and pink hearts over moonlit clouds by night, a rainbow over candy-floss
-              clouds by day, and the work an agent hands off wrapped in polka dots. It is the second
-              theme that is a place, and every signal is a glowing gel pen.
-            </p>
-            <ul class="legend">
-              {
-                pens.map((b) => (
-                  <li style={`--c:var(--${b.tone})`}>
-                    <span class="signal mini" aria-hidden="true" />
-                    <strong>{b.name}</strong>
-                    <span>{b.means}</span>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-          <figure class="faces">
-            <img
-              src={screenshotUrl(`${shotBase}/cn-n-desk-terminal.webp`)}
-              width={facts['desk-terminal'].w}
-              height={facts['desk-terminal'].h}
-              alt="Tailscode for Linux in Cloud Nine by night: glitter, a crescent moon and clouds behind the transcript"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="face-day"
-              src={screenshotUrl(`${shotBase}/cn-d-desk-terminal.webp`)}
-              width={facts['desk-terminal'].w}
-              height={facts['desk-terminal'].h}
-              alt="The same window by day: candy floss, a rainbow and a heart on the horizon"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              <strong>One window, both faces</strong>
-              Night on the left, day on the right.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="scene first" style="--c:var(--blue)">
-      <details class="more">
-        <summary>
-          <span class="kicker">Everything</span>
-          <span class="display small">What {app.shortName} does, in full</span>
-        </summary>
-        <ul class="cards three compact">
-          {
-            c.features.map((feature) => (
-              <li>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </details>
-    </section>
-
-    {
-      showsWorld(app.worldRating) && (
-        <section id="ratings" class="scene" style="--c:var(--gold)">
-          <p class="kicker">Ratings</p>
-          <h2 class="display small">Rated in {app.worldRating.countries.length} countries</h2>
-          <span class="signal" aria-hidden="true" />
-          <WorldRatings world={app.worldRating} />
-        </section>
-      )
-    }
-
-    {
-      c.pricing && (
-        <section id="pricing" class="scene" style="--c:var(--gold)">
-          <p class="kicker">Pricing</p>
-          <h2 class="display small">{c.pricing.heading}</h2>
-          <span class="signal" aria-hidden="true" />
-          <div class="plans">
-            {[c.pricing.free, c.pricing.premium].map((plan, i) => (
-              <div class:list={['plan', i === 1 && 'pro']}>
-                <h3>{plan.title}</h3>
-                <p class="price">{plan.price}</p>
-                <ul>
-                  {plan.items.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          {c.pricing.footnote && <p class="fine">{c.pricing.footnote}</p>}
-        </section>
-      )
-    }
-
-    <section id="faq" class="scene" style="--c:var(--green)">
-      <p class="kicker">Questions</p>
-      <h2 class="display small">Questions, answered</h2>
-      <span class="signal" aria-hidden="true"></span>
-      <div class="faq">
-        {
-          c.faq.map((item, i) => (
-            <details open={i === 0}>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
+          c.faq.map(({ q, a }) => (
+            <details>
+              <summary>
+                <h3>{q}</h3>
+              </summary>
+              <p>{a}</p>
             </details>
           ))
         }
       </div>
     </section>
 
-    <section class="closing bleed" style="--c:var(--gold)">
-      <svg
-        class="sky rim-night"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        {closingSky.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill={s.tint} opacity={s.o} />)}
-      </svg>
-      <div class="inner">
-        {
-          app.iconLocal && (
-            <AppIcon
-              src={app.iconLocal}
-              width={72}
-              height={72}
-              displayWidths={[64, 72]}
-              class="hero-icon closing-icon"
-            />
-          )
-        }
-        <h2 class="display">{c.ctaLine}</h2>
-        <span class="signal" aria-hidden="true"></span>
-        <p class="lead">{c.pricingNote}</p>
-        <div class="hero-actions">
-          <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-          <AppStoreBadge href={macStoreUrl} platform="mac" />
-          <a href={aurUrl} target="_blank" rel="noopener noreferrer" class="ghost-btn"
-            >Linux: AUR ↗</a
-          >
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="ghost-btn"
-            >GitHub ↗</a
-          >
-        </div>
-        <p class="meta">
-          {app.version && <span>v{app.version}</span>}
-          {app.minimumOsVersion && <span>requires iOS {app.minimumOsVersion}+</span>}
-          {
-            releaseUrl && (
-              <a href={releaseUrl} target="_blank" rel="noopener noreferrer">
-                Releases ↗
-              </a>
-            )
-          }
-          <a href="/tailscode/support/">Support ↗</a>
-          <a href="/tailscode/privacy/">Privacy ↗</a>
-          <span>by {app.sellerName ?? 'Midgar Oy'}</span>
-        </p>
-      </div>
+    <section id="get" class="band last">
+      <h2>Your agents stay at the desk. You don’t have to.</h2>
+      <GetTailscode
+        phoneUrl={app.appStoreUrl}
+        macUrl={macStoreUrl}
+        releaseUrl={releaseUrl}
+        {rated}
+      />
     </section>
-
-    <section class="siblings">
-      <p class="kicker">More apps</p>
-      <div>
-        {
-          siblings.map((s) => (
-            <a href={`/${s.slug}/`}>
-              {s.iconLocal && (
-                <AppIcon
-                  src={s.iconLocal}
-                  width={24}
-                  height={24}
-                  displayWidths={[24]}
-                  class="h-6 w-6 rounded-md object-cover"
-                />
-              )}
-              <span>{s.shortName}</span>
-            </a>
-          ))
-        }
-        <a href="/apps/">all apps →</a>
-      </div>
-    </section>
-
-    <aside
-      class="dock"
-      aria-label="Get Tailscode"
-      data-ios={app.appStoreUrl}
-      data-mac={macStoreUrl}
-      data-linux={aurUrl}
-    >
-      {
-        app.iconLocal && (
-          <AppIcon
-            src={app.iconLocal}
-            width={36}
-            height={36}
-            displayWidths={[36]}
-            class="dock-icon"
-          />
-        )
-      }
-      <p>
-        <strong>{app.shortName}</strong>
-        <span>Free, with a demo inside</span>
-      </p>
-      <a class="dock-go" href={app.appStoreUrl} target="_blank" rel="noopener noreferrer"
-        >Get the app</a
-      >
-    </aside>
   </div>
+</Shell>
 
-  <dialog
-    id="shot-lightbox"
-    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center border-0 bg-black/90 p-0 backdrop-blur-sm open:flex"
-    aria-label="Screenshot at full resolution"
-  >
-    <img id="shot-lightbox-img" alt="" draggable="false" />
-    <button
-      type="button"
-      data-lightbox-close
-      aria-label="Close"
-      class="fixed right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-xl text-white/80 transition-colors hover:text-white"
-    >
-      ✕
-    </button>
-    <button
-      type="button"
-      data-lightbox-prev
-      aria-label="Previous screenshot"
-      class="fixed left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-xl text-white/80 transition-colors hover:text-white sm:flex"
-    >
-      ‹
-    </button>
-    <button
-      type="button"
-      data-lightbox-next
-      aria-label="Next screenshot"
-      class="fixed right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-xl text-white/80 transition-colors hover:text-white sm:flex"
-    >
-      ›
-    </button>
-  </dialog>
+<script>
+  import { startScenes, startShelf } from '../../lib/tailscode-scenes';
+  import { followOldLink } from '../../lib/tailscode-shell';
+  followOldLink();
+  startScenes();
+  startShelf();
+</script>
 
-  <script>
-    import { onSwipe, preloadAround } from '@utils/picture-viewer';
-
-    /// Opens any picture with a full-resolution twin in a dialog, and goes through the ones showing
-    /// in this theme by button, arrow key or swipe. A press on the open picture zooms to its real size.
-    function startViewer(box: HTMLDialogElement, view: HTMLImageElement) {
-      const pictures = Array.from(document.querySelectorAll<HTMLImageElement>('img[data-full]'));
-      const full = (picture: HTMLImageElement) => picture.dataset.full ?? picture.src;
-      let rail: HTMLImageElement[] = [];
-      let at = 0;
-
-      const show = (index: number) => {
-        at = (index + rail.length) % rail.length;
-        view.src = full(rail[at]);
-        view.alt = rail[at].alt;
-        view.classList.remove('zoomed');
-        preloadAround(rail.map(full), at);
-      };
-
-      const open = (picture: HTMLImageElement) => {
-        rail = pictures.filter((other) => other.offsetParent !== null);
-        show(rail.indexOf(picture));
-        box.showModal();
-      };
-
-      pictures.forEach((picture) => {
-        picture.tabIndex = 0;
-        picture.setAttribute('role', 'button');
-        picture.setAttribute('aria-haspopup', 'dialog');
-        picture.addEventListener('click', () => open(picture));
-        picture.addEventListener('keydown', (event) => {
-          if (event.key !== 'Enter' && event.key !== ' ') return;
-          event.preventDefault();
-          open(picture);
-        });
-      });
-
-      box.addEventListener('click', (event) => {
-        const target = event.target as HTMLElement;
-        if (target === view) view.classList.toggle('zoomed');
-        else if (target.closest('[data-lightbox-prev]')) show(at - 1);
-        else if (target.closest('[data-lightbox-next]')) show(at + 1);
-        else if (target === box || target.closest('[data-lightbox-close]')) box.close();
-      });
-      box.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') show(at - 1);
-        else if (event.key === 'ArrowRight') show(at + 1);
-      });
-      box.addEventListener('close', () => view.removeAttribute('src'));
-      onSwipe(box, (delta) => {
-        if (!view.classList.contains('zoomed')) show(at + delta);
-      });
-    }
-
-    const box = document.querySelector<HTMLDialogElement>('#shot-lightbox');
-    const view = document.querySelector<HTMLImageElement>('#shot-lightbox-img');
-    if (box && view) startViewer(box, view);
-  </script>
-
-  <script>
-    const root = document.querySelector<HTMLElement>('.ts');
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (root && !calm && 'IntersectionObserver' in window) {
-      root.classList.add('wakes');
-      const lit = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('is-lit');
-            lit.unobserve(entry.target);
-          }
-        },
-        { threshold: 0.6 }
-      );
-      root.querySelectorAll('.signal').forEach((signal) => lit.observe(signal));
-    }
-  </script>
-
-  <script>
-    const dock = document.querySelector<HTMLElement>('.dock');
-    const hero = document.querySelector('.ts .hero');
-    const closing = document.querySelector('.ts .closing');
-    if (dock && hero && closing && 'IntersectionObserver' in window) {
-      const go = dock.querySelector<HTMLAnchorElement>('.dock-go');
-      const agent = navigator.userAgent;
-      const touchMac = /Macintosh/.test(agent) && navigator.maxTouchPoints > 1;
-      if (go && /Linux|X11/.test(agent) && !/Android/.test(agent)) {
-        go.href = dock.dataset.linux ?? go.href;
-        go.textContent = 'Install from the AUR';
-      } else if (go && /Macintosh/.test(agent) && !touchMac) {
-        go.href = dock.dataset.mac ?? go.href;
-        go.textContent = 'Get it for Mac';
-      }
-      let pastHero = false;
-      let atEnd = false;
-      const sync = () => dock.classList.toggle('is-on', pastHero && !atEnd);
-      new IntersectionObserver(([entry]) => {
-        pastHero = !entry.isIntersecting;
-        sync();
-      }).observe(hero);
-      new IntersectionObserver(([entry]) => {
-        atEnd = entry.isIntersecting || entry.boundingClientRect.top < 0;
-        sync();
-      }).observe(closing);
-    }
-  </script>
-
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <ScrollStrips />
-</BaseLayout>
-
-<style is:global>
-  @font-face {
-    font-family: 'Space Grotesk';
-    font-style: normal;
-    font-weight: 300 700;
-    font-display: swap;
-    src: url('/fonts/space-grotesk-var-latin.woff2') format('woff2');
+<style>
+  :where(h2 + p, .words p) {
+    max-width: 34rem;
+    margin: 1.25rem 0 0;
+    font-size: 1.1875rem;
+    color: var(--soft);
   }
 
-  @font-face {
-    font-family: 'Arial as Space Grotesk';
-    font-weight: 400;
-    src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
-    size-adjust: 109.2%;
-    ascent-override: 90.1%;
-    descent-override: 26.7%;
-    line-gap-override: 0%;
-  }
-
-  @font-face {
-    font-family: 'Arial as Space Grotesk';
-    font-weight: 700;
-    src:
-      local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
-      local('LiberationSans-Bold');
-    size-adjust: 100.2%;
-    ascent-override: 98.2%;
-    descent-override: 29.1%;
-    line-gap-override: 0%;
-  }
-
-  body {
-    overflow-x: clip;
-  }
-
-  .ts {
-    --display: 'Space Grotesk', 'Arial as Space Grotesk', system-ui, sans-serif;
-    --inner: calc(min(100vw, var(--shell-max)) - 2 * var(--shell-gutter));
-    --canvas: #f4e6d0;
-    --raised: #ecdcc2;
-    --rule: #dccaa9;
-    --text: #2b2118;
-    --dim: #62523e;
-    --blue: #13559d;
-    --gold: #784b00;
-    --red: #a4201a;
-    --green: #1f6128;
-    --violet: #683ca8;
-    --c: var(--blue);
+  .hero {
     position: relative;
     isolation: isolate;
-    color: var(--text);
-    font-family:
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      sans-serif;
+    --phone: clamp(38rem, 100svh - 9.5rem, 54rem);
+    --u: calc(var(--phone) / 90);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+    width: 100%;
+    min-height: calc(var(--phone) + 5.5rem + 24 * var(--u));
+    padding: 5.5rem max(1.25rem, 50% - 38.75rem) 0;
+    overflow: clip;
   }
 
-  html.dark .ts {
-    --canvas: #05070c;
-    --raised: #0b0f17;
-    --rule: #1a2130;
-    --text: #dfe5ee;
-    --dim: #8590a3;
-    --blue: #56b3ff;
-    --gold: #ffd23f;
-    --red: #ff4a45;
-    --green: #5fe08a;
-    --violet: #b98bff;
-  }
-
-  .ts::before {
+  .hero::after {
     content: '';
     position: absolute;
-    inset: 0 calc(50% - 50vw);
-    z-index: -2;
-    background: var(--canvas);
-  }
-
-  .ts a:focus-visible {
-    outline: 2px solid var(--c);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  .ts .crumbs {
-    display: none;
-    padding-block: 2rem 1rem;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.75rem;
-    color: var(--dim);
-  }
-
-  .ts .crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ts .crumbs a:hover {
-    color: var(--blue);
-  }
-
-  @media (min-width: 640px) {
-    .ts .crumbs {
-      display: block;
-    }
-  }
-
-  .ts .bleed {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-  }
-
-  .ts .inner,
-  .ts .hero-inner {
-    width: var(--inner);
-    margin-inline: auto;
-  }
-
-  .ts .display {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2.1rem, 4.6vw, 3.6rem);
-    letter-spacing: -0.035em;
-    line-height: 1.02;
-    text-wrap: balance;
-    color: var(--text);
-    margin: 0;
-  }
-
-  .ts .display.stack .lit {
-    display: block;
-  }
-
-  .ts .display.small {
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-  }
-
-  .ts h3.display.small {
-    margin-bottom: 1rem;
-  }
-
-  .ts .lit {
-    color: var(--c);
-  }
-
-  html.dark .ts .lit {
-    text-shadow:
-      0 0 18px color-mix(in srgb, var(--c) 55%, transparent),
-      0 0 46px color-mix(in srgb, var(--c) 28%, transparent);
-  }
-
-  .ts .kicker {
-    font-family: theme('fontFamily.mono');
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--c);
-    margin: 0 0 0.9rem;
-  }
-
-  .ts .kicker .beta {
-    margin-left: 0.5rem;
-    padding: 0.1rem 0.45rem;
-    border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
-    border-radius: 999px;
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
-  }
-
-  .ts .signal {
-    display: block;
-    width: min(11rem, 48%);
-    height: 9px;
-    margin: 1.05rem 0 1.4rem;
-    background:
-      radial-gradient(circle at 4.5px 50%, var(--c) 0 3.6px, transparent 4.4px),
-      linear-gradient(90deg, transparent 13px, var(--c) 13px, transparent) center / 100% 1px
-        no-repeat;
-  }
-
-  html.dark .ts .signal {
-    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 75%, transparent))
-      drop-shadow(0 0 14px color-mix(in srgb, var(--c) 45%, transparent));
-  }
-
-  .ts.wakes .signal {
-    opacity: 0.12;
-    transition: opacity 0.6s ease-out;
-  }
-
-  .ts.wakes .signal.is-lit {
-    opacity: 1;
-  }
-
-  .ts .signal.mini {
-    width: 2.6rem;
-    margin: 0;
-    opacity: 1;
-  }
-
-  .ts .lead {
-    max-width: 44rem;
-    margin: 0 0 1.6rem;
-    font-size: 1.1rem;
-    line-height: 1.62;
-    color: var(--dim);
-  }
-
-  .ts .fine {
-    max-width: 46rem;
-    margin: 1.2rem 0 0;
-    font-size: 0.82rem;
-    line-height: 1.6;
-    color: var(--dim);
-  }
-
-  .ts .fine a {
-    color: var(--blue);
-    text-decoration: underline dotted;
-    text-underline-offset: 3px;
-  }
-
-  .ts .sky {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: auto 0 0;
     z-index: -1;
+    height: 10rem;
+    background: linear-gradient(transparent, var(--night));
     pointer-events: none;
   }
 
-  .ts .hero {
-    position: relative;
-    isolation: isolate;
-    padding: clamp(2.2rem, 5vw, 4.5rem) 0 clamp(2.8rem, 6vw, 5.5rem);
-    overflow: hidden;
-    background: linear-gradient(180deg, #f7ecd9 0%, var(--canvas) 70%);
-  }
-
-  html.dark .ts .hero {
-    background:
-      radial-gradient(55% 60% at 84% 6%, rgb(42 91 208 / 0.2), transparent 70%),
-      radial-gradient(45% 55% at 6% 100%, rgb(86 179 255 / 0.07), transparent 70%),
-      linear-gradient(180deg, #070a12 0%, var(--canvas) 100%);
-  }
-
-  .ts .hero-inner {
-    display: grid;
-    gap: 2.6rem;
-    align-items: center;
+  .hero-words {
+    align-self: start;
+    max-width: 43rem;
+    padding-top: clamp(0.5rem, (100svh - 45rem) * 0.55, 7rem);
   }
 
   @media (min-width: 1024px) {
-    .ts .hero-inner {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 2.5rem;
+    .headline {
+      font-size: min(clamp(2.75rem, 1.4rem + 4.2vw, 4.75rem), 8.5svh);
     }
   }
 
-  .ts .hero-app {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.4rem;
+  .hero-words > p:not([class]) {
+    max-width: 31rem;
+    margin: clamp(1.1rem, 2.8svh, 1.6rem) 0 clamp(1.3rem, 3.4svh, 1.9rem);
+    font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.45;
+    color: #dcdff6;
   }
 
-  .ts .hero-app h1 {
-    margin: 0;
-    font-family: var(--display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+  .hero-words .terms {
+    margin: 1.1rem 0 0;
+    max-width: 30rem;
+    font-size: 1rem;
+    color: var(--soft);
   }
 
-  .ts .hero-app span {
-    font-size: 0.95rem;
-    color: var(--dim);
-  }
-
-  .ts .hero-icon {
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 0.95rem;
-    object-fit: cover;
-    box-shadow: 0 14px 40px -12px color-mix(in srgb, var(--accent) 60%, transparent);
-  }
-
-  .ts .edition {
-    margin-bottom: 0.7rem;
-    color: var(--gold);
-  }
-
-  .ts .edition a:hover {
+  .terms a {
+    display: block;
+    width: fit-content;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-color: #ffffff55;
+    text-underline-offset: 0.25em;
   }
 
-  .ts .hero-title {
-    font-size: clamp(2.6rem, 5.2vw, 4.1rem);
-    line-height: 0.98;
-    margin-bottom: 1.4rem;
+  .get.large {
+    min-height: 3.5rem;
+    padding: 0 1.75rem;
+    border-radius: 1rem;
+    font-size: 1.1875rem;
   }
 
-  .ts .hero-sub {
-    max-width: 36rem;
-    margin: 0 0 1.4rem;
-    font-size: 1.12rem;
-    line-height: 1.62;
-    color: var(--dim);
+  .hero-phone {
+    position: relative;
+    height: var(--phone);
+    margin-right: 1.5rem;
   }
 
-  .ts .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .hush {
+    position: absolute;
+    right: max(1.25rem, 50% - 38.75rem);
+    bottom: 1.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--soft);
   }
 
-  .ts .chips a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.7rem;
-    border: 1px solid color-mix(in srgb, var(--green) 45%, transparent);
-    border-radius: 999px;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--green);
-    transition: background-color 0.2s;
+  .hush:hover {
+    background: #ffffff14;
   }
 
-  .ts .chips a:hover {
-    background: color-mix(in srgb, var(--green) 12%, transparent);
-  }
-
-  .ts .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .ts .ghost-btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 1.1rem;
-    border: 1px solid color-mix(in srgb, var(--blue) 50%, transparent);
-    border-radius: 0.65rem;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--blue);
-    transition:
-      background-color 0.2s,
-      border-color 0.2s;
-  }
-
-  .ts .ghost-btn:hover {
-    background: color-mix(in srgb, var(--blue) 12%, transparent);
-    border-color: var(--blue);
-  }
-
-  .ts .get {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    margin: 0 0 1rem;
-  }
-
-  .ts .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.2rem;
-    margin: 0.85rem 0 0;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .ts .hero-links a {
-    color: var(--blue);
-  }
-
-  .ts .hero-links a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .ts .qr {
+  .hush[hidden] {
     display: none;
-    flex: none;
-    width: 6.6rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.3;
-    text-align: center;
-    color: var(--dim);
   }
 
-  .ts .qr svg {
+  .works {
+    padding: 3rem 0 7.5rem;
+  }
+
+  .works p {
+    max-width: 56rem;
+    margin: 0;
+    font-size: clamp(1.5rem, 1rem + 1.7vw, 2.25rem);
+    font-weight: 320;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: #e4e6fb;
+    text-wrap: balance;
+  }
+
+  .anything {
+    padding-bottom: 7.5rem;
+  }
+
+  .anything h2 {
+    max-width: 24ch;
+  }
+
+  .raid {
+    padding-top: 7.5rem;
+  }
+
+  .raid video {
+    display: block;
+    width: min(100%, 120rem);
+    height: auto;
+    margin: 3rem auto 0;
+    background: #120f1c;
+  }
+
+  @media (scripting: none) {
+    .raid video {
+      background: var(--still) center / cover;
+    }
+  }
+
+  @media (min-width: 1921px) {
+    .raid video {
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+  }
+
+  .faces {
+    position: relative;
+    padding-top: 7.5rem;
+    overflow-x: clip;
+  }
+
+  .faces .words {
+    position: relative;
+    z-index: 1;
+  }
+
+  .faces > picture img {
     display: block;
     width: 100%;
     height: auto;
-    margin-bottom: 0.45rem;
-    border-radius: 0.6rem;
-    box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.55);
+    margin-top: -5rem;
+    mask-image: linear-gradient(transparent, #000 24%, #000 88%, transparent);
   }
 
-  @media (min-width: 1024px) and (pointer: fine) {
-    .ts .qr {
-      display: block;
-    }
-  }
-
-  .ts .hero-note {
-    margin: 0 0 1rem;
-    font-size: 0.86rem;
-    color: var(--dim);
-  }
-
-  .ts .proof {
-    padding: 1.3rem 0 1.4rem;
-    border-block: 1px solid var(--rule);
-    background: color-mix(in srgb, var(--raised) 70%, transparent);
-  }
-
-  .ts .proof .inner {
-    display: grid;
-    gap: 0.85rem;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .ts .proof-facts {
+  .acts {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.3rem 1.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  @media (min-width: 48rem) {
-    .ts .proof-facts {
-      column-gap: 0;
-    }
-
-    .ts .proof-facts li + li::before {
-      content: '·';
-      margin: 0 0.7rem;
-      color: var(--dim);
-    }
-  }
-
-  .ts .works {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.4rem 0.5rem;
-    margin: 0;
-    font-size: 0.84rem;
-    color: var(--dim);
-  }
-
-  .ts .works span {
-    margin-right: 0.3rem;
-  }
-
-  .ts .works b {
-    padding: 0.2rem 0.65rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    font-weight: 600;
-    color: var(--text);
-    background: color-mix(in srgb, var(--canvas) 60%, transparent);
-  }
-
-  .ts .nudge {
-    margin: 1.2rem 0 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .ts .nudge a {
-    color: var(--c);
-  }
-
-  .ts .nudge a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .ts .band {
-    padding: clamp(2.4rem, 5vw, 3.4rem) 0;
-    border-top: 1px solid var(--rule);
-    background: color-mix(in srgb, var(--raised) 70%, transparent);
-  }
-
-  .ts .band .inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.4rem 2rem;
-  }
-
-  .ts .band p {
-    margin: 0;
-  }
-
-  .ts .hero-rating {
-    margin: 0.8rem 0 0;
-    font-size: 0.9rem;
-  }
-
-  .ts .stage {
-    position: relative;
-    width: 100%;
-    max-width: 46rem;
-    margin-inline: auto;
-    aspect-ratio: 100 / 66;
-  }
-
-  .ts .stage img {
-    position: absolute;
-    height: auto;
-    filter: drop-shadow(0 26px 34px rgb(0 0 0 / 0.42));
-  }
-
-  html:not(.dark) .ts .stage img {
-    filter: drop-shadow(0 22px 26px rgb(74 52 24 / 0.3));
-  }
-
-  .ts .stage-mac {
-    top: 0;
-    right: 0;
-    width: 94%;
-  }
-
-  .ts .stage-phone {
-    left: 0;
-    bottom: 0;
-    width: 25%;
-  }
-
-  @media (min-width: 1024px) {
-    .ts .stage {
-      width: min(132%, calc(100% + (100vw - var(--inner)) / 2 - 0.5rem));
-      max-width: none;
-    }
-  }
-
-  .ts .scene {
-    padding: clamp(3rem, 5.5vw, 4.6rem) 0;
-    border-top: 1px solid var(--rule);
-    scroll-margin-top: 4.5rem;
-  }
-
-  .ts .scene.first {
-    border-top: 0;
-  }
-
-  .ts .scene.bleed {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-top: 0;
-  }
-
-  .ts .sub {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    padding-top: clamp(2.6rem, 5vw, 3.6rem);
-    border-top: 1px dashed var(--rule);
-    scroll-margin-top: 4.5rem;
-  }
-
-  .ts .split {
-    display: grid;
-    gap: 2.6rem;
-    align-items: center;
-  }
-
-  @media (min-width: 1024px) {
-    .ts .split {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 4rem;
-    }
-
-    .ts .split.flip > :first-child {
-      order: 2;
-    }
-
-    .ts .split.flip {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    }
-  }
-
-  .ts .points {
-    display: grid;
-    gap: 0.8rem;
-    max-width: 46rem;
-    margin: 0 0 2.2rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ts .points li {
-    position: relative;
-    padding-left: 1.3rem;
-    font-size: 0.98rem;
-    line-height: 1.58;
-    color: var(--text);
-  }
-
-  .ts .points li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.72em;
-    width: 0.7rem;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--c);
-  }
-
-  html.dark .ts .points li::before {
-    box-shadow: 0 0 8px var(--c);
-  }
-
-  .ts .points.cols3 {
-    margin: 2.2rem 0 0;
-  }
-
-  @media (min-width: 900px) {
-    .ts .points.cols3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem 2.6rem;
-      max-width: none;
-    }
-  }
-
-  .ts .cards {
-    display: grid;
-    gap: 0.9rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 640px) {
-    .ts .cards,
-    .ts .cards.two {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .ts .cards.three {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .ts .cards li {
-    padding: 1.1rem 1.2rem;
-    border: 1px solid var(--rule);
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, var(--raised) 78%, transparent);
-  }
-
-  .ts .cards h3 {
-    margin: 0 0 0.4rem;
-    font-family: var(--display);
-    font-size: 1.02rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-
-  .ts .cards p {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: var(--dim);
-  }
-
-  .ts .cards .stack {
-    margin-bottom: 0.5rem;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    color: var(--c);
-  }
-
-  .ts .clients {
-    margin-top: 2.4rem;
-  }
-
-  .ts .cards.compact li {
-    padding: 0.95rem 1.05rem;
-  }
-
-  .ts .cards.compact h3 {
-    font-size: 0.96rem;
-  }
-
-  .ts .cards.compact p {
-    font-size: 0.84rem;
-  }
-
-  .ts .more summary {
-    display: grid;
-    gap: 0.2rem;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .ts .more summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .ts .more summary .kicker {
-    margin: 0;
-  }
-
-  .ts .more summary .display::after {
-    content: ' +';
-    font-weight: 400;
-    color: var(--c);
-  }
-
-  .ts .more[open] summary .display::after {
-    content: ' –';
-  }
-
-  .ts .more .cards {
-    margin-top: 1.8rem;
-  }
-
-  .ts .plans {
-    display: grid;
-    gap: 1rem;
-  }
-
-  @media (min-width: 768px) {
-    .ts .plans {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .ts .plan {
-    padding: 1.4rem 1.5rem;
-    border: 1px solid var(--rule);
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, var(--raised) 78%, transparent);
-  }
-
-  .ts .plan.pro {
-    border-color: color-mix(in srgb, var(--c) 55%, transparent);
-  }
-
-  .ts .plan h3 {
-    margin: 0;
-    font-family: var(--display);
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-
-  .ts .plan .price {
-    margin: 0.2rem 0 1rem;
-    font-family: var(--display);
-    font-size: 1.7rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--c);
-  }
-
-  .ts .plan ul {
-    display: grid;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: var(--dim);
-  }
-
-  .ts .plan li {
-    position: relative;
-    padding-left: 1.3rem;
-  }
-
-  .ts .plan li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--green);
-    font-weight: 700;
-  }
-
-  .ts .faq {
-    max-width: 52rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .ts .faq details {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .ts .faq summary {
-    display: flex;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1rem 0;
-    font-family: var(--display);
-    font-size: 1.04rem;
-    font-weight: 700;
-    color: var(--text);
+    padding: 1rem 0 0;
+    list-style: none;
+  }
+
+  .acts li {
+    text-align: center;
+  }
+
+  .acts img {
+    width: 9.5rem;
+    height: 9.5rem;
+  }
+
+  .more {
+    padding-top: 7.5rem;
+  }
+
+  .head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .head h2 {
+    max-width: 20ch;
+  }
+
+  .turns {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .turns[hidden] {
+    display: none;
+  }
+
+  .turns button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px #ffffff3d;
+    transition:
+      background-color 0.15s,
+      opacity 0.15s;
+  }
+
+  .turns button:hover:not(:disabled) {
+    background: #ffffff1a;
+  }
+
+  .turns button:disabled {
+    opacity: 0.35;
+  }
+
+  .turns svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .shelf {
+    --phone: 39rem;
+    display: flex;
+    gap: 2.5rem;
+    margin: 3rem 0 0;
+    padding: 0 max(1.25rem, 50% - 38.75rem) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: max(1.25rem, 50% - 38.75rem);
+    list-style: none;
+    scrollbar-color: #ffffff30 transparent;
+  }
+
+  .shelf li {
+    flex: none;
+    width: calc(var(--phone) * 1428 / 2959);
+    scroll-snap-align: start;
+  }
+
+  .shelf h3 {
+    margin: 1.5rem 0 0.3rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .shelf p {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--soft);
+  }
+
+  .on {
+    max-width: none;
+    margin-top: 1.5rem;
+  }
+
+  .on a,
+  .trust a {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+  }
+
+  .desk {
+    padding: 7.5rem 0 4rem;
+  }
+
+  .desk figure {
+    width: min(100% - 5rem, 96rem);
+    margin: 3rem auto 0;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    box-shadow: 0 2.5rem 7rem #2b2f8a59;
+  }
+
+  .desk img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .morning {
+    position: relative;
+    isolation: isolate;
+    --phone: 48rem;
+    --u: calc(var(--phone) / 90);
+    padding-top: 21rem;
+    overflow: clip;
+    background: linear-gradient(
+      var(--night),
+      #14184a 5rem,
+      #3f3a78 11rem,
+      #8a6f9f 17rem,
+      #d3aeb6 23rem,
+      #eed8cc 30rem
+    );
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .morning .words {
+    padding-inline: 1.25rem;
+  }
+
+  .morning .words p {
+    margin-inline: auto;
+    color: #40305c;
+    text-wrap: balance;
+  }
+
+  .morning-phone {
+    display: grid;
+    justify-content: center;
+    padding: 3.5rem 0 calc(26 * var(--u));
+  }
+
+  .stand {
+    position: relative;
+  }
+
+  .morning::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    z-index: -1;
+    height: 9rem;
+    background: linear-gradient(transparent, var(--morning));
+  }
+
+  .day {
+    position: relative;
+    margin-top: -1px;
+    background: var(--morning);
+    color: var(--ink);
+  }
+
+  .day h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .day p {
+    color: var(--soft-ink);
+  }
+
+  .setup {
+    padding: 7rem 0 0;
+  }
+
+  .setup ol {
+    display: grid;
+    gap: 2.75rem 3.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .setup li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    counter-increment: step;
+  }
+
+  .setup li::before {
+    content: counter(step);
+    grid-row: span 3;
+    font-size: 2rem;
+    font-weight: 320;
+    line-height: 1.55rem;
+    color: #8a7fb5;
+  }
+
+  .setup li > :global(*) {
+    grid-column: 2;
+  }
+
+  .setup li p {
+    margin: 0.6rem 0 0;
+    max-width: 30rem;
+  }
+
+  .setup li > :global(.line) {
+    margin-top: 1rem;
+  }
+
+  .trust {
+    padding: 7rem 0;
+  }
+
+  .trust p {
+    max-width: 52rem;
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+    font-weight: 320;
+    line-height: 1.45;
+  }
+
+  .trust a {
+    color: var(--ink);
+  }
+
+  .whole {
+    white-space: nowrap;
+  }
+
+  .pricing {
+    padding-bottom: 7rem;
+  }
+
+  .plans {
+    display: grid;
+    gap: 3rem;
+    margin: 2.75rem 0 2rem;
+  }
+
+  .plans .price {
+    margin: 0.5rem 0 0;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .plans .price span {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .plans .term {
+    margin: 0.6rem 0 1.5rem;
+  }
+
+  .plans ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plans li {
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .small {
+    max-width: 60rem !important;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .questions {
+    padding-bottom: 7rem;
+  }
+
+  .questions > div {
+    margin-top: 2.5rem;
+    columns: 2 26rem;
+    column-gap: 3.5rem;
+  }
+
+  .questions details {
+    break-inside: avoid;
+    border-top: 1px solid var(--rule);
+  }
+
+  .questions summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 0;
     cursor: pointer;
     list-style: none;
   }
 
-  .ts .faq summary::-webkit-details-marker {
+  .questions summary::-webkit-details-marker {
     display: none;
   }
 
-  .ts .faq summary::after {
+  .questions summary::after {
     content: '+';
-    flex: none;
-    font-weight: 400;
-    color: var(--c);
-    transition: transform 0.2s;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #8a7fb5;
   }
 
-  .ts .faq details[open] summary::after {
-    transform: rotate(45deg);
+  .questions [open] summary::after {
+    content: '−';
   }
 
-  .ts .faq p {
-    margin: 0;
-    padding: 0 2rem 1.2rem 0;
-    font-size: 0.95rem;
-    line-height: 1.62;
-    color: var(--dim);
+  .questions h3 {
+    font-size: 1.125rem;
+    font-weight: 440;
   }
 
-  .ts .dock {
-    position: fixed;
-    left: 50%;
-    bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    width: max-content;
-    max-width: calc(100vw - 1.5rem);
-    padding: 0.5rem 0.55rem 0.5rem 0.65rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--raised) 88%, transparent);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.6);
-    visibility: hidden;
-    opacity: 0;
-    transform: translate(-50%, 130%);
-    transition:
-      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 0.3s,
-      visibility 0s 0.3s;
+  .questions p {
+    margin: 0 0 1.25rem;
+    font-size: 1.0625rem;
   }
 
-  .ts .dock.is-on {
-    visibility: visible;
-    opacity: 1;
-    transform: translate(-50%, 0);
-    transition:
-      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 0.3s;
+  .last {
+    padding-bottom: 7rem;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ts .dock,
-    .ts .dock.is-on {
-      transition: none;
-    }
-  }
-
-  .ts .dock-icon {
-    flex: none;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 0.6rem;
-    object-fit: cover;
-  }
-
-  .ts .dock p {
-    display: grid;
-    min-width: 0;
-    margin: 0;
-    font-size: 0.78rem;
-    line-height: 1.3;
-    color: var(--dim);
-  }
-
-  .ts .dock strong {
-    font-family: var(--display);
-    font-size: 0.92rem;
-    color: var(--text);
-  }
-
-  .ts .dock span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ts .dock-go {
-    flex: none;
-    padding: 0.6rem 1.05rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #05070c;
-    background: var(--blue);
-    white-space: nowrap;
-  }
-
-  html:not(.dark) .ts .dock-go {
-    color: #fff;
-  }
-
-  .ts .dock-go:hover {
-    filter: brightness(1.08);
-  }
-
-  .ts .steps {
-    display: grid;
-    gap: 0.9rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ts .steps li {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1rem;
-    padding: 1.1rem 1.2rem;
-    border: 1px solid var(--rule);
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, var(--raised) 78%, transparent);
-  }
-
-  .ts .step-n {
-    font-family: theme('fontFamily.mono');
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--c);
-  }
-
-  .ts .steps h3 {
-    margin: 0 0 0.35rem;
-    font-family: var(--display);
-    font-size: 1.02rem;
-    font-weight: 700;
-  }
-
-  .ts .steps p {
-    margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.58;
-    color: var(--dim);
-  }
-
-  .ts figure {
-    margin: 0;
-  }
-
-  .ts figcaption {
-    margin-top: 0.8rem;
-    font-size: 0.84rem;
-    line-height: 1.5;
-    color: var(--dim);
-  }
-
-  .ts figcaption strong {
-    display: block;
-    font-family: var(--display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--c);
-  }
-
-  .ts .device img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.36));
-  }
-
-  html:not(.dark) .ts .device img,
-  html:not(.dark) .ts .wide img {
-    filter: drop-shadow(0 16px 22px rgb(74 52 24 / 0.26));
-  }
-
-  .ts .device-phone.solo {
-    width: min(70%, 19rem);
-    margin-inline: auto;
-  }
-
-  .ts .pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.4rem;
-    width: min(100%, 34rem);
-    margin-inline: auto;
-  }
-
-  .ts .acts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.4rem 1rem;
-    margin: 0 0 2.4rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ts .acts li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .ts .acts li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .ts .acts picture {
-    display: flex;
-    justify-content: center;
-  }
-
-  .ts .acts img {
-    width: min(100%, 12rem);
-    height: auto;
-  }
-
-  .ts .acts strong {
-    margin-top: 0.4rem;
-    font-family: var(--display);
-    font-size: 1.15rem;
-    letter-spacing: -0.01em;
-  }
-
-  .ts .acts span {
-    font-size: 0.92rem;
-    color: var(--dim);
-  }
-
-  @media (min-width: 768px) {
-    .ts .acts {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .ts .acts li:last-child {
-      grid-column: auto;
-    }
-  }
-
-  .ts .family {
-    margin: 2.6rem 0 0;
-  }
-
-  .ts .family img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .ts .rail {
-    display: flex;
-    gap: 1.2rem;
-    margin-inline: -1rem;
-    padding: 0 1rem 0.8rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .ts .rail::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ts .rail > figure {
-    flex: 0 0 62%;
-    max-width: 16rem;
-    scroll-snap-align: center;
-  }
-
-  @media (min-width: 768px) {
-    .ts .rail {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2rem;
-      margin-inline: 0;
-      padding: 0;
-      overflow: visible;
-    }
-
-    .ts .rail > figure {
-      max-width: none;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .ts .rail.rail-3 {
-      grid-template-columns: repeat(3, minmax(0, 16.5rem));
-      justify-content: center;
-      gap: 3rem;
-    }
-  }
-
-  .ts .wide {
-    max-width: 60rem;
-    margin: 2.6rem auto 0;
-  }
-
-  .ts .wide.full,
-  .ts .duo-wide .wide {
-    max-width: none;
-  }
-
-  .ts .wide img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 24px 34px rgb(0 0 0 / 0.4));
-  }
-
-  .ts .wide img[data-full],
-  .ts .faces img {
-    border: 1px solid var(--rule);
-    border-radius: 0.7rem;
-  }
-
-  .ts img[data-full] {
-    cursor: zoom-in;
-  }
-
-  .ts .duo-wide {
-    display: grid;
-    gap: 0 2rem;
+  .last h2 {
+    max-width: 18ch;
+    margin-bottom: 3rem;
   }
 
   @media (min-width: 900px) {
-    .ts .duo-wide {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: end;
+    .setup ol {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .setup li:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .plans {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .last :global(.ways) {
+      grid-template-columns: 1.4fr 1fr 1.3fr;
+      align-items: start;
     }
   }
 
-  .ts .terminal {
-    background: linear-gradient(180deg, var(--raised), var(--canvas));
-  }
-
-  html.dark .ts .terminal {
-    background:
-      radial-gradient(50% 45% at 50% 0%, rgb(95 224 138 / 0.08), transparent 70%),
-      linear-gradient(180deg, #03050a 0%, #070b12 100%);
-  }
-
-  .ts .lineup {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.6rem 1.2rem;
-    align-items: end;
-    margin: 2.4rem 0 3rem;
-  }
-
-  .ts .lineup img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.45));
-  }
-
-  html:not(.dark) .ts .lineup img {
-    filter: drop-shadow(0 18px 22px rgb(74 52 24 / 0.28));
-  }
-
-  .ts .lineup figcaption {
-    text-align: center;
-  }
-
-  .ts .lineup figcaption strong {
-    display: inline;
-    margin-right: 0.35rem;
-  }
-
-  .ts .lineup-desk,
-  .ts .lineup-mac {
-    grid-column: span 2;
-  }
-
-  .ts .lineup-phone {
-    width: 46%;
-    justify-self: center;
-  }
-
-  @media (min-width: 900px) {
-    .ts .lineup {
+  @media (max-width: 1023.98px) {
+    .hero {
+      --u: calc(min(100vw, 56rem) / 100);
       display: block;
-      position: relative;
-      left: 50%;
-      width: min(100vw - 3rem, 86rem);
-      aspect-ratio: 8400 / 4660;
-      margin: 2.6rem 0 3.4rem;
-      transform: translateX(-50%);
+      min-height: 0;
+      padding-top: 6.5rem;
     }
 
-    .ts .lineup figure {
-      position: absolute;
+    .hero-words {
+      padding-top: 0;
     }
 
-    .ts .lineup figcaption {
+    .hero-phone {
+      height: auto;
+      margin: calc(58 * var(--u)) 0 0;
+    }
+
+    .hero::after {
       display: none;
     }
 
-    .ts .lineup-desk {
-      left: 3.9%;
-      top: 0;
-      width: 49.7%;
+    .hush {
+      position: static;
+      display: block;
+      margin: 0.75rem auto 0;
     }
 
-    .ts .lineup-mac {
-      left: 52.9%;
-      top: 36%;
-      width: 43%;
+    .works,
+    .faces,
+    .raid,
+    .more,
+    .desk {
+      padding-top: 5.5rem;
     }
 
-    .ts .lineup-pad {
-      left: 2.4%;
-      top: 53%;
-      width: 31.6%;
+    .works,
+    .anything {
+      padding-bottom: 5.5rem;
     }
 
-    .ts .lineup-phone {
-      left: 36.8%;
-      top: 49%;
-      width: 12.5%;
-    }
-  }
-
-  .ts .tty-row {
-    align-items: start;
-  }
-
-  .ts .tty {
-    padding: 1rem 1.15rem 1.2rem;
-    border: 1px solid var(--rule);
-    border-radius: 0.9rem;
-    background: #05070c;
-    color: #dfe5ee;
-    overflow-x: auto;
-    box-shadow: 0 24px 44px -24px rgb(0 0 0 / 0.6);
-  }
-
-  .ts .tty-caption {
-    margin: 0 0 0.7rem;
-    font-size: 0.74rem;
-    color: #8590a3;
-  }
-
-  .ts .tty-lines {
-    font-family: theme('fontFamily.mono');
-    font-size: clamp(0.62rem, 1.35vw, 0.82rem);
-    line-height: 1.55;
-  }
-
-  .ts .tty-lines > div {
-    white-space: pre;
-  }
-
-  .ts .tty-prompt {
-    color: #56b3ff;
-    font-weight: 700;
-  }
-
-  .ts .tty-green {
-    color: #5fe08a;
-  }
-
-  .ts .tty-red {
-    color: #ff4a45;
-  }
-
-  .ts .tty-gold {
-    color: #ffd23f;
-  }
-
-  .ts .tty-dim {
-    color: #717d92;
-  }
-
-  .ts .tty-cursor {
-    display: inline-block;
-    width: 0.6em;
-    height: 1.15em;
-    vertical-align: text-bottom;
-    background: #56b3ff;
-    animation: ts-blink 1.2s steps(1) infinite;
-  }
-
-  @keyframes ts-blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ts .tty-cursor {
-      animation: none;
-    }
-  }
-
-  .ts .trust-grid {
-    display: grid;
-    gap: 1.8rem;
-    align-items: center;
-    margin-bottom: 2rem;
-  }
-
-  @media (min-width: 1024px) {
-    .ts .trust-grid {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 3.5rem;
-    }
-  }
-
-  .ts .tailnet {
-    display: block;
-    width: 100%;
-    height: auto;
-    font-family: var(--display);
-  }
-
-  .ts .tailnet .node {
-    fill: var(--raised);
-    fill-opacity: 0.8;
-    stroke: var(--rule);
-    stroke-width: 1.5;
-  }
-
-  .ts .tailnet .node-name {
-    fill: var(--text);
-    font-size: 21px;
-    font-weight: 700;
-  }
-
-  .ts .tailnet .node-note {
-    fill: var(--dim);
-    font-size: 14.5px;
-  }
-
-  .ts .tailnet .beam {
-    stroke: var(--green);
-    stroke-width: 3;
-    stroke-linecap: round;
-  }
-
-  html.dark .ts .tailnet .beam {
-    filter: drop-shadow(0 0 6px var(--green));
-  }
-
-  .ts .tailnet .beam-name {
-    fill: var(--green);
-    font-size: 17px;
-    font-weight: 700;
-  }
-
-  .ts .tailnet .ghost {
-    fill: none;
-    stroke: var(--dim);
-    stroke-width: 1.3;
-    stroke-dasharray: 6 5;
-    opacity: 0.7;
-  }
-
-  .ts .tailnet .ghost-name {
-    fill: var(--dim);
-    font-size: 15.5px;
-  }
-
-  .ts .tailnet .strike {
-    stroke: var(--red);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-  }
-
-  @media (max-width: 640px) {
-    .ts .tailnet .node-note {
+    .turns {
       display: none;
     }
 
-    .ts .tailnet .node-name {
-      font-size: 29px;
-      transform: translateY(18px);
+    .faces > picture img {
+      width: 56rem;
+      max-width: none;
+      margin: 1rem 0 0 calc(50% - 28rem);
     }
 
-    .ts .tailnet .beam-name {
-      font-size: 25px;
+    .acts {
+      justify-content: center;
     }
 
-    .ts .tailnet .ghost-name {
-      font-size: 18.5px;
+    .acts img {
+      width: 6rem;
+      height: 6rem;
     }
-  }
 
-  .ts .checks {
-    display: grid;
-    gap: 0.7rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ts .checks li {
-    display: grid;
-    gap: 0.25rem;
-    font-size: 0.86rem;
-    line-height: 1.5;
-    color: var(--dim);
-  }
-
-  .ts .checks code {
-    padding: 0;
-    border: 0;
-    background: none;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.82rem;
-    color: var(--green);
-  }
-
-  .ts .checks code::before {
-    content: '$ ';
-    color: var(--dim);
-  }
-
-  .ts .footnotes {
-    margin-top: 2.4rem;
-    max-width: none;
-  }
-
-  .ts .rim {
-    background: linear-gradient(180deg, var(--raised), var(--canvas));
-  }
-
-  html.dark .ts .rim {
-    background:
-      radial-gradient(60% 70% at 100% 100%, rgb(255 210 63 / 0.07), transparent 70%),
-      linear-gradient(180deg, #070a12 0%, var(--canvas) 100%);
-  }
-
-  @media (min-width: 1024px) {
-    .ts .rim .split {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 3rem;
+    .shelf {
+      --phone: 36rem;
+      gap: 1.5rem;
     }
-  }
 
-  .ts .nine {
-    --canvas: #fdeff5;
-    --raised: #f8e2ec;
-    --rule: #efcfdd;
-    --text: #3a1f33;
-    --dim: #7f5b74;
-    --pink: #b5157e;
-    --butter: #8a5600;
-    --mint: #0b6d5a;
-    --cherry: #c02a2a;
-    --lilac: #6f3fc0;
-    color: var(--text);
-    background: linear-gradient(
-      180deg,
-      #f4e6d0 0%,
-      var(--raised) 14%,
-      var(--canvas) 86%,
-      #f4e6d0 100%
-    );
-  }
-
-  html.dark .ts .nine {
-    --canvas: #1c1020;
-    --raised: #27172b;
-    --rule: #3d2442;
-    --text: #fde9f3;
-    --dim: #b896ad;
-    --pink: #ff7cc2;
-    --butter: #ffcd5e;
-    --mint: #74e6c3;
-    --cherry: #ff5a4e;
-    --lilac: #c7a2ff;
-    background:
-      radial-gradient(55% 60% at 86% 4%, rgb(214 64 143 / 0.14), transparent 70%),
-      radial-gradient(50% 55% at 10% 98%, rgb(123 63 208 / 0.12), transparent 70%),
-      linear-gradient(180deg, #05070c 0%, var(--canvas) 16%, var(--canvas) 84%, #05070c 100%);
-  }
-
-  @media (min-width: 1024px) {
-    .ts .nine .split {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 3rem;
+    .desk figure {
+      width: calc(100% - 2.5rem);
     }
-  }
 
-  .ts .legend {
-    display: grid;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+    .desk img {
+      width: 60rem;
+      max-width: none;
+      margin-left: -10rem;
+    }
 
-  .ts .legend li {
-    display: grid;
-    grid-template-columns: 2.6rem 4.2rem 1fr;
-    align-items: center;
-    gap: 0.9rem;
-    font-size: 0.92rem;
-    color: var(--dim);
-  }
+    .morning {
+      --phone: 38rem;
+      --u: calc(min(100vw, 56rem) / 100);
+    }
 
-  .ts .legend strong {
-    font-family: var(--display);
-    color: var(--c);
-  }
-
-  .ts .faces {
-    position: relative;
-  }
-
-  .ts .faces img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .ts .faces .face-day {
-    position: absolute;
-    inset: 0 0 auto 0;
-    clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
-  }
-
-  .ts .duo {
-    margin-top: clamp(2.6rem, 5vw, 3.6rem);
-    padding-top: clamp(2.4rem, 4.5vw, 3.2rem);
-    border-top: 1px dashed var(--rule);
-  }
-
-  .ts .duo h2 span {
-    color: var(--c);
-    text-shadow: none;
-  }
-
-  .ts .duo figcaption {
-    color: var(--dim);
-  }
-
-  .ts .duo .prompt-line {
-    display: none;
-  }
-
-  .ts .duo h2 {
-    font-family: var(--display);
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-  }
-
-  .ts .scene.plain .signal {
-    margin-bottom: 2rem;
-  }
-
-  .ts .closing {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: clamp(4rem, 9vw, 7rem) 0;
-    text-align: center;
-    background: linear-gradient(180deg, var(--canvas), #f7ecd9);
-  }
-
-  html.dark .ts .closing {
-    background:
-      radial-gradient(50% 70% at 50% 100%, rgb(42 91 208 / 0.22), transparent 70%),
-      linear-gradient(180deg, var(--canvas) 0%, #070a12 100%);
-  }
-
-  .ts .closing .inner {
-    display: grid;
-    justify-items: center;
-  }
-
-  .ts .closing-icon {
-    width: 4rem;
-    height: 4rem;
-    margin-bottom: 1.4rem;
-    border-radius: 1.1rem;
-  }
-
-  .ts .closing .signal {
-    margin-inline: auto;
-    transform-origin: center;
-  }
-
-  .ts .closing .lead {
-    max-width: 38rem;
-  }
-
-  .ts .closing .hero-actions {
-    justify-content: center;
-  }
-
-  .ts .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.4rem 1.2rem;
-    margin: 2rem 0 0;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.72rem;
-    color: var(--dim);
-  }
-
-  .ts .meta a:hover {
-    color: var(--blue);
-  }
-
-  .ts .siblings {
-    padding: 2.6rem 0 3.2rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .ts .siblings > div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-  }
-
-  .ts .siblings a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 0.8rem;
-    border: 1px solid var(--rule);
-    border-radius: 0.65rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--dim);
-    transition:
-      border-color 0.2s,
-      color 0.2s;
-  }
-
-  .ts .siblings a:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-  }
-
-  #shot-lightbox-img {
-    max-width: 94vw;
-    max-height: 94vh;
-    object-fit: contain;
-    cursor: zoom-in;
-  }
-
-  #shot-lightbox-img.zoomed {
-    max-width: none;
-    max-height: none;
-    cursor: zoom-out;
-  }
-
-  #shot-lightbox:has(.zoomed) {
-    overflow: auto;
-    align-items: flex-start;
-    justify-content: flex-start;
+    .morning-phone {
+      padding: calc(66 * var(--u)) 0 4rem;
+    }
   }
 </style>

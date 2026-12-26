@@ -1,0 +1,523 @@
+---
+import GetTailscode from '@components/tailscode/GetTailscode.astro';
+import Shell from '@components/tailscode/Shell.astro';
+import Topic from '@components/tailscode/Topic.astro';
+import WorldRatings from '@components/landing/WorldRatings.astro';
+import { duoCombo } from '@data/duo';
+import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
+import figureFacts from '@data/tailscode-figures.json';
+import { tour } from '@data/tailscode-tour';
+import { showsWorld } from '../../lib/rating-words';
+
+export const prerender = true;
+
+const app = landingApps.find((a) => a.slug === 'tailscode') as LandingApp;
+const c = app.content;
+const githubUrl = app.githubUrl as string;
+const macStoreUrl = c.macAppStoreUrl ?? app.appStoreUrl;
+const shots = '/screenshots/tailscode';
+
+const title = 'Everything Tailscode does';
+const description =
+  'The whole app, one thing at a time: approvals, every agent on one board, models, schedules, the Studio, the terminal and the desk, with a picture of each.';
+
+/// The whole shore. A phone, which shows its middle, takes `tour-near` in its place.
+const lake = (type: string) =>
+  [1600, 2880, 4320]
+    .map(
+      (wide) =>
+        `${screenshotUrl(`${shots}/lake/tour${wide === 2880 ? '' : `@${wide}`}.${type}`)} ${wide}w`
+    )
+    .join(', ');
+
+/// The two themes that are places, each with one window in both of its faces and what its lights mean.
+const places: Record<
+  string,
+  { prefix: string; night: string; day: string; signals: [string, string, string][] }
+> = {
+  'far-reach': {
+    prefix: 'far',
+    night: 'The Linux app in Far Reach by night: stars behind the transcript.',
+    day: 'The same window by day: sand, ink and one sun on the horizon.',
+    signals: [
+      ['#3f8cff', 'Blue', 'motion: a turn that is working'],
+      ['#d9a21b', 'Gold', 'the one that asks to be read'],
+      ['#2f9e63', 'Green', 'what the agent touched'],
+      ['#d8453f', 'Red', 'failure, and lines a diff took out'],
+      ['#8a5bd6', 'Violet', 'the rare standing mark'],
+    ],
+  },
+  'cloud-nine': {
+    prefix: 'cn',
+    night:
+      'The Linux app in Cloud Nine by night: glitter, a crescent moon and clouds behind the transcript.',
+    day: 'The same window by day: candy floss, a rainbow and a heart on the horizon.',
+    signals: [
+      ['#ff6fb5', 'Pink', 'motion: a turn that is working'],
+      ['#e6b422', 'Butter', 'the one that asks to be read'],
+      ['#3fb88a', 'Mint', 'what the agent touched'],
+      ['#e0405e', 'Cherry', 'failure, and lines a diff took out'],
+      ['#a583e6', 'Lilac', 'the rare standing mark'],
+    ],
+  },
+};
+const { w, h } = figureFacts['desk-terminal'];
+
+const checks = [
+  ['tailscale status', 'lists the nodes involved: your phone and your computer, both yours.'],
+  [
+    'tailscale ping <computer>',
+    'says whether the path is direct or goes through one of Tailscale’s own relays.',
+  ],
+  [
+    `git clone ${githubUrl.replace('https://', '')}`,
+    'the app, its engine and the server are GPL-3.0. Read what it sends.',
+  ],
+];
+
+/// What the store's list of features has that no topic above is about.
+const rest = c.features.filter(({ title }) => /^(Car mode|A repository|Not only code)/.test(title));
+
+const duo = duoCombo('tailscode');
+const rated = showsWorld(app.worldRating) ? app.worldRating : undefined;
+const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])];
+---
+
+<Shell {title} {description} page="tour">
+  <div class="tour" data-day>
+    <div class="open">
+      <picture>
+        {
+          ['avif', 'webp'].map((type) => (
+            <source
+              media="(max-width: 699.98px)"
+              type={`image/${type}`}
+              srcset={screenshotUrl(`${shots}/lake/tour-near.${type}`)}
+              width="1476"
+              height="1080"
+            />
+          ))
+        }
+        <source type="image/avif" srcset={lake('avif')} sizes="2765px" />
+        <img
+          src={screenshotUrl(`${shots}/lake/tour.webp`)}
+          srcset={lake('webp')}
+          sizes="2765px"
+          width="2880"
+          height="720"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <div class="band">
+        <h1 class="headline">Everything it does.</h1>
+        <p>The whole app, one thing at a time.</p>
+      </div>
+    </div>
+
+    <div class="band rows">
+      <nav aria-label="On this page">
+        <ul>
+          {
+            topics.map(({ id, short }) => (
+              <li>
+                <a href={`#${id}`}>{short}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        {
+          tour.map((topic) => (
+            <Topic {...topic}>
+              {topic.id === 'cast' && (
+                <img
+                  class="family"
+                  src={screenshotUrl(`${shots}/cast/family.webp`)}
+                  srcset={`${screenshotUrl(`${shots}/cast/family@1200.webp`)} 1200w, ${screenshotUrl(`${shots}/cast/family.webp`)} 2400w`}
+                  sizes="(min-width: 1100px) 60rem, 94vw"
+                  width="2400"
+                  height="686"
+                  alt="All sixty-four characters in one group photograph: a hippo, a viking, a miner, a frog, a wizard, a koala, a knight and a beetle in front, castles, a balloon and a flying saucer at the back."
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              {topic.id === 'iphone-duo' && duo && (
+                <img
+                  class="duo"
+                  src={duo.src}
+                  srcset={duo.srcset}
+                  sizes="(min-width: 1100px) 44rem, 94vw"
+                  width={duo.w}
+                  height={duo.h}
+                  alt="A chat stopped at an approval on iPhone Duo: the outer display in front of the open inner display, which shows the list of chats beside it."
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              {topic.id in places && (
+                <Fragment>
+                  <div class="faces">
+                    {(['n', 'd'] as const).map((face) => (
+                      <img
+                        src={screenshotUrl(
+                          `${shots}/${places[topic.id].prefix}-${face}-desk-terminal.webp`
+                        )}
+                        width={w}
+                        height={h}
+                        alt={face === 'n' ? places[topic.id].night : places[topic.id].day}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ))}
+                  </div>
+                  <ul class="signals">
+                    {places[topic.id].signals.map(([colour, name, means]) => (
+                      <li style={`--c:${colour}`}>
+                        <b>{name}</b> {means}
+                      </li>
+                    ))}
+                  </ul>
+                </Fragment>
+              )}
+              {topic.id === 'setup' && (
+                <ol class="steps" slot="words">
+                  {c.howItWorks?.map(({ step, body }) => (
+                    <li>
+                      <h3>{step}</h3>
+                      <p>{body}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {topic.id === 'trust' && (
+                <Fragment>
+                  <dl>
+                    {checks.map(([command, note]) => (
+                      <div>
+                        <dt>
+                          <code>{command}</code>
+                        </dt>
+                        <dd>{note}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p class="small">
+                    And what you should know: Tailscale itself may relay encrypted packets when two
+                    devices cannot reach each other directly, and Tailscode adds no hop of its own.
+                    Your agent still talks to its own model provider. A tailscode-server that holds
+                    an Apple push key sends Lock Screen updates through Apple’s push service,
+                    carrying the conversation’s title, its phase and tool counts. The App Store apps
+                    also keep a random Midgar ID for your Pro purchase and send anonymous More Apps
+                    counts, none of it near your chats or code. It is all in the{' '}
+                    <a href="/tailscode/privacy/">privacy policy</a>.
+                  </p>
+                </Fragment>
+              )}
+              {topic.id === 'features' && (
+                <ul class="rest">
+                  {rest.map((feature) => (
+                    <li>
+                      <h3>{feature.title}</h3>
+                      <p>{feature.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Topic>
+          ))
+        }
+        {
+          rated && (
+            <section id="ratings" class="ratings">
+              <h2>Rated in {rated.countries.length} countries.</h2>
+              <WorldRatings world={rated} />
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    <section id="get" class="band last">
+      <h2>Get Tailscode</h2>
+      <GetTailscode
+        phoneUrl={app.appStoreUrl}
+        macUrl={macStoreUrl}
+        releaseUrl={app.latestReleaseUrl ?? githubUrl}
+      />
+    </section>
+  </div>
+</Shell>
+
+<style>
+  .tour {
+    --accent: #6a4bd0;
+    position: relative;
+    background: var(--morning);
+    color: var(--ink);
+  }
+
+  .open {
+    --u: 0.36rem;
+    position: relative;
+    isolation: isolate;
+    height: calc(112 * var(--u));
+    padding-top: 8.5rem;
+    overflow: clip;
+    background: #f8e6da;
+  }
+
+  .open picture {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 50%;
+    width: calc(480 * var(--u));
+    translate: -50%;
+    mask-image: linear-gradient(#000 74%, transparent 93%);
+  }
+
+  .open::after {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, var(--morning) 80%);
+  }
+
+  .open img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .open p {
+    margin: 0.9rem 0 0;
+    font-size: 1.375rem;
+    font-weight: 320;
+    color: #3b2c58;
+  }
+
+  .rows {
+    display: grid;
+    gap: 3rem 5rem;
+    padding-top: 2rem;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.2rem 0;
+    color: var(--soft-ink);
+  }
+
+  nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (min-width: 1100px) {
+    .rows {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      padding-top: 4rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      max-height: calc(100svh - 6.5rem);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul {
+      display: block;
+      scroll-target-group: auto;
+    }
+
+    nav a:target-current {
+      color: var(--ink);
+      font-weight: 520;
+    }
+  }
+
+  .rows img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .rows .duo {
+    width: min(100%, 44rem);
+    margin: -1.5rem 0;
+  }
+
+  .faces {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .faces img {
+    border-radius: 0.7rem;
+    box-shadow: 0 1.25rem 3rem #4a3a7a2e;
+  }
+
+  .signals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.6rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+    color: var(--soft-ink);
+  }
+
+  .signals li {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+  }
+
+  .signals li::before {
+    content: '';
+    width: 1.4rem;
+    height: 0.4rem;
+    margin-right: 0.7rem;
+    border-radius: 0.2rem;
+    background: var(--c);
+    translate: 0 -0.16em;
+  }
+
+  .signals b {
+    margin-right: 0.55rem;
+    font-weight: 520;
+    color: var(--ink);
+  }
+
+  .steps,
+  .rest,
+  dl {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+    color: var(--soft-ink);
+  }
+
+  .steps {
+    margin-top: 2.25rem;
+  }
+
+  .rest,
+  dl {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  }
+
+  .steps li,
+  .rest li,
+  dl > div {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rows h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .rows li p,
+  dd {
+    margin: 0;
+  }
+
+  dt code {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: theme('fontFamily.mono');
+    font-size: 0.9375rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  dd {
+    margin-top: 0.4rem;
+  }
+
+  .small {
+    max-width: 46rem;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--soft-ink);
+  }
+
+  .small a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .ratings {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: 8rem;
+  }
+
+  @media (min-width: 900px) {
+    .ratings :global(.world) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+
+  .last {
+    padding: 4rem 0 6rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .last h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .last :global(.ways) {
+      grid-template-columns: 1.4fr 1fr 1.3fr;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 699.98px) {
+    .open {
+      --u: 0.27rem;
+      height: 34rem;
+      padding-top: 7rem;
+    }
+
+    .open picture {
+      top: auto;
+      bottom: 0;
+      width: calc(164 * var(--u));
+    }
+  }
+</style>

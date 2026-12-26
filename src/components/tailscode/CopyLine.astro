@@ -1,0 +1,74 @@
+---
+/// A command as it is typed, with a button that takes it. Without JavaScript it is there to select.
+export interface Props {
+  line: string;
+}
+
+const { line } = Astro.props;
+---
+
+<div class="line" data-copy={line}>
+  <code data-row>{line}</code>
+  <button type="button" hidden>Copy</button>
+</div>
+
+<script>
+  /// Shows each command's button and has it say for a moment that the command was taken.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-copy]')) {
+    const button = box.querySelector('button');
+    if (!button || !navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(box.dataset.copy ?? '');
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = 'Copy'), 1800);
+    });
+  }
+</script>
+
+<style>
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+    border-radius: 0.875rem;
+    background: #100d2b;
+    color: #f3f2ff;
+  }
+
+  .line code {
+    min-width: 0;
+    padding: 0.55rem 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    overflow-x: auto;
+    font-family: theme('fontFamily.mono');
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  button {
+    flex: none;
+    min-width: 5.2rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.6rem;
+    background: #ffc46b;
+    color: #23160a;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:hover {
+    background: #ffd595;
+  }
+</style>

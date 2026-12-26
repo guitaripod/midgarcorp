@@ -71,7 +71,7 @@
     },
     {
       "title": "A native transcript, not a terminal",
-      "body": "Ironwit folds a turn's thinking and tool runs into one head you open for numbered steps, search, the agent's own account and a replay, or share as a poster, while an answer it gives on the way to a bigger job stays in the chat. Diffs, commands and their real output sit inline, and code copies byte-exact. When a turn ends, the empty prompt box holds a dim guess at your next message: press Tab to take it as an editable draft, never sent by itself, and it comes back when you delete the line.",
+      "body": "Ironwit folds a turn’s thinking and tool runs into one head you open for numbered steps, search, the agent’s own account and a replay, or share as a poster, while an answer it gives on the way to a bigger job stays in the chat. Diffs, commands and their real output sit inline, and code copies byte-exact. When a turn ends, the empty prompt box holds a dim guess at your next message: press Tab to take it as an editable draft, never sent by itself, and it comes back when you delete the line.",
       "glyph": "▣"
     },
     {
@@ -81,12 +81,12 @@
     },
     {
       "title": "Not only code",
-      "body": "Your machines know things. Ask what is eating the GPU, research a question, tidy a folder, check a price: any agent, any model, from anywhere. Or say it: the microphone beside Send writes your words at the cursor as you talk, with names from the chat spelled the way you'd type them.",
+      "body": "Your machines know things. Ask what is eating the GPU, research a question, tidy a folder, check a price: any agent, any model, from anywhere. Or say it: the microphone beside Send writes your words at the cursor as you talk, with names from the chat spelled the way you’d type them.",
       "glyph": "◑"
     },
     {
       "title": "Know what it costs, before the wall",
-      "body": "Every conversation priced, every month totalled across machines, by model, project and tool, and each provider's plan limits with the pace and turns left. Always an estimate, never a bill.",
+      "body": "Every conversation priced, every month totalled across machines, by model, project and tool, and each provider’s plan limits with the pace and turns left. Always an estimate, never a bill.",
       "glyph": "▤"
     },
     {
@@ -103,11 +103,11 @@
   "howItWorks": [
     {
       "step": "Run one command",
-      "body": "On the computer you code on, run tailscode-server's one-line installer: it downloads a prebuilt program (no Swift or git), starts it as a service and ends with a QR code. That one server runs the agents already on the machine, Claude Code, opencode and Oh My Pi, and installs none of them. Hermes, Gemini CLI and any other ACP agent run through it too: the app finds them on the machine and adds them to the model pill."
+      "body": "On the computer you code on, run tailscode-server’s one-line installer: it downloads a prebuilt program (no Swift or git), starts it as a service and ends with a QR code. That one server runs the agents already on the machine, Claude Code, opencode and Oh My Pi, and installs none of them. Hermes, Gemini CLI and any other ACP agent run through it too: the app finds them on the machine and adds them to the model pill."
     },
     {
       "step": "Join the same tailnet",
-      "body": "Install Tailscale on your devices, free for personal use. They see each other directly; the app checks your phone's tailnet address and which agent answers the address you type."
+      "body": "Install Tailscale on your devices, free for personal use. They see each other directly; the app checks your phone’s tailnet address and which agent answers the address you type."
     },
     {
       "step": "Scan and go",
@@ -136,7 +136,6 @@
         "Unlimited servers in one list",
         "A Live Activity for every running session (iPhone)",
         "iPhone, iPad and Mac from one purchase",
-        "Yours for good after the third yearly payment, or pay $79.99 once",
         "The delegate board (beta): bounded tasks for your cheaper models"
       ]
     },
@@ -165,19 +164,19 @@
     },
     {
       "q": "What do I need?",
-      "a": "A computer you code on with a coding agent on it (Claude Code, opencode, Oh My Pi or any ACP agent) and tailscode-server, the one small open-source server that runs them all; Tailscale (free for personal use) on that machine and on your phone; and the app. Set-up is one command on the computer and a QR code to scan, and the app verifies each step as you go. No server yet? Tap 'Try the demo' on the first screen to explore the main screens with sample conversations, no tailnet needed."
+      "a": "A computer you code on with a coding agent on it (Claude Code, opencode, Oh My Pi or any ACP agent) and tailscode-server, the one small open-source server that runs them all; Tailscale (free for personal use) on that machine and on your phone; and the app. Set-up is one command on the computer and a QR code to scan, and the app verifies each step as you go. No server yet? Tap “Try the demo” on the first screen to explore the main screens with sample conversations, no tailnet needed."
     },
     {
       "q": "Is my code sent anywhere?",
-      "a": "Not by Tailscode. Prompts, answers, diffs and files travel between your devices and your machines over your own Tailscale network, and never reach me. tailscode-server runs on your own computer, nothing of mine sits between your devices and it, and there is nothing to sign in to. The App Store apps do keep a random Midgar ID, report your Pro purchase to my ledger and send anonymous More Apps counts; none of it is used for tracking, and the Linux app and the direct Mac build collect nothing. The privacy policy lists every row, and the source is public. Your agent still talks to its own model provider the way it always did; that part is between you and them. One optional exception: if your tailscode-server holds an Apple push key, Lock Screen updates ride Apple's push service and carry the conversation's title, its phase and tool counts."
+      "a": "Not by Tailscode. Prompts, answers, diffs and files travel between your devices and your machines over your own Tailscale network, and never reach me. tailscode-server runs on your own computer, nothing of mine sits between your devices and it, and there is nothing to sign in to. The App Store apps do keep a random Midgar ID, report your Pro purchase to my ledger and send anonymous More Apps counts; none of it is used for tracking, and the Linux app and the direct Mac build collect nothing. The privacy policy lists every row, and the source is public. Your agent still talks to its own model provider the way it always did; that part is between you and them. One optional exception: if your tailscode-server holds an Apple push key, Lock Screen updates ride Apple’s push service and carry the conversation’s title, its phase and tool counts."
     },
     {
       "q": "Does it work without Tailscale?",
-      "a": "It is built around Tailscale: set-up checks your tailnet, and the server admits a device signed into the same Tailscale account without a password. A server reachable some other private way (a LAN, another VPN) works with the server's password, but then the privacy claim rests on that route rather than on Tailscale."
+      "a": "It is built around Tailscale: set-up checks your tailnet, and the server admits a device signed into the same Tailscale account without a password. A server reachable some other private way (a LAN, another VPN) works with the server’s password, but then the privacy claim rests on that route rather than on Tailscale."
     },
     {
       "q": "Which coding agents does it support?",
-      "a": "Claude Code, opencode with any provider you've configured in it, and Oh My Pi, all through tailscode-server: one open-source Swift server on your machine that exposes each terminal agent as structured streaming sessions backed by your own subscriptions. Oh My Pi brings its whole provider catalog: Ollama Cloud, OpenCode Go, OpenRouter, Anthropic, xAI, DeepSeek and your local ollama. The same server runs any agent that speaks the Agent Client Protocol, Hermes, Gemini CLI, Codex, goose, Kimi CLI, Qwen Code, GitHub Copilot and the rest of the ACP registry: it finds the ones already on your machine, installs others from the registry with one tap, and can give an agent a brain from the model server your machine already runs (llama-swap, ollama, LM Studio, vLLM)."
+      "a": "Claude Code, opencode with any provider you’ve configured in it, and Oh My Pi, all through tailscode-server: one open-source Swift server on your machine that exposes each terminal agent as structured streaming sessions backed by your own subscriptions. Oh My Pi brings its whole provider catalog: Ollama Cloud, OpenCode Go, OpenRouter, Anthropic, xAI, DeepSeek and your local ollama. The same server runs any agent that speaks the Agent Client Protocol, Hermes, Gemini CLI, Codex, goose, Kimi CLI, Qwen Code, GitHub Copilot and the rest of the ACP registry: it finds the ones already on your machine, installs others from the registry with one tap, and can give an agent a brain from the model server your machine already runs (llama-swap, ollama, LM Studio, vLLM)."
     },
     {
       "q": "Does Tailscode work with Hermes Agent?",
@@ -189,11 +188,11 @@
     },
     {
       "q": "Can I see every agent at once?",
-      "a": "Yes. The Colosseum puts the running agents of every machine on one stage, with each one's step, helpers and context left. Leave it on a spare screen, and an approval is a hold away. It is in the free app on the iPhone, iPad, Mac and Linux."
+      "a": "Yes. The Colosseum puts the running agents of every machine on one stage, with each one’s step, helpers and context left. Leave it on a spare screen, and an approval is a hold away. It is in the free app on the iPhone, iPad, Mac and Linux."
     },
     {
       "q": "Can I run a model on my own GPU?",
-      "a": "Yes, through an agent that can reach one: opencode and Oh My Pi both run a model served by Ollama or llama.cpp on your own machine, and Tailscode picks it per chat with its reasoning effort, next to the cloud models. When most of your work runs on your own machine, the month and its card lead with it, with each local model's speed. The chat still travels point to point over your tailnet."
+      "a": "Yes, through an agent that can reach one: opencode and Oh My Pi both run a model served by Ollama or llama.cpp on your own machine, and Tailscode picks it per chat with its reasoning effort, next to the cloud models. When most of your work runs on your own machine, the month and its card lead with it, with each local model’s speed. The chat still travels point to point over your tailnet."
     },
     {
       "q": "How do I hear about a new model worth trying?",
@@ -213,7 +212,7 @@
     },
     {
       "q": "How does the Lock Screen update when the app is closed?",
-      "a": "Two optional ways. tailscode-server can push Live Activity updates over Apple's push service. And when a turn ends while the app is closed, iOS holds a background request that the server answers only when the turn ends or stops for you, then posts the notification; that wait runs straight over your tailnet, not through Midgar or Apple. Background App Refresh off, or a force-quit, silences it, and Settings says so."
+      "a": "Two optional ways. tailscode-server can push Live Activity updates over Apple’s push service. And when a turn ends while the app is closed, iOS holds a background request that the server answers only when the turn ends or stops for you, then posts the notification; that wait runs straight over your tailnet, not through Midgar or Apple. Background App Refresh off, or a force-quit, silences it, and Settings says so."
     },
     {
       "q": "What does Pro add?",
@@ -221,7 +220,7 @@
     },
     {
       "q": "Where do pictures and clips get made?",
-      "a": "On a machine of yours running ComfyUI, reached over your tailnet: Qwen-Image or FLUX 3 Klein for pictures, LTX for clips. Tailscode is the brief, the stage and the shelf; the files stay in the machine's own output folder, and nothing leaves your tailnet."
+      "a": "On a machine of yours running ComfyUI, reached over your tailnet: Qwen-Image or FLUX 3 Klein for pictures, LTX for clips. Tailscode is the brief, the stage and the shelf; the files stay in the machine’s own output folder, and nothing leaves your tailnet."
     },
     {
       "q": "Can I watch the app my agent is building?",
@@ -235,10 +234,10 @@
   "screenshotCaptions": {
     "iphone": [
       "All your agents. One pocket. — Every one of them working on your own computers.",
-      "Ask your machines anything — Not only code: ask what's eating the GPU.",
+      "Ask your machines anything — Not only code: ask what’s eating the GPU.",
       "Any model. Even your own GPU. — A cloud model or a local one on your machine, per chat.",
       "Leave it on. Watch them work. — Every agent and helper, live and full screen. Hold to approve.",
-      "Look in on any agent — What it's doing now, its last steps and its helpers.",
+      "Look in on any agent — What it’s doing now, its last steps and its helpers.",
       "One line. Then scan. — One server for every agent installs with one command. No sign-in.",
       "Steer it mid-run — Queue the next message, or stop the turn on the server.",
       "Switch models, keep the thread — The next model gets a short brief of the chat and carries on.",

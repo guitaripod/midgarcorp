@@ -1,0 +1,62 @@
+/// Where a press on "Get Tailscode" goes: straight to the App Store on an iPhone or an iPad, and to
+/// the sheet with every way to get the app anywhere else. An iPad calls itself a Mac, with touch.
+export function goesToStore(agent: string, touches: number): boolean {
+  return /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && touches > 1);
+}
+
+/// Takes a link to a part this page once had on to the tour, which has that part now.
+export function followOldLink() {
+  const tour = document.querySelector<HTMLAnchorElement>('[data-topics]');
+  const id = location.hash.slice(1);
+  if (tour && !document.getElementById(id) && tour.dataset.topics?.split(' ').includes(id))
+    location.replace(`${tour.href}#${id}`);
+}
+
+/// Lets the keyboard reach what scrolls sideways, while there is more of it than fits.
+export function reachRows() {
+  const measure = new ResizeObserver((rows) => {
+    for (const { target } of rows) {
+      const row = target as HTMLElement;
+      if (row.scrollWidth > row.clientWidth + 1) row.tabIndex = 0;
+      else row.removeAttribute('tabindex');
+    }
+  });
+  for (const row of document.querySelectorAll('[data-row]')) measure.observe(row);
+}
+
+/// Opens the ways to get the app, and lights the header by what it is over: nothing at the top,
+/// night under the scenes and day over the morning. Its button waits while the page's own is in view.
+export function startShell() {
+  const sheet = document.querySelector<HTMLDialogElement>('[data-sheet]');
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  const store = bar?.querySelector<HTMLAnchorElement>('[data-get]')?.dataset.get ?? '';
+  const direct = goesToStore(navigator.userAgent, navigator.maxTouchPoints);
+
+  document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest?.<HTMLAnchorElement>('[data-get]');
+    if (!link || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    if (direct) location.href = store;
+    else sheet?.showModal();
+  });
+
+  sheet?.addEventListener('click', (event) => {
+    if (event.target === sheet) sheet.close();
+  });
+
+  const first = document.querySelector('main [data-get]');
+  if (bar && first)
+    new IntersectionObserver(([entry]) =>
+      bar.toggleAttribute('data-quiet', entry.isIntersecting)
+    ).observe(first);
+
+  const day = document.querySelector<HTMLElement>('[data-day]');
+  const paint = () => {
+    if (!bar) return;
+    if (day && day.getBoundingClientRect().top < 40) bar.dataset.over = 'day';
+    else if (scrollY > 24) bar.dataset.over = 'night';
+    else delete bar.dataset.over;
+  };
+  addEventListener('scroll', paint, { passive: true });
+  paint();
+}

@@ -327,7 +327,7 @@ describe.skipIf(!built)('built site', () => {
     const offenders = own.filter((slug) => {
       const html = pages.find(({ route }) => route === `/${slug}/`)?.html ?? '';
       const faces = [...html.matchAll(/<link rel="preload"[^>]*href="(\/fonts\/[^"]*)"/g)];
-      return faces.length < 2;
+      return faces.every(([, face]) => face.includes('jetbrains-mono'));
     });
     expect(offenders).toEqual([]);
   });

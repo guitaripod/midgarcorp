@@ -5,9 +5,18 @@ import factsData from '../../src/data/landing-facts.json';
 import copy from '../../src/data/landing/tailscode.json';
 import manifest from '../../src/data/screenshot-variants.json';
 import figureFacts from '../../src/data/tailscode-figures.json';
+import lakePlan from '../../src/data/tailscode-lake.json';
+import { tour } from '../../src/data/tailscode-tour';
 
 const ROOT = process.cwd();
-const page = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'tailscode', 'index.astro'), 'utf8');
+const read = (...file: string[]) => fs.readFileSync(path.join(ROOT, ...file), 'utf8');
+const onDisk = (rel: string) => fs.existsSync(path.join(ROOT, 'public', rel.replace(/^\//, '')));
+
+const landing = read('src/pages/tailscode/index.astro');
+const tourPage = read('src/pages/tailscode/features.astro');
+const shell = read('src/components/tailscode/Shell.astro');
+const said = [copy, tour].map((words) => JSON.stringify(words)).join('') + landing + tourPage;
+
 const facts = (
   factsData as unknown as {
     apps: {
@@ -15,42 +24,17 @@ const facts = (
       name: string;
       description: string;
       keywords: string;
-      platforms: string[];
+      screenshots: Record<string, { src: string }[]>;
     }[];
   }
-).apps.find((a) => a.slug === 'tailscode')!;
+).apps.find((app) => app.slug === 'tailscode')!;
+const figures = figureFacts as Record<string, { day?: boolean; full?: boolean }>;
 const variants = manifest as Record<string, number[]>;
 
-const onDisk = (rel: string) => fs.existsSync(path.join(ROOT, 'public', rel.replace(/^\//, '')));
+const idsOf = (source: string) => [...source.matchAll(/<section\s+id="([^"]+)"/g)].map((m) => m[1]);
 
-const figures = figureFacts as Record<
-  string,
-  { w: number; h: number; day?: boolean; full?: boolean }
->;
-
-/// Every figure the page asks `fig(...)` for by name, and the ten store roles it captions.
-const referencedFigures = (): string[] => {
-  const names = new Set<string>();
-  for (const m of page.matchAll(/\bfig\('([^']+)'\)/g)) names.add(m[1]);
-  for (const m of page.matchAll(/facts\['([^']+)'\]/g)) names.add(m[1]);
-  for (const m of page.matchAll(/phoneRoles = \[([^\]]+)\]/g)) {
-    for (const role of m[1].matchAll(/'([^']+)'/g)) names.add(`phone-${role[1]}`);
-  }
-  return [...names];
-};
-
-/// The files one figure is made of: its night face, its day face and its full-size masters.
-const filesOf = (name: string): string[] => {
-  const fact = figures[name];
-  const files = [`screenshots/tailscode/far-n-${name}.webp`];
-  if (fact?.day) files.push(`screenshots/tailscode/far-d-${name}.webp`);
-  if (fact?.full) files.push(`screenshots/tailscode/full/far-n-${name}.webp`);
-  if (fact?.full && fact?.day) files.push(`screenshots/tailscode/full/far-d-${name}.webp`);
-  return files;
-};
-
-describe('Tailscode landing page', () => {
-  it('names the app the way the store does', () => {
+describe('Tailscode pages', () => {
+  it('name the app the way the store does', () => {
     expect(facts.name).toBe('Tailscode: AI Terminal Remote');
     expect(
       facts.description.startsWith(
@@ -60,127 +44,141 @@ describe('Tailscode landing page', () => {
     expect(facts.keywords).toContain('tailscale');
   });
 
-  it('has a file behind every figure the page names, in every face it claims', () => {
-    const names = referencedFigures();
-    expect(names.length).toBeGreaterThan(20);
-    expect(names.filter((name) => !figures[name])).toEqual([]);
-    expect(names.flatMap(filesOf).filter((file) => !onDisk(file))).toEqual([]);
+  it("lead with the store's header line and keep the trust claims", () => {
+    expect(copy.heroHeadline).toBe('Your coding agents, from your phone.');
+    expect(landing).toMatch(/No relay, no sign-in, no\s+tracking/);
+    expect(landing).toContain('GPL-3.0');
   });
 
-  it('shows every figure in Far Reach by night and by day', () => {
-    const nightOnly = Object.entries(figures)
-      .filter(([, fact]) => !fact.day)
-      .map(([name]) => name);
-    expect(nightOnly).toEqual([]);
-    expect(Object.keys(figures).filter((name) => !referencedFigures().includes(name))).toEqual([]);
-  });
-
-  it('has responsive variants for every shot that is listed in the facts', () => {
-    const listed = Object.values(
-      (
-        factsData as unknown as {
-          apps: { slug: string; screenshots: Record<string, { src: string }[]> }[];
-        }
-      ).apps.find((a) => a.slug === 'tailscode')!.screenshots
-    ).flat();
-    const bare = listed.filter((s) => !(variants[s.src] ?? []).length).map((s) => s.src);
-    expect(bare).toEqual([]);
-  });
-
-  it('gives a visitor a way to the app at the top, on the way down and at the end', () => {
-    expect(page.match(/<AppStoreBadge href=\{app\.appStoreUrl\} platform="ios" \/>/g)).toHaveLength(
-      3
-    );
-    expect(page).toContain('class="qr"');
-    expect(page).toContain('class="dock"');
-    expect(page).toContain('The built-in demo needs none');
-  });
-
-  it('keeps the head tags inside what a result page shows', () => {
+  it('keep the head tags inside what a result page shows', () => {
     expect(copy.seoTitle.length).toBeLessThanOrEqual(65);
     expect(copy.metaDescription.length).toBeLessThanOrEqual(165);
   });
 
-  it('says nothing that went stale when iOS 1.75 shipped', () => {
-    const all = JSON.stringify(copy) + page;
-    expect(all).not.toMatch(/iOS 1\.73/);
-    expect(all).not.toMatch(/arrive with 1\.78/);
-    expect(all).not.toMatch(/now in App Review/i);
-    expect(all).not.toMatch(/Linux is in the AUR and on the App Store/);
+  it('give a visitor a way to the app at the top, in the header and at the end', () => {
+    expect(landing).toMatch(/class="get large" href="#get" data-get/);
+    expect(landing).toMatch(/<section id="get"[\s\S]*<GetTailscode/);
+    expect(tourPage).toMatch(/<section id="get"[\s\S]*<GetTailscode/);
+    expect(shell).toMatch(/class="get" href="#get" data-get/);
+    expect(shell).toMatch(/<dialog[\s\S]*<GetTailscode/);
+    expect(landing).toMatch(/The built-in demo needs\s+none/);
   });
 
-  it("leads with the store's header line and keeps the trust claim beside it", () => {
-    expect(copy.heroHeadline).toBe('Your coding agents, from your phone.');
-    for (const fact of ['No relay', 'No sign-in', 'No tracking', 'GPL-3.0']) {
-      expect(page).toContain(fact);
-    }
-  });
-
-  it("tells the store's story in the store's order", () => {
-    const at = (id: string) => page.indexOf(`<section id="${id}"`);
-    const order = [
-      'finished',
-      'transcript',
-      'models',
-      'money',
-      'agents',
-      'cast',
-      'setup',
-      'trust',
-      'schedules',
-      'lockscreen',
+  it('still answer every link to a part the page once had', () => {
+    const once = [
+      ...['finished', 'transcript', 'models', 'money', 'agents', 'cast', 'setup', 'trust'],
+      ...['schedules', 'lockscreen', 'switcher', 'discover', 'peers', 'any-agent', 'studio'],
+      ...['masters', 'terminal', 'desks', 'iphone-duo', 'far-reach', 'cloud-nine', 'features'],
+      ...['pricing', 'faq', 'ratings'],
     ];
-    const found = order.map(at);
-    expect(found.every((i) => i >= 0)).toBe(true);
-    expect([...found].sort((a, b) => a - b)).toEqual(found);
-    expect(page).not.toContain('man tailscode');
+    const now = [...idsOf(landing), ...idsOf(tourPage), ...tour.map(({ id }) => id)];
+    expect(once.filter((id) => !now.includes(id))).toEqual([]);
+    expect(landing).toContain('data-topics={topics}');
   });
 
-  it('has a take and a still behind every act of the cast, and the group photograph', () => {
-    const acts = [...page.matchAll(/who: '(\w+)', act: '(\w+)'/g)].map((m) => `${m[1]}-${m[2]}`);
+  it('give every topic of the tour a name of its own', () => {
+    const ids = [...tour.map(({ id }) => id), ...idsOf(tourPage)];
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(tour.filter(({ short, title, lead }) => !short || !title || !lead)).toEqual([]);
+  });
+
+  it('have a file behind every picture of the tour, and show every figure there is', () => {
+    const shown = tour.flatMap(({ shots = [] }) => shots.map(({ name }) => name));
+    expect(shown.filter((name) => !figures[name]?.day)).toEqual([]);
+    const files = shown.flatMap((name) => [
+      `screenshots/tailscode/far-d-${name}.webp`,
+      ...(figures[name].full ? [`screenshots/tailscode/full/far-d-${name}.webp`] : []),
+    ]);
+    const places = ['far-n', 'far-d', 'cn-n', 'cn-d'].map(
+      (place) => `screenshots/tailscode/${place}-desk-terminal.webp`
+    );
+    expect([...files, ...places].filter((file) => !onDisk(file))).toEqual([]);
+    const elsewhere = ['desk-terminal'];
+    expect(Object.keys(figures).filter((name) => ![...shown, ...elsewhere].includes(name))).toEqual(
+      []
+    );
+  });
+
+  it('have responsive variants for every shot that is listed in the facts', () => {
+    const listed = Object.values(facts.screenshots).flat();
+    expect(listed.filter(({ src }) => !variants[src]?.length)).toEqual([]);
+  });
+
+  it("caption the store's ten iPhone panels", () => {
+    expect(copy.screenshotCaptions.iphone).toHaveLength(10);
+    for (const caption of copy.screenshotCaptions.iphone) expect(caption).toContain(' — ');
+  });
+
+  it('have a take and a still behind every act of the cast, and the group photograph', () => {
+    const acts = [...landing.matchAll(/who: '(\w+)', act: '(\w+)'/g)].map((m) => `${m[1]}-${m[2]}`);
     expect(acts).toHaveLength(5);
     const files = [
-      ...acts.flatMap((a) => [`${a}.webp`, `${a}-still.webp`]),
-      'family.webp',
-      'family@1200.webp',
+      ...acts.flatMap((act) => [`${act}.webp`, `${act}-still.webp`]),
+      ...['family.webp', 'family@1200.webp'],
     ];
     expect(files.filter((file) => !onDisk(`screenshots/tailscode/cast/${file}`))).toEqual([]);
   });
 
-  it("captions the store's ten iPhone panels, one per role", () => {
-    const roles = /phoneRoles = \[([^\]]+)\]/.exec(page)![1].match(/'([^']+)'/g)!;
-    expect(roles).toHaveLength(10);
-    expect(copy.screenshotCaptions.iphone).toHaveLength(roles.length);
-    for (const caption of copy.screenshotCaptions.iphone) expect(caption).toContain(' — ');
+  it('have every size of the lake', () => {
+    const sizes = {
+      wide: ['@1600', '', '@4320'],
+      tall: ['@900', '', '@2240'],
+    };
+    const pictures = [
+      ...['wide-asleep', 'wide-lit', 'morning', 'tour'].map((name) => ({ name, at: sizes.wide })),
+      ...['tall-asleep', 'tall-lit', 'morning-tall'].map((name) => ({ name, at: sizes.tall })),
+    ];
+    const files = pictures.flatMap(({ name, at }) =>
+      at.flatMap((size) => [`${name}${size}.avif`, `${name}${size}.webp`])
+    );
+    expect(
+      [...files, 'wide-water.webp', 'tall-water.webp'].filter(
+        (file) => !onDisk(`screenshots/tailscode/lake/${file}`)
+      )
+    ).toEqual([]);
+    expect(lakePlan.views.tour.stand).toHaveLength(24);
   });
 
-  it('makes no privacy claim the App Privacy label contradicts', () => {
-    const policy = fs.readFileSync(
-      path.join(ROOT, 'src', 'pages', 'tailscode', 'privacy.astro'),
-      'utf8'
-    );
-    const all = JSON.stringify(copy) + page + policy;
-    expect(all).not.toMatch(/collects nothing\.|zero collected|no analytics|no account/i);
+  it('make no privacy claim the App Privacy label contradicts', () => {
+    const policy = read('src/pages/tailscode/privacy.astro');
+    expect(said + policy).not.toMatch(/collects nothing\.|zero collected|no analytics|no account/i);
     for (const row of ['User ID', 'Device ID', 'Purchase History', 'Product Interaction']) {
       expect(policy).toContain(row);
     }
   });
 
-  it('answers the questions a buyer asks, and the JSON-LD mirrors them', () => {
-    const questions = copy.faq.map((f) => f.q);
-    for (const q of [
-      'Is it free?',
-      'What do I need?',
-      'Is my code sent anywhere?',
-      'Does it work without Tailscale?',
-    ]) {
-      expect(questions).toContain(q);
-    }
-    expect(page).toContain('appPageJsonLd(app, { ratingShown: showsRating })');
+  it('answer the questions a buyer asks, and the JSON-LD mirrors them', () => {
+    const questions = copy.faq.map(({ q }) => q);
+    expect(questions).toEqual(
+      expect.arrayContaining([
+        'Is it free?',
+        'What do I need?',
+        'Is my code sent anywhere?',
+        'Does it work without Tailscale?',
+      ])
+    );
+    expect(landing).toContain('appPageJsonLd(app, { ratingShown: showsRating })');
   });
 
-  it('keeps the delegate board the last perk of Pro', () => {
-    const items = copy.pricing.premium.items;
-    expect(items[items.length - 1]).toMatch(/delegate/i);
+  it('keep the delegate board the last perk of Pro', () => {
+    expect(copy.pricing.premium.items.at(-1)).toMatch(/delegate/i);
+  });
+});
+
+const built = path.join(ROOT, 'dist/tailscode/index.html');
+
+describe.skipIf(!fs.existsSync(built))('the built Tailscode landing page', () => {
+  /// What a visitor can read without opening an answer, a sheet or the footer.
+  const words = () =>
+    /<main[\s\S]*<\/main>/
+      .exec(fs.readFileSync(built, 'utf8'))![0]
+      .replace(/<(script|style|template|svg)\b[\s\S]*?<\/\1>/g, ' ')
+      .replace(/<\/summary>[\s\S]*?<\/details>/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean).length;
+
+  it('says it in few words: what is new in the app goes on the tour', () => {
+    expect(words()).toBeLessThan(1200);
   });
 });

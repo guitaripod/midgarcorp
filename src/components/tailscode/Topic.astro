@@ -1,0 +1,257 @@
+---
+import { screenshotUrl } from '@data/landing';
+import figureFacts from '@data/tailscode-figures.json';
+import screenshotVariants from '@data/screenshot-variants.json';
+import type { Topic } from '@data/tailscode-tour';
+
+/// One topic of the tour: its words, its pictures in the app's day look and what it comes down to.
+/// One phone stands beside the words, two where there is room, and more of them go under. The first wide
+/// picture has the whole width and the rest share theirs.
+export type Props = Topic;
+
+const { id, title, lead, points = [], shots = [], fine } = Astro.props;
+
+const facts = figureFacts as Record<string, { w: number; h: number; full?: boolean }>;
+const variants = screenshotVariants as Record<string, number[]>;
+const base = '/screenshots/tailscode';
+
+const pictures = shots.map(({ name, alt, says }) => {
+  const { w, h, full } = facts[name];
+  const src = `${base}/far-d-${name}.webp`;
+  const smaller = (variants[src] ?? []).map(
+    (wide) => `${screenshotUrl(src.replace('.webp', `@${wide}.webp`))} ${wide}w`
+  );
+  return {
+    phone: name.startsWith('phone-'),
+    says,
+    full: full ? screenshotUrl(`${base}/full/far-d-${name}.webp`) : undefined,
+    img: {
+      src: screenshotUrl(src),
+      srcset: [...smaller, `${screenshotUrl(src)} ${w}w`].join(', '),
+      width: w,
+      height: h,
+      alt,
+      loading: 'lazy' as const,
+      decoding: 'async' as const,
+    },
+  };
+});
+const phones = pictures.filter((picture) => picture.phone);
+const wides = pictures.filter((picture) => !picture.phone);
+const sentences = title.split(/(?<=\.) /);
+---
+
+<section {id} class:list={['topic', { one: phones.length === 1, two: phones.length === 2 }]}>
+  <div class="words">
+    <h2>
+      {
+        sentences.map((sentence, i) => (
+          <Fragment>
+            {i > 0 && ' '}
+            <span>{sentence}</span>
+          </Fragment>
+        ))
+      }
+    </h2>
+    <p class="lead">{lead}</p>
+    {
+      points.length > 0 && (
+        <ul class="points">
+          {points.map((point) =>
+            typeof point === 'string' ? (
+              <li>{point}</li>
+            ) : (
+              <li>
+                <h3>{point.head}</h3>
+                {point.body}
+              </li>
+            )
+          )}
+        </ul>
+      )
+    }
+    <slot name="words" />
+  </div>
+  {
+    phones.length > 0 && (
+      <div class="phones" role="group" aria-label="Pictures" data-row>
+        {phones.map(({ img, says }) => (
+          <figure>
+            <img {...img} sizes="16rem" />
+            <figcaption>{says}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
+  {
+    wides.length > 0 && (
+      <div class="wides">
+        {wides.map(({ img, says, full }, i) => {
+          const sizes = i ? '(min-width: 1100px) 29rem, 94vw' : '(min-width: 1100px) 60rem, 94vw';
+          return (
+            <figure>
+              {full ? (
+                <a href={full}>
+                  <img {...img} {sizes} />
+                </a>
+              ) : (
+                <img {...img} {sizes} />
+              )}
+              <figcaption>{says}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    )
+  }
+  <slot />
+  {fine && <p class="fine">{fine}</p>}
+</section>
+
+<style>
+  .topic {
+    display: grid;
+    gap: 2.75rem 4rem;
+    padding-bottom: 8rem;
+  }
+
+  h2 {
+    max-width: 22ch;
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 2.875rem);
+  }
+
+  h2 span {
+    display: inline-block;
+  }
+
+  .lead {
+    max-width: 40rem;
+    margin: 1.1rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 320;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    gap: 1.5rem 2.5rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+    color: var(--soft-ink);
+  }
+
+  .points li {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .points h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption,
+  .fine {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--soft-ink);
+  }
+
+  figcaption {
+    margin-top: 0.9rem;
+    text-wrap: balance;
+  }
+
+  .fine {
+    max-width: 46rem;
+    margin: 0;
+  }
+
+  .phones {
+    display: flex;
+    gap: 1.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .phones figure {
+    flex: 0 0 15rem;
+    scroll-snap-align: start;
+  }
+
+  .one .phones {
+    justify-content: center;
+  }
+
+  .wides {
+    display: grid;
+    gap: 2.5rem 2rem;
+    align-items: end;
+  }
+
+  .wides a {
+    display: block;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    box-shadow: 0 1.5rem 4rem #4a3a7a2e;
+  }
+
+  @media (min-width: 700px) {
+    .phones figure {
+      flex: 0 1 15rem;
+    }
+
+    .wides {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .wides > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    .one {
+      grid-template-columns: minmax(0, 1fr) 14.5rem;
+    }
+
+    .one > :not(.words, .phones) {
+      grid-column: 1 / -1;
+    }
+
+    .one .phones {
+      align-self: center;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .two {
+      grid-template-columns: minmax(0, 1fr) 30.75rem;
+    }
+
+    .two > :not(.words, .phones) {
+      grid-column: 1 / -1;
+    }
+
+    .two .phones {
+      align-self: center;
+    }
+  }
+</style>

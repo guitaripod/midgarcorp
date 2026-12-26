@@ -1,0 +1,194 @@
+---
+import { screenshotUrl } from '@data/landing';
+
+/// Two questions with nothing about code in them, out of the phone and large: a screenshot, what was
+/// asked about it and what a lantern answered. They are my own, as the posts for Tailscode 2.0 showed them.
+const lantern = (name: string) => ({
+  src: screenshotUrl(`/screenshots/tailscode/lake/${name}.webp`),
+  alt: '',
+  width: 560,
+  height: 560,
+  loading: 'lazy' as const,
+  decoding: 'async' as const,
+});
+---
+
+<div class="asked">
+  <div class="turn koi">
+    <img {...lantern('snow-koi')} />
+    <div class="sent">
+      <p class="me">Is this spam?</p>
+      <div
+        class="text"
+        role="img"
+        aria-label="A screenshot of a text that asks for a redelivery fee."
+      >
+        Your parcel is on hold. A €1.99 redelivery fee is due today: <u>parcel-rede….top/pay</u>
+      </div>
+    </div>
+    <p class="answer">
+      Yes. The link goes to a lookalike domain, not the carrier’s own, and no carrier asks for a
+      redelivery fee by text.
+    </p>
+  </div>
+  <div class="turn owl">
+    <img {...lantern('fern-owl')} />
+    <div class="sent">
+      <p class="me">Why do I see this every day?</p>
+      <div class="alert" role="img" aria-label="A screenshot of a prompt on a Mac.">
+        <b>“ClipNest Helper” would like to access data from other apps.</b>
+        <span>Don’t Allow</span><span>Allow</span>
+      </div>
+    </div>
+    <p class="answer">
+      An app you deleted left it behind. I removed it, so the prompt won’t come back.
+    </p>
+  </div>
+</div>
+
+<style>
+  .asked {
+    display: grid;
+    gap: 4rem 5.5rem;
+    margin-top: 3.5rem;
+    font-family:
+      -apple-system, 'SF Pro Text', 'Inter Screen', 'Arial as Inter Screen', system-ui, 'Segoe UI',
+      Roboto, sans-serif;
+    font-size: 1.3125rem;
+    font-weight: 400;
+    line-height: 1.36;
+    letter-spacing: -0.014em;
+  }
+
+  .turn {
+    display: grid;
+    grid-template: 16.5rem auto / minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.25rem;
+  }
+
+  img {
+    justify-self: center;
+    width: auto;
+    max-width: 100%;
+    height: 15.5rem;
+    object-fit: contain;
+  }
+
+  .koi img {
+    filter: drop-shadow(0 0 2.5rem #ffa53c73);
+  }
+
+  .owl img {
+    filter: drop-shadow(0 0 2.5rem #2fd46a59);
+  }
+
+  .sent {
+    display: grid;
+    justify-items: end;
+    gap: 0.6rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .me {
+    padding: 0.5em 0.9em 0.55em;
+    border-radius: 1.25em;
+    background: #2f6bf0;
+    color: #fff;
+  }
+
+  .text,
+  .alert {
+    width: 17.5rem;
+    border-radius: 1.1rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .text {
+    padding: 0.7rem 1rem 0.75rem;
+    background: #25262c;
+    color: #ececf1;
+  }
+
+  .text u {
+    color: #7fb0ff;
+    text-underline-offset: 0.15em;
+    white-space: nowrap;
+  }
+
+  .alert {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #ececf0;
+    color: #17171b;
+    text-align: center;
+  }
+
+  .alert b {
+    grid-column: 1 / -1;
+    padding: 0 0.5rem 0.35rem;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .alert span {
+    padding: 0.35rem 0;
+    border-radius: 0.5rem;
+    background: #d6d6dd;
+  }
+
+  .answer {
+    grid-column: 1 / -1;
+    align-self: start;
+    max-width: 34rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 1100px) {
+    .asked {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 639.98px) {
+    .asked {
+      gap: 3rem;
+      margin-top: 2.5rem;
+      font-size: 1.125rem;
+    }
+
+    .turn {
+      grid-template-rows: none;
+      gap: 0.6rem 0.75rem;
+    }
+
+    img {
+      grid-area: 2 / 1;
+      height: 8.5rem;
+    }
+
+    .sent {
+      display: contents;
+    }
+
+    .me {
+      grid-area: 1 / 1 / auto / -1;
+      justify-self: end;
+    }
+
+    .text,
+    .alert {
+      width: 13rem;
+    }
+
+    .answer {
+      margin-top: 0.5rem;
+    }
+  }
+</style>

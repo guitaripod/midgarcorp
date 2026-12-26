@@ -97,27 +97,17 @@ describe('contrast', () => {
     expect(faint(pairs)).toEqual([]);
   });
 
-  it("keeps the Tailscode page's own inks readable on the darkest ground of each scene", () => {
-    const page = 'src/pages/tailscode/index.astro';
-    const scenes = [
-      { rule: '.ts', inks: ['text', 'dim', 'blue', 'gold', 'red', 'green', 'violet'] },
-      { rule: '.ts .nine', inks: ['text', 'dim', 'pink', 'butter', 'mint', 'cherry', 'lilac'] },
-      { rule: 'html.dark .ts', inks: ['text', 'dim', 'blue', 'gold', 'red', 'green', 'violet'] },
-      {
-        rule: 'html.dark .ts .nine',
-        inks: ['text', 'dim', 'pink', 'butter', 'mint', 'cherry', 'lilac'],
-      },
-    ];
-    const pairs = scenes.flatMap(({ rule, inks }) => {
-      const colours = variables(page, rule);
-      return inks.flatMap((name) =>
-        [colours.canvas, colours.raised].map((ground) => ({
-          name: `${rule} --${name}`,
-          ink: colours[name],
-          ground,
-        }))
-      );
-    });
+  it("keeps the inks of Tailscode's pages readable by night, by day and on a button", () => {
+    const inks = variables('src/components/tailscode/Shell.astro', '.tc');
+    const pairs = [
+      ['text', 'night'],
+      ['soft', 'night'],
+      ['lamp', 'night'],
+      ['lamp-ink', 'lamp'],
+      ['ink', 'morning'],
+      ['soft-ink', 'morning'],
+      ['morning', 'ink'],
+    ].map(([ink, ground]) => ({ name: `--${ink}`, ink: inks[ink], ground: inks[ground] }));
     expect(faint(pairs)).toEqual([]);
   });
 });

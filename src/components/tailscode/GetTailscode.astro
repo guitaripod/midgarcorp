@@ -1,0 +1,116 @@
+---
+import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
+import CopyLine from './CopyLine.astro';
+import QRCore from 'qrcode/lib/core/qrcode.js';
+
+/// Every place the app is had from: the store by its button and by a code for the phone beside the
+/// screen, the Mac's store, and Linux.
+export interface Props {
+  phoneUrl: string;
+  macUrl: string;
+  releaseUrl: string;
+  /** What people gave it in the store, and in words where that comes from. */
+  rated?: { average: number; source: string };
+}
+
+const { phoneUrl, macUrl, releaseUrl, rated } = Astro.props;
+
+const code = QRCore.create(phoneUrl, { errorCorrectionLevel: 'M' });
+const across = code.modules.size;
+const dark = Array.from(code.modules.data, (square) => (square ? 'x' : ' ')).join('');
+const path = Array.from({ length: across }, (_, y) =>
+  [...dark.slice(y * across, (y + 1) * across).matchAll(/x+/g)]
+    .map(({ index, 0: run }) => `M${index} ${y}h${run.length}v1h-${run.length}z`)
+    .join('')
+).join('');
+---
+
+<ul class="ways">
+  <li class="phone-way">
+    <a class="qr" href={phoneUrl} rel="noopener">
+      <svg
+        viewBox={`-2 -2 ${across + 4} ${across + 4}`}
+        shape-rendering="crispEdges"
+        role="img"
+        aria-label="Scan to get Tailscode on the App Store"
+      >
+        <rect x="-2" y="-2" width={across + 4} height={across + 4} fill="#fff"></rect>
+        <path d={path} fill="#1a1640"></path>
+      </svg>
+    </a>
+    <div>
+      <h3>iPhone and iPad</h3>
+      <AppStoreBadge href={phoneUrl} platform="ios" />
+      {
+        rated && (
+          <p>
+            <span role="img" aria-label={`Rated ${rated.average.toFixed(1)} out of 5`}>
+              {rated.average.toFixed(1)} of 5
+            </span>{' '}
+            in the App Store, {rated.source}
+          </p>
+        )
+      }
+    </div>
+  </li>
+  <li>
+    <h3>Mac</h3>
+    <AppStoreBadge href={macUrl} platform="mac" />
+  </li>
+  <li>
+    <h3>Linux</h3>
+    <CopyLine line="paru -S tailscode" />
+    <p>Not on Arch? <a href={releaseUrl} rel="noopener">Take the release from GitHub.</a></p>
+  </li>
+</ul>
+
+<style>
+  .ways {
+    display: grid;
+    gap: 2rem 3.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    margin: 0 0 0.8rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0.8rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--soft-ink);
+  }
+
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .phone-way {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .qr {
+    display: none;
+    flex: none;
+    width: 8rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+
+  .qr svg {
+    display: block;
+  }
+
+  @media (hover: hover) and (min-width: 640px) {
+    .qr {
+      display: block;
+    }
+  }
+</style>

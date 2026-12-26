@@ -1,0 +1,482 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AppIcon from '@components/landing/AppIcon.astro';
+import GetTailscode from './GetTailscode.astro';
+import { landingApps, type LandingApp } from '@data/landing';
+import { siblingApps } from '@utils/sibling-apps';
+import { markdownPath } from '@utils/llms';
+import { breadcrumbList } from '@utils/structured-data';
+
+/// What every page about Tailscode stands in: its own header, the sheet with every way to get the
+/// app, and its own footer, in one look that is the same under both of the site's themes.
+export interface Props {
+  title: string;
+  description: string;
+  /** The landing page is night and has a large button of its own; the tour is day from its first line. */
+  page: 'landing' | 'tour';
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, page, jsonLd } = Astro.props;
+const lands = page === 'landing';
+const Mark = lands ? 'h1' : 'div';
+
+const app = landingApps.find((a) => a.slug === 'tailscode') as LandingApp;
+const home = '/tailscode/';
+const ways = {
+  phoneUrl: app.appStoreUrl,
+  macUrl: app.content.macAppStoreUrl ?? app.appStoreUrl,
+  releaseUrl: app.latestReleaseUrl ?? (app.githubUrl as string),
+};
+const siblings = siblingApps(landingApps, app.slug);
+
+const OG_REV = '19';
+
+/// Where the page stands in the site, for the foot of the page and for a search result.
+const trail = [
+  { name: 'Apps', path: '/apps/' },
+  { name: app.shortName, path: home },
+  ...(lands ? [] : [{ name: 'Everything it does', path: `${home}features/` }]),
+];
+const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbList(trail) };
+---
+
+<BaseLayout
+  {title}
+  {description}
+  image={`/og/tailscode.png?v=${OG_REV}`}
+  width="full"
+  markdown={lands ? markdownPath(app.slug) : undefined}
+  appStoreId={app.trackId > 0 ? app.trackId : undefined}
+  opensInMono={false}
+  fonts={['geologica-300-620-latin']}
+  themeColor={lands ? '#070b26' : '#f8e6da'}
+>
+  <header
+    slot="header"
+    class="tc bar"
+    data-bar
+    data-quiet={lands ? '' : undefined}
+    data-over={lands ? undefined : 'day'}
+  >
+    <Mark class="mark">
+      <a href={home}>
+        {
+          app.iconLocal && (
+            <AppIcon src={app.iconLocal} width={32} height={32} displayWidths={[32]} priority />
+          )
+        }
+        {app.shortName}
+      </a>
+    </Mark>
+    <nav aria-label="Tailscode">
+      <a href={`${home}features/`}>Everything it does</a>
+      <a href={`${home}#setup`}>Set up</a>
+      <a href={`${home}#pricing`}>Pricing</a>
+      <a href={`${home}#faq`}>Questions</a>
+      <a href={app.githubUrl} rel="noopener">GitHub</a>
+    </nav>
+    <a class="get" href="#get" data-get={app.appStoreUrl}>Get Tailscode</a>
+  </header>
+
+  <div class="tc page"><slot /></div>
+
+  <footer slot="footer" class="tc foot">
+    <div class="band">
+      <nav class="siblings" aria-label="More of my apps">
+        <p>More of my apps</p>
+        {
+          siblings.map((sibling) => (
+            <a href={`/${sibling.slug}/`}>
+              {sibling.iconLocal && (
+                <AppIcon src={sibling.iconLocal} width={36} height={36} displayWidths={[36]} />
+              )}
+              {sibling.shortName}
+            </a>
+          ))
+        }
+        <a href="/apps/">All apps</a>
+      </nav>
+      <nav aria-label="More about Tailscode">
+        <a href={`${home}features/`}>Everything it does</a>
+        <a href={app.githubUrl} rel="noopener">GitHub</a>
+        <a href="/linux/">Linux app</a>
+        <a href={`${home}support/`}>Support</a>
+        <a href={`${home}privacy/`}>Privacy</a>
+      </nav>
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Midgar Oy</a></li>
+          {
+            trail.map(({ name, path }, i) => (
+              <li>
+                {i < trail.length - 1 ? (
+                  <a href={path}>{name}</a>
+                ) : (
+                  <span aria-current="page">{name}</span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog slot="footer" class="tc sheet" data-sheet aria-labelledby="sheet-title">
+    <form method="dialog">
+      <button aria-label="Close"
+        ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"></path></svg
+        ></button
+      >
+    </form>
+    <h2 id="sheet-title">Get Tailscode</h2>
+    <GetTailscode {...ways} />
+  </dialog>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />
+</BaseLayout>
+
+<script>
+  import { reachRows, startShell } from '../../lib/tailscode-shell';
+  startShell();
+  reachRows();
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'Geologica';
+    font-weight: 300 620;
+    font-display: swap;
+    src: url('/fonts/geologica-300-620-latin.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Inter Screen';
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('/fonts/inter-400-600-latin.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Arial as Geologica';
+    font-weight: 300 400;
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
+    size-adjust: 105.8%;
+    ascent-override: 92.2%;
+    descent-override: 26%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Arial as Geologica';
+    font-weight: 401 620;
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
+    size-adjust: 109.6%;
+    ascent-override: 89%;
+    descent-override: 25.1%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Arial as Inter Screen';
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
+    size-adjust: 107.1%;
+    ascent-override: 90.4%;
+    descent-override: 22.5%;
+    line-gap-override: 0%;
+  }
+
+  html:has(.tc) {
+    background: #070b26;
+    scroll-padding-top: 5rem;
+  }
+
+  html:has(.tc) body {
+    background: none;
+  }
+
+  .tc {
+    --night: #070b26;
+    --text: #f4f3ff;
+    --soft: #bcc4ea;
+    --lamp: #ffc46b;
+    --lamp-ink: #23160a;
+    --morning: #f2eef8;
+    --ink: #1a1640;
+    --soft-ink: #55507c;
+    --rule: #d6cfe6;
+    color: var(--text);
+    font-family: 'Geologica', 'Arial as Geologica', system-ui, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 340;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+
+  .tc .headline,
+  .tc h2 {
+    margin: 0;
+    font-weight: 480;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .tc .headline {
+    font-size: clamp(2.75rem, 1.4rem + 4.2vw, 4.75rem);
+  }
+
+  .tc h2 {
+    font-size: clamp(2.125rem, 1.45rem + 2.4vw, 3.5rem);
+  }
+
+  .tc p {
+    text-wrap: pretty;
+  }
+
+  .tc :focus-visible {
+    outline: 3px solid var(--lamp);
+    outline-offset: 3px;
+    border-radius: 0.4rem;
+  }
+
+  .tc .band {
+    width: min(100% - 2.5rem, 77.5rem);
+    margin-inline: auto;
+  }
+
+  .tc .get {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border-radius: 0.8rem;
+    background: var(--lamp);
+    color: var(--lamp-ink);
+    font-size: 1rem;
+    font-weight: 540;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.3s;
+  }
+
+  .tc .get:hover {
+    background: #ffd595;
+    box-shadow: 0 0 2.2rem #ffb04a80;
+  }
+</style>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem max(1.25rem, 50% - 38.75rem);
+    font-size: 0.9375rem;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .bar[data-over] {
+    background: #070b26e8;
+    backdrop-filter: blur(14px);
+  }
+
+  .bar[data-over='day'] {
+    --text: var(--ink);
+    background: #f2eef8e8;
+    color: var(--ink);
+  }
+
+  .bar[data-over='day'] .get {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .mark {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 520;
+    letter-spacing: -0.02em;
+  }
+
+  .mark a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .mark :global(img) {
+    border-radius: 0.5rem;
+  }
+
+  .bar nav {
+    display: none;
+    gap: 1.75rem;
+    margin-left: auto;
+  }
+
+  .bar nav a:hover,
+  .foot a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .bar > .get {
+    margin-left: auto;
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 940px) {
+    .bar {
+      gap: 2rem;
+    }
+
+    .bar nav {
+      display: flex;
+    }
+
+    .bar > .get {
+      margin-left: 0;
+    }
+  }
+
+  @media (scripting: enabled) {
+    .bar > .get {
+      transition:
+        opacity 0.25s,
+        visibility 0.25s,
+        background-color 0.15s,
+        color 0.15s;
+    }
+
+    .bar[data-quiet] > .get {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .bar nav {
+      transition: translate 0.35s cubic-bezier(0.3, 0, 0.1, 1);
+    }
+
+    .bar[data-quiet] nav {
+      translate: 10.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar nav,
+    .bar > .get {
+      transition: none;
+    }
+  }
+
+  .foot {
+    background: var(--morning);
+    color: var(--soft-ink);
+    font-size: 0.9375rem;
+  }
+
+  .foot .band {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .foot nav,
+  .foot ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .foot nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 1.75rem;
+  }
+
+  .foot ol {
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .foot li {
+    display: flex;
+    align-items: center;
+  }
+
+  .foot li:not(:last-child)::after {
+    content: '/';
+    margin-inline: 0.6rem;
+    color: #a79fc4;
+  }
+
+  .foot p {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .foot .siblings :global(img) {
+    width: 2.25rem;
+    border-radius: 0.55rem;
+  }
+
+  .sheet {
+    width: min(100% - 2rem, 34rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 2rem;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--morning);
+    color: var(--ink);
+  }
+
+  .sheet::backdrop {
+    background: #04061acc;
+  }
+
+  .sheet h2 {
+    margin-bottom: 1.75rem;
+    font-size: 2rem;
+  }
+
+  .sheet form {
+    float: right;
+  }
+
+  .sheet form button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.5rem -0.5rem 0 0;
+    border-radius: 50%;
+  }
+
+  .sheet form button:hover {
+    background: #1a164012;
+  }
+
+  .sheet form svg {
+    width: 1.25rem;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+</style>

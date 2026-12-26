@@ -1,0 +1,177 @@
+---
+import { screenshotUrl } from '@data/landing';
+import plan from '@data/tailscode-lake.json';
+import { blank } from '../../lib/blank';
+
+/// The lake in one of its two shapes: `wide` round a phone that stands in it, `tall` as a strip of
+/// water under the words. By night there are two pictures, the lanterns asleep and burning, which
+/// `startLake` brings to life where it can and a slow fade joins where it cannot.
+export interface Props {
+  shape: 'wide' | 'tall';
+  time?: 'night' | 'morning';
+  priority?: boolean;
+}
+
+const { shape, time = 'night', priority = false } = Astro.props;
+
+const base = '/screenshots/tailscode/lake';
+const [small, large, sharp] = shape === 'wide' ? [1600, 2880, 4320] : [900, 1400, 2240];
+const view = plan.views[time === 'morning' && shape === 'wide' ? 'morning' : shape];
+const [left, right, low, top] = view.frame;
+const size = { width: large, height: Math.round((large * (top - low)) / (right - left)) };
+const elsewhere = shape === 'wide' ? '(max-width: 1023.98px)' : '(min-width: 1024px)';
+
+/// How wide the picture is drawn, for the sharpness a canvas over it can show, which is not a phone's full one.
+const sizes = shape === 'wide' ? '2600px' : '95vw';
+
+const pictures =
+  time === 'morning'
+    ? [shape === 'wide' ? 'morning' : 'morning-tall']
+    : [`${shape}-asleep`, `${shape}-lit`];
+
+const srcset = (name: string, type: string) =>
+  [small, large, sharp]
+    .map(
+      (wide) =>
+        `${screenshotUrl(`${base}/${name}${wide === large ? '' : `@${wide}`}.${type}`)} ${wide}w`
+    )
+    .join(', ');
+
+const life =
+  time === 'night'
+    ? JSON.stringify({
+        away: view.away,
+        high: view.high,
+        frame: view.frame,
+        water: screenshotUrl(`${base}/${shape}-water.webp`),
+        lanterns: view.stand.map(
+          ({ at, up, size }: { at: number[]; up?: number; size?: number }) => ({
+            at,
+            up,
+            size,
+          })
+        ),
+      })
+    : undefined;
+
+const place = [
+  `--wide:${right - left}`,
+  `--left:${-left}`,
+  `--above:${top - (shape === 'wide' ? 93 : 0)}`,
+].join(';');
+---
+
+<div class:list={['lake', shape, time]} data-lake={life} style={place}>
+  {
+    pictures.map((name, i) => (
+      <picture class={i ? 'lit' : undefined}>
+        <source media={elsewhere} srcset={blank} />
+        <source type="image/avif" srcset={srcset(name, 'avif')} sizes={sizes} />
+        <img
+          src={screenshotUrl(`${base}/${name}.webp`)}
+          srcset={srcset(name, 'webp')}
+          sizes={sizes}
+          {...size}
+          alt=""
+          loading={priority && !i ? 'eager' : 'lazy'}
+          fetchpriority={priority && !i ? 'high' : undefined}
+          decoding="async"
+        />
+      </picture>
+    ))
+  }
+</div>
+
+<style>
+  .lake {
+    position: absolute;
+    z-index: -1;
+    top: calc(var(--above) * var(--u) * -1);
+    left: calc(50% - var(--left) * var(--u));
+    width: calc(var(--wide) * var(--u));
+    pointer-events: none;
+  }
+
+  .lake img,
+  .lake :global(canvas) {
+    display: block;
+    max-width: none;
+  }
+
+  .lake img {
+    width: 100%;
+    height: auto;
+  }
+
+  .lake :global(canvas) {
+    position: absolute;
+  }
+
+  .lit {
+    position: absolute;
+    inset: 0;
+    animation: burn 1.6s 0.5s both ease-out;
+  }
+
+  @media (scripting: enabled) {
+    .lit {
+      animation-delay: 4s;
+    }
+  }
+
+  .lake:global([data-plain]) .lit {
+    animation-delay: 0s;
+  }
+
+  .lake:global([data-alive]) .lit {
+    opacity: 0;
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lit {
+      animation: none;
+    }
+  }
+
+  .morning {
+    mask-image: linear-gradient(transparent, #000 34%);
+  }
+
+  .tall.morning {
+    mask-image: linear-gradient(transparent 38%, #000 62%, #000 80%, transparent);
+  }
+
+  .tall.night::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--night), transparent) top / 100% 22% no-repeat,
+      linear-gradient(transparent, var(--night)) bottom / 100% 14% no-repeat;
+  }
+
+  @keyframes burn {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 1023.98px) {
+    .wide {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tall {
+      display: none;
+    }
+  }
+
+  @media (min-width: 2500px) {
+    .lake {
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+  }
+</style>
