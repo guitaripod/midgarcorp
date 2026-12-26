@@ -282,6 +282,13 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     background: #ffd595;
     box-shadow: 0 0 2.2rem #ffb04a80;
   }
+
+  @media (forced-colors: active) {
+    .tc :is(button, .get),
+    .tc.sheet {
+      border: 1px solid;
+    }
+  }
 </style>
 
 <style>
