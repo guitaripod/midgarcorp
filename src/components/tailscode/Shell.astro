@@ -199,6 +199,21 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     background: none;
   }
 
+  html:has(.tc) body > a[href='#main']:focus {
+    padding: 0.6rem 1.1rem;
+    border: 0;
+    border-radius: 0.8rem;
+    outline: 3px solid #6a4bd0;
+    outline-offset: 0;
+    background: #fff;
+    color: #1a1640;
+    font:
+      500 1rem/1.5 'Geologica',
+      'Arial as Geologica',
+      system-ui,
+      sans-serif;
+  }
+
   .tc {
     --night: #070b26;
     --text: #f4f3ff;
