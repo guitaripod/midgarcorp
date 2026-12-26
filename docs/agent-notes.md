@@ -142,6 +142,7 @@ This is an Astro-based static blog with the following key architectural patterns
 - Unit tests in `tests/unit/` for utility functions
 - Test aliases configured: `@utils` and `@components`
 - Focus on testing pure functions: bionic reading, reading time, TOC generation, related posts
+- **Safari**: the tests and every headless look run in Chromium, and most visitors of an app's page come in Safari. `scripts/webkit-look.py URL PICTURE [WIDTH HEIGHT]` opens a page in the same engine on Linux without a window, prints how tall each section is and takes a picture of it all. Run it on a page whose layout changed: closed `<details>` in CSS columns were fine in Chromium and one endless column in Safari.
 
 ## Key Patterns
 
