@@ -68,6 +68,7 @@ const fill = ((world.average / 5) * 100).toFixed(1);
     --mark: color-mix(in srgb, var(--accent), #000 18%);
     --faint: color-mix(in srgb, currentColor 68%, transparent);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
     color: var(--ink, var(--text, theme('colors.paper.text')));
   }
@@ -79,8 +80,9 @@ const fill = ((world.average / 5) * 100).toFixed(1);
 
   .world__average {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem 1rem;
   }
 
   .world__number {

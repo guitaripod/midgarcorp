@@ -99,13 +99,14 @@ const sentences = title.split(/(?<=\.) /);
 <style>
   .topic {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.75rem 4rem;
     padding-bottom: 8rem;
   }
 
   h2 {
     max-width: 22ch;
-    font-size: clamp(2rem, 1.5rem + 1.8vw, 2.875rem);
+    font-size: min(clamp(2rem, 1.5rem + 1.8vw, 2.875rem), 10vw);
   }
 
   h2 span {
@@ -202,15 +203,15 @@ const sentences = title.split(/(?<=\.) /);
     box-shadow: 0 1.5rem 4rem #4a3a7a2e;
   }
 
-  @media (max-width: 699.98px) {
+  @media (max-width: 43.74em) {
     .phones {
-      margin-inline: -1.25rem;
-      padding-inline: 1.25rem;
-      scroll-padding-inline: 1.25rem;
+      margin-inline: calc(-1 * var(--side));
+      padding-inline: var(--side);
+      scroll-padding-inline: var(--side);
     }
   }
 
-  @media (min-width: 700px) {
+  @media (min-width: 43.75em) {
     .phones figure {
       flex: 0 1 15rem;
     }
@@ -236,7 +237,7 @@ const sentences = title.split(/(?<=\.) /);
     }
   }
 
-  @media (min-width: 1280px) {
+  @media (min-width: 80em) {
     .two {
       grid-template-columns: minmax(0, 1fr) 30.75rem;
     }

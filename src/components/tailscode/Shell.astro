@@ -63,7 +63,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
       <a href={home}>
         {
           app.iconLocal && (
-            <AppIcon src={app.iconLocal} width={32} height={32} displayWidths={[32]} priority />
+            <AppIcon src={app.iconLocal} width={32} height={32} displayWidths={[32, 40]} priority />
           )
         }
         {app.shortName}
@@ -209,12 +209,14 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     --ink: #1a1640;
     --soft-ink: #55507c;
     --rule: #d6cfe6;
+    --side: min(1.25rem, 6.25vw);
     color: var(--text);
     font-family: 'Geologica', 'Arial as Geologica', system-ui, sans-serif;
     font-size: 1.125rem;
     font-weight: 340;
     line-height: 1.5;
     letter-spacing: -0.005em;
+    overflow-wrap: break-word;
   }
 
   .tc .headline,
@@ -227,15 +229,25 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   }
 
   .tc .headline {
-    font-size: clamp(2.75rem, 1.4rem + 4.2vw, 4.75rem);
+    font-size: min(clamp(2.75rem, 1.4rem + 4.2vw, 4.75rem), 13.8vw);
   }
 
   .tc h2 {
-    font-size: clamp(2.125rem, 1.45rem + 2.4vw, 3.5rem);
+    font-size: min(clamp(2.125rem, 1.45rem + 2.4vw, 3.5rem), 10.7vw);
   }
 
   .tc p {
     text-wrap: pretty;
+  }
+
+  .tc .whole {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 19.99em) {
+    .tc .whole {
+      white-space: normal;
+    }
   }
 
   .tc :focus-visible {
@@ -245,7 +257,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   }
 
   .tc .band {
-    width: min(100% - 2.5rem, 77.5rem);
+    width: min(100% - 2 * var(--side), 77.5rem);
     margin-inline: auto;
   }
 
@@ -254,7 +266,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     align-items: center;
     justify-content: center;
     min-height: 2.75rem;
-    padding: 0 1.15rem;
+    padding: 0 min(1.15rem, 5.75vw);
     border-radius: 0.8rem;
     background: var(--lamp);
     color: var(--lamp-ink);
@@ -279,8 +291,8 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     z-index: 20;
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.85rem max(1.25rem, 50% - 38.75rem);
+    gap: min(1rem, 5vw);
+    padding: 0.85rem max(var(--side), 50% - 38.75rem);
     font-size: 0.9375rem;
     transition:
       background-color 0.3s,
@@ -314,6 +326,8 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   }
 
   .mark {
+    --icon: min(2rem, 10vw);
+    min-width: var(--icon);
     margin: 0;
     font-size: 1.125rem;
     font-weight: 520;
@@ -322,11 +336,16 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
 
   .mark a {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: 2rem 0.65rem;
+    height: var(--icon);
+    overflow: hidden;
   }
 
   .mark :global(img) {
+    width: var(--icon);
+    height: auto;
     border-radius: 0.5rem;
   }
 
@@ -345,10 +364,10 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   .bar > .get {
     margin-left: auto;
     min-height: 2.5rem;
-    font-size: 0.9375rem;
+    font-size: min(0.9375rem, 5.4vw);
   }
 
-  @media (min-width: 940px) {
+  @media (min-width: 58.75em) {
     .bar {
       gap: 2rem;
     }

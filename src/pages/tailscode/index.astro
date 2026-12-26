@@ -427,7 +427,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     gap: 3rem;
     width: 100%;
     min-height: calc(var(--phone) + 5.5rem + 24 * var(--u));
-    padding: 5.5rem max(1.25rem, 50% - 38.75rem) 0;
+    padding: 5.5rem max(var(--side), 50% - 38.75rem) 0;
     overflow: clip;
   }
 
@@ -454,7 +454,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   }
 
   .hero-words > p:not([class]) {
-    max-width: 31rem;
+    max-width: min(31rem, max(496px, 35vw));
     margin: clamp(1.1rem, 2.8svh, 1.6rem) 0 clamp(1.3rem, 3.4svh, 1.9rem);
     font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
     line-height: 1.45;
@@ -491,7 +491,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 
   .hush {
     position: absolute;
-    right: max(1.25rem, 50% - 38.75rem);
+    right: max(var(--side), 50% - 38.75rem);
     bottom: 1.5rem;
     padding: 0.4rem 0.8rem;
     border-radius: 0.6rem;
@@ -655,10 +655,10 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     display: flex;
     gap: 2.5rem;
     margin: 3rem 0 0;
-    padding: 0 max(1.25rem, 50% - 38.75rem) 1rem;
+    padding: 0 max(var(--side), 50% - 38.75rem) 1rem;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    scroll-padding-inline: max(1.25rem, 50% - 38.75rem);
+    scroll-padding-inline: max(var(--side), 50% - 38.75rem);
     list-style: none;
     scrollbar-color: #ffffff30 transparent;
   }
@@ -735,7 +735,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   }
 
   .morning .words {
-    padding-inline: 1.25rem;
+    padding-inline: var(--side);
   }
 
   .morning .words p {
@@ -797,7 +797,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 
   .setup li {
     display: grid;
-    grid-template-columns: 3.25rem minmax(0, 1fr);
+    grid-template-columns: min(3.25rem, 16.25vw) minmax(0, 1fr);
     counter-increment: step;
   }
 
@@ -836,10 +836,6 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 
   .trust a {
     color: var(--ink);
-  }
-
-  .whole {
-    white-space: nowrap;
   }
 
   .pricing {
@@ -948,7 +944,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     margin-bottom: 3rem;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 56.25em) {
     .setup ol {
       grid-template-columns: 1fr 1fr;
     }
@@ -1028,12 +1024,12 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     }
 
     .shelf {
-      --phone: 36rem;
+      --phone: min(36rem, 180vw);
       gap: 1.5rem;
     }
 
     .desk figure {
-      width: calc(100% - 2.5rem);
+      width: calc(100% - 2 * var(--side));
     }
 
     .desk img {
@@ -1043,7 +1039,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     }
 
     .morning {
-      --phone: 38rem;
+      --phone: min(38rem, 180vw);
       --u: calc(min(100vw, 56rem) / 100);
     }
 
