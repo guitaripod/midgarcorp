@@ -241,7 +241,7 @@ export const tour: Topic[] = [
     shots: [
       {
         name: 'phone-studio',
-        alt: 'The Studio on an iPhone: a sketch of a fjord at sunrise taking shape, and the next picture waiting behind it.',
+        alt: 'The Studio on an iPhone: a fjord at sunrise coming up out of an opening of coloured light, step 15 of 25, and the next picture waiting behind it.',
         says: 'One painting, the next in line.',
       },
       {
