@@ -90,9 +90,13 @@ describe('Tailscode pages', () => {
       ...(figures[name].full ? [`screenshots/tailscode/full/far-d-${name}.webp`] : []),
     ]);
     const places = ['far-n', 'far-d', 'cn-n', 'cn-d'].map(
-      (place) => `screenshots/tailscode/${place}-desk-terminal.webp`
+      (place) => `/screenshots/tailscode/${place}-desk-terminal.webp`
     );
-    expect([...files, ...places].filter((file) => !onDisk(file))).toEqual([]);
+    const opened = ['far-n', 'far-d'].map(
+      (place) => `screenshots/tailscode/full/${place}-desk-terminal.webp`
+    );
+    expect(places.filter((place) => !variants[place]?.length)).toEqual([]);
+    expect([...files, ...places, ...opened].filter((file) => !onDisk(file))).toEqual([]);
     const elsewhere = ['desk-terminal'];
     expect(Object.keys(figures).filter((name) => ![...shown, ...elsewhere].includes(name))).toEqual(
       []

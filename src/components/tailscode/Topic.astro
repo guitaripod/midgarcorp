@@ -1,8 +1,8 @@
 ---
 import { screenshotUrl } from '@data/landing';
 import figureFacts from '@data/tailscode-figures.json';
-import screenshotVariants from '@data/screenshot-variants.json';
 import type { Topic } from '@data/tailscode-tour';
+import { figure } from '../../lib/tailscode-figure';
 
 /// One topic of the tour: its words, its pictures in the app's day look and what it comes down to.
 /// One phone stands beside the words, two where there is room, and more of them go under. The first wide
@@ -12,28 +12,15 @@ export type Props = Topic;
 const { id, title, lead, points = [], shots = [], fine } = Astro.props;
 
 const facts = figureFacts as Record<string, { w: number; h: number; full?: boolean }>;
-const variants = screenshotVariants as Record<string, number[]>;
 const base = '/screenshots/tailscode';
 
 const pictures = shots.map(({ name, alt, says }) => {
   const { w, h, full } = facts[name];
-  const src = `${base}/far-d-${name}.webp`;
-  const smaller = (variants[src] ?? []).map(
-    (wide) => `${screenshotUrl(src.replace('.webp', `@${wide}.webp`))} ${wide}w`
-  );
   return {
     phone: name.startsWith('phone-'),
     says,
     full: full ? screenshotUrl(`${base}/full/far-d-${name}.webp`) : undefined,
-    img: {
-      src: screenshotUrl(src),
-      srcset: [...smaller, `${screenshotUrl(src)} ${w}w`].join(', '),
-      width: w,
-      height: h,
-      alt,
-      loading: 'lazy' as const,
-      decoding: 'async' as const,
-    },
+    img: figure(`${base}/far-d-${name}.webp`, w, h, alt),
   };
 });
 const phones = pictures.filter((picture) => picture.phone);

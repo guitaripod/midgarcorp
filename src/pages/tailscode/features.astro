@@ -8,6 +8,7 @@ import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import figureFacts from '@data/tailscode-figures.json';
 import { tour } from '@data/tailscode-tour';
 import { showsWorld } from '../../lib/rating-words';
+import { figure } from '../../lib/tailscode-figure';
 
 export const prerender = true;
 
@@ -30,15 +31,30 @@ const lake = (type: string) =>
     )
     .join(', ');
 
+const { w, h } = figureFacts['desk-terminal'];
+
+/// One window of the Linux app in both faces of a theme, each with the file a press on it opens.
+const faces = (prefix: string, largest: string, night: string, day: string) =>
+  [
+    ['n', night],
+    ['d', day],
+  ].map(([face, alt]) => ({
+    img: figure(`${shots}/${prefix}-${face}-desk-terminal.webp`, w, h, alt),
+    opens: screenshotUrl(`${shots}/${largest}${prefix}-${face}-desk-terminal.webp`),
+  }));
+
 /// The two themes that are places, each with one window in both of its faces and what its lights mean.
 const places: Record<
   string,
-  { prefix: string; night: string; day: string; signals: [string, string, string][] }
+  { faces: ReturnType<typeof faces>; signals: [string, string, string][] }
 > = {
   'far-reach': {
-    prefix: 'far',
-    night: 'The Linux app in Far Reach by night: stars behind the transcript.',
-    day: 'The same window by day: sand, ink and one sun on the horizon.',
+    faces: faces(
+      'far',
+      'full/',
+      'The Linux app in Far Reach by night: stars behind the transcript.',
+      'The same window by day: sand, ink and one sun on the horizon.'
+    ),
     signals: [
       ['#3f8cff', 'Blue', 'motion: a turn that is working'],
       ['#d9a21b', 'Gold', 'the one that asks to be read'],
@@ -48,10 +64,12 @@ const places: Record<
     ],
   },
   'cloud-nine': {
-    prefix: 'cn',
-    night:
+    faces: faces(
+      'cn',
+      '',
       'The Linux app in Cloud Nine by night: glitter, a crescent moon and clouds behind the transcript.',
-    day: 'The same window by day: candy floss, a rainbow and a heart on the horizon.',
+      'The same window by day: candy floss, a rainbow and a heart on the horizon.'
+    ),
     signals: [
       ['#ff6fb5', 'Pink', 'motion: a turn that is working'],
       ['#e6b422', 'Butter', 'the one that asks to be read'],
@@ -61,7 +79,6 @@ const places: Record<
     ],
   },
 };
-const { w, h } = figureFacts['desk-terminal'];
 
 const checks = [
   ['tailscale status', 'lists the nodes involved: your phone and your computer, both yours.'],
@@ -162,17 +179,10 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
               {topic.id in places && (
                 <Fragment>
                   <div class="faces">
-                    {(['n', 'd'] as const).map((face) => (
-                      <img
-                        src={screenshotUrl(
-                          `${shots}/${places[topic.id].prefix}-${face}-desk-terminal.webp`
-                        )}
-                        width={w}
-                        height={h}
-                        alt={face === 'n' ? places[topic.id].night : places[topic.id].day}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                    {places[topic.id].faces.map(({ img, opens }) => (
+                      <a href={opens}>
+                        <img {...img} sizes="(min-width: 1100px) 29rem, 94vw" />
+                      </a>
                     ))}
                   </div>
                   <ul class="signals">
@@ -374,7 +384,9 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
     gap: 1.25rem;
   }
 
-  .faces img {
+  .faces a {
+    display: block;
+    overflow: hidden;
     border-radius: 0.7rem;
     box-shadow: 0 1.25rem 3rem #4a3a7a2e;
   }
