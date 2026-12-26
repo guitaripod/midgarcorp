@@ -8,6 +8,7 @@ import HeroRating from '@components/landing/HeroRating.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import webbLive from '@data/webb-live.json';
+import fall from '@data/solarbeam-fall.json';
 import { duoCombo } from '@data/duo';
 import { siblingApps } from '@utils/sibling-apps';
 import WorldRatings from '@components/landing/WorldRatings.astro';
@@ -148,6 +149,68 @@ const showsRating = app.ratingCount >= 5;
 const kicker = (topic: string, release: string) =>
   [topic, newIn(release, app.version)].filter(Boolean).join(' · ');
 
+/// The film of the fall, drawn by Solar Beam's own camera from the whole sky into Webb's Pillars of Creation, and the
+/// five places it rests at. `field` is how many degrees of the sky are across the picture there; `fall` holds the same
+/// for every moment of the film, so the gauge beside it can follow.
+const fallStops = [
+  {
+    field: 105,
+    name: 'The sky over Los Angeles',
+    text: 'A July night, half past midnight. The Milky Way stands on the southern horizon.',
+  },
+  {
+    field: 5.5,
+    name: 'Three nebulae in one picture',
+    text: 'ESO’s VLT Survey Telescope caught NGC 6604, the Eagle and the Omega Nebula together, in a strip eleven full Moons long.',
+  },
+  {
+    field: 0.42,
+    name: 'The Eagle Nebula',
+    text: 'Inside that strip hangs ESO’s closer picture, about as wide as one full Moon.',
+  },
+  {
+    field: 0.11,
+    name: 'The Pillars of Creation',
+    text: 'Inside that one hangs Webb’s, at the place, size and angle it has in the sky.',
+  },
+  {
+    field: 0.02,
+    name: 'Behind the first pillar',
+    text: 'Five thousand times closer than where you began, and Webb’s picture has more to give.',
+  },
+];
+const fallFilm = {
+  w: 1080,
+  h: 1350,
+  poster: screenshotUrl('/screenshots/solarbeam/sky-fall.webp'),
+};
+
+/// The sky as it looks in the hand: captures from the app, framed by the frames CLI.
+const skyScreens = [
+  {
+    ...figure('sky-ipad-hours', 1800, 1281),
+    label: 'Any hour',
+    caption:
+      'The whole dome over Helsinki at eight in the evening. Slide the ribbon and the sky turns with your finger, night by night if you like.',
+    alt: 'Sky on iPad: the whole sky as a disc with the Milky Way across it, the Moon, Uranus, Neptune and Saturn named, and a ribbon of the day set to 8:09 in the evening',
+    sizes: '(min-width: 1024px) 52vw, 92vw',
+  },
+  {
+    ...figure('phone-sky', 727, 1500),
+    label: 'By hand',
+    caption: 'How it opens: the sky over you, now. No camera, no compass and no questions first.',
+    alt: 'Sky on iPhone as it opens: the Moon, Jupiter and Mars around the constellation Leo, with telescope pictures glowing between the stars',
+    sizes: '(min-width: 1024px) 19vw, 44vw',
+  },
+  {
+    ...figure('phone-sky-orion', 727, 1500),
+    label: 'One card',
+    caption: 'What it is, how far away, when it rises or sets, and who took the picture.',
+    alt: 'The Orion Nebula filling an iPhone, with a card: Hubble, 1,350 light-years away, sets at 5 in the morning',
+    sizes: '(min-width: 1024px) 19vw, 44vw',
+  },
+];
+
 /// Solar Beam 7.0's Asteroids tab as its own renderer draws it, cropped from the phone renders to
 /// one frame: the live board, a Flyby closing on the Earth, The Record and the fireballs.
 const asteroidView = (name: string) => figure(`asteroids-${name}`, 1179, 1474);
@@ -247,14 +310,14 @@ const siblings = siblingApps(landingApps, 'solarbeam');
         </div>
         <p class="display hero-title">The sky <em>Webb</em> sees.</p>
         <p class="hero-sub">
-          Every great image from the James Webb Space Telescope with the story behind it, a
-          Planetarium of Webb and NASA pictures to fly through, NASA’s picture of the day every
-          morning and the asteroids passing Earth this week, live. Free to download on iPhone, iPad,
-          Mac, Apple TV and Vision Pro.
+          Every great image from the James Webb Space Telescope, and the whole night sky to fall
+          into, with those images where they really hang. NASA’s picture of the day every morning
+          and the asteroids passing Earth this week, live. Free to download on iPhone, iPad, Mac,
+          Apple TV and Vision Pro.
         </p>
         <div class="hero-actions">
           <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-          <a href="#planetarium" class="ghost-btn">Fly through the Planetarium</a>
+          <a href="#sky" class="ghost-btn">Fall into the sky</a>
         </div>
         {
           showsRating && (
@@ -267,6 +330,130 @@ const siblings = siblingApps(landingApps, 'solarbeam');
           <span class="readout">{newIn('6.3', app.version) ?? 'Every day'}</span>A guided tour of
           the Picture of the Day: the camera flies to each place worth a closer look while a guide
           tells you what you are seeing. <a href="#guided-tour">Watch one</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="sky" class="scene sky bleed" aria-labelledby="sky-title">
+      <div class="scene-inner">
+        <div class="sky-grid">
+          <div class="sky-words">
+            <p class="kicker">The night sky</p>
+            <h2 id="sky-title" class="display scene-title">
+              The whole sky, to <em>fall into</em>.
+            </h2>
+            <p class="scene-lede">
+              The night over your head, live: 1.6 million stars, the planets, the Moon and this
+              week’s asteroids. Drag it, pinch it or type a name; you never have to point your phone
+              at anything or go outside. Under the stars hang 667 pictures from Webb, Hubble, ESO
+              and NOIRLab, each where it really is, and one pinch goes all the way in.
+            </p>
+          </div>
+
+          <figure class="sky-film">
+            <video
+              data-on-screen
+              data-fall
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster={fallFilm.poster}
+              width={fallFilm.w}
+              height={fallFilm.h}
+              aria-label="One continuous fall in Solar Beam: from the night sky over Los Angeles into the Eagle Nebula, on into Webb’s Pillars of Creation and down to the stars behind the first pillar"
+            >
+              <source
+                media="(max-width: 639px)"
+                src={screenshotUrl('/screenshots/solarbeam/sky-fall-phone.mp4')}
+                type='video/mp4; codecs="hvc1"'
+              />
+              <source
+                media="(max-width: 639px)"
+                src={screenshotUrl('/screenshots/solarbeam/sky-fall-phone.webm')}
+                type="video/webm"
+              />
+              <source
+                src={screenshotUrl('/screenshots/solarbeam/sky-fall.mp4')}
+                type='video/mp4; codecs="hvc1"'
+              />
+              <source
+                src={screenshotUrl('/screenshots/solarbeam/sky-fall.webm')}
+                type="video/webm"
+              />
+            </video>
+            <p class="sky-readout readout" data-fall-readout aria-hidden="true">105° across</p>
+          </figure>
+
+          <ol
+            class="sky-depths"
+            data-fall-gauge
+            data-rate={fall.rate}
+            data-fields={JSON.stringify(fall.fields)}
+          >
+            {
+              fallStops.map((stop) => (
+                <li data-field={stop.field}>
+                  <span class="display sky-figure">{stop.field}°</span>
+                  <div>
+                    <h3>{stop.name}</h3>
+                    <p>{stop.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <ul class="sky-screens">
+          {
+            skyScreens.map((view) => (
+              <li>
+                <figure>
+                  <img
+                    src={view.src}
+                    srcset={view.srcset}
+                    sizes={view.sizes}
+                    width={view.w}
+                    height={view.h}
+                    alt={view.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    <span class="readout">{view.label}</span>
+                    {view.caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+
+        <ul class="tour-facts">
+          <li>
+            <span class="readout">Type a name</span>
+            Search knows stars, planets, constellations, nebulae, galaxies and asteroids in sixteen languages,
+            and flies you there.
+          </li>
+          <li>
+            <span class="readout">120 times a second</span>
+            Drawn in Metal as often as the screen can show it. Zooming never stops to load: a picture
+            is soft for a moment, then sharp.
+          </li>
+          <li>
+            <span class="readout">Stays with you</span>
+            Your time zone tells it roughly where you are. Share your location or pick a city for the
+            exact sky; it never leaves your device.
+          </li>
+        </ul>
+
+        <p class="mission-note">
+          Sky is on iPhone and iPad. The whole sky, every name, search and a day either way are
+          free, and so is one picture down to its last pixel; Premium opens every picture in full
+          and any night from 1900 to 2200. Stars: Yale Bright Star Catalogue, SAO and 2MASS. In the
+          film: ESO; NASA, ESA, CSA, STScI, J. DePasquale, A. Koekemoer, A. Pagan (STScI), CC BY
+          4.0.
         </p>
       </div>
     </section>
@@ -881,6 +1068,68 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   <OnScreenVideos />
 </BaseLayout>
 
+<script>
+  const film = document.querySelector<HTMLVideoElement>('[data-fall]');
+  const gauge = document.querySelector<HTMLElement>('[data-fall-gauge]');
+  const readout = document.querySelector<HTMLElement>('[data-fall-readout]');
+
+  /// Says how much of the sky is across the picture, as finely as the size of it asks for.
+  const across = (field: number) =>
+    `${field >= 10 ? Math.round(field) : field >= 1 ? field.toFixed(1) : field.toFixed(2)}° across`;
+
+  /// Moves the light on the gauge with the film and lights the stop it is nearest to. The line is logarithmic between its
+  /// stops, as falling is.
+  function follow(film: HTMLVideoElement, gauge: HTMLElement, readout: HTMLElement) {
+    const rate = Number(gauge.dataset.rate);
+    const depths = (JSON.parse(gauge.dataset.fields ?? '[]') as number[]).map(Math.log);
+    const stops = [...gauge.querySelectorAll('li')];
+    const marks = stops.map((stop) => Math.log(Number(stop.dataset.field)));
+    let places: number[] = [];
+
+    const measure = () => {
+      places = stops.map((stop) => stop.offsetTop + 16);
+    };
+
+    const depth = () => {
+      const moment = film.currentTime * rate;
+      const index = Math.min(Math.floor(moment), depths.length - 1);
+      const next = depths[Math.min(index + 1, depths.length - 1)];
+      return depths[index] + (next - depths[index]) * Math.min(moment - index, 1);
+    };
+
+    const draw = () => {
+      const now = depth();
+      const below = marks.findIndex((mark) => now > mark);
+      const index = below < 0 ? marks.length - 1 : Math.max(below, 1);
+      const way = (marks[index - 1] - now) / (marks[index - 1] - marks[index]);
+      const share = Math.min(Math.max(way, 0), 1);
+      const place = places[index - 1] + (places[index] - places[index - 1]) * share;
+      gauge.style.setProperty('--at', `${place.toFixed(1)}px`);
+      const nearest = share < 0.5 ? index - 1 : index;
+      stops.forEach((stop, position) => stop.toggleAttribute('data-here', position === nearest));
+      readout.textContent = across(Math.exp(now));
+    };
+
+    const play = () => {
+      if (film.paused) return;
+      draw();
+      requestAnimationFrame(play);
+    };
+
+    new ResizeObserver(() => {
+      measure();
+      draw();
+    }).observe(gauge);
+    film.addEventListener('playing', () => {
+      gauge.toggleAttribute('data-live', true);
+      play();
+    });
+    film.addEventListener('seeked', draw);
+  }
+
+  if (film && gauge && readout) follow(film, gauge, readout);
+</script>
+
 <script is:inline define:vars={{ launchIso }}>
   (function () {
     const days = document.querySelector('[data-webb-days]');
@@ -1251,10 +1500,153 @@ const siblings = siblingApps(landingApps, 'solarbeam');
   }
 
   .tour-facts .readout,
+  .sky-screens .readout,
   .asteroid-views .readout {
     display: block;
     color: var(--sun);
     margin-bottom: 0.45rem;
+  }
+
+  .sky {
+    background:
+      radial-gradient(45% 40% at 82% 22%, rgb(177 140 255 / 0.14), transparent 70%),
+      radial-gradient(40% 40% at 10% 62%, rgb(56 189 248 / 0.08), transparent 70%),
+      linear-gradient(180deg, var(--void) 0%, #05060f 100%);
+  }
+
+  .sky-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem) clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .sky-film {
+    position: relative;
+    width: min(100%, 36rem);
+    margin-inline: auto;
+  }
+
+  .sky-film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(0.9rem, 1.6vw, 1.5rem);
+    box-shadow:
+      0 0 0 1px rgb(245 242 234 / 0.12),
+      0 40px 90px -30px rgb(120 90 220 / 0.45);
+  }
+
+  .sky-readout {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(4 5 12 / 0.72);
+    color: var(--star);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  /* The gauge of the fall. Its line runs from the first stop to the last, and the light on it stands where the film is. */
+  .sky-depths {
+    --figure: clamp(4rem, 3.2rem + 2.4vw, 5.4rem);
+    --rail: calc(var(--figure) + 0.6rem);
+    position: relative;
+    display: grid;
+    gap: clamp(1.4rem, 3vw, 2rem);
+    align-content: start;
+  }
+
+  .sky-depths::before {
+    content: '';
+    position: absolute;
+    left: var(--rail);
+    top: 0.75rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: linear-gradient(180deg, rgb(245 242 234 / 0.35), rgb(177 140 255 / 0.6));
+  }
+
+  .sky-depths::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail) - 4px);
+    top: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--star);
+    box-shadow: 0 0 1.1rem 0.3rem rgb(177 140 255 / 0.75);
+    transform: translateY(var(--at, 0));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .sky-depths[data-live]::after {
+    opacity: 1;
+  }
+
+  .sky-depths li {
+    display: grid;
+    grid-template-columns: var(--figure) minmax(0, 1fr);
+    gap: 2.1rem;
+  }
+
+  .sky-figure {
+    font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem);
+    line-height: 1;
+    color: var(--star);
+    font-variant-numeric: lining-nums;
+  }
+
+  .sky-depths h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--star);
+  }
+
+  .sky-depths p {
+    margin-top: 0.25rem;
+    max-width: 34rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--dust);
+  }
+
+  .sky-depths[data-live] li {
+    opacity: 0.55;
+    transition: opacity 0.35s;
+  }
+
+  .sky-depths[data-live] li[data-here] {
+    opacity: 1;
+  }
+
+  .sky-screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.25rem;
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .sky-screens li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .sky-screens img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 30px 45px rgb(0 0 0 / 0.65));
+  }
+
+  .sky-screens figcaption {
+    margin-top: 1rem;
+    max-width: 34rem;
+    color: var(--dust);
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
 
   .asteroids {
@@ -1929,6 +2321,52 @@ const siblings = siblingApps(landingApps, 'solarbeam');
     .planetarium-head,
     .tour-head {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .sky-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'words film'
+        'depths film';
+      grid-template-rows: auto 1fr;
+    }
+
+    .sky-words {
+      grid-area: words;
+    }
+
+    .sky-film {
+      grid-area: film;
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      margin-inline: 0;
+      justify-self: end;
+    }
+
+    .sky-depths {
+      grid-area: depths;
+    }
+
+    .sky-screens {
+      grid-template-columns: minmax(0, 2.62fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+      grid-template-rows: auto auto;
+      gap: 0 2.5rem;
+    }
+
+    .sky-screens li,
+    .sky-screens figure {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .sky-screens li:first-child {
+      grid-column: auto;
+    }
+
+    .sky-screens img {
+      align-self: end;
     }
 
     .asteroid-views {

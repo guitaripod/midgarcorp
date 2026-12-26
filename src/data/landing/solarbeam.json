@@ -1,9 +1,11 @@
 {
-  "seoTitle": "Solar Beam: James Webb Images, Planetarium & NASA APOD",
-  "metaDescription": "Every great James Webb telescope image with its story, a Planetarium of Webb and NASA pictures, NASA's picture of the day and the asteroids passing Earth, live.",
+  "seoTitle": "Solar Beam: Night Sky Map, James Webb Images & NASA APOD",
+  "metaDescription": "The whole night sky to fall into by hand, every great James Webb image where it really hangs, NASA's picture of the day and the asteroids passing Earth, live.",
   "keywords": [
+    "night sky map app",
     "james webb telescope app",
     "jwst image gallery",
+    "star map without pointing your phone",
     "space planetarium app",
     "webb telescope wallpapers 4k",
     "where is webb tracker",
@@ -13,15 +15,20 @@
     "space app iphone ipad mac apple tv",
     "vision pro space app"
   ],
-  "heroHeadline": "Every great Webb image, with the story behind it",
-  "heroSubhead": "The James Webb Space Telescope's greatest images with their real captions, a Planetarium of Webb and NASA pictures to fly through, NASA's picture of the day every morning and the asteroids passing Earth this week, live. Free to download on iPhone, iPad, Mac, Apple TV and Vision Pro.",
+  "heroHeadline": "The whole night sky, with every great Webb image hanging in it",
+  "heroSubhead": "Fall from the sky over your head into the James Webb Space Telescope's greatest images, where they really are. The story behind every image, a Planetarium to fly through, NASA's picture of the day every morning and the asteroids passing Earth this week, live. Free to download on iPhone, iPad, Mac, Apple TV and Vision Pro.",
   "accentColor": "#F59E0B",
   "highlights": [
-    "The Planetarium: ten spheres of Webb and NASA pictures orbiting a sun, to fly into",
-    "Webb's (JWST) greatest images, with real captions, credits and sky positions",
-    "Free every day: NASA's Picture of the Day, the asteroids passing Earth live, the three newest Webb images and Where Is Webb"
+    "The night sky, live, on iPhone and iPad: fall by hand from the whole dome into 667 pictures from Webb, Hubble, ESO and NOIRLab",
+    "Webb's (JWST) greatest images with their real captions and credits, and the Planetarium: ten spheres of pictures to fly into",
+    "Free every day: the whole night sky, NASA's Picture of the Day, the asteroids passing Earth live, the three newest Webb images and Where Is Webb"
   ],
   "features": [
+    {
+      "title": "The Night Sky",
+      "body": "The sky over your head, live on iPhone and iPad: 1.6 million stars, the planets, the Moon and this week's asteroids. Drag it, pinch it or type a name; you never have to point your phone at anything or go outside. Under the stars hang 667 pictures from Webb, Hubble, ESO and NOIRLab, each where it really is, and one pinch goes from the whole dome down to a picture's last pixels.",
+      "glyph": "☾"
+    },
     {
       "title": "The Planetarium",
       "body": "Ten spheres of Webb and NASA pictures orbit a sun, drawn live in Metal with HDR light. Tap one to fly to it, watch it ignite star by star, then fly inside: the pictures hang all around you, Webb's at their real places in the sky. Tilt your iPhone to look around. Premium opens all ten.",
@@ -59,6 +66,7 @@
       "title": "Free",
       "price": "$0",
       "items": [
+        "The whole night sky: every star, planet and name, search, a day either way, and one picture down to its last pixel",
         "NASA's Picture of the Day, every day, and its widget",
         "The live asteroid view: every pass this week, with its size, speed and miss distance",
         "The \"Where Is Webb\" telescope dashboard",
@@ -72,6 +80,7 @@
       "price": "$4.99/mo · $29.99/yr · $59.99 once",
       "items": [
         "The complete Webb gallery, with search",
+        "Every picture in the night sky down to its last pixel, and any night from 1900 to 2200",
         "Every Picture of the Day since 1995, each with its guided tour",
         "Every sphere of the Planetarium",
         "Asteroids through time, every Flyby, The Record and every fireball since 1988",
@@ -107,25 +116,33 @@
     ],
     "footnote": "Subscriptions auto-renew until cancelled in your App Store account; the lifetime unlock never renews. Premium works with Family Sharing, and whichever plan you choose unlocks it on iPhone, iPad, Mac, Apple TV and Vision Pro. The Planetarium is part of Premium; a sphere or collection bought on its own earlier stays yours."
   },
-  "trustNote": "Images and data come straight from NASA, ESA, CSA and STScI: the Astronomy Picture of the Day, the ESA/Webb archive (CC BY 4.0, credited on every image) and NASA/JPL's close-approach, fireball and Horizons data. No account, no ads, no third-party tracking. The app keeps purchase history so Premium follows you between devices, and counts first opens each day, week and month without an identifier; I publish those totals at midgarcorp.cc/open. Solar Beam is an independent app by Midgar Oy and is not affiliated with or endorsed by NASA, ESA, CSA or STScI.",
+  "trustNote": "Images and data come straight from NASA, ESA, CSA and STScI: the Astronomy Picture of the Day, the ESA/Webb archive (CC BY 4.0, credited on every image) and NASA/JPL's close-approach, fireball and Horizons data. The night sky adds pictures from ESA/Hubble, ESO and NOIRLab (CC BY 4.0, credited on every picture) and stars from the Yale Bright Star Catalogue, the Smithsonian Astrophysical Observatory and 2MASS. No account, no ads, no third-party tracking. The app keeps purchase history so Premium follows you between devices, and counts first opens each day, week and month without an identifier; I publish those totals at midgarcorp.cc/open. Solar Beam is an independent app by Midgar Oy and is not affiliated with or endorsed by NASA, ESA, CSA or STScI.",
   "howItWorks": [
     {
       "step": "Download free",
-      "body": "Get Solar Beam free from the App Store on iPhone, iPad, Mac, Apple TV or Vision Pro. No account: today's NASA picture, the live asteroid view, Where Is Webb and the three newest Webb images are always free."
+      "body": "Get Solar Beam free from the App Store on iPhone, iPad, Mac, Apple TV or Vision Pro. No account: the whole night sky, today's NASA picture, the live asteroid view, Where Is Webb and the three newest Webb images are always free."
     },
     {
       "step": "Look up",
-      "body": "Watch the asteroids passing this week, read the story behind today's picture, and try a guided tour, a Flyby and five minutes of Ambient Mode, once each, free."
+      "body": "Fall into the sky over your head, watch the asteroids passing this week, read the story behind today's picture, and try a guided tour, a Flyby and five minutes of Ambient Mode, once each, free."
     },
     {
       "step": "Go deeper, optionally",
-      "body": "Solar Beam Premium adds the Planetarium, the complete Webb gallery, every Picture of the Day since 1995 with its guided tour, asteroids through time, Ambient Mode and 4K wallpapers for $4.99 a month, $29.99 a year or $59.99 once for lifetime access."
+      "body": "Solar Beam Premium adds every picture in the sky down to its last pixel, the Planetarium, the complete Webb gallery, every Picture of the Day since 1995 with its guided tour, asteroids through time, Ambient Mode and 4K wallpapers for $4.99 a month, $29.99 a year or $59.99 once for lifetime access."
     }
   ],
   "faq": [
     {
       "q": "What makes Solar Beam's James Webb gallery special?",
       "a": "It's a curated gallery of the telescope's best images, not a raw data dump. Each image comes with its real caption, credit, distance, instruments and sky coordinates, grouped into collections (nebulae, galaxies, deep fields, the solar system and more). The three newest are free; Premium opens the rest and searches for any target. A \"Where Is Webb\" dashboard shows the telescope's mission status alongside it."
+    },
+    {
+      "q": "What is the night sky in Solar Beam?",
+      "a": "A live map of the whole sky on iPhone and iPad, drawn in Metal as often as the screen can show it. It opens on the sky over you right now, with 1.6 million stars, the constellations, the Sun, the Moon, the planets and this week's asteroids where they are at this second. Under the stars hang 667 pictures from Webb, Hubble, ESO and NOIRLab at the place, size and angle they have in the sky, 148 of them inside another, so one pinch goes from the Milky Way overhead down to single stars in the Pillars of Creation. Search finds anything in it in sixteen languages and flies you there."
+    },
+    {
+      "q": "Do I have to point my phone at the sky, or be outside?",
+      "a": "No. The map is made to be used by hand: drag it, pinch it, or type a name, on a sofa at noon if you like. It needs no camera, no compass and no permission, and it works out where you are from your time zone; share your location or pick a city for the exact sky. Holding the phone up to the real sky is one optional button, with a red light for your eyes in the dark. You can also slide through the day and watch the sky turn, or jump to any night from 1900 to 2200 with Premium."
     },
     {
       "q": "What is the Planetarium?",
@@ -137,15 +154,15 @@
     },
     {
       "q": "Which devices are supported?",
-      "a": "Solar Beam is a single universal app for iPhone, iPad, Mac, Apple TV and Vision Pro, and it's free to download on all of them. Premium unlocks on every device you own and is family-shareable. It's native on each: a menu bar extra on Mac, Ambient Mode everywhere, the Planetarium around you and Spatial Scenes on Vision Pro."
+      "a": "Solar Beam is a single universal app for iPhone, iPad, Mac, Apple TV and Vision Pro, and it's free to download on all of them. Premium unlocks on every device you own and is family-shareable. It's native on each: the night sky on iPhone and iPad, a menu bar extra on Mac, Ambient Mode everywhere, the Planetarium around you and Spatial Scenes on Vision Pro."
     },
     {
       "q": "How much does Solar Beam cost?",
-      "a": "Solar Beam is free to download, and today's NASA picture, the live asteroid view, the \"Where Is Webb\" dashboard and the three newest Webb images are always free. Premium is optional: $4.99 a month, $29.99 a year, or $59.99 once for lifetime access. Subscriptions auto-renew until you cancel in your App Store account; the lifetime unlock never renews. All options are family-shareable and cover every Apple device."
+      "a": "Solar Beam is free to download, and the whole night sky, today's NASA picture, the live asteroid view, the \"Where Is Webb\" dashboard and the three newest Webb images are always free. Premium is optional: $4.99 a month, $29.99 a year, or $59.99 once for lifetime access. Subscriptions auto-renew until you cancel in your App Store account; the lifetime unlock never renews. All options are family-shareable and cover every Apple device."
     },
     {
       "q": "What do I get for free versus Premium?",
-      "a": "Free covers NASA's Picture of the Day and its widget, every asteroid passing this week, the \"Where Is Webb\" dashboard, the three newest Webb images and three favorites, plus one guided tour, one Flyby, one trip through time and five minutes of Ambient Mode to try on each device. Premium opens the complete Webb gallery and its search, every Picture of the Day since 1995 with its guided tour, the Planetarium, asteroids through time with every Flyby, The Record and every fireball, alerts for the asteroids you follow, Ambient Mode without a limit, saving to Photos, 4K wallpapers and full-resolution downloads, the Webb Daily widget, Spatial Scenes on Vision Pro and Your Sky."
+      "a": "Free covers the whole night sky with every name and search, a day either way of now and one of its pictures down to the last pixel, NASA's Picture of the Day and its widget, every asteroid passing this week, the \"Where Is Webb\" dashboard, the three newest Webb images and three favorites, plus one guided tour, one Flyby, one trip through time and five minutes of Ambient Mode to try on each device. Premium opens every picture in the sky in full and any night from 1900 to 2200, the complete Webb gallery and its search, every Picture of the Day since 1995 with its guided tour, the Planetarium, asteroids through time with every Flyby, The Record and every fireball, alerts for the asteroids you follow, Ambient Mode without a limit, saving to Photos, 4K wallpapers and full-resolution downloads, the Webb Daily widget, Spatial Scenes on Vision Pro and Your Sky."
     },
     {
       "q": "Do I pay for the Planetarium separately?",
@@ -157,7 +174,7 @@
     },
     {
       "q": "Where do the images and data come from?",
-      "a": "From NASA, NASA/JPL and the ESA/Webb archive: the Astronomy Picture of the Day (APOD), James Webb Space Telescope imagery (ESA/Webb, CC BY 4.0), and JPL's close-approach data, fireball record and Horizons system for the asteroids. Image credits: NASA, ESA, CSA, STScI. Solar Beam is an independent app and is not affiliated with or endorsed by NASA or ESA."
+      "a": "From NASA, NASA/JPL and the ESA/Webb archive: the Astronomy Picture of the Day (APOD), James Webb Space Telescope imagery (ESA/Webb, CC BY 4.0), and JPL's close-approach data, fireball record and Horizons system for the asteroids. The pictures in the night sky come from ESA/Webb, ESA/Hubble, ESO and NOIRLab (CC BY 4.0), each with its own credit on its card; its stars from the Yale Bright Star Catalogue, the Smithsonian Astrophysical Observatory and 2MASS, its planets from Astronomy Engine and its Milky Way from ESO. Image credits: NASA, ESA, CSA, STScI. Solar Beam is an independent app and is not affiliated with or endorsed by NASA, ESA, ESO or NOIRLab."
     },
     {
       "q": "Is there a web version?",
@@ -169,11 +186,11 @@
     },
     {
       "q": "What does Solar Beam collect about me?",
-      "a": "There's no account and no third-party tracking. Your App Store purchases are recorded in Midgar's purchase ledger under a random Midgar ID, not your name or Apple ID, so Premium follows you across your devices; Apple's privacy label lists them as linked to you, and they are never used for tracking. The app also sends anonymous usage counts, with no identifier, that I publish at midgarcorp.cc/open. Nothing you browse or save is kept on my servers: each request sends only what it needs, such as a date, a page, a collection or a search term you typed. The full policy is linked at the bottom of this page."
+      "a": "There's no account and no third-party tracking. Your App Store purchases are recorded in Midgar's purchase ledger under a random Midgar ID, not your name or Apple ID, so Premium follows you across your devices; Apple's privacy label lists them as linked to you, and they are never used for tracking. The app also sends anonymous usage counts, with no identifier, that I publish at midgarcorp.cc/open. If you share your location for the night sky, it stays on your device. Nothing you browse or save is kept on my servers: each request sends only what it needs, such as a date, a page, a collection or a search term you typed. The full policy is linked at the bottom of this page."
     },
     {
       "q": "Does it work without internet?",
-      "a": "Yes, for content you've already viewed. Smart caching keeps recent images available offline and makes launches fast. New daily images, the telescope status, and asteroid updates need a connection."
+      "a": "Yes, for the night sky and for content you've already viewed. Every star, planet and name comes with the app, and so does a small copy of every picture in the sky; only their finest detail is fetched. Smart caching keeps recent images available offline and makes launches fast. New daily images, the telescope status and asteroid updates need a connection."
     }
   ],
   "screenshotCaptions": {
@@ -216,5 +233,5 @@
     ]
   },
   "ctaLine": "The sky Webb sees, on every screen you own.",
-  "pricingNote": "Free on the App Store: NASA's Picture of the Day, the live asteroid view, Where Is Webb and the three newest Webb images. Premium is $4.99 a month, $29.99 a year or $59.99 once, the Planetarium included."
+  "pricingNote": "Free on the App Store: the whole night sky, NASA's Picture of the Day, the live asteroid view, Where Is Webb and the three newest Webb images. Premium is $4.99 a month, $29.99 a year or $59.99 once, the Planetarium included."
 }
