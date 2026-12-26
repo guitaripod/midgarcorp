@@ -57,7 +57,7 @@ def look(url: str, picture: str, width: int, height: int) -> None:
 
     Gtk.init()
     loop = GLib.MainLoop()
-    view = WebKit.WebView()
+    view = WebKit.WebView(network_session=WebKit.NetworkSession.new_ephemeral())
     view.set_size_request(width, height)
     window = Gtk.Window(default_width=width, default_height=height, decorated=False, child=view)
 
