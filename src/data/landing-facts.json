@@ -3557,10 +3557,10 @@
             "framed": true
           },
           {
-            "src": "/screenshots/tailscode/far-n-phone-wall.webp",
+            "src": "/screenshots/tailscode/far-n-phone-gpu.webp",
             "w": 900,
             "h": 1865,
-            "label": "Tailscode on iPhone: the Colosseum, every running agent on its own ground with its task, its context and its latest step",
+            "label": "Tailscode on iPhone: asking a machine what is eating the GPU, answered in an Ironwit head and a table",
             "framed": true
           },
           {
@@ -3568,6 +3568,13 @@
             "w": 900,
             "h": 1865,
             "label": "Tailscode on iPhone: the model sheet, cloud models and local ones on your own machine, with an effort for each",
+            "framed": true
+          },
+          {
+            "src": "/screenshots/tailscode/far-n-phone-wall.webp",
+            "w": 900,
+            "h": 1865,
+            "label": "Tailscode on iPhone: the Colosseum, every running agent on its own ground with its task, its context and its latest step",
             "framed": true
           },
           {
@@ -3589,13 +3596,6 @@
             "w": 900,
             "h": 1865,
             "label": "Tailscode on iPhone: steering a turn mid-run, a message queued and the stop button",
-            "framed": true
-          },
-          {
-            "src": "/screenshots/tailscode/far-n-phone-gpu.webp",
-            "w": 900,
-            "h": 1865,
-            "label": "Tailscode on iPhone: asking a machine what is eating the GPU, answered in an Ironwit head and a table",
             "framed": true
           },
           {
