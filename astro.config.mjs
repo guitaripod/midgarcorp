@@ -57,7 +57,7 @@ export default defineConfig({
       filter: isIndexable,
       serialize: (item) => withLastmod(item, lastmods),
     }),
-    tailwind(),
+    tailwind({ applyBaseStyles: false }),
   ],
   output: 'hybrid',
   adapter: cloudflare({

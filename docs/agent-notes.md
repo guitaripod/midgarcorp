@@ -157,7 +157,7 @@ The page appears automatically once both facts and copy exist for the slug (the 
 Most features can be toggled by removing components from layouts (e.g., removing `<BionicToggle />` disables bionic reading).
 
 ### Styling Approach
-Uses Tailwind classes throughout components. Global styles in `src/styles/global.css`. Theme customization in `tailwind.config.mjs`.
+Uses Tailwind classes throughout components. Global styles in `src/styles/global.css`, which is also the only way Tailwind reaches a page: the integration's own copy is off (`applyBaseStyles: false`), because every page carried it twice. A page without `BaseLayout` imports `@styles/tailwind.css` itself, as `PassLetter.astro` does. Theme customization in `tailwind.config.mjs`.
 
 ## Pre-deployment Checklist
 
