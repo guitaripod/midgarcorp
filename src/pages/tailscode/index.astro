@@ -46,6 +46,11 @@ const acts = [
   { who: 'hippo', act: 'asleep', says: 'Asleep' },
 ];
 
+/// The questions in two halves, a column each on a wide page. CSS columns will not do: WebKit counts
+/// the answers folded away and leaves every question in the first.
+const half = Math.ceil(c.faq.length / 2);
+const columns = [c.faq.slice(0, half), c.faq.slice(half)];
+
 /// Real screens of the app, each under the thing it is for.
 const shelf = [
   {
@@ -368,13 +373,17 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
       <h2>Questions</h2>
       <div>
         {
-          c.faq.map(({ q, a }) => (
-            <details>
-              <summary>
-                <h3>{q}</h3>
-              </summary>
-              <p>{a}</p>
-            </details>
+          columns.map((questions) => (
+            <div>
+              {questions.map(({ q, a }) => (
+                <details>
+                  <summary>
+                    <h3>{q}</h3>
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
           ))
         }
       </div>
@@ -531,6 +540,12 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     height: auto;
     margin: 3rem auto 0;
     background: #120f1c;
+  }
+
+  @media (max-width: 639.98px) {
+    .raid video {
+      aspect-ratio: 390 / 620;
+    }
   }
 
   @media (scripting: none) {
@@ -875,13 +890,14 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   }
 
   .questions > div {
-    margin-top: 2.5rem;
-    columns: 2 26rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: start;
     column-gap: 3.5rem;
+    margin-top: 2.5rem;
   }
 
   .questions details {
-    break-inside: avoid;
     border-top: 1px solid var(--rule);
   }
 
