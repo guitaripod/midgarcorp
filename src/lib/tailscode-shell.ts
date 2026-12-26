@@ -32,7 +32,7 @@ export function wornOver(day: boolean, moved: boolean): 'night' | 'day' | 'dawn'
 }
 
 /// Opens the ways to get the app, and dresses the header for what it is over. Its button waits while
-/// the page's own is in view.
+/// one of the page's own is in view. Where the page turns through a day, the day dresses the header itself.
 export function startShell() {
   const sheet = document.querySelector<HTMLDialogElement>('[data-sheet]');
   const bar = document.querySelector<HTMLElement>('[data-bar]');
@@ -51,15 +51,18 @@ export function startShell() {
     if (event.target === sheet) sheet.close();
   });
 
-  const first = document.querySelector('main [data-get]');
-  if (bar && first)
-    new IntersectionObserver(([entry]) =>
-      bar.toggleAttribute('data-quiet', entry.isIntersecting)
-    ).observe(first);
+  const seen = new Set<Element>();
+  const quiet = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries)
+      if (isIntersecting) seen.add(target);
+      else seen.delete(target);
+    bar?.toggleAttribute('data-quiet', seen.size > 0);
+  });
+  for (const own of document.querySelectorAll('main [data-get]')) quiet.observe(own);
 
   const day = document.querySelector<HTMLElement>('[data-day]');
   const paint = () => {
-    if (!bar) return;
+    if (!bar || 'story' in document.documentElement.dataset) return;
     const over = wornOver(!!day && day.getBoundingClientRect().top < 40, scrollY > 24);
     if (over) bar.dataset.over = over;
     else delete bar.dataset.over;

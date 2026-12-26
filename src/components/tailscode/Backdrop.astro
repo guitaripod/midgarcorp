@@ -1,0 +1,72 @@
+---
+import { screenshotUrl } from '@data/landing';
+import type { Hour } from '@data/tailscode-day';
+import { cut } from '../../lib/tailscode-still';
+
+/// One page's lake as a still picture: what stands there until the live lake is drawn, and all there is
+/// where it cannot be. It is placed by the sum `scaleFor` does in `lib/tailscode-stage.ts`, so the live
+/// lake comes up exactly over it. `scripts/tailscode-stage/stills.py` takes these pictures.
+export interface Props {
+  hour: Hour;
+  priority?: boolean;
+}
+
+const { hour, priority = false } = Astro.props;
+const last = hour.views.length - 1;
+const wide = hour.views[last];
+const tall = { ...wide, ...hour.tall[last] };
+const [broad, high] = [cut(wide, 'wide'), cut(tall, 'tall')];
+const still = (shape: 'wide' | 'tall') =>
+  screenshotUrl(`/screenshots/tailscode/stage/still/${hour.id}-${shape}.avif`);
+---
+
+<picture
+  class="back"
+  style={`--az:${wide.az};--zoom:${wide.zoom};--rise:${wide.rise};--sky:${broad.sky};--tall-zoom:${tall.zoom};--tall-rise:${tall.rise};--tall-sky:${high.sky}`}
+>
+  <source
+    media="(max-aspect-ratio: 9/10)"
+    srcset={still('tall')}
+    width={high.width}
+    height={high.height}
+  />
+  <img
+    src={still('wide')}
+    alt=""
+    width={broad.width}
+    height={broad.height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .back {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: clip;
+    container-type: size;
+    pointer-events: none;
+  }
+
+  .back img {
+    --per: calc(max(100cqh / 34, 100cqw / 67) * var(--zoom));
+    position: absolute;
+    top: calc(var(--rise) * 100cqh - var(--sky) * var(--per));
+    left: clamp(100cqw - 70 * var(--per), 50cqw - (var(--az) + 25) * var(--per), 0px);
+    width: calc(70 * var(--per));
+    max-width: none;
+    height: auto;
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .back img {
+      --per: calc(max(100cqh / 46, 100cqw / 26) * var(--tall-zoom));
+      top: calc(var(--tall-rise) * 100cqh - var(--tall-sky) * var(--per));
+      left: calc(50cqw - 13 * var(--per));
+      width: calc(26 * var(--per));
+    }
+  }
+</style>

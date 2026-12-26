@@ -1,0 +1,69 @@
+---
+import { screenshotUrl } from '@data/landing';
+import type { Film } from '@data/tailscode-day';
+
+/// A film of the app on the phone, over the still it starts from. Whoever asks for less motion gets a
+/// still from its end instead, which tells the whole of it.
+export interface Props {
+  film: Film;
+  on?: boolean;
+  priority?: boolean;
+}
+
+const { film, on = false, priority = false } = Astro.props;
+const file = (kind: string) => screenshotUrl(`/screenshots/tailscode/films/${film.name}${kind}`);
+---
+
+<div class:list={['take', { on }]}>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={file('-told.webp')} />
+    <img
+      src={file('.webp')}
+      data-told={file('-told.webp')}
+      alt=""
+      width="880"
+      height="1912"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding="async"
+    />
+  </picture>
+  <video
+    muted
+    playsinline
+    disablepictureinpicture
+    disableremoteplayback
+    preload="none"
+    width="880"
+    height="1912"
+    aria-label={film.says}
+    data-film={JSON.stringify({ cues: film.cues, waits: film.waits, low: film.low })}
+  >
+    <source type='video/mp4; codecs="av01.0.08M.08"' src={file('.av1.mp4')} />
+    <source type="video/mp4" src={file('.mp4')} />
+  </video>
+</div>
+
+<style>
+  .take {
+    position: absolute !important;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 15.6% / 7.2%;
+    background: #000;
+  }
+
+  .take:not(.on) {
+    display: none;
+  }
+
+  .take :is(img, video) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+</style>

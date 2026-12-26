@@ -1,35 +1,29 @@
 ---
 import { screenshotUrl } from '@data/landing';
-import { blank } from '../../lib/blank';
 
-/// An iPhone's real frame with its screen left open for whatever is put in it, in the screen's own
-/// measure: `--pt` is one point of the 402 across, and text starts at the 17 of an app's body. The
-/// frame's opening is a hair larger than the screen, so the screen wears a black ring under it, or
-/// the page behind the phone shines through as a bright line.
+/// An iPhone's real frame with its screen left open for whatever is put in it. The frame's opening is a hair
+/// larger than the screen, so the screen wears a black ring under it, or the page behind the phone shines
+/// through as a bright line.
 export interface Props {
-  /** Whether the frame goes on a narrow page, where the visitor's own phone is the frame, and how tall the screen is then. */
-  sheds?: string;
   /** Whether it is in the page's first screen. */
   priority?: boolean;
 }
 
-const { sheds, priority = false } = Astro.props;
+const { priority = false } = Astro.props;
 ---
 
-<div class:list={['phone', { sheds }]} style={sheds && `--shed:${sheds}`}>
+<div class="phone">
   <div class="screen"><slot /></div>
-  <picture>
-    {sheds && <source media="(max-width: 1023.98px)" srcset={blank} />}
-    <img
-      class="bezel"
-      src={screenshotUrl('/screenshots/tailscode/lake/bezel.webp')}
-      alt=""
-      width="952"
-      height="1973"
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-    />
-  </picture>
+  <img
+    class="bezel"
+    src={screenshotUrl('/screenshots/tailscode/stage/bezel.webp')}
+    alt=""
+    width="952"
+    height="1973"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
 </div>
 
 <style>
@@ -52,112 +46,12 @@ const { sheds, priority = false } = Astro.props;
     position: absolute;
     left: 3.78%;
     top: 1.55%;
-    display: flex;
-    flex-direction: column;
     width: 92.44%;
     height: 96.93%;
     overflow: hidden;
     border-radius: 15.6% / 7.2%;
     box-shadow: 0 0 0 calc(var(--phone) * 0.004) #000;
     background: #000;
-    color: #fff;
     forced-color-adjust: none;
-    container-type: inline-size;
-    font-family:
-      -apple-system, 'SF Pro Text', 'Inter Screen', 'Arial as Inter Screen', system-ui, 'Segoe UI',
-      Roboto, sans-serif;
-  }
-
-  .screen > :global(*) {
-    --pt: calc(100cqw / 402);
-    flex: none;
-    font-size: calc(var(--pt) * 17);
-    line-height: 1.32;
-    letter-spacing: -0.012em;
-  }
-
-  .screen > :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  @media (max-width: 1023.98px) {
-    .sheds {
-      aspect-ratio: auto;
-      width: min(100%, 30rem);
-      height: auto;
-      margin-inline: auto;
-    }
-
-    .sheds .bezel {
-      display: none;
-    }
-
-    .sheds .screen {
-      position: relative;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: var(--shed);
-      border-radius: 1.9rem;
-      box-shadow:
-        0 0 0 1px #ffffff2b,
-        0 -1.5rem 4rem #05082099;
-    }
-
-    .sheds .screen > :global(*) {
-      --pt: 1px;
-    }
-
-    .sheds .screen > :global(.status) {
-      display: none;
-    }
-
-    .sheds .screen > :global(.top) {
-      padding-top: 14px;
-    }
-  }
-</style>
-
-<style is:global>
-  .screen p {
-    max-width: none;
-    margin: 0;
-    text-wrap: pretty;
-  }
-
-  .screen .me {
-    align-self: flex-end;
-    max-width: 82%;
-    padding: 0.55em 0.85em 0.6em;
-    border-radius: 1.2em;
-    background: #2f6bf0;
-  }
-
-  .screen .reply {
-    animation: reply 0.5s var(--at, 0ms) both ease-out;
-  }
-
-  .screen .reply a {
-    color: #ffc46b;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-
-  @keyframes reply {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .screen .reply {
-      animation: none;
-    }
   }
 </style>

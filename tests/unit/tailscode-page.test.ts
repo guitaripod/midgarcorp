@@ -1,59 +1,170 @@
 import { describe, it, expect } from 'vitest';
-import { burning, seen } from '../../src/lib/tailscode-lake';
+import { day } from '../../src/data/tailscode-day';
+import desk from '../../src/data/tailscode-desk.json';
+import { laid, lie, seen } from '../../src/lib/tailscode-desk';
+import { along, clock, depth, stops } from '../../src/lib/tailscode-hours';
+import { keyWay, Push, turned, turnTime } from '../../src/lib/tailscode-pager';
 import { goesToStore, wornOver } from '../../src/lib/tailscode-shell';
-import { talkFor, talks, turnTimes } from '../../src/lib/tailscode-talks';
+import { scaleFor, stripFor, upright } from '../../src/lib/tailscode-stage';
+import { cut } from '../../src/lib/tailscode-still';
 
-describe('the chat in the first screen', () => {
-  it('knows its own three sentences however they are typed, and no other', () => {
-    for (const talk of talks) {
-      expect(talkFor(talk.ask)).toBe(talk);
-      expect(talkFor(`  ${talk.ask.toUpperCase().replace(/\.$/, '')} `)).toBe(talk);
-    }
-    expect(talkFor('Water my plants')).toBeUndefined();
-    expect(talkFor('')).toBeUndefined();
+/// Hands a push one event after another, `every` milliseconds apart, and says which ways it turned. The page
+/// it turns takes a second to arrive.
+const pushed = (push: Push, sizes: number[], every: number, from = 0) => {
+  let arrives = -1;
+  return sizes.flatMap((size, i) => {
+    const time = from + i * every;
+    const way = push.feel(size, time, time < arrives);
+    if (way) arrives = time + 1000;
+    return way || [];
+  });
+};
+
+/// What a trackpad sends for one flick: the fingers, then the tail that dies away over a second and a half.
+const flick = [4, 14, 38, 62, 80, ...Array.from({ length: 90 }, (_, i) => 78 * 0.95 ** i)];
+
+describe('turning a page', () => {
+  it('turns one page for one notch of a wheel, whichever way it goes', () => {
+    expect(pushed(new Push(), [120], 0)).toEqual([1]);
+    expect(pushed(new Push(), [-120], 0)).toEqual([-1]);
   });
 
-  it('shows the steps one after another and the reply after the last of them', () => {
-    const { steps, reply } = turnTimes(4);
-    expect(steps).toHaveLength(4);
-    expect([...steps, reply]).toEqual([...steps, reply].sort((a, b) => a - b));
-    expect(reply).toBeLessThan(5000);
-    expect(turnTimes(0).steps).toEqual([]);
-    expect(turnTimes(0).reply).toBeGreaterThan(500);
+  it('turns one page for one flick on a trackpad, though it goes on sending', () => {
+    expect(pushed(new Push(), flick, 16)).toEqual([1]);
+  });
+
+  it('turns the next page for the next flick, even before the last has died away', () => {
+    const push = new Push();
+    expect(pushed(push, flick.slice(0, 80), 16)).toEqual([1]);
+    expect(pushed(push, flick, 16, 80 * 16)).toEqual([1]);
+  });
+
+  it('does not turn for a finger that only rests on the trackpad', () => {
+    expect(pushed(new Push(), [1, 0, 2, 1, -1, 1], 16)).toEqual([]);
+  });
+
+  it('knows the keys that turn, and leaves them to whatever else holds them', () => {
+    const key = (name: string, more = {}) => ({
+      key: name,
+      shiftKey: false,
+      altKey: false,
+      ctrlKey: false,
+      metaKey: false,
+      ...more,
+    });
+    expect(keyWay(key('ArrowDown'), null)).toBe(1);
+    expect(keyWay(key('PageUp'), null)).toBe(-1);
+    expect(keyWay(key(' '), null)).toBe(1);
+    expect(keyWay(key(' ', { shiftKey: true }), null)).toBe(-1);
+    expect(keyWay(key('ArrowDown', { metaKey: true }), null)).toBe(0);
+    expect(keyWay(key('a'), null)).toBe(0);
+    const button = { closest: (what: string) => (what.includes('button') ? {} : null) };
+    expect(keyWay(key(' '), button as unknown as Element)).toBe(0);
+    expect(keyWay(key('ArrowDown'), button as unknown as Element)).toBe(1);
+  });
+
+  it('leaves at once, settles slowly and never goes back on the way', () => {
+    const way = Array.from({ length: 101 }, (_, i) => turned(i / 100));
+    expect(way[0]).toBe(0);
+    expect(way[100]).toBe(1);
+    expect(way).toEqual([...way].sort((a, b) => a - b));
+    expect(turnTime(1)).toBe(1000);
+    expect(turnTime(9)).toBeLessThan(2000);
+  });
+});
+
+describe('the hours of the day', () => {
+  it('says how many pages down the window is, and stays on the last one', () => {
+    const tops = [0, 900, 1800, 2700];
+    expect(depth(0, tops)).toBe(0);
+    expect(depth(1350, tops)).toBe(1.5);
+    expect(depth(1800, tops)).toBe(2);
+    expect(depth(9000, tops)).toBe(3);
+  });
+
+  it('goes from the last view of one page to the first of the next', () => {
+    const starts = stops(day);
+    const night = day.findIndex(({ id }) => id === 'finished');
+    const views = day[night].views.length;
+    const told = day.map((_, i) => (i === night ? views - 1 : 0));
+    expect(starts[night + 1] - starts[night]).toBe(views);
+    expect(along(night, starts, told)).toBe(starts[night] + views - 1);
+    expect(along(night + 0.5, starts, told)).toBe(starts[night] + views - 0.5);
+    expect(along(day.length + 3, starts, told)).toBe(starts.at(-1));
+  });
+
+  it('writes the hour as a clock does', () => {
+    expect(clock(0)).toBe('12:00 AM');
+    expect(clock(12 * 60 + 40)).toBe('12:40 PM');
+    expect(clock(22 * 60 + 47)).toBe('10:47 PM');
+    expect(clock(24 * 60 + 6 * 60 + 58)).toBe('6:58 AM');
   });
 });
 
 describe('the lake', () => {
-  const view = {
-    away: 430,
-    high: 54,
-    frame: [-200, 140, -30, 116] as [number, number, number, number],
-  };
-
-  it('draws a lantern smaller and nearer the horizon the further off it stands', () => {
-    const near = seen({ at: [-50, 0] }, view);
-    const far = seen({ at: [-50, 430] }, view);
-    expect(near.x).toBe(-50);
-    expect(far.x).toBe(-25);
-    expect(far.y).toBeGreaterThan(near.y);
-    expect(far.y).toBeLessThan(view.high);
+  it('fills any window with the land there is, from side to side and from top to bottom', () => {
+    for (const [width, height] of [
+      [1440, 900],
+      [3440, 1440],
+      [1024, 768],
+      [390, 844],
+      [820, 1180],
+    ]) {
+      const degree = scaleFor(width, height, 1);
+      expect(width / degree).toBeLessThanOrEqual(upright(width, height) ? 26 : 67);
+      expect(height / degree).toBeLessThanOrEqual(upright(width, height) ? 46 : 34);
+    }
   });
 
-  it('has the ring reach what is near the phone first', () => {
-    expect(seen({ at: [10, 0] }, view).delay).toBeLessThan(seen({ at: [-120, 90] }, view).delay);
+  it('takes a picture of the land fine enough for the window, and the cut one on a phone', () => {
+    expect(stripFor(scaleFor(390 * 3, 844 * 3, 1), true)).toBe('tall');
+    expect(stripFor(scaleFor(3840, 2160, 1), false)).toBe('full');
+    expect(stripFor(scaleFor(1280, 720, 1), false)).toBe('slim');
   });
 
-  it('puts a burning lantern out, lights it as the ring passes and lets it settle', () => {
-    expect(burning(0, 1)).toBe(1);
-    expect(burning(0.5, 1)).toBe(0);
-    expect(burning(1.7, 1)).toBeGreaterThan(1.1);
-    expect(burning(12, 1)).toBeCloseTo(1, 2);
+  it('gives a page with much sky a taller still, so that none ends inside the window', () => {
+    for (const { views, tall } of day) {
+      const view = { ...views[views.length - 1], ...tall[views.length - 1] };
+      expect(cut(view, 'tall').sky).toBeGreaterThanOrEqual((view.rise * 46) / view.zoom);
+    }
+    expect(cut({ rise: 0.8, zoom: 1 }, 'wide').height).toBeGreaterThan(
+      cut({ rise: 0.6, zoom: 1 }, 'wide').height
+    );
+  });
+});
+
+describe('the desk', () => {
+  const windows = [
+    [1440, 900],
+    [2560, 1440],
+    [1194, 834],
+    [390, 796],
+    [820, 1180],
+  ] as const;
+
+  it('covers the window and keeps the words clear of the bar', () => {
+    for (const [width, height] of windows) {
+      const lies = lie(width, height, upright(width, height), 64, 130);
+      expect(lies.width).toBeGreaterThanOrEqual(width - 0.01);
+      expect(lies.drop).toBeLessThanOrEqual(0);
+      expect(lies.drop + lies.height).toBeGreaterThanOrEqual(height - 0.01);
+      expect(lies.words).toBeGreaterThanOrEqual(64);
+    }
   });
 
-  it('keeps a lantern dark until the first ring comes', () => {
-    expect(burning(0, 1, false)).toBe(0);
-    expect(burning(1.2, 1, false)).toBe(0);
-    expect(burning(12, 1, false)).toBeCloseTo(1, 2);
+  it('lays the upright picture so that its display covers the one in the film', () => {
+    const [width, height] = [390, 796];
+    const lies = lie(width, height, true, 64, 130);
+    const film = height * 1.6;
+    for (const time of [1.8, 2.2, 2.6]) {
+      const { x, y, scale } = laid(time, width, height, lies);
+      const [left, top, right] = seen(time);
+      const [own, head, end] = desk.tall;
+      const from = (width - lies.width) / 2 + x;
+      expect(from + own * lies.width * scale).toBeCloseTo(width / 2 + (left - 0.5) * film, 3);
+      expect(from + end * lies.width * scale).toBeCloseTo(width / 2 + (right - 0.5) * film, 3);
+      expect(lies.drop + y + head * lies.height * scale).toBeCloseTo(top * height, 3);
+    }
   });
 });
 

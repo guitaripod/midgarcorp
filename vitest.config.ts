@@ -10,6 +10,7 @@ export default defineConfig({
     alias: {
       '@utils': resolve(__dirname, './src/utils'),
       '@components': resolve(__dirname, './src/components'),
+      '@data': resolve(__dirname, './src/data'),
     },
   },
 });

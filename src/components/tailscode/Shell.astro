@@ -30,7 +30,7 @@ const ways = {
 };
 const siblings = siblingApps(landingApps, app.slug);
 
-const OG_REV = '19';
+const OG_REV = '20';
 
 /// Where the page stands in the site, for the foot of the page and for a search result.
 const trail = [
@@ -50,7 +50,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   appStoreId={app.trackId > 0 ? app.trackId : undefined}
   opensInMono={false}
   fonts={['geologica-300-620-latin']}
-  themeColor={lands ? '#070b26' : '#f8e6da'}
+  themeColor={lands ? '#070b26' : '#bcc3d0'}
 >
   <header
     slot="header"
@@ -151,13 +151,6 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   }
 
   @font-face {
-    font-family: 'Inter Screen';
-    font-weight: 400 600;
-    font-display: swap;
-    src: url('/fonts/inter-400-600-latin.woff2') format('woff2');
-  }
-
-  @font-face {
     font-family: 'Arial as Geologica';
     font-weight: 300 400;
     src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
@@ -177,26 +170,18 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     line-gap-override: 0%;
   }
 
-  @font-face {
-    font-family: 'Arial as Inter Screen';
-    src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
-    size-adjust: 107.1%;
-    ascent-override: 90.4%;
-    descent-override: 22.5%;
-    line-gap-override: 0%;
-  }
-
   html:has(.tc) {
     background: #070b26;
     scroll-padding-top: 5rem;
   }
 
   html:has(.tour):not(:has([data-sheet][open])) {
-    background: #f8e6da;
+    background: #bcc3d0;
   }
 
   html:has(.tc) body {
     background: none;
+    font-family: 'Geologica', 'Arial as Geologica', system-ui, sans-serif;
   }
 
   html:has(.tc) body > a[href='#main']:focus {

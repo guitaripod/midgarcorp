@@ -1,0 +1,237 @@
+---
+import revisions from '@data/picture-revisions.json';
+import { day } from '@data/tailscode-day';
+import { clock } from '../../lib/tailscode-hours';
+
+/// What stays while the pages turn: the live lake behind them, the time it is, the list of pages and the
+/// button that stops the motion. None of it is there where the page is read by scrolling.
+const base = '/screenshots/tailscode/stage';
+const files = Object.fromEntries(
+  Object.entries(revisions)
+    .filter(([file]) => file.startsWith(`${base}/`) && !file.startsWith(`${base}/still/`))
+    .map(([file, revision]) => [file.slice(base.length + 1), revision])
+);
+---
+
+<div class="lake" aria-hidden="true">
+  <canvas data-stage data-files={JSON.stringify({ base, revisions: files })}></canvas>
+</div>
+
+<div class="round">
+  <p class="clock" aria-hidden="true"><time data-clock>{clock(day[0].at[0])}</time></p>
+  <button type="button" class="hush" data-hush aria-pressed="false" aria-label="Pause motion">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path class="pause" d="M6.5 4.5v11M13.5 4.5v11"></path>
+      <path class="play" d="M6 4.2v11.6L15.6 10z"></path>
+    </svg>
+  </button>
+  <nav class="rail" data-rail aria-label="Pages">
+    {
+      day.map(({ id, short, at }) => (
+        <a href={`#${id}`}>
+          <span>
+            {short}
+            <i>{clock(at.at(-1) as number)}</i>
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<style>
+  .lake,
+  .round {
+    display: none;
+  }
+
+  :global(html[data-story]) .lake {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 0;
+    display: block;
+    height: 100lvh;
+    pointer-events: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.7s;
+  }
+
+  :global(html[data-live]) canvas {
+    opacity: 1;
+  }
+
+  .lake::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 26%;
+    background: linear-gradient(transparent, #0b1030b3);
+  }
+
+  :global(html[data-story]) .round {
+    display: contents;
+    color: #f4f3ff;
+  }
+
+  .clock {
+    position: fixed;
+    z-index: 3;
+    left: max(var(--side), 50vw - max(38.75rem, 69svh));
+    bottom: 3.2svh;
+    margin: 0;
+    font-size: clamp(1.5rem, 4.6svh, 3.25rem);
+    font-weight: 320;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    transition: opacity 0.4s;
+  }
+
+  .hush {
+    position: fixed;
+    z-index: 3;
+    right: 0.75rem;
+    bottom: 2.4svh;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+
+  .hush:hover {
+    background: rgb(128 128 160 / 0.22);
+  }
+
+  .hush svg {
+    width: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hush[aria-pressed='false'] .play,
+  .hush[aria-pressed='true'] .pause {
+    display: none;
+  }
+
+  .rail {
+    position: fixed;
+    z-index: 3;
+    top: 50svh;
+    right: 0.75rem;
+    display: grid;
+    padding: 0.4rem 0;
+    border-radius: 1.4rem;
+    background: rgb(11 16 48 / 0.3);
+    backdrop-filter: blur(0.9rem) saturate(1.5);
+    translate: 0 -50%;
+  }
+
+  .rail a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: clamp(1.5rem, 3.4svh, 2.25rem);
+  }
+
+  .rail a::after {
+    content: '';
+    width: 0.75rem;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.6;
+    transition:
+      width 0.3s,
+      opacity 0.3s;
+  }
+
+  .rail a:hover::after {
+    opacity: 1;
+  }
+
+  .rail a[aria-current]::after {
+    width: 1.5rem;
+    opacity: 1;
+  }
+
+  .rail span {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.6rem;
+    background: #1a1640;
+    color: #fff;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    opacity: 0;
+    translate: 0.4rem 0;
+    transition:
+      opacity 0.15s,
+      translate 0.15s;
+    pointer-events: none;
+  }
+
+  .rail i {
+    margin-left: 0.5em;
+    font-style: normal;
+    color: #bcc4ea;
+  }
+
+  .rail a:is(:hover, :focus-visible) span {
+    opacity: 1;
+    translate: none;
+  }
+
+  @media (max-aspect-ratio: 9/10), (max-height: 32rem), (hover: none) {
+    .rail {
+      display: none;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10), (max-height: 32rem) {
+    .clock {
+      display: none;
+    }
+  }
+
+  @media (max-height: 32rem) {
+    .hush {
+      right: auto;
+      left: 0.35rem;
+      bottom: 0.5rem;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .hush {
+      top: calc(48svh - 3.25rem);
+      right: 0.35rem;
+      bottom: auto;
+    }
+
+    :global(html[data-indoors]) .hush {
+      top: auto;
+      bottom: 2.4svh;
+    }
+  }
+
+  :global(html[data-past]) .round > * {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  :global(html[data-indoors]) .clock {
+    opacity: 0;
+  }
+</style>

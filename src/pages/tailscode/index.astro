@@ -1,14 +1,15 @@
 ---
-import Approve from '@components/tailscode/Approve.astro';
-import Asked from '@components/tailscode/Asked.astro';
-import ChatPhone from '@components/tailscode/ChatPhone.astro';
+import Backdrop from '@components/tailscode/Backdrop.astro';
+import Chapter from '@components/tailscode/Chapter.astro';
 import CopyLine from '@components/tailscode/CopyLine.astro';
+import Desk from '@components/tailscode/Desk.astro';
 import GetTailscode from '@components/tailscode/GetTailscode.astro';
-import Lake from '@components/tailscode/Lake.astro';
-import Phone from '@components/tailscode/Phone.astro';
+import Shelf from '@components/tailscode/Shelf.astro';
 import Shell from '@components/tailscode/Shell.astro';
-import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
+import Stage from '@components/tailscode/Stage.astro';
+import { landingApps, type LandingApp } from '@data/landing';
 import appWork from '@data/app-work.json';
+import { after, asked, day, neighbours, told, type Hour } from '@data/tailscode-day';
 import { tour } from '@data/tailscode-tour';
 import { appPageJsonLd } from '@utils/structured-data';
 import { ratingSource } from '../../lib/rating-words';
@@ -26,8 +27,8 @@ const topics = [...tour.map(({ id }) => id), 'ratings'].join(' ');
 const installLine =
   'curl -fsSL https://raw.githubusercontent.com/guitaripod/tailscode-server/master/install.sh | bash';
 
-const shots = '/screenshots/tailscode';
 const [yearly, once] = c.pricing?.tiers ?? [];
+const at = Object.fromEntries(day.map((hour) => [hour.id, hour])) as Record<string, Hour>;
 
 /// How much work the open repository shows, as the site already counts it.
 const work = (appWork as Record<string, { commitCount?: number; releaseCount?: number }>).tailscode;
@@ -36,54 +37,10 @@ const counted =
     ? `, ${work.commitCount.toLocaleString('en-US')} commits and ${work.releaseCount} releases so far`
     : '';
 
-/// The five things a face says, each acted out by one of the cast. The takes are filmed by the app's own
-/// Linux build (`facefilm`, Tailscode's docs/sculpted-icons.md) and cut by `scripts/cast-takes.py` there.
-const acts = [
-  { who: 'wizard', act: 'thinking', says: 'Thinking' },
-  { who: 'knight', act: 'working', says: 'Working' },
-  { who: 'miner', act: 'waiting', says: 'Needs you' },
-  { who: 'frog', act: 'done', says: 'Finished' },
-  { who: 'hippo', act: 'asleep', says: 'Asleep' },
-];
-
 /// The questions in two halves, a column each on a wide page. CSS columns will not do: WebKit counts
 /// the answers folded away and leaves every question in the first.
 const half = Math.ceil(c.faq.length / 2);
 const columns = [c.faq.slice(0, half), c.faq.slice(half)];
-
-/// Real screens of the app, each under the thing it is for.
-const shelf = [
-  {
-    shot: 'terminal',
-    title: 'A real terminal on your machine',
-    body: 'Your own shell, with esc, tab and ctrl on the keyboard.',
-    alt: 'A shell on the computer, open on the phone: git status, a test run with 148 tests passed and the last three commits.',
-  },
-  {
-    shot: 'usage',
-    title: 'Every quota, on one screen',
-    body: 'The tightest limit first, and when it resets.',
-    alt: 'The usage screen: a ring at 62 percent for the tightest window, then every limit of each provider with its reset time.',
-  },
-  {
-    shot: 'agents',
-    title: 'Every AI agent, one board',
-    body: 'All of them, from every computer you own.',
-    alt: 'The Colosseum: six agents on pedestals, each with its task, its latest step and one that asks to run a command.',
-  },
-  {
-    shot: 'steer',
-    title: 'Steer it while it works',
-    body: 'Queue the next message, or stop the turn.',
-    alt: 'A turn at work in a chat, with the next message queued under it.',
-  },
-  {
-    shot: 'live',
-    title: 'Read every step it took',
-    body: 'What it read, said, changed and ran, in order.',
-    alt: 'A turn’s steps in order: what the agent said, the file it edited and the tests it is running.',
-  },
-];
 
 const showsRating = app.ratingCount >= 5;
 const rated = showsRating
@@ -93,225 +50,135 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 ---
 
 <Shell title={c.seoTitle} description={c.metaDescription} page="landing" {jsonLd}>
-  <section class="hero" data-hero>
-    <div class="hero-words">
-      <p class="headline">{c.heroHeadline}</p>
-      <p>
-        They run on your own computer. You send a sentence, see the work and approve what needs you,
-        from wherever you are.
-      </p>
+  <script is:inline>
+    if (
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      innerHeight >= 340 &&
+      CSS.supports('translate: 0') &&
+      CSS.supports('height: 1svh')
+    )
+      document.documentElement.dataset.story = '';
+  </script>
+  <Stage />
+
+  <Chapter hour={at.start} films={asked.map(({ film }) => film)} priority>
+    <p class="headline">{c.heroHeadline}</p>
+    <p>
+      They run on your own computer. You send a sentence, see the work and approve what needs you,
+      from wherever you are.
+    </p>
+    <p class="act">
       <a class="get large" href="#get" data-get>Get Tailscode</a>
-      <p class="terms">
+      <span class="terms">
         For iPhone, iPad, Mac and Linux.
         <a href="#pricing">Free to watch, {yearly.price} a year to send.</a>
-      </p>
-    </div>
-    <div class="hero-phone">
-      <Lake shape="wide" priority />
-      <Lake shape="tall" priority />
-      <ChatPhone />
-    </div>
-    <button type="button" class="hush" data-hush hidden aria-pressed="false">Pause motion</button>
-  </section>
-
-  <section class="band works" aria-label="What it works with">
-    <p>
-      It works with Claude Code, Codex, opencode, Hermes, Oh My Pi, Gemini CLI, goose and any agent
-      that speaks ACP.
+      </span>
     </p>
-  </section>
-
-  <section id="anything" class="band anything">
-    <div class="words">
-      <h2>A third of what I send has nothing to do with code.</h2>
-      <p>
-        It is your whole computer, so ask for what you would do at it. Cap a game from the couch.
-        Have a file sent to you. Or take a screenshot and ask.
-      </p>
+    <div class="asks" role="group" aria-labelledby="asks">
+      <p id="asks">Three I have sent mine</p>
+      {
+        asked.map(({ short }, i) => (
+          <button type="button" data-ask aria-pressed={String(i === 0)}>
+            {short}
+          </button>
+        ))
+      }
     </div>
-    <Asked />
-  </section>
-
-  <section id="approve" class="band">
-    <Approve>
-      <h2><span class="whole">It asks.</span> <span class="whole">You tap Approve.</span></h2>
-      <p>
-        You see the exact command or edit before it happens. One tap and your Face ID let it
-        through, wherever you are. Try it.
-      </p>
-    </Approve>
-  </section>
-
-  <section id="raid" class="raid">
-    <div class="words band">
-      <h2>Real work. Boss fight.</h2>
-      <p>
-        Leave it on a screen and everything your agents do lands on a boss. The boss is invented.
-        Every blow is a step of their work.
-      </p>
-    </div>
-    <video
-      muted
-      loop
-      playsinline
-      preload="none"
-      width="1920"
-      height="1080"
-      data-film
-      data-wide={screenshotUrl(`${shots}/raid-wide.webp`)}
-      data-tall={screenshotUrl(`${shots}/raid-tall.webp`)}
-      style={`--still:url(${screenshotUrl(`${shots}/raid-wide.webp`)})`}
-      aria-label="Six agents fight a black dragon called Deadline in an arena, each with a card that says what it is doing. The dragon falls, and a tally counts 26 calls, 10 files and 8 commands."
+    <a slot="beside" class="cue" href="#approve" data-fades
+      >A day with it<svg viewBox="0 0 20 20" aria-hidden="true"
+        ><path d="m4.5 7.5 5.5 5.5 5.5-5.5"></path></svg
+      ></a
     >
-      <source
-        media="(max-width: 639.98px)"
-        type='video/mp4; codecs="av01.0.05M.10"'
-        src={screenshotUrl(`${shots}/raid-tall.av1.mp4`)}
-      />
-      <source
-        media="(max-width: 639.98px)"
-        type="video/mp4"
-        src={screenshotUrl(`${shots}/raid-tall.mp4`)}
-      />
-      <source
-        type='video/mp4; codecs="av01.0.08M.10"'
-        src={screenshotUrl(`${shots}/raid-wide.av1.mp4`)}
-      />
-      <source type="video/mp4" src={screenshotUrl(`${shots}/raid-wide.mp4`)} />
-    </video>
-  </section>
+    <a slot="beside" class="get large pin" href="#get" data-get data-fades>Get Tailscode</a>
+  </Chapter>
 
-  <section id="faces" class="faces">
-    <div class="words band">
-      <h2>Every agent has a face.</h2>
-      <p>
-        Give each model its own and you know who is thinking, who is working and who needs you
-        before you have read a word. There are 64 to choose from, and Pro adds two chess sets and
-        the paper lanterns you see here.
-      </p>
-    </div>
-    <picture>
-      <source
-        type="image/avif"
-        srcset={`${screenshotUrl(`${shots}/avatar-sets@1440.avif`)} 1440w, ${screenshotUrl(`${shots}/avatar-sets.avif`)} 2880w`}
-        sizes="(max-width: 899.98px) 900px, 100vw"
-      />
-      <img
-        src={screenshotUrl(`${shots}/avatar-sets.webp`)}
-        srcset={`${screenshotUrl(`${shots}/avatar-sets@1440.webp`)} 1440w, ${screenshotUrl(`${shots}/avatar-sets.webp`)} 2880w`}
-        sizes="(max-width: 899.98px) 900px, 100vw"
-        width="2880"
-        height="1620"
-        loading="lazy"
-        decoding="async"
-        alt="Faces from every set side by side on a dark, glossy chessboard: a raccoon, a koala, a frog, a wizard and a chick between chess pieces of jade and glowing metal, with paper lanterns of a crane, an owl, a fish and two dragons in the air above them."
-      />
-    </picture>
-    <ul class="acts band">
+  <Chapter hour={at.approve}>
+    <h2><span class="whole">It asks.</span> <span class="whole">You tap Approve.</span></h2>
+    <p>
+      The exact command is on your Lock Screen before it runs. One tap and your Face ID let it
+      through. Try it.
+    </p>
+  </Chapter>
+
+  <Chapter hour={at.finished}>
+    <h2>Come back to finished work.</h2>
+    <p>
+      One in four of my turns runs past half an hour. Put the phone down. The Lock Screen keeps
+      count, and says when it is done.
+    </p>
+  </Chapter>
+
+  <Chapter hour={at.changes}>
+    <h2>Read every change before it lands.</h2>
+    <p>
+      The real patch of every file it touched, read from the computer that has it. Every branch,
+      commit and pull request too.
+    </p>
+  </Chapter>
+
+  <Chapter hour={at.voice} films={told}>
+    <h2>Say it. <span class="whole">Or show it.</span></h2>
+    <p>
+      Talk to it with your hands full. What you say is worked out on the phone and goes nowhere
+      else. Or take a screenshot and ask.
+    </p>
+  </Chapter>
+
+  <Chapter hour={at.terminal}>
+    <h2>A real terminal, when you want one.</h2>
+    <p>
+      Your own shell on your own machine, with esc, tab and ctrl above the keyboard. It is still
+      there when you come back to it.
+    </p>
+  </Chapter>
+
+  <Chapter hour={at.models}>
+    <h2 class="long">
+      <span class="whole">Any agent. Any model.</span>
+      <span class="whole">Even on your own GPU.</span>
+    </h2>
+    <p>
+      Claude Code, Codex, opencode, Hermes, Oh My Pi, Gemini CLI, goose and anything that speaks
+      ACP. Switch in the middle of a chat.
+    </p>
+  </Chapter>
+
+  <Chapter hour={at.limits}>
+    <h2>Know the limit before you hit it.</h2>
+    <p>
+      Every plan you pay for, when each window resets, and whether you run out first. One tap
+      further: what the month would have cost through the API.
+    </p>
+  </Chapter>
+
+  <Chapter hour={at.machines}>
+    <h2>Every machine, one board.</h2>
+    <p>
+      The desktop, the server in the cupboard, the laptop at work. Whoever needs you comes first,
+      wherever it runs.
+    </p>
+    <ul slot="beside" class="houses" data-fades aria-hidden="true">
       {
-        acts.map(({ who, act, says }) => (
-          <li>
-            <picture>
-              <source
-                media="(prefers-reduced-motion: reduce)"
-                srcset={screenshotUrl(`${shots}/cast/${who}-${act}-still.webp`)}
-              />
-              <img
-                src={screenshotUrl(`${shots}/cast/${who}-${act}.webp`)}
-                data-still={screenshotUrl(`${shots}/cast/${who}-${act}-still.webp`)}
-                alt=""
-                width="320"
-                height="320"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            {says}
+        neighbours.map(({ name, az, up }) => (
+          <li data-house={az} data-up={up}>
+            {name}
           </li>
         ))
       }
     </ul>
-  </section>
+  </Chapter>
 
-  <section id="more" class="more">
-    <div class="words band head">
-      <h2>What you would walk back to the desk for.</h2>
-      <div class="turns" data-turns hidden>
-        <button type="button" aria-label="Earlier screens" value="-1"
-          ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.4 4 6.6 10l5.8 6"></path></svg
-          ></button
-        >
-        <button type="button" aria-label="Later screens" value="1"
-          ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 4l5.8 6-5.8 6"></path></svg
-          ></button
-        >
-      </div>
-    </div>
-    <ul class="shelf" tabindex="0" aria-label="Screens of the app" data-shelf>
-      {
-        shelf.map(({ shot, title, body, alt }) => (
-          <li>
-            <Phone>
-              <img
-                src={screenshotUrl(`${shots}/screen-${shot}.webp`)}
-                width="880"
-                height="1912"
-                loading="lazy"
-                decoding="async"
-                {alt}
-              />
-            </Phone>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="band on"><a href={tourUrl} data-topics={topics}>See everything it does</a></p>
-  </section>
-
-  <section id="desk" class="desk">
-    <div class="words band">
-      <h2>And at the desk, all of it at once.</h2>
-      <p>
-        The Mac and Linux apps are native and tile your chats side by side. Start a turn on one
-        screen and carry on from another.
-      </p>
-    </div>
-    <figure>
-      <img
-        src={screenshotUrl(`${shots}/desk-grid.webp`)}
-        width="2560"
-        height="1440"
-        loading="lazy"
-        decoding="async"
-        alt="The Linux app with four chats tiled in one window: a test being fixed, an edit waiting for approval, a finished migration and an answer about token refresh, with every other chat listed beside them."
-      />
-    </figure>
-  </section>
-
-  <section id="finished" class="morning">
-    <div class="words">
-      <h2>Come back to finished work.</h2>
-      <p>What ran, what changed and what is done, waiting in your pocket.</p>
-    </div>
-    <div class="morning-phone">
-      <div class="stand">
-        <Lake shape="wide" time="morning" />
-        <Lake shape="tall" time="morning" />
-        <Phone>
-          <img
-            src={screenshotUrl(`${shots}/screen-home.webp`)}
-            width="880"
-            height="1912"
-            loading="lazy"
-            decoding="async"
-            alt="The home screen in the morning: one agent working, nothing needs you, seven finished today."
-          />
-        </Phone>
-      </div>
-    </div>
-  </section>
+  <Chapter hour={at.desk}>
+    <h2>And at the desk, all of it at once.</h2>
+    <p>
+      The Mac and Linux apps are native and tile your chats side by side. Start on one screen and
+      carry on from another.
+    </p>
+    <Desk
+      slot="beside"
+      says="A desk at night. The display shows four chats side by side in the app for Linux, with a laptop, an iPad and an iPhone in front of it showing the same work."
+    />
+  </Chapter>
 
   <div class="day" data-day>
     <section id="setup" class="band setup">
@@ -337,6 +204,14 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
           </p>
         </li>
       </ol>
+    </section>
+
+    <section id="more" class="more">
+      <div class="band"><h2>And a good deal more.</h2></div>
+      <Shelf />
+      <div class="band on">
+        <a href={tourUrl} data-topics={topics}>See everything it does</a>
+      </div>
     </section>
 
     <section id="trust" class="band trust">
@@ -388,83 +263,49 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
         }
       </div>
     </section>
+  </div>
 
-    <section id="get" class="band last">
-      <h2>Your agents stay at the desk. You don’t have to.</h2>
+  <div class="shore"></div>
+  <section id="get" class="last" data-end>
+    <Backdrop hour={after} />
+    <div class="band">
+      <h2>Your agents stay at the desk. <span class="whole">You don’t have to.</span></h2>
       <GetTailscode
         phoneUrl={app.appStoreUrl}
         macUrl={macStoreUrl}
         releaseUrl={releaseUrl}
         {rated}
       />
-    </section>
-  </div>
+    </div>
+  </section>
 </Shell>
 
 <script>
-  import { startScenes, startShelf } from '../../lib/tailscode-scenes';
+  import { startStory, startTakes } from '../../lib/tailscode-story';
   import { followOldLink } from '../../lib/tailscode-shell';
   followOldLink();
-  startScenes();
-  startShelf();
+  if (!startStory()) startTakes();
 </script>
 
 <style>
-  :where(h2 + p, .words p) {
-    max-width: 34rem;
-    margin: 1.25rem 0 0;
-    font-size: 1.1875rem;
-    color: var(--soft);
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1em 1.4em;
+    margin: 1.7em 0 0;
   }
 
-  .hero {
-    position: relative;
-    isolation: isolate;
-    --phone: clamp(38rem, 100svh - 9.5rem, 54rem);
-    --u: calc(var(--phone) / 90);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 3rem;
-    width: 100%;
-    min-height: calc(var(--phone) + 5.5rem + 24 * var(--u));
-    padding: 5.5rem max(var(--side), 50% - 38.75rem) 0;
-    overflow: clip;
+  .get.large {
+    min-height: 3.1em;
+    padding: 0 1.5em;
+    border-radius: 0.9em;
+    font-size: 1.1em;
   }
 
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    z-index: -1;
-    height: 10rem;
-    background: linear-gradient(transparent, var(--night));
-    pointer-events: none;
-  }
-
-  .hero-words {
-    align-self: start;
-    max-width: 43rem;
-    padding-top: clamp(0.5rem, (100svh - 45rem) * 0.55, 7rem);
-  }
-
-  @media (min-width: 1024px) {
-    .headline {
-      font-size: min(clamp(2.75rem, 1.4rem + 4.2vw, 4.75rem), 8.5svh);
-    }
-  }
-
-  .hero-words > p:not([class]) {
-    max-width: min(31rem, max(496px, 35vw));
-    margin: clamp(1.1rem, 2.8svh, 1.6rem) 0 clamp(1.3rem, 3.4svh, 1.9rem);
-    font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
+  .terms {
+    font-size: 0.94em;
     line-height: 1.45;
-    color: #dcdff6;
-  }
-
-  .hero-words .terms {
-    margin: 1.1rem 0 0;
-    max-width: 30rem;
-    font-size: 1rem;
     color: var(--soft);
   }
 
@@ -476,291 +317,129 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     text-underline-offset: 0.25em;
   }
 
-  .get.large {
-    min-height: 3.5rem;
-    padding: 0 1.75rem;
-    border-radius: 1rem;
-    font-size: 1.1875rem;
-  }
-
-  .hero-phone {
-    position: relative;
-    height: var(--phone);
-    margin-right: 1.5rem;
-  }
-
-  .hush {
-    position: absolute;
-    right: max(var(--side), 50% - 38.75rem);
-    bottom: 1.5rem;
-    padding: 0.4rem 0.8rem;
-    border-radius: 0.6rem;
-    font-size: 0.875rem;
-    color: var(--soft);
-  }
-
-  .hush:hover {
-    background: #ffffff14;
-  }
-
-  .hush[hidden] {
-    display: none;
-  }
-
-  .works {
-    padding: 3rem 0 7.5rem;
-  }
-
-  .works p {
-    max-width: 56rem;
-    margin: 0;
-    font-size: clamp(1.5rem, 1rem + 1.7vw, 2.25rem);
-    font-weight: 320;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
-    color: #e4e6fb;
-    text-wrap: balance;
-  }
-
-  .anything {
-    padding-bottom: 7.5rem;
-  }
-
-  .anything h2 {
-    max-width: 24ch;
-  }
-
-  .raid {
-    padding-top: 7.5rem;
-  }
-
-  .raid video {
-    display: block;
-    width: min(100%, 120rem);
-    height: auto;
-    margin: 3rem auto 0;
-    background: #120f1c;
-  }
-
-  @media (max-width: 639.98px) {
-    .raid video {
-      aspect-ratio: 390 / 620;
-    }
-  }
-
-  @media (scripting: none) {
-    .raid video {
-      background: var(--still) center / cover;
-    }
-  }
-
-  @media (min-width: 1921px) {
-    .raid video {
-      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-    }
-  }
-
-  .faces {
-    position: relative;
-    padding-top: 7.5rem;
-    overflow-x: clip;
-  }
-
-  .faces .words {
-    position: relative;
-    z-index: 1;
-  }
-
-  .faces > picture img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: -5rem;
-    mask-image: linear-gradient(transparent, #000 24%, #000 88%, transparent);
-  }
-
-  .acts {
+  .asks {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1rem 0 0;
-    list-style: none;
+    gap: 0.5em;
+    margin-top: 3.4em;
   }
 
-  .acts li {
-    text-align: center;
-  }
-
-  .acts img {
-    width: 9.5rem;
-    height: 9.5rem;
-  }
-
-  .more {
-    padding-top: 7.5rem;
-  }
-
-  .head {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .head h2 {
-    max-width: 20ch;
-  }
-
-  .turns {
-    display: flex;
-    gap: 0.6rem;
-  }
-
-  .turns[hidden] {
-    display: none;
-  }
-
-  .turns button {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px #ffffff3d;
-    transition:
-      background-color 0.15s,
-      opacity 0.15s;
-  }
-
-  .turns button:hover:not(:disabled) {
-    background: #ffffff1a;
-  }
-
-  .turns button:disabled {
-    opacity: 0.35;
-  }
-
-  .turns svg {
-    width: 1.25rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .shelf {
-    --phone: 39rem;
-    display: flex;
-    gap: 2.5rem;
-    margin: 3rem 0 0;
-    padding: 0 max(var(--side), 50% - 38.75rem) 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: max(var(--side), 50% - 38.75rem);
-    list-style: none;
-    scrollbar-color: #ffffff30 transparent;
-  }
-
-  .shelf li {
-    flex: none;
-    width: calc(var(--phone) * 1428 / 2959);
-    scroll-snap-align: start;
-  }
-
-  .shelf h3 {
-    margin: 1.5rem 0 0.3rem;
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .shelf p {
-    margin: 0;
-    font-size: 1.0625rem;
+  .asks p {
+    flex-basis: 100%;
+    margin: 0 0 0.15em;
+    font-size: 0.94em;
     color: var(--soft);
   }
 
-  .on {
-    max-width: none;
-    margin-top: 1.5rem;
+  .asks button {
+    min-height: 2.5em;
+    padding: 0 1em;
+    border-radius: 1.25em;
+    background: #ffffff14;
+    font-size: 0.94em;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
 
-  .on a,
-  .trust a {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.25em;
+  .asks button:hover {
+    background: #ffffff26;
   }
 
-  .desk {
-    position: relative;
-    z-index: 1;
-    padding: 7.5rem 0 4rem;
-  }
-
-  .desk figure {
-    width: min(100% - 5rem, 96rem);
-    margin: 3rem auto 0;
-    overflow: hidden;
-    border-radius: 0.9rem;
-    box-shadow: 0 2.5rem 7rem #2b2f8a59;
-  }
-
-  .desk img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .morning {
-    position: relative;
-    isolation: isolate;
-    --phone: 48rem;
-    --u: calc(var(--phone) / 90);
-    padding-top: 21rem;
-    overflow: clip;
-    background: linear-gradient(
-      var(--night),
-      #14184a 5rem,
-      #3f3a78 11rem,
-      #8a6f9f 17rem,
-      #d3aeb6 23rem,
-      #eed8cc 30rem
-    );
+  .asks button[aria-pressed='true'] {
+    background: #f4f3ff;
     color: var(--ink);
-    text-align: center;
   }
 
-  .morning .words {
-    padding-inline: var(--side);
+  .cue,
+  .get.pin,
+  .houses {
+    display: none;
   }
 
-  .morning .words p {
-    margin-inline: auto;
-    color: #40305c;
-    text-wrap: balance;
-  }
-
-  .morning-phone {
-    display: grid;
-    justify-content: center;
-    padding: 3.5rem 0 calc(26 * var(--u));
-  }
-
-  .stand {
-    position: relative;
-  }
-
-  .morning::after {
-    content: '';
+  :global(html[data-story]) .cue {
     position: absolute;
-    inset: auto 0 -1px;
-    z-index: -1;
-    height: 9rem;
-    background: linear-gradient(transparent, var(--morning));
+    bottom: 3svh;
+    left: 50vw;
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    font-size: 0.9375rem;
+    color: var(--soft);
+    translate: -50%;
+  }
+
+  .cue svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: nod 2.4s infinite ease-in-out;
+  }
+
+  @keyframes nod {
+    50% {
+      translate: 0 0.3rem;
+    }
+  }
+
+  :global(html[data-story]) .houses {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .houses li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.25em 0.7em;
+    border-radius: 1em;
+    background: #0b1030a6;
+    color: #ffe2b8;
+    font-size: 0.85em;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .act,
+    .asks {
+      display: none;
+    }
+
+    .get.pin {
+      position: absolute;
+      z-index: 3;
+      left: var(--side);
+      right: var(--side);
+      top: calc(100svh - 5.25rem);
+      display: flex;
+      min-height: 3.5rem;
+      font-size: 1.1875rem;
+      box-shadow: 0 0 2.5rem 1rem #060a2699;
+    }
+
+    :global(html[data-story]) .cue {
+      display: none;
+    }
+  }
+
+  @media (max-height: 32rem) {
+    .act {
+      margin-top: 1.1em;
+    }
+
+    .asks,
+    :global(html[data-story]) .cue {
+      display: none;
+    }
   }
 
   .day {
@@ -824,12 +503,38 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     margin-top: 1rem;
   }
 
+  .more {
+    padding: 7rem 0 0;
+    overflow: clip;
+  }
+
+  .on {
+    margin-top: 0.5rem;
+  }
+
+  .on a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 0.9rem;
+    background: #e3dcf1;
+    color: var(--ink);
+    font-weight: 480;
+    transition: background-color 0.2s;
+  }
+
+  .on a:hover {
+    background: #d5cbea;
+  }
+
   .trust {
     padding: 7rem 0;
   }
 
   .trust p {
     max-width: 52rem;
+    margin: 1.1rem 0 0;
     font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
     font-weight: 320;
     line-height: 1.45;
@@ -837,6 +542,9 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 
   .trust a {
     color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: #8a7fb5;
+    text-underline-offset: 0.2em;
   }
 
   .pricing {
@@ -937,12 +645,62 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   }
 
   .last {
-    padding-bottom: 7rem;
+    --soft-ink: #3f3a68;
+    --ring: #6a4bd0;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: 100svh;
+    padding: 14.5svh 0 34svh;
+    color: var(--ink);
+  }
+
+  .last > .band {
+    position: relative;
+  }
+
+  .last > .band::before {
+    content: '';
+    position: absolute;
+    inset: -6rem -12rem -7rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, #f6e6ec, transparent);
+    opacity: 0.7;
   }
 
   .last h2 {
     max-width: 18ch;
     margin-bottom: 3rem;
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .last {
+      padding: 6rem 0 9svh;
+    }
+
+    .last > .band::before {
+      inset: -6rem calc(var(--side) * -1) -3.5rem;
+      background: linear-gradient(
+        transparent,
+        rgb(246 230 236 / 0.4) 35%,
+        rgb(246 230 236 / 0.74) 72%,
+        rgb(246 230 236 / 0.74) calc(100% - 4rem),
+        transparent
+      );
+      opacity: 1;
+    }
+
+    .last h2 {
+      margin-bottom: 2rem;
+    }
+
+    .last :global(.ways) {
+      gap: 1.4rem;
+    }
+
+    .last :global(.ways h3) {
+      margin-bottom: 0.5rem;
+    }
   }
 
   @media (min-width: 56.25em) {
@@ -965,87 +723,135 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     }
   }
 
-  @media (max-width: 1023.98px) {
-    .hero {
-      --u: calc(min(100vw, 56rem) / 100);
-      display: block;
-      min-height: 0;
-      padding-top: 6.5rem;
+  :global(html[data-story]) .day {
+    z-index: 4;
+    margin-top: 0;
+    border-radius: min(2.5rem, 6vw);
+    box-shadow: 0 0 5rem #04061a66;
+    scroll-snap-align: start;
+  }
+
+  :global(html[data-story]) .shore {
+    height: 100svh;
+    margin-bottom: -100svh;
+    scroll-snap-align: start;
+  }
+
+  :global(html[data-story]) .last {
+    position: sticky;
+    top: var(--climb, 0px);
+    z-index: 3;
+  }
+
+  :global(html[data-live]) .last > :global(.back) {
+    visibility: hidden;
+  }
+
+  @media (min-aspect-ratio: 9/10) {
+    :global(html[data-story]) .last > .band {
+      width: calc(100% - 2 * max(var(--side), 50vw - max(38.75rem, 69svh)));
     }
 
-    .hero-words {
-      padding-top: 0;
+    :global(html[data-story]) .last h2 {
+      font-size: calc(3.6 * clamp(0.95rem, min(2svh, 1.55vw), 1.6rem));
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) and (max-height: 46rem) {
+    .last {
+      padding: 5rem 0 2rem;
     }
 
-    .hero-phone {
-      height: auto;
-      margin: calc(58 * var(--u)) 0 0;
+    .last h2 {
+      margin-bottom: 1.4rem;
     }
 
-    .hero::after {
+    .last :global(.ways) {
+      gap: 1rem;
+    }
+
+    .last :global(.ways li:last-child p) {
       display: none;
     }
+  }
 
-    .hush {
-      position: static;
-      display: block;
-      margin: 0.75rem auto 0;
+  @media (max-height: 32rem) and (min-aspect-ratio: 9/10) {
+    .last {
+      padding: 4.5rem 0 1.5rem;
     }
 
-    .works,
-    .faces,
-    .raid,
-    .more,
-    .desk {
-      padding-top: 5.5rem;
+    .last > .band::before {
+      inset: -4rem -6rem -5rem;
+      background: radial-gradient(closest-side, rgb(246 230 236 / 0.86) 60%, transparent);
+      opacity: 1;
     }
 
-    .works,
-    .anything {
-      padding-bottom: 5.5rem;
+    :global(html[data-story]) .last h2 {
+      max-width: none;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
     }
 
-    .turns {
+    .last :global(.ways) {
+      grid-template-columns: auto auto auto;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .last :global(.ways p),
+    .last :global(.ways .qr) {
       display: none;
     }
+  }
 
-    .faces > picture img {
-      width: 56rem;
-      max-width: none;
-      margin: 1rem 0 0 calc(50% - 28rem);
-    }
+  .day section[id] {
+    scroll-margin-top: 5rem;
+  }
+</style>
 
-    .acts {
-      justify-content: center;
-    }
+<style is:global>
+  html[data-story]:has(.tc) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+  }
 
-    .acts img {
-      width: 6rem;
-      height: 6rem;
-    }
+  html[data-story] .page {
+    margin-bottom: calc(var(--foot, 0px) * -1);
+  }
 
-    .shelf {
-      --phone: min(36rem, 180vw);
-      gap: 1.5rem;
-    }
+  html[data-story] .page::after {
+    content: '';
+    display: block;
+    height: var(--foot, 0px);
+  }
 
-    .desk figure {
-      width: calc(100% - 2 * var(--side));
-    }
+  html[data-story] .foot {
+    position: relative;
+    z-index: 4;
+    border-radius: min(2.5rem, 6vw) min(2.5rem, 6vw) 0 0;
+    box-shadow: 0 2px 0 var(--morning);
+    scroll-snap-align: end;
+  }
 
-    .desk img {
-      width: 60rem;
-      max-width: none;
-      margin-left: -10rem;
-    }
+  html[data-story] .foot.foot .band.band {
+    border-top: 0;
+  }
 
-    .morning {
-      --phone: min(38rem, 180vw);
-      --u: calc(min(100vw, 56rem) / 100);
-    }
+  html[data-story] body {
+    overflow-x: clip;
+  }
 
-    .morning-phone {
-      padding: calc(66 * var(--u)) 0 4rem;
-    }
+  html[data-story] .bar {
+    --edge: max(var(--side), 50vw - max(38.75rem, 69svh));
+    padding-inline: var(--edge);
+    font-size: clamp(0.9375rem, 1.7svh, 1.1875rem);
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      padding 0.5s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  html[data-story] .bar[data-over='day'] {
+    --edge: max(var(--side), 50vw - 38.75rem);
   }
 </style>

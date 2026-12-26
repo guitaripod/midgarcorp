@@ -1,0 +1,347 @@
+---
+import type { Film, Hour } from '@data/tailscode-day';
+import Backdrop from './Backdrop.astro';
+import Phone from './Phone.astro';
+import Take from './Take.astro';
+
+/// One page of the day: its words, the phone with what it shows, and the lake behind them.
+export interface Props {
+  hour: Hour;
+  /** What the phone shows, the first of them to begin with. */
+  films?: Film[];
+  priority?: boolean;
+}
+
+const { hour, priority = false } = Astro.props;
+const films = Astro.props.films ?? (hour.film ? [hour.film] : []);
+const waits = films.find((film) => film.waits)?.waits;
+---
+
+<section
+  id={hour.id}
+  class:list={['chapter', hour.side, { dark: !hour.day, low: hour.low, close: priority }]}
+  data-page
+>
+  <Backdrop {hour} {priority} />
+  <div class:list={['set', { near: priority, here: priority }]}>
+    <div class="words"><slot /></div>
+    {
+      films.length > 0 && (
+        <div class="device">
+          <Phone {priority}>
+            {films.map((film, i) => (
+              <Take {film} on={i === 0} priority={priority && i === 0} />
+            ))}
+            {waits && (
+              <button
+                type="button"
+                class="press"
+                data-press
+                style={`left:${waits.left}%;top:${waits.top}%;width:${waits.width}%;height:${waits.height}%`}
+                aria-label={waits.label}
+              />
+            )}
+          </Phone>
+        </div>
+      )
+    }
+    <slot name="beside" />
+  </div>
+</section>
+
+<style>
+  .chapter {
+    position: relative;
+    isolation: isolate;
+    height: 100svh;
+    min-height: 38rem;
+    overflow: clip;
+    --veil: 243 233 242;
+    color: var(--ink);
+    --ring: #6a4bd0;
+  }
+
+  .chapter.dark {
+    --veil: 6 10 38;
+    color: var(--text);
+    --ring: var(--lamp);
+  }
+
+  .set {
+    --side-in: max(var(--side), 50vw - max(38.75rem, 69svh));
+    --rail-in: max(var(--side-in), 4.75rem);
+    --phone: min(82svh, 74rem);
+    position: absolute;
+    inset: 0;
+    font-size: clamp(0.95rem, min(2svh, 1.55vw), 1.6rem);
+  }
+
+  .words {
+    position: absolute;
+    z-index: 1;
+    top: 14.5svh;
+    left: var(--side-in);
+    width: min(40em, 100vw - var(--side-in) - var(--rail-in) - var(--phone) * 0.4826 - 3rem);
+  }
+
+  .words::before {
+    content: '';
+    position: absolute;
+    inset: -7em -9em -6em -14em;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(var(--veil) / 0.55), transparent);
+    pointer-events: none;
+  }
+
+  .words > :global(*) {
+    --i: 1;
+  }
+
+  .words > :global(:nth-child(2)) {
+    --i: 2;
+  }
+
+  .words > :global(:nth-child(n + 3)) {
+    --i: 3;
+  }
+
+  .words > :global(:is(h2, .headline)) {
+    font-size: 3.6em;
+  }
+
+  .words > :global(p:not([class])) {
+    max-width: 27em;
+    margin: 1.1em 0 0;
+    font-size: 1.2em;
+    line-height: 1.45;
+  }
+
+  .device {
+    position: absolute;
+    top: calc(50svh - var(--phone) / 2 + 1.4rem);
+    right: var(--rail-in);
+  }
+
+  .middle .device {
+    right: auto;
+    left: calc(36vw - var(--phone) * 0.2413);
+  }
+
+  .middle .words {
+    left: calc(36vw + var(--phone) * 0.2413 + 3.5rem);
+    right: var(--rail-in);
+    width: auto;
+  }
+
+  .none .words {
+    top: var(--words-top, 14.5svh);
+    right: var(--side-in);
+    width: auto;
+  }
+
+  .none .words > :global(p:not([class])) {
+    max-width: 62em;
+    text-wrap: balance;
+  }
+
+  :global(html:not([data-story])) .none > :global(.back) {
+    display: none;
+  }
+
+  .press {
+    position: absolute !important;
+    z-index: 2;
+    border-radius: 1em;
+    visibility: hidden;
+  }
+
+  .chapter[data-waits] .press {
+    visibility: visible;
+    animation: press 1.5s infinite ease-out;
+  }
+
+  @keyframes press {
+    from {
+      box-shadow: 0 0 0 0 #ffc46bd9;
+    }
+    to {
+      box-shadow: 0 0 0 1.4em #ffc46b00;
+    }
+  }
+
+  @media (max-height: 32rem) {
+    .set {
+      --rail-in: var(--side-in);
+    }
+
+    .words,
+    .none .words {
+      top: 3.9rem;
+    }
+
+    .words::before {
+      background: radial-gradient(closest-side, rgb(var(--veil) / 0.82) 45%, transparent);
+    }
+
+    .words > :global(:is(h2, .headline)) {
+      font-size: 2.3em;
+    }
+
+    .words > :global(p:not([class])) {
+      margin-top: 0.7em;
+      font-size: 1.05em;
+      line-height: 1.38;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .set {
+      --side-in: max(var(--side), 50vw - 21rem);
+      --phone: calc(min(78vw, 45svh) * 2.0721);
+      font-size: clamp(1rem, 1.95svh, 1.5rem);
+    }
+
+    .words,
+    .middle .words {
+      top: calc(3.75rem + 1.4svh);
+      left: var(--side-in);
+      right: var(--side-in);
+      width: auto;
+    }
+
+    .none .words {
+      top: var(--words-top, calc(3.75rem + 1.4svh));
+    }
+
+    .words::before {
+      inset: -9em calc(var(--side-in) * -1) -5em;
+      background: linear-gradient(
+        transparent,
+        rgb(var(--veil) / 0.24) 9em,
+        rgb(var(--veil) / 0.78) calc(9em + 42%),
+        rgb(var(--veil) / 0.78) calc(100% - 5em),
+        transparent
+      );
+    }
+
+    .words > :global(:is(h2, .headline)) {
+      font-size: min(2.25em, 9.6vw);
+    }
+
+    .words > :global(h2.long) {
+      font-size: min(2.25em, 8.2vw);
+    }
+
+    .words > :global(p:not([class])) {
+      margin-top: 0.75em;
+      font-size: 1.0625em;
+    }
+
+    .device,
+    .middle .device {
+      top: 48svh;
+      left: calc(50vw - var(--phone) * 0.2413);
+      right: auto;
+    }
+
+    .device {
+      mask-image: linear-gradient(rgb(0 0 0 / var(--bare, 1)) 38%, #000 54%);
+    }
+
+    .low .device {
+      --bare: 0;
+      top: calc(97svh - var(--phone));
+    }
+  }
+
+  :global(html[data-story]) .chapter {
+    height: 100svh;
+    min-height: 0;
+    overflow: visible;
+    isolation: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  :global(html[data-story]) .chapter.none {
+    height: 100lvh;
+  }
+
+  @media (hover: none) {
+    :global(html[data-story]) .chapter.none {
+      height: calc(100lvh + 3.5rem);
+    }
+  }
+
+  :global(html[data-story]) .set {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 100lvh;
+    overflow: clip;
+    pointer-events: none;
+    translate: 0 600lvh;
+    content-visibility: auto;
+  }
+
+  :global(html[data-story]) .set.near {
+    translate: none;
+    content-visibility: visible;
+  }
+
+  :global(html[data-story]) .set.here {
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  :global(html[data-story]) .words {
+    will-change: opacity;
+  }
+
+  :global(html[data-story]) .words > :global(*) {
+    translate: 0 calc(var(--off, 0) * -1 * (4svh + var(--i) * 5svh));
+  }
+
+  :global(html[data-story]) .none .words::before {
+    content: none;
+  }
+
+  :global(html[data-story]) .none .words > :global(*) {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+
+  :global(html[data-story]) .none[data-landed] .words > :global(*) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s calc(var(--i) * 0.12s),
+      transform 0.9s calc(var(--i) * 0.12s) cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  :global(html[data-story]) .device {
+    will-change: transform;
+  }
+
+  :global(html[data-story]) .device :global(.screen) {
+    background: none;
+  }
+
+  :global(html[data-story]) .chapter > :global(.back) {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100svh;
+    transition:
+      opacity 0.7s,
+      visibility 0s 0.7s;
+  }
+
+  :global(html[data-story]:not([data-plain])) .chapter:not(.close) > :global(.back) {
+    display: none;
+  }
+
+  :global(html[data-live]) .chapter > :global(.back) {
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+</style>

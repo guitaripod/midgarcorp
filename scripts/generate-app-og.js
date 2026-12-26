@@ -362,7 +362,7 @@ async function generate(app) {
   console.log(`✓ og/${app.slug}.png`);
 }
 
-/// The apps whose card is a photograph of their own page: `tailscode-lake/card.py` takes Tailscode's.
+/// The apps whose card is a photograph of their own page: `tailscode-stage/card.py` takes Tailscode's.
 const PHOTOGRAPHED = ['tailscode'];
 
 const only = process.argv.slice(2);

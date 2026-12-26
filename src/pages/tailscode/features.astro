@@ -1,10 +1,12 @@
 ---
+import Backdrop from '@components/tailscode/Backdrop.astro';
 import GetTailscode from '@components/tailscode/GetTailscode.astro';
 import Shell from '@components/tailscode/Shell.astro';
 import Topic from '@components/tailscode/Topic.astro';
 import WorldRatings from '@components/landing/WorldRatings.astro';
 import { duoCombo } from '@data/duo';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
+import { after } from '@data/tailscode-day';
 import figureFacts from '@data/tailscode-figures.json';
 import { tour } from '@data/tailscode-tour';
 import { showsWorld } from '../../lib/rating-words';
@@ -21,15 +23,6 @@ const shots = '/screenshots/tailscode';
 const title = 'Everything Tailscode does';
 const description =
   'The whole app, one thing at a time: approvals, every agent on one board, models, schedules, the Studio, the terminal and the desk, with a picture of each.';
-
-/// The whole shore. A phone, which shows its middle, takes `tour-near` in its place.
-const lake = (type: string) =>
-  [1600, 2880, 4320]
-    .map(
-      (wide) =>
-        `${screenshotUrl(`${shots}/lake/tour${wide === 2880 ? '' : `@${wide}`}.${type}`)} ${wide}w`
-    )
-    .join(', ');
 
 const { w, h } = figureFacts['desk-terminal'];
 
@@ -91,30 +84,7 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
 <Shell {title} {description} page="tour">
   <div class="tour" data-day>
     <div class="open">
-      <picture>
-        {
-          ['avif', 'webp'].map((type) => (
-            <source
-              media="(max-width: 699.98px)"
-              type={`image/${type}`}
-              srcset={screenshotUrl(`${shots}/lake/tour-near.${type}`)}
-              width="1476"
-              height="1080"
-            />
-          ))
-        }
-        <source type="image/avif" srcset={lake('avif')} sizes="2765px" />
-        <img
-          src={screenshotUrl(`${shots}/lake/tour.webp`)}
-          srcset={lake('webp')}
-          sizes="2765px"
-          width="2880"
-          height="720"
-          alt=""
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
+      <Backdrop hour={after} priority />
       <div class="band">
         <h1 class="headline">Everything it does.</h1>
         <p>The whole app, one thing at a time.</p>
@@ -276,38 +246,16 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
   }
 
   .open {
-    --u: 0.36rem;
     position: relative;
     isolation: isolate;
-    height: calc(112 * var(--u));
+    height: clamp(34rem, 46vw, 52rem);
     padding-top: 8.5rem;
     overflow: clip;
-    background: #f8e6da;
   }
 
-  .open picture {
-    position: absolute;
+  .open > :global(.back) {
     z-index: -1;
-    top: 0;
-    left: 50%;
-    width: calc(480 * var(--u));
-    translate: -50%;
-    mask-image: linear-gradient(#000 74%, transparent 93%);
-  }
-
-  .open::after {
-    content: '';
-    position: absolute;
-    z-index: -2;
-    inset: 45% 0 0;
-    background: linear-gradient(transparent, var(--morning) 80%);
-  }
-
-  .open img {
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: auto;
+    mask-image: linear-gradient(#000 70%, transparent 97%);
   }
 
   .open p {
@@ -547,24 +495,10 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
     }
   }
 
-  @media (min-width: 3000px) {
-    .open picture {
-      mask-image:
-        linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
-        linear-gradient(#000 74%, transparent 93%);
-      mask-composite: intersect;
-    }
-  }
-
-  @media (max-width: 699.98px) {
+  @media (max-aspect-ratio: 9/10) {
     .open {
-      --u: 0.27rem;
-      height: calc(120 * var(--u));
+      height: clamp(32rem, 66svh, 48rem);
       padding-top: 7rem;
-    }
-
-    .open picture {
-      width: calc(164 * var(--u));
     }
   }
 </style>
