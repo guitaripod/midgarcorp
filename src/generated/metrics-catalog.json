@@ -656,6 +656,23 @@
       "sql": "SELECT date(day, '-6 days', 'weekday 1') AS period, app,\n  dim || '|' || CASE event WHEN 'offer.view' THEN 'seen' WHEN 'offer.open' THEN 'opened' ELSE 'closed' END AS dim, SUM(count) AS value FROM daily\nWHERE event IN ('offer.view', 'offer.open', 'offer.close') AND day BETWEEN :since AND :until GROUP BY period, app, 3"
     },
     {
+      "id": "pass_steps",
+      "title": "Passes, step by step",
+      "purpose": "How many installs reached each step of passing an app on to friends, by step.",
+      "unit": "installs",
+      "source": "signals",
+      "grain": "week",
+      "rollup": "sum",
+      "suppress": true,
+      "good": "up",
+      "matters": 0.4,
+      "evidence": "count",
+      "owner": "marcus",
+      "caveat": "Each install reports each step once in its life. held, sent, ready, picked and again are the owner's phone; claimed, used and bought are the friend's. The offers service counts the passes themselves.",
+      "kind": "sql",
+      "sql": "SELECT date(day, '-6 days', 'weekday 1') AS period, app, dim, SUM(count) AS value FROM daily WHERE event = 'pass.step' AND day BETWEEN :since AND :until GROUP BY period, app, dim"
+    },
+    {
       "id": "offer_sales",
       "title": "Sales through offers",
       "purpose": "Purchases of what only a campaign sells, as Apple notifies the ledger, by product.",
