@@ -11,6 +11,7 @@ film plays here: it is listed as failed and shows its poster.
 
 import json
 import os
+import signal
 import sys
 
 WALK = """
@@ -38,7 +39,12 @@ return JSON.stringify({
 
 
 def hidden() -> None:
-    """Starts the script again on a display of its own that nobody sees."""
+    """Starts the script again on a display of its own that nobody sees and that ends with it.
+
+    An agent's shell hands its blocked signals down, and a display that never gets the signal to
+    end stays behind for good, so they are let through first.
+    """
+    signal.pthread_sigmask(signal.SIG_SETMASK, ())
     os.environ.update(
         WEBKIT_LOOK="1", GDK_BACKEND="x11", GSK_RENDERER="cairo", LIBGL_ALWAYS_SOFTWARE="1"
     )
