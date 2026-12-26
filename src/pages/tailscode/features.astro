@@ -519,6 +519,15 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
     }
   }
 
+  @media (min-width: 3000px) {
+    .open picture {
+      mask-image:
+        linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+        linear-gradient(#000 74%, transparent 93%);
+      mask-composite: intersect;
+    }
+  }
+
   @media (max-width: 699.98px) {
     .open {
       --u: 0.27rem;

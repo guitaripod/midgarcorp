@@ -171,7 +171,13 @@ const place = [
 
   @media (min-width: 2500px) {
     .lake {
-      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      --shores: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: var(--shores);
+    }
+
+    .wide.morning {
+      mask-image: var(--shores), linear-gradient(transparent, #000 34%);
+      mask-composite: intersect;
     }
   }
 </style>
