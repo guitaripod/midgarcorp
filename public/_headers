@@ -36,6 +36,13 @@
 /screenshots/*
   Cache-Control: public, max-age=604800
 
+/rings/*
+  Cache-Control: public, max-age=604800
+
+/pass/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
 /og/*
   Cache-Control: public, max-age=604800
 

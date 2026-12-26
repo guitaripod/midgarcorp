@@ -14,4 +14,5 @@
 /solar-beam/flyby/* https://solarbeam.midgarcorp.cc/flyby/:splat 301
 /flaccy/linux.sh https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/get-flaccy.sh 302
 /flaccy/server.ps1 https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/server/packaging/windows/install.ps1 302
+/pass/flaccy/* /pass/flaccy/ 200
 /* /index.html 200

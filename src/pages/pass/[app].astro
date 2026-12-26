@@ -1,0 +1,487 @@
+---
+import AppIcon from '@components/landing/AppIcon.astro';
+import { landingApps, type LandingApp } from '@data/landing';
+import passApps from '@data/pass-apps.json';
+import steps from '@data/pass-steps.json';
+import spoken from '../../generated/pass-words.json';
+import { fill, type PassWords } from '../../lib/pass-page';
+
+/// What a friend sees behind `midgarcorp.cc/pass/<app>/<token>#<giver>` when the app is not
+/// there to open the link itself. `public/_redirects` answers every token with this one page,
+/// which reads the token and the giver's name in the browser. The ring is one lap of the ring
+/// the app draws (`packages/MidgarKit/scripts/ring-lap.sh`), and the words are the app's own.
+export const prerender = true;
+
+export function getStaticPaths() {
+  return passApps.map((pass) => ({ params: { app: pass.slug }, props: { pass } }));
+}
+
+const { pass } = Astro.props as { pass: (typeof passApps)[number] };
+const app = landingApps.find((a) => a.slug === pass.landing) as LandingApp;
+const store = `https://apps.apple.com/app/id${app.trackId}`;
+
+const words = Object.fromEntries(
+  Object.entries(spoken).map(([language, said]) => [
+    language,
+    { ...said, ...steps[language as keyof typeof steps] },
+  ])
+) as Record<string, PassWords>;
+const english = words.en;
+
+const title = fill(english.someone, app.shortName);
+const description = fill(english.open, '30 days');
+const card = new URL(`/rings/${pass.slug}-card.jpg`, Astro.site);
+const film = new URL(`/rings/${pass.slug}-card.mp4`, Astro.site);
+const still = `/rings/${pass.slug}.jpg`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+    <link rel="preload" as="image" href={still} fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={app.shortName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A ring of light" />
+    <meta property="og:video" content={film} />
+    <meta property="og:video:secure_url" content={film} />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1200" />
+    <meta property="og:video:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={card} />
+    <noscript
+      ><style is:inline>
+        .words {
+          opacity: 1 !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body style={`--own: ${pass.colour}`}>
+    <!--email_off-->
+    <main
+      data-app={pass.slug}
+      data-name={app.shortName}
+      data-scheme={pass.scheme}
+      data-landing={`/${app.slug}/`}
+    >
+      <div class="stage" aria-hidden="true">
+        <div class="lap">
+          <video
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            tabindex="-1"
+            preload="auto"
+            poster={still}
+          >
+            <source
+              src={`/rings/${pass.slug}.mp4`}
+              type='video/mp4; codecs="hvc1.2.4.L123.B0"'
+              media="(prefers-reduced-motion: no-preference)"
+            />
+            <source
+              src={`/rings/${pass.slug}-h264.mp4`}
+              type="video/mp4"
+              media="(prefers-reduced-motion: no-preference)"
+            />
+          </video>
+          {
+            app.iconLocal && (
+              <AppIcon
+                src={app.iconLocal}
+                width={160}
+                height={160}
+                displayWidths={[80, 128]}
+                priority
+                class="icon"
+              />
+            )
+          }
+        </div>
+      </div>
+
+      <div class="words">
+        <h1 data-say="headline">{title}</h1>
+        <p data-say="open" data-when="open">{description}</p>
+        <p data-say="gets" data-when="open">{english.friendGets}</p>
+        <p class="step" data-say="first" data-when="open" data-on="phone">
+          {fill(english.first, app.shortName)}
+        </p>
+        <div class="ways" data-on="phone">
+          <a class="way" data-say="store" href={store}>{english.store}</a>
+          <a class="way" data-say="start" data-when="open" hidden>{english.start}</a>
+        </div>
+        <div class="scan" data-on="desk" data-when="open" hidden>
+          <div class="code" data-code></div>
+          <p class="step" data-say="phone">{english.phone}</p>
+        </div>
+      </div>
+    </main>
+    <script type="application/json" id="pass-words" set:html={JSON.stringify(words)} />
+    <!--/email_off-->
+  </body>
+</html>
+
+<script>
+  import {
+    appAddress,
+    daysIn,
+    fill,
+    headline,
+    isPhoneOrPad,
+    languageFor,
+    pageOf,
+    readAnswer,
+    readPassLink,
+    whatTheGiverGets,
+    type PassAnswer,
+    type PassLink,
+    type PassState,
+    type PassWords,
+  } from '../../lib/pass-page';
+
+  const SERVICE = 'https://api.midgarcorp.cc/v1/offers/pass/';
+
+  const main = document.querySelector('main') as HTMLElement;
+  const { app = '', name = '', scheme = '', landing = '/' } = main.dataset;
+  const dictionary = JSON.parse(document.getElementById('pass-words')?.textContent ?? '{}');
+  const language = languageFor(navigator.languages, Object.keys(dictionary));
+  const words = dictionary[language] as PassWords;
+  const isPhone = isPhoneOrPad(navigator.userAgent, navigator.maxTouchPoints);
+
+  const all = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
+  const say = (part: string, text: string) => {
+    for (const element of all(`[data-say="${part}"]`)) element.textContent = text;
+  };
+
+  /// Shows what belongs to this state of the pass on this kind of device.
+  const show = (state: PassState) => {
+    for (const element of all('[data-when], [data-on]')) {
+      const { when, on } = element.dataset;
+      const fits = (!when || when === state) && (!on || on === (isPhone ? 'phone' : 'desk'));
+      element.hidden = !fits;
+    }
+  };
+
+  const read = (link: PassLink) => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.title = headline(words, name, link.giver);
+    say('headline', document.title);
+    say('gets', whatTheGiverGets(words, link.giver));
+    say('first', fill(words.first, name));
+    say('phone', words.phone);
+    say('store', words.store);
+    say('start', words.start);
+    show('open');
+  };
+
+  /// A pass that is gone says so in the headline and leaves only the way to the App Store.
+  const settle = (link: PassLink, answer: PassAnswer | null) => {
+    if (answer && answer.state !== 'gone' && answer.app !== app) {
+      location.replace(pageOf(answer.app, link));
+      return;
+    }
+    if (answer && answer.state !== 'open') {
+      document.title = words[answer.state];
+      say('headline', words[answer.state]);
+      show(answer.state);
+    }
+    const open = document.querySelector<HTMLElement>('[data-say="open"]');
+    if (!open) return;
+    if (answer?.state === 'open') {
+      open.textContent = fill(words.open, daysIn(language, answer.days));
+      open.classList.remove('waits');
+    } else {
+      open.hidden = true;
+    }
+  };
+
+  const ask = async (link: PassLink): Promise<PassAnswer | null> => {
+    try {
+      const answer = await fetch(SERVICE + link.token, { headers: { 'X-App-ID': app } });
+      return readAnswer(answer.status, await answer.json());
+    } catch {
+      return null;
+    }
+  };
+
+  /// Once the friend has been to the App Store, Start is the button that matters.
+  const followTheSteps = () => {
+    const [toStore, start] = ['store', 'start'].map(
+      (part) => document.querySelector(`[data-say="${part}"]`) as HTMLAnchorElement
+    );
+    toStore.addEventListener('click', () => {
+      setTimeout(() => main.classList.add('has-been'), 600);
+    });
+    return start;
+  };
+
+  /// The ring stays a picture where the reader wants less motion, and where the phone saves power
+  /// and refuses to play.
+  const turnTheRing = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document
+      .querySelector('video')
+      ?.play()
+      .catch(() => {});
+  };
+
+  const drawCode = async () => {
+    const { toString } = await import('qrcode');
+    const drawing = await toString(location.href, { type: 'svg', margin: 0 });
+    for (const element of all('[data-code]')) element.innerHTML = drawing;
+  };
+
+  const link = readPassLink(location);
+  if (link) {
+    read(link);
+    const open = document.querySelector('[data-say="open"]');
+    open?.classList.add('waits');
+    say('open', fill(words.open, daysIn(language, 30)));
+    followTheSteps().href = appAddress(scheme, link);
+    turnTheRing();
+    if (!isPhone) void drawCode();
+    main.classList.add('is-ready');
+    void ask(link).then((answer) => settle(link, answer));
+  } else {
+    location.replace(landing);
+  }
+</script>
+
+<style>
+  html {
+    background: #000;
+  }
+
+  body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font:
+      400 17px/1.45 system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: env(safe-area-inset-top) max(24px, env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  }
+
+  .stage {
+    flex: 1 1 0;
+    min-height: 210px;
+    margin: 0 -24px;
+    container-type: size;
+    display: grid;
+    place-items: center;
+  }
+
+  .lap {
+    position: relative;
+    width: min(100cqw, 122.66cqh);
+    aspect-ratio: 1440 / 1174;
+  }
+
+  .lap video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    outline: none;
+    pointer-events: none;
+  }
+
+  .lap video::-webkit-media-controls,
+  .lap video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
+
+  .lap :global(.icon) {
+    position: absolute;
+    left: 50%;
+    top: 46.5%;
+    width: 16.5%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 22.5%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 60px color-mix(in srgb, var(--own) 35%, transparent);
+  }
+
+  .words {
+    flex: none;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .is-ready .words {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  h1 {
+    margin: 0 auto 14px;
+    max-width: 18em;
+    font-size: clamp(28px, 7.6vw, 44px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0 auto 10px;
+    max-width: 32em;
+    color: rgb(255 255 255 / 0.78);
+    text-wrap: balance;
+    transition: opacity 0.3s ease-out;
+  }
+
+  :global(:lang(ja)) :is(h1, p) {
+    word-break: auto-phrase;
+  }
+
+  p.waits {
+    opacity: 0;
+  }
+
+  .step {
+    margin-top: 22px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .ways {
+    display: grid;
+    gap: 10px;
+    max-width: 400px;
+    margin: 18px auto 0;
+  }
+
+  .way {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    padding: 6px 20px;
+    border-radius: 26px;
+    background: rgb(255 255 255 / 0.16);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background 0.3s ease-out,
+      color 0.3s ease-out,
+      transform 0.2s ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .way:active {
+    transform: scale(0.97);
+  }
+
+  .way:focus-visible {
+    outline: 3px solid var(--own);
+    outline-offset: 3px;
+  }
+
+  .way:first-child,
+  .has-been .way:last-child {
+    background: #fff;
+    color: #000;
+  }
+
+  .has-been .way:first-child {
+    background: rgb(255 255 255 / 0.16);
+    color: #fff;
+  }
+
+  .code {
+    box-sizing: border-box;
+    width: 184px;
+    aspect-ratio: 1;
+    margin: 26px auto 0;
+    padding: 14px;
+    border-radius: 22px;
+    background: #fff;
+  }
+
+  .code :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .scan .step {
+    margin-top: 14px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .words,
+    .is-ready .words,
+    p,
+    .way {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (min-aspect-ratio: 13/10) and (max-height: 700px) {
+    main {
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+      max-width: none;
+    }
+
+    .stage {
+      align-self: stretch;
+      margin: 0;
+    }
+
+    .words {
+      flex: 1 1 0;
+    }
+  }
+</style>

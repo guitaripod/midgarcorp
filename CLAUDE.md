@@ -48,6 +48,13 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - `tests/unit/legal-pages.test.ts` reads the built `dist/`: run `npx astro build` before `npx vitest run`.
 - The site deploys from its mirror on every push and daily. Inside the monorepo, `.github/workflows/publish-site.yml` publishes the mirror on every push to master that touches `web/midgarcorp/` (`midgar sync midgarcorp --push --no-rejoin` on an arch runner with the mirror's deploy key), so a change is live about ten minutes after its push; the 04:30 nightly records the join. A mirror with commits of its own stops that job until the nightly merges them, so no job over there pushes to its master (`tests/unit/workflows.test.ts`): the weekly refreshes open PRs, and versions come from `landing-live.json`. The one push that changed the mirror's own `.github/workflows/` was refused to that key as well (2026-12-22) and went through once its commits were on the mirror: push `git subtree split --prefix=web/midgarcorp HEAD` to a throwaway branch there with your own key, rerun the job, delete the branch.
 
+## Passes
+- `src/pages/pass/[app].astro` is what a friend sees behind `midgarcorp.cc/pass/<app>/<token>#<giver>` when the app is not there to open the link itself. It is one static page per app in `src/data/pass-apps.json`; a `_redirects` rewrite answers every token with it, above the catch-all. The token and the giver's name are read in the browser only, and the name goes nowhere: keep it out of requests, analytics and errors.
+- The page sends no canonical address and no `og:url`: Safari and Messages would share those instead of the pass.
+- Words: `src/generated/pass-words.json` is a `midgar gen` copy of the app's own sentences (`site-pass-words`, from the Kit's `MidgarPortal` catalogue); `src/data/pass-steps.json` holds the two only the page says. Both in 26 languages, picked by `languageFor`.
+- `public/rings/<app>*` is one lap of the ring the app draws, filmed on a Mac by `packages/MidgarKit/scripts/ring-lap.sh`. A film that changes needs a new name, since browsers keep it for a week.
+- Another app that lends: a row in `pass-apps.json`, its films, its rewrite line; `tests/unit/pass-page.test.ts` names whatever is missing. Its `applinks:midgarcorp.cc` entitlement is the app's half (the association file already lists the path).
+
 ## Conventions
 - Rank everything with `workScore` in `src/lib/work.ts`; commits and releases decide the order, stars barely count.
 - New app landing page: add to `APPS` in `scripts/fetch-store-assets.py` and run it; author `src/data/landing/<slug>.json` (schema in `src/data/landing.ts`, or `scripts/content-workflow.js`); run `node scripts/generate-app-og.js <slug>`. The route appears once facts and copy exist.
