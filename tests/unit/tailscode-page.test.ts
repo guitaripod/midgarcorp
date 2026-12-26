@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { burning, seen } from '../../src/lib/tailscode-lake';
-import { goesToStore } from '../../src/lib/tailscode-shell';
+import { goesToStore, wornOver } from '../../src/lib/tailscode-shell';
 import { talkFor, talks, turnTimes } from '../../src/lib/tailscode-talks';
 
 describe('the chat in the first screen', () => {
@@ -65,5 +65,14 @@ describe('Get Tailscode', () => {
     expect(goesToStore(mac, 0)).toBe(false);
     expect(goesToStore('Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0', 0)).toBe(false);
     expect(goesToStore('Mozilla/5.0 (Linux; Android 16; Pixel 10)', 5)).toBe(false);
+  });
+});
+
+describe('the header', () => {
+  it('wears a bar only once the page has moved, in the colour of what it is over', () => {
+    expect(wornOver(false, false)).toBeUndefined();
+    expect(wornOver(false, true)).toBe('night');
+    expect(wornOver(true, false)).toBe('dawn');
+    expect(wornOver(true, true)).toBe('day');
   });
 });

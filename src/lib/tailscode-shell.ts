@@ -24,8 +24,15 @@ export function reachRows() {
   for (const row of document.querySelectorAll('[data-row]')) measure.observe(row);
 }
 
-/// Opens the ways to get the app, and lights the header by what it is over: nothing at the top,
-/// night under the scenes and day over the morning. Its button waits while the page's own is in view.
+/// What the header wears: only the sky at the top of a page, in light words on the night and dark
+/// ones on the dawn, and a bar in the colour of what it is over once the page has moved.
+export function wornOver(day: boolean, moved: boolean): 'night' | 'day' | 'dawn' | undefined {
+  if (day) return moved ? 'day' : 'dawn';
+  return moved ? 'night' : undefined;
+}
+
+/// Opens the ways to get the app, and dresses the header for what it is over. Its button waits while
+/// the page's own is in view.
 export function startShell() {
   const sheet = document.querySelector<HTMLDialogElement>('[data-sheet]');
   const bar = document.querySelector<HTMLElement>('[data-bar]');
@@ -53,8 +60,8 @@ export function startShell() {
   const day = document.querySelector<HTMLElement>('[data-day]');
   const paint = () => {
     if (!bar) return;
-    if (day && day.getBoundingClientRect().top < 40) bar.dataset.over = 'day';
-    else if (scrollY > 24) bar.dataset.over = 'night';
+    const over = wornOver(!!day && day.getBoundingClientRect().top < 40, scrollY > 24);
+    if (over) bar.dataset.over = over;
     else delete bar.dataset.over;
   };
   addEventListener('scroll', paint, { passive: true });

@@ -531,13 +531,11 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
   @media (max-width: 699.98px) {
     .open {
       --u: 0.27rem;
-      height: 34rem;
+      height: calc(120 * var(--u));
       padding-top: 7rem;
     }
 
     .open picture {
-      top: auto;
-      bottom: 0;
       width: calc(164 * var(--u));
     }
   }

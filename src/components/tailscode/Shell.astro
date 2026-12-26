@@ -57,7 +57,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     class="tc bar"
     data-bar
     data-quiet={lands ? '' : undefined}
-    data-over={lands ? undefined : 'day'}
+    data-over={lands ? undefined : 'dawn'}
   >
     <Mark class="mark">
       <a href={home}>
@@ -283,20 +283,30 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
       color 0.3s;
   }
 
-  .bar[data-over] {
+  .bar[data-over='night'] {
     background: #070b26e8;
     backdrop-filter: blur(14px);
   }
 
   .bar[data-over='day'] {
-    --text: var(--ink);
     background: #f2eef8e8;
+    backdrop-filter: blur(14px);
+  }
+
+  .bar:is([data-over='day'], [data-over='dawn']) {
+    --text: var(--ink);
     color: var(--ink);
   }
 
-  .bar[data-over='day'] .get {
+  .bar:is([data-over='day'], [data-over='dawn']) .get {
     background: var(--ink);
     color: #fff;
+  }
+
+  @media (scripting: none) {
+    .bar {
+      position: absolute;
+    }
   }
 
   .mark {
