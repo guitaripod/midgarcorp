@@ -157,7 +157,7 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
                   srcset={`${screenshotUrl(`${shots}/cast/family@1200.webp`)} 1200w, ${screenshotUrl(`${shots}/cast/family.webp`)} 2400w`}
                   sizes="(min-width: 1100px) 60rem, 94vw"
                   width="2400"
-                  height="686"
+                  height="729"
                   alt="All sixty-four characters in one group photograph: a hippo, a viking, a miner, a frog, a wizard, a koala, a knight and a beetle in front, castles, a balloon and a flying saucer at the back."
                   loading="lazy"
                   decoding="async"
@@ -168,7 +168,7 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
                   class="duo"
                   src={duo.src}
                   srcset={duo.srcset}
-                  sizes="(min-width: 1100px) 44rem, 94vw"
+                  sizes="(min-width: 768px) 46rem, 100vw"
                   width={duo.w}
                   height={duo.h}
                   alt="A chat stopped at an approval on iPhone Duo: the outer display in front of the open inner display, which shows the list of chats beside it."
@@ -373,9 +373,18 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
     height: auto;
   }
 
+  .rows .family {
+    width: 103.75%;
+    max-width: none;
+    margin: 0 -1.875% -1.5rem;
+  }
+
   .rows .duo {
-    width: min(100%, 44rem);
-    margin: -1.5rem 0;
+    --wide: min(109%, 46rem);
+    width: var(--wide);
+    max-width: none;
+    margin: -1.5rem 0 -2.5rem calc(var(--wide) * -0.062);
+    filter: drop-shadow(0 1.5rem 2.5rem #4a3a7a57);
   }
 
   .faces {
