@@ -1,12 +1,15 @@
-/// What the page behind a friend's pass knows and says. The giver's name travels after the
+/// What the page behind a friend's pass or gift knows and says. The giver's name travels after the
 /// `#` of the link, which a browser never sends anywhere, so only this page and the app read it.
 
+export type LetterKind = 'pass' | 'gift';
+
 export interface PassWords {
-  lends: string;
+  named: string;
   someone: string;
   open: string;
-  gets: string;
-  friendGets: string;
+  /// Only a pass has them: whoever gives a gift gets nothing for it.
+  gets?: string;
+  friendGets?: string;
   store: string;
   start: string;
   used: string;
@@ -16,6 +19,7 @@ export interface PassWords {
 }
 
 export interface PassLink {
+  kind: LetterKind;
   app: string;
   token: string;
   giver: string | null;
@@ -25,7 +29,8 @@ export type PassState = 'open' | 'used' | 'gone';
 
 export interface PassAnswer {
   app: string;
-  days: number;
+  /// How long a pass lasts. A gift has none.
+  days?: number;
   state: PassState;
 }
 
@@ -46,23 +51,30 @@ function decoded(fragment: string): string {
   }
 }
 
-/// Reads `/pass/<app>/<token>#<giver>`, or null when the address holds no pass.
+/// Reads `/pass/<app>/<token>#<giver>` and its `/gift/` twin, or null when the address holds neither.
 export function readPassLink(url: Pick<URL, 'pathname' | 'hash'>): PassLink | null {
-  const [root, app, token, ...rest] = url.pathname.split('/').filter(Boolean);
-  if (root !== 'pass' || !app || !token || rest.length > 0 || !TOKEN.test(token)) return null;
-  return { app, token, giver: cleanName(decoded(url.hash.slice(1))) };
+  const [kind, app, token, ...rest] = url.pathname.split('/').filter(Boolean);
+  if (
+    (kind !== 'pass' && kind !== 'gift') ||
+    !app ||
+    !token ||
+    rest.length > 0 ||
+    !TOKEN.test(token)
+  )
+    return null;
+  return { kind, app, token, giver: cleanName(decoded(url.hash.slice(1))) };
 }
 
-/// The address that opens the app itself with the same pass.
+/// The address that opens the app itself with the same link.
 export function appAddress(scheme: string, link: PassLink): string {
   const giver = link.giver ? `#${encodeURIComponent(link.giver)}` : '';
-  return `${scheme}://pass/${link.token}${giver}`;
+  return `${scheme}://${link.kind}/${link.token}${giver}`;
 }
 
-/// The page of a pass that belongs to another app than the address says.
+/// The page of a link that belongs to another app than the address says.
 export function pageOf(app: string, link: PassLink): string {
   const giver = link.giver ? `#${encodeURIComponent(link.giver)}` : '';
-  return `/pass/${app}/${link.token}${giver}`;
+  return `/${link.kind}/${app}/${link.token}${giver}`;
 }
 
 /// The names a browser gives a language that differ from the ones the words are kept under.
@@ -101,11 +113,11 @@ export function daysIn(language: string, days: number): string {
 }
 
 export function headline(words: PassWords, app: string, giver: string | null): string {
-  return giver ? fill(words.lends, giver, app) : fill(words.someone, app);
+  return giver ? fill(words.named, giver, app) : fill(words.someone, app);
 }
 
 export function whatTheGiverGets(words: PassWords, giver: string | null): string {
-  return giver ? fill(words.gets, giver) : words.friendGets;
+  return (giver ? words.gets && fill(words.gets, giver) : words.friendGets) ?? '';
 }
 
 /// Whether the app can be opened from where the page is read. An iPad calls itself a Mac and
@@ -114,14 +126,19 @@ export function isPhoneOrPad(agent: string, touchPoints: number): boolean {
   return /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && touchPoints > 1);
 }
 
-/// What the service said about a pass, or null when it said nothing the page can use.
+/// Whether this is a Mac, where the Mac app opens a link as the phone does. The screen of an iPad is told apart by `isPhoneOrPad`.
+export function isMac(agent: string): boolean {
+  return agent.includes('Macintosh');
+}
+
+/// What the service said about a pass or a gift, or null when it said nothing the page can use.
 export function readAnswer(status: number, body: unknown): PassAnswer | null {
-  if (status === 404) return { app: '', days: 0, state: 'gone' };
+  if (status === 404) return { app: '', state: 'gone' };
   const said = body as Partial<PassAnswer> | null;
   const isWhole =
     status === 200 &&
     typeof said?.app === 'string' &&
-    Number.isInteger(said.days) &&
+    (said.days === undefined || Number.isInteger(said.days)) &&
     ['open', 'used', 'gone'].includes(said.state ?? '');
   return isWhole ? (said as PassAnswer) : null;
 }

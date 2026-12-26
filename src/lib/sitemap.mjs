@@ -8,6 +8,7 @@ const EXCLUDED = [
   /^\/tags\//,
   /^\/solar-beam\/tv\/?$/,
   /^\/pass\//,
+  /^\/gift\//,
   /-preview(\.html)?\/?$/,
 ];
 

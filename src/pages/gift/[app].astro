@@ -1,0 +1,14 @@
+---
+import PassLetter from '@components/PassLetter.astro';
+import passApps from '@data/pass-apps.json';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return passApps.map((pass) => ({ params: { app: pass.slug }, props: { pass } }));
+}
+
+const { pass } = Astro.props as { pass: (typeof passApps)[number] };
+---
+
+<PassLetter kind="gift" pass={pass} />

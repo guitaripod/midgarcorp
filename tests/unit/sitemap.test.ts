@@ -11,6 +11,7 @@ describe('sitemap', () => {
     expect(isIndexable('https://midgarcorp.cc/og-preview/')).toBe(false);
     expect(isIndexable('https://midgarcorp.cc/solar-beam/tv/')).toBe(false);
     expect(isIndexable('https://midgarcorp.cc/pass/flaccy/')).toBe(false);
+    expect(isIndexable('https://midgarcorp.cc/gift/flaccy/')).toBe(false);
   });
 
   it('reads post dates from frontmatter', () => {

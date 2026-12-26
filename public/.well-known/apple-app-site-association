@@ -9,10 +9,14 @@
         "components": [
           {
             "/": "/pass/app-of-the-dead/*"
+          },
+          {
+            "/": "/gift/app-of-the-dead/*"
           }
         ],
         "paths": [
-          "/pass/app-of-the-dead/*"
+          "/pass/app-of-the-dead/*",
+          "/gift/app-of-the-dead/*"
         ]
       },
       {
@@ -22,10 +26,14 @@
         "components": [
           {
             "/": "/pass/crucible/*"
+          },
+          {
+            "/": "/gift/crucible/*"
           }
         ],
         "paths": [
-          "/pass/crucible/*"
+          "/pass/crucible/*",
+          "/gift/crucible/*"
         ]
       },
       {
@@ -35,10 +43,14 @@
         "components": [
           {
             "/": "/pass/double-kick/*"
+          },
+          {
+            "/": "/gift/double-kick/*"
           }
         ],
         "paths": [
-          "/pass/double-kick/*"
+          "/pass/double-kick/*",
+          "/gift/double-kick/*"
         ]
       },
       {
@@ -48,10 +60,14 @@
         "components": [
           {
             "/": "/pass/dream-eater/*"
+          },
+          {
+            "/": "/gift/dream-eater/*"
           }
         ],
         "paths": [
-          "/pass/dream-eater/*"
+          "/pass/dream-eater/*",
+          "/gift/dream-eater/*"
         ]
       },
       {
@@ -61,10 +77,14 @@
         "components": [
           {
             "/": "/pass/embr/*"
+          },
+          {
+            "/": "/gift/embr/*"
           }
         ],
         "paths": [
-          "/pass/embr/*"
+          "/pass/embr/*",
+          "/gift/embr/*"
         ]
       },
       {
@@ -75,10 +95,14 @@
         "components": [
           {
             "/": "/pass/flaccy/*"
+          },
+          {
+            "/": "/gift/flaccy/*"
           }
         ],
         "paths": [
-          "/pass/flaccy/*"
+          "/pass/flaccy/*",
+          "/gift/flaccy/*"
         ]
       },
       {
@@ -88,10 +112,14 @@
         "components": [
           {
             "/": "/pass/helia/*"
+          },
+          {
+            "/": "/gift/helia/*"
           }
         ],
         "paths": [
-          "/pass/helia/*"
+          "/pass/helia/*",
+          "/gift/helia/*"
         ]
       },
       {
@@ -101,10 +129,14 @@
         "components": [
           {
             "/": "/pass/living-dex/*"
+          },
+          {
+            "/": "/gift/living-dex/*"
           }
         ],
         "paths": [
-          "/pass/living-dex/*"
+          "/pass/living-dex/*",
+          "/gift/living-dex/*"
         ]
       },
       {
@@ -114,10 +146,14 @@
         "components": [
           {
             "/": "/pass/master-of-inventory/*"
+          },
+          {
+            "/": "/gift/master-of-inventory/*"
           }
         ],
         "paths": [
-          "/pass/master-of-inventory/*"
+          "/pass/master-of-inventory/*",
+          "/gift/master-of-inventory/*"
         ]
       },
       {
@@ -127,10 +163,14 @@
         "components": [
           {
             "/": "/pass/pay-day/*"
+          },
+          {
+            "/": "/gift/pay-day/*"
           }
         ],
         "paths": [
-          "/pass/pay-day/*"
+          "/pass/pay-day/*",
+          "/gift/pay-day/*"
         ]
       },
       {
@@ -140,10 +180,14 @@
         "components": [
           {
             "/": "/pass/psywave/*"
+          },
+          {
+            "/": "/gift/psywave/*"
           }
         ],
         "paths": [
-          "/pass/psywave/*"
+          "/pass/psywave/*",
+          "/gift/psywave/*"
         ]
       },
       {
@@ -153,10 +197,14 @@
         "components": [
           {
             "/": "/pass/sforesight/*"
+          },
+          {
+            "/": "/gift/sforesight/*"
           }
         ],
         "paths": [
-          "/pass/sforesight/*"
+          "/pass/sforesight/*",
+          "/gift/sforesight/*"
         ]
       },
       {
@@ -168,11 +216,15 @@
             "/": "/pass/solar-beam/*"
           },
           {
+            "/": "/gift/solar-beam/*"
+          },
+          {
             "/": "/solar-beam/tv/*"
           }
         ],
         "paths": [
           "/pass/solar-beam/*",
+          "/gift/solar-beam/*",
           "/solar-beam/tv/*"
         ]
       },
@@ -183,10 +235,14 @@
         "components": [
           {
             "/": "/pass/tailscode/*"
+          },
+          {
+            "/": "/gift/tailscode/*"
           }
         ],
         "paths": [
-          "/pass/tailscode/*"
+          "/pass/tailscode/*",
+          "/gift/tailscode/*"
         ]
       }
     ]
