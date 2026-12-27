@@ -94,7 +94,7 @@ export function uncovered([x, y]: [number, number]): number {
   if (d <= RATIO - 1) return 0;
   const a = Math.acos((d * d + 1 - RATIO * RATIO) / (2 * d));
   const b = Math.acos((d * d + RATIO * RATIO - 1) / (2 * d * RATIO));
-  const both = a - (Math.sin(2 * a) / 2) + RATIO * RATIO * (b - Math.sin(2 * b) / 2);
+  const both = a - Math.sin(2 * a) / 2 + RATIO * RATIO * (b - Math.sin(2 * b) / 2);
   return 1 - both / Math.PI;
 }
 

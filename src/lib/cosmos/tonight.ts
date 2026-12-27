@@ -20,7 +20,11 @@ const DARK = -13;
 const STEP = 10 * 60000;
 
 /// The place a time zone is named after. A zone the table does not know gives a place on its meridian.
-export function placed(zones: Zones, zone: string, offset: number): Pick<Tonight, 'place' | 'lat' | 'lon'> {
+export function placed(
+  zones: Zones,
+  zone: string,
+  offset: number
+): Pick<Tonight, 'place' | 'lat' | 'lon'> {
   const cut = zone.indexOf('/');
   const at = zones[zone.slice(0, cut)]?.[zone.slice(cut + 1)];
   if (!at) return { place: '', lat: 40, lon: -offset / 4 };
@@ -58,21 +62,45 @@ export function brightest(bytes: ArrayBuffer, down = 3.3): Bright[] {
     if (shine > down) break;
     const ra = (view.getUint16(i, true) / 65535) * 2 * Math.PI;
     const dec = (view.getUint16(i + 2, true) / 65535 - 0.5) * Math.PI;
-    found.push({ to: [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)], shine });
+    found.push({
+      to: [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)],
+      shine,
+    });
   }
   return found;
 }
 
 /// Where a direction among the stars stands in the window, in its own heights from the middle, or nothing behind the eye.
-export function shownAt(turn: Turn, focal: number, to: readonly number[]): [number, number] | undefined {
-  const [x, y, z] = [0, 3, 6].map((row) => turn[row] * to[0] + turn[row + 1] * to[1] + turn[row + 2] * to[2]);
+export function shownAt(
+  turn: Turn,
+  focal: number,
+  to: readonly number[]
+): [number, number] | undefined {
+  const [x, y, z] = [0, 3, 6].map(
+    (row) => turn[row] * to[0] + turn[row + 1] * to[1] + turn[row + 2] * to[2]
+  );
   if (z < -0.5) return undefined;
   return [(2 * focal * x) / (1 + z), (2 * focal * y) / (1 + z)];
 }
 
 /// The figures most people know, by their three letters, and how much each is worth looking at.
 export const KNOWN: Record<string, number> = {
-  Ori: 3.2, UMa: 1.8, Sco: 2.4, Cru: 2, Cyg: 1.6, Cas: 1.4, Leo: 1.4, Tau: 1.3, Gem: 1.2, Sgr: 1.4, Cen: 1, Aql: 0.8, Lyr: 0.8, Peg: 0.8, CMa: 1.2, Per: 0.8,
+  Ori: 3.2,
+  UMa: 1.8,
+  Sco: 2.4,
+  Cru: 2,
+  Cyg: 1.6,
+  Cas: 1.4,
+  Leo: 1.4,
+  Tau: 1.3,
+  Gem: 1.2,
+  Sgr: 1.4,
+  Cen: 1,
+  Aql: 0.8,
+  Lyr: 0.8,
+  Peg: 0.8,
+  CMa: 1.2,
+  Per: 0.8,
 };
 
 /// Which way to look so that the best of the sky stands behind the phone, at `pane` in the window.
@@ -85,8 +113,13 @@ export function best(
   pane: [number, number]
 ): number {
   const lights = [
-    ...[...stars, ...wanderers(when).planets].map(({ to, shine }) => ({ to, worth: 10 ** (-0.2 * Math.max(shine, -0.6)) })),
-    ...figures.filter(({ id }) => KNOWN[id]).map(({ id, at }) => ({ to: direction(...at), worth: KNOWN[id] })),
+    ...[...stars, ...wanderers(when).planets].map(({ to, shine }) => ({
+      to,
+      worth: 10 ** (-0.2 * Math.max(shine, -0.6)),
+    })),
+    ...figures
+      .filter(({ id }) => KNOWN[id])
+      .map(({ id, at }) => ({ to: direction(...at), worth: KNOWN[id] })),
   ].filter(({ to }) => stands(when, lat, lon, to).alt > 8);
   let found = { az: 180, sum: -1 };
   for (let az = 0; az < 360; az += 4) {

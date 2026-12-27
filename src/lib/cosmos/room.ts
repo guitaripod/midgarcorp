@@ -3,7 +3,13 @@ import { bind, FULL, program, SHARED } from './gl';
 /// A dark living room with a television in it (`scripts/solarbeam-stage/room.py`). What lights the room is the picture
 /// on the television and nothing else: the room was rendered once for each third of the screen, and each third here
 /// shines in the colours it shows.
-export const TELEVISION = { left: 0.37316, right: 0.62684, middle: 0.44853, high: 0.20986, shape: 1.470588 };
+export const TELEVISION = {
+  left: 0.37316,
+  right: 0.62684,
+  middle: 0.44853,
+  high: 0.20986,
+  shape: 1.470588,
+};
 
 const lit = `#version 300 es
 ${SHARED}
@@ -43,7 +49,12 @@ export async function room(gl: WebGL2RenderingContext, full: WebGLVertexArrayObj
   const made = await program(gl, FULL, lit);
   return (
     how: Room,
-    { parts, dark, show, deep }: { parts: WebGLTexture; dark: WebGLTexture; show: WebGLTexture; deep: number },
+    {
+      parts,
+      dark,
+      show,
+      deep,
+    }: { parts: WebGLTexture; dark: WebGLTexture; show: WebGLTexture; deep: number },
     size: [number, number]
   ) => {
     if (how.fade < 0.003) return;

@@ -86,7 +86,12 @@ export interface Field {
 export async function field(gl: WebGL2RenderingContext, full: WebGLVertexArrayObject) {
   const [made, far] = await Promise.all([program(gl, strewn, galaxy), program(gl, FULL, beyond)]);
   const empty = gl.createVertexArray();
-  return (how: Field, { sheet, deep }: { sheet: WebGLTexture; deep: WebGLTexture }, size: [number, number], grain: number) => {
+  return (
+    how: Field,
+    { sheet, deep }: { sheet: WebGLTexture; deep: WebGLTexture },
+    size: [number, number],
+    grain: number
+  ) => {
     if (how.fade < 0.003) return;
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);

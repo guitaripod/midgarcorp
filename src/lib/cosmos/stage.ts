@@ -1,21 +1,31 @@
 import { direction, look, wanderers, type Turn } from './almanac';
 import { ball } from './ball';
 import { cliffs } from './cliffs';
-import { dome, type Dome, type Figure, type Pane } from './dome';
+import { dome, type Dome, type Figure } from './dome';
 import { earth, placedOver, spot } from './earth';
 import { eclipse } from './eclipse';
 import { field } from './field';
 import { finish } from './finish';
-import { dress, fetched, held, paint, type Paint } from './gl';
+import { dress, fetched, held, paint, smooth, type Paint } from './gl';
 import { ground } from './ground';
 import { moment, type Moment } from './journey';
 import { apart, moonlit, shooting, type Name } from './night';
+import { BOTH, INSIDE, OUTSIDE, type Pane } from './pane';
 import { rock } from './rock';
 import { rocket } from './rocket';
 import { room } from './room';
 import { saturn } from './saturn';
 import { threads } from './threads';
-import { best, brightest, darkness, KNOWN, placed, shownAt, type Tonight, type Zones } from './tonight';
+import {
+  best,
+  brightest,
+  darkness,
+  KNOWN,
+  placed,
+  shownAt,
+  type Tonight,
+  type Zones,
+} from './tonight';
 import { halfway } from './turns';
 import { webb } from './webb';
 
@@ -33,17 +43,25 @@ export interface Rect {
   width: number;
   height: number;
   round: number;
+  /** How much of it other things cover, from the top and from the foot, so that no name is written under them. */
+  under?: [number, number];
 }
 
 export interface Stage {
   /** Where the reader's sky is, and when. */
   tonight: Tonight;
-  /** Shows a place on the way, `told` seconds after its page came to rest. */
-  show(at: number, told: number): void;
+  /** Shows a place on the way. What happens there runs on, or from `told` seconds after it began. */
+  show(at: number, told?: number): void;
   /** Where the phone's glass is on the page: the sky behind it is the one the town hides. */
   hold(glass: Rect | undefined): void;
   /** Turns the sky by a drag of so many CSS pixels. */
   turn(dx: number, dy: number): void;
+  /** Lets it go on turning as the finger left it, in CSS pixels a second. */
+  fling(dx: number, dy: number): void;
+  /** How much of the town's light is gone from the whole window, so that all of the night stands in it. */
+  bare(part: number): void;
+  /** The year Saturn stands in. It runs on by itself while none is named. */
+  year(year: number | undefined): void;
   /** Loads what a page needs before it is shown. */
   ready(page: number): Promise<void>;
   rest(still: boolean): void;
@@ -58,20 +76,39 @@ export interface Start {
   still?: boolean;
   /** The phone's glass, so the brightest of the sky can stand behind it from the beginning. */
   glass?: Rect;
-  names?(list: Name[]): void;
+  /** Hears which names stand where, and which way the reader looks, in degrees east of north. */
+  names?(list: Name[], facing: number): void;
 }
 
 const DEG = Math.PI / 180;
 const STARS: [string, number, number][] = [
-  ['Sirius', 101.29, -16.72], ['Canopus', 95.99, -52.7], ['Arcturus', 213.92, 19.18], ['Vega', 279.23, 38.78],
-  ['Capella', 79.17, 46.0], ['Rigel', 78.63, -8.2], ['Procyon', 114.83, 5.22], ['Betelgeuse', 88.79, 7.41],
-  ['Altair', 297.7, 8.87], ['Aldebaran', 68.98, 16.51], ['Antares', 247.35, -26.43], ['Spica', 201.3, -11.16],
-  ['Pollux', 116.33, 28.03], ['Fomalhaut', 344.41, -29.62], ['Deneb', 310.36, 45.28], ['Regulus', 152.09, 11.97],
-  ['Castor', 113.65, 31.89], ['Polaris', 37.95, 89.26], ['Achernar', 24.43, -57.24], ['Bellatrix', 81.28, 6.35],
+  ['Sirius', 101.29, -16.72],
+  ['Canopus', 95.99, -52.7],
+  ['Arcturus', 213.92, 19.18],
+  ['Vega', 279.23, 38.78],
+  ['Capella', 79.17, 46.0],
+  ['Rigel', 78.63, -8.2],
+  ['Procyon', 114.83, 5.22],
+  ['Betelgeuse', 88.79, 7.41],
+  ['Altair', 297.7, 8.87],
+  ['Aldebaran', 68.98, 16.51],
+  ['Antares', 247.35, -26.43],
+  ['Spica', 201.3, -11.16],
+  ['Pollux', 116.33, 28.03],
+  ['Fomalhaut', 344.41, -29.62],
+  ['Deneb', 310.36, 45.28],
+  ['Regulus', 152.09, 11.97],
+  ['Castor', 113.65, 31.89],
+  ['Polaris', 37.95, 89.26],
+  ['Achernar', 24.43, -57.24],
+  ['Bellatrix', 81.28, 6.35],
 ];
 
 /// How wide the Moon is drawn, a few times its true size, as in the app.
 const MOON = 0.0125;
+
+/// The stars come out in the phone when the stage begins: how long it waits, and how long that takes, in seconds.
+const OUT = { after: 0.5, lasts: 2.2 };
 
 /// The sky behind the journey: fixed, so the Milky Way always rises where the pages leave room for it.
 const ROUTE = { when: new Date('2026-12-28T00:00:00Z'), lat: 26, lon: -70, az: 285, alt: 10 };
@@ -107,7 +144,11 @@ export async function startStage(
   };
   const narrow = measure().width < 700;
   const most = narrow ? 2 : 1.75;
-  let scale = Math.min(devicePixelRatio || 1, most, Math.sqrt((narrow ? 2.6e6 : 5.2e6) / (measure().width * measure().height)));
+  let scale = Math.min(
+    devicePixelRatio || 1,
+    most,
+    Math.sqrt((narrow ? 2.6e6 : 5.2e6) / (measure().width * measure().height))
+  );
 
   const pictures = new Map<string, Promise<WebGLTexture>>();
   const picture = (name: string, how: Paint = {}) => {
@@ -121,7 +162,7 @@ export async function startStage(
     pictures.set(name, made);
     return made;
   };
-  const once = <T,>(make: () => Promise<T>) => {
+  const once = <T>(make: () => Promise<T>) => {
     let made: T | undefined;
     let coming: Promise<T> | undefined;
     return {
@@ -180,7 +221,10 @@ export async function startStage(
       return { draw, parts: { body, mirror, nebula, shape: 0.82 } };
     }),
     saturn: once(async () => {
-      const [draw, skin] = await Promise.all([saturn(gl, full), picture('saturn.avif', { round: true })]);
+      const [draw, skin] = await Promise.all([
+        saturn(gl, full),
+        picture('saturn.avif', { round: true }),
+      ]);
       return { draw, skin };
     }),
     cliffs: once(async () => {
@@ -258,37 +302,87 @@ export async function startStage(
   let slow = 0;
   let quick = 0;
   const hand = { az: 0, alt: 0, faz: 0, falt: 0 };
+  /// How far the night has come out in the phone since the stage began, from nothing to all of it.
+  let out = still ? OUT.after + OUT.lasts : 0;
+  let dark = 0;
+  let year: number | undefined;
 
   /// Where the window looks among the stars at a moment of the way.
   const looks = (made: Moment): { turn: Turn; tilt: number; az: number } => {
     const sweep = 7 * Math.sin(clock * 0.09);
     const az = tonight.az + sweep + hand.az;
     const alt = held(tonight.alt + hand.alt + 1.4 * Math.sin(clock * 0.07), 2, 86);
-    const mine = look(tonight.when, tonight.lat, tonight.lon, az, alt + made.sky.rise * (at < 1 ? 1 : 0));
-    const route = look(ROUTE.when, ROUTE.lat, ROUTE.lon, ROUTE.az + made.sky.turned, ROUTE.alt + made.sky.rise * 0.6);
+    const mine = look(
+      tonight.when,
+      tonight.lat,
+      tonight.lon,
+      az,
+      alt + made.sky.rise * (at < 1 ? 1 : 0)
+    );
+    const route = look(
+      ROUTE.when,
+      ROUTE.lat,
+      ROUTE.lon,
+      ROUTE.az + made.sky.turned,
+      ROUTE.alt + made.sky.rise * 0.6
+    );
     const k = held((at - 0.35) / 0.65);
-    return { turn: halfway(mine, route, k * k * (3 - 2 * k)), tilt: (alt + made.sky.rise * (at < 1 ? 1 : 0)) * DEG, az: az * DEG };
+    return {
+      turn: halfway(mine, route, k * k * (3 - 2 * k)),
+      tilt: (alt + made.sky.rise * (at < 1 ? 1 : 0)) * DEG,
+      az: az * DEG,
+    };
   };
 
-  const names = (turn: Turn, how: Dome, pane: Pane | undefined, clear: number, height: number, width: number) => {
+  const names = (
+    turn: Turn,
+    how: Dome,
+    pane: Pane | undefined,
+    clear: number,
+    height: number,
+    width: number,
+    facing: number
+  ) => {
     if (!start.names) return;
     const list: Name[] = [];
-    const up = [0, 1, 2].map((i) => turn[i] * how.up[0] + turn[3 + i] * how.up[1] + turn[6 + i] * how.up[2]);
-    const add = (id: string, text: string, kind: Name['kind'], to: readonly number[], strength: number) => {
+    const [roof, floor] = (glass?.under ?? [0, 0]).map((part) => (dark ? 0 : part / height));
+    const up = [0, 1, 2].map(
+      (i) => turn[i] * how.up[0] + turn[3 + i] * how.up[1] + turn[6 + i] * how.up[2]
+    );
+    const add = (
+      id: string,
+      text: string,
+      kind: Name['kind'],
+      to: readonly number[],
+      strength: number
+    ) => {
       const p = shownAt(turn, how.focal, to);
       if (!p || !pane) return;
-      const room = Math.min(pane.width - Math.abs(p[0] - pane.x) - (text.length * 3.6) / height, pane.height - Math.abs(p[1] - pane.y));
+      const room = Math.min(
+        pane.width - Math.abs(p[0] - pane.x) - (text.length * 3.6) / height,
+        pane.y + pane.height - roof - p[1],
+        p[1] - (pane.y - pane.height + floor)
+      );
       const high = to[0] * up[0] + to[1] * up[1] + to[2] * up[2];
       const seen = held((room - 0.004) / 0.03) * held((high - 0.03) / 0.06) * clear * strength;
-      if (seen > 0.02) list.push({ id, text, kind, x: width / 2 + p[0] * height, y: height / 2 - p[1] * height, clear: seen });
+      if (seen > 0.02)
+        list.push({
+          id,
+          text,
+          kind,
+          x: width / 2 + p[0] * height,
+          y: height / 2 - p[1] * height,
+          clear: seen,
+        });
     };
     if (clear > 0.02) {
       for (const { name, to } of [moon, ...planets]) add(name, name, 'planet', to, 1);
       for (const { id, name, at } of famous) add(id, name, 'figure', direction(...at), 1);
       for (const [name, ra, dec] of STARS) add(name, name, 'star', direction(ra, dec), 0.86);
-      for (const { id, name, at } of figures) if (!KNOWN[id]) add(id, name, 'figure', direction(...at), 1);
+      for (const { id, name, at } of figures)
+        if (!KNOWN[id]) add(id, name, 'figure', direction(...at), 1);
     }
-    start.names(apart(list));
+    start.names(apart(list), ((facing % 360) + 360) % 360);
   };
 
   const draw = () => {
@@ -297,11 +391,20 @@ export async function startStage(
     if (size[0] < 2 || size[1] < 2) return;
     if (canvas.width !== size[0] || canvas.height !== size[1]) [canvas.width, canvas.height] = size;
     const grain = held(size[1] / 900, 0.85, 3);
-    const made = moment(at, told, clock, box);
+    const made = moment(at, told, clock, box, year);
     const { turn, tilt, az } = looks(made);
+    const lens = made.lens * smooth(OUT.after, OUT.after + OUT.lasts, out);
 
     end.begin(...size);
-    const how: Dome = {
+    const cleared = (how: Dome, part: number): Dome => ({
+      ...how,
+      veil: how.veil * (1 - part),
+      air: how.air * (1 - 0.55 * part),
+      stars: how.stars * (1 + 1.3 * part),
+      way: how.way * (1 + 0.12 * part),
+      lines: 0.7 * part,
+    });
+    const town: Dome = {
       look: turn,
       focal: made.sky.focal,
       way: made.sky.way,
@@ -314,8 +417,10 @@ export async function startStage(
       rush: made.sky.rush,
       falling: made.sky.air > 0.5 ? shooting(clock, box.ratio) : undefined,
     };
-    const lune = made.sky.air > 0.02 ? moonlit(turn, how.focal, how.up, moon.to, sun.to) : undefined;
-    if (lune) how.moon = lune.glow;
+    const lune =
+      made.sky.air > 0.02 ? moonlit(turn, town.focal, town.up, moon.to, sun.to) : undefined;
+    if (lune) town.moon = lune.glow;
+    const how = dark ? cleared(town, dark) : town;
     const pane: Pane | undefined =
       glass && made.lens > 0.01
         ? {
@@ -328,26 +433,40 @@ export async function startStage(
         : undefined;
     const covered = made.room && !made.sky.stars;
     if (!covered && (made.sky.way > 0.002 || made.sky.stars > 0.002)) {
-      sky.draw(how, size, grain, full, pane, pane ? -1 : 0);
-      if (pane) {
-        const cleared = {
-          veil: made.sky.veil * (1 - made.lens),
-          air: made.sky.air * (1 - 0.55 * made.lens),
-          stars: how.stars * (1 + 1.3 * made.lens),
-          way: how.way * (1 + 0.12 * made.lens),
-          lines: 0.7 * made.lens,
-        };
-        sky.draw({ ...how, ...cleared }, size, grain * (1 + 0.18 * made.lens), full, pane, 1);
-      }
+      sky.draw(how, size, grain, full, pane, pane ? OUTSIDE : BOTH);
+      if (pane) sky.draw(cleared(town, lens), size, grain * (1 + 0.18 * lens), full, pane, INSIDE);
     }
     if (lune) {
       parts.moonlight.come();
       const part = parts.moonlight.get();
       part?.draw({ ...lune.ball, round: MOON, fade: made.sky.air }, part.skin, size);
     }
-    names(turn, how, pane, made.lens, box.height, box.width);
+    const window: Pane = { x: 0, y: 0, width: box.ratio / 2, height: 0.5, round: 0 };
+    names(
+      turn,
+      how,
+      pane ?? (dark ? window : undefined),
+      pane ? lens : dark,
+      box.height,
+      box.width,
+      az / DEG
+    );
 
-    if (made.land) land({ focal: made.sky.focal, tilt, turn: az + ((box.tall ? 40 : 108) - tonight.az) * DEG, fall: made.land.fall, veil: made.sky.veil, clock }, size, grain);
+    if (made.land)
+      land(
+        {
+          focal: made.sky.focal,
+          tilt,
+          turn: az + ((box.tall ? 40 : 108) - tonight.az) * DEG,
+          fall: made.land.fall,
+          veil: how.veil,
+          clock,
+        },
+        size,
+        grain,
+        pane,
+        lens
+      );
 
     const world = made.earth && { ...made.earth, focal: made.sky.focal, clock };
     if (made.eclipse && made.eclipse.round) {
@@ -370,9 +489,19 @@ export async function startStage(
     }
     if (world && made.rocket) {
       const from = placedOver(world, spot(28.6, -80.6));
-      if (from) parts.rocket.get()?.({ ...made.rocket, from: [from[0], from[1]], bend: [from[0] + made.rocket.bend[0] * 0.2, made.rocket.bend[1]], clock }, size, grain);
+      if (from)
+        parts.rocket.get()?.(
+          {
+            ...made.rocket,
+            from: [from[0], from[1]],
+            bend: [from[0] + made.rocket.bend[0] * 0.2, made.rocket.bend[1]],
+            clock,
+          },
+          size,
+          grain
+        );
     }
-    if (made.rocks) parts.rocks.get()?.(made.rocks, [-0.80, 0.36, 0.48], [-0.6, -0.4, 0.5], size);
+    if (made.rocks) parts.rocks.get()?.(made.rocks, [-0.8, 0.36, 0.48], [-0.6, -0.4, 0.5], size);
     if (made.webb) {
       const part = parts.webb.get();
       part?.draw({ ...made.webb, clock }, part.parts, size);
@@ -389,13 +518,35 @@ export async function startStage(
       const tv = home.show;
       const [w, h] = tv.begin(Math.min(size[1], 1080));
       const shown = programme(at, told);
-      if (deep && made.field && shown.field > 0) deep.draw({ ...made.field, fade: shown.field }, deep.pictures, [w, h], held(h / 900, 0.85, 3));
-      if (ridge && shown.cliffs > 0) ridge.draw({ eye: [0.05 * Math.sin(clock * 0.1), 0.0, 0.12 + 0.05 * Math.sin(clock * 0.07)], deep: 1, soft: 0, light: 0.9, fade: shown.cliffs, clock }, ridge.parts, [w, h]);
+      if (deep && made.field && shown.field > 0)
+        deep.draw(
+          { ...made.field, fade: shown.field },
+          deep.pictures,
+          [w, h],
+          held(h / 900, 0.85, 3)
+        );
+      if (ridge && shown.cliffs > 0)
+        ridge.draw(
+          {
+            eye: [0.05 * Math.sin(clock * 0.1), 0.0, 0.12 + 0.05 * Math.sin(clock * 0.07)],
+            deep: 1,
+            soft: 0,
+            light: 0.9,
+            fade: shown.cliffs,
+            clock,
+          },
+          ridge.parts,
+          [w, h]
+        );
       tv.end();
       end.again();
-      home.draw(made.room, { parts: home.lights, dark: home.dark, show: tv.image, deep: tv.levels - 3 }, size);
+      home.draw(
+        made.room,
+        { parts: home.lights, dark: home.dark, show: tv.image, deep: tv.levels - 3 },
+        size
+      );
     } else if (made.field) deep?.draw(made.field, deep.pictures, size, grain);
-    end.end(clock, 1, made.light, full);
+    end.end(clock, made.light, full, pane, 0.9 * lens);
   };
 
   /// Draws at the display's own rate while something is on the move and at half of it while the picture only lives on,
@@ -411,6 +562,7 @@ export async function startStage(
     const gone = Math.min(step, 80) / 1000;
     clock += gone;
     told += gone;
+    out += gone;
     hand.az += hand.faz * gone;
     hand.alt = held(hand.alt + hand.falt * gone, -24, 48);
     hand.faz *= Math.exp(-gone * 3.2);
@@ -454,7 +606,7 @@ export async function startStage(
     show(next, since) {
       if (next !== at) moved = performance.now();
       at = next;
-      told = since;
+      if (since !== undefined) told = since;
       if (still) draw();
     },
     hold(next) {
@@ -466,12 +618,29 @@ export async function startStage(
       const per = 1 / (box.height * focal * DEG);
       hand.az -= dx * per;
       hand.alt = held(hand.alt + dy * per, -24, 48);
+      hand.faz = hand.falt = 0;
       moved = performance.now();
+      if (still) draw();
+    },
+    fling(dx, dy) {
+      const per = 1 / (measure().height * focal * DEG);
+      hand.faz = held(-dx * per, -160, 160);
+      hand.falt = held(dy * per, -80, 80);
+    },
+    bare(part) {
+      if (part !== dark) moved = performance.now();
+      dark = part;
+      if (still) draw();
+    },
+    year(next) {
+      if (next !== year) moved = performance.now();
+      year = next;
       if (still) draw();
     },
     ready,
     rest(quiet) {
       still = quiet;
+      if (still) out = OUT.after + OUT.lasts;
       wake();
     },
     end() {
@@ -485,7 +654,15 @@ export async function startStage(
 }
 
 /// A planet written down as `stars.bin` writes a star.
-function point({ to, shine, tint }: { to: readonly number[]; shine: number; tint: number }): ArrayBuffer {
+function point({
+  to,
+  shine,
+  tint,
+}: {
+  to: readonly number[];
+  shine: number;
+  tint: number;
+}): ArrayBuffer {
   const bytes = new DataView(new ArrayBuffer(6));
   const ra = (Math.atan2(to[1], to[0]) / (2 * Math.PI) + 1) % 1;
   bytes.setUint16(0, Math.round(ra * 65535), true);
@@ -503,10 +680,16 @@ function together(points: ArrayBuffer[], rest: ArrayBuffer): ArrayBuffer {
 }
 
 /// The middle of what is seen of the phone's glass, in window heights from the middle of the window.
-function aim(glass: Rect | undefined, box: { width: number; height: number; tall: boolean }): [number, number] {
+function aim(
+  glass: Rect | undefined,
+  box: { width: number; height: number; tall: boolean }
+): [number, number] {
   if (!glass) return box.tall ? [0, -0.12] : [0.34, 0.02];
   const [top, foot] = [Math.max(glass.y, 0), Math.min(glass.y + glass.height, box.height)];
-  return [(glass.x + glass.width / 2 - box.width / 2) / box.height, 0.5 - (top + foot) / 2 / box.height];
+  return [
+    (glass.x + glass.width / 2 - box.width / 2) / box.height,
+    0.5 - (top + foot) / 2 / box.height,
+  ];
 }
 
 /// What the television shows while the page is told: the deep field the reader came from, then the cliffs, and round.
@@ -520,7 +703,9 @@ export function programme(at: number, told: number): { field: number; cliffs: nu
 
 /// A picture the television shows, with its smaller copies, out of which the room takes its light.
 function television(gl: WebGL2RenderingContext) {
-  let made: { frame: WebGLFramebuffer; image: WebGLTexture; w: number; h: number; levels: number } | undefined;
+  let made:
+    | { frame: WebGLFramebuffer; image: WebGLTexture; w: number; h: number; levels: number }
+    | undefined;
   return {
     get image() {
       return made?.image as WebGLTexture;
@@ -577,19 +762,28 @@ function middle(world: Parameters<typeof placedOver>[0]): Placed | undefined {
 }
 
 /// A place on one of the rings that count distance around the Earth, `n` times as far as the Moon.
-function onRing({ x, y }: Placed, n: number, turn: number, tall: boolean): [number, number, number] {
-  const far = n * (tall ? 0.20 : 0.30);
-  const [flat, lean] = [0.30, 0.20];
+function onRing(
+  { x, y }: Placed,
+  n: number,
+  turn: number,
+  tall: boolean
+): [number, number, number] {
+  const far = n * (tall ? 0.2 : 0.3);
+  const [flat, lean] = [0.3, 0.2];
   const [a, b] = [Math.cos(turn) * far, Math.sin(turn) * far * flat];
   const near = 1 / (1 + (b / far) * 0.35);
-  return [x + (a * Math.cos(lean) - b * Math.sin(lean)) * near, y + (a * Math.sin(lean) + b * Math.cos(lean)) * near, near];
+  return [
+    x + (a * Math.cos(lean) - b * Math.sin(lean)) * near,
+    y + (a * Math.sin(lean) + b * Math.cos(lean)) * near,
+    near,
+  ];
 }
 
 function rings(centre: Placed, bright: number, clock: number, tall: boolean) {
   return [1, 2, 3, 4, 5, 6].map((n) => ({
     points: Array.from({ length: 97 }, (_, i): [number, number, number] => {
       const [x, y, near] = onRing(centre, n, (i / 96) * 2 * Math.PI, tall);
-      return [x, y, bright * (n === 1 ? 0.62 : 0.30 / Math.sqrt(n)) * near];
+      return [x, y, bright * (n === 1 ? 0.62 : 0.3 / Math.sqrt(n)) * near];
     }),
     tint: (n === 1 ? [0.62, 0.72, 0.95] : [0.24, 0.42, 0.72]) as [number, number, number],
     wide: n === 1 ? 1.4 : 1.1,

@@ -1,5 +1,6 @@
 import { bind, FULL, program, SHARED } from './gl';
 import { direction } from './almanac';
+import { BOTH, PANE, setPane, type Pane } from './pane';
 
 /// How the sky is looked at, and through how much air.
 export interface Dome {
@@ -25,28 +26,6 @@ export interface Dome {
   /** A shooting star: where it comes from and where it has got to in the window, and how bright it is. */
   falling?: { from: [number, number]; to: [number, number]; bright: number };
 }
-
-/// A rounded pane of the window that shows the sky in another way, as a phone held up to it does. Its middle, half its
-/// size and the radius of its corners are in window heights, and `side` says which side of its edge is drawn: 1 inside,
-/// -1 outside, 0 both.
-export interface Pane {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  round: number;
-}
-
-const PANE = `
-uniform vec4 uPane;
-uniform vec2 uEdge;
-float within(vec2 p) {
-  if (uEdge.y == 0.0) return 1.0;
-  vec2 q = abs(p - uPane.xy) - uPane.zw + uEdge.x;
-  float away = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uEdge.x;
-  return smoothstep(0.0012, -0.0012, away * uEdge.y);
-}
-`;
 
 const AIR = `
 uniform float uAir, uVeil;
@@ -272,7 +251,7 @@ export async function dome(gl: WebGL2RenderingContext) {
       grain: number,
       full: WebGLVertexArrayObject,
       pane?: Pane,
-      side = 0
+      side = BOTH
     ) {
       const common = (made: typeof far) => {
         made.use();
@@ -282,8 +261,7 @@ export async function dome(gl: WebGL2RenderingContext) {
         gl.uniform3fv(made.at('uUp'), how.up as Float32List);
         gl.uniform1f(made.at('uAir'), how.air);
         gl.uniform1f(made.at('uVeil'), how.veil);
-        gl.uniform2f(made.at('uEdge'), pane?.round ?? 0, pane ? side : 0);
-        if (pane) gl.uniform4f(made.at('uPane'), pane.x, pane.y, pane.width, pane.height);
+        setPane(gl, made, pane, side);
       };
       gl.enable(gl.BLEND);
       if (galaxy) {

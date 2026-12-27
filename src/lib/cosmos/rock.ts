@@ -95,12 +95,22 @@ export interface Rock {
 function ball(times: number): { places: Float32Array; order: Uint32Array } {
   const t = (1 + Math.sqrt(5)) / 2;
   const places: number[] = [
-    [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t],
-    [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
+    [-1, t, 0],
+    [1, t, 0],
+    [-1, -t, 0],
+    [1, -t, 0],
+    [0, -1, t],
+    [0, 1, t],
+    [0, -1, -t],
+    [0, 1, -t],
+    [t, 0, -1],
+    [t, 0, 1],
+    [-t, 0, -1],
+    [-t, 0, 1],
   ].flatMap((v) => v.map((c) => c / Math.hypot(...v)));
   let order = [
-    0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
-    3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1,
+    0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1,
+    8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1,
   ];
   for (let i = 0; i < times; i++) {
     const seen = new Map<number, number>();
@@ -147,11 +157,21 @@ export async function rock(gl: WebGL2RenderingContext, fine: number) {
       const z = roll() * 2 - 1;
       const a = roll() * 2 * Math.PI;
       const flat = Math.sqrt(1 - z * z);
-      return [flat * Math.cos(a), flat * Math.sin(a), z, i < 3 ? 0.62 - i * 0.12 : 0.07 + 0.26 * roll() ** 2.2];
+      return [
+        flat * Math.cos(a),
+        flat * Math.sin(a),
+        z,
+        i < 3 ? 0.62 - i * 0.12 : 0.07 + 0.26 * roll() ** 2.2,
+      ];
     }).flat()
   );
 
-  return (list: Rock[], sun: [number, number, number], blue: [number, number, number], size: [number, number]) => {
+  return (
+    list: Rock[],
+    sun: [number, number, number],
+    blue: [number, number, number],
+    size: [number, number]
+  ) => {
     if (!list.some(({ fade }) => fade > 0.003)) return;
     made.use();
     gl.enable(gl.DEPTH_TEST);
@@ -167,12 +187,25 @@ export async function rock(gl: WebGL2RenderingContext, fine: number) {
       gl.clear(gl.DEPTH_BUFFER_BIT);
       const [a, b] = [how.lean, how.spin];
       const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
-      gl.uniformMatrix3fv(made.at('uTurn'), true, [ca, -sa * cb, sa * sb, sa, ca * cb, -ca * sb, 0, sb, cb]);
+      gl.uniformMatrix3fv(made.at('uTurn'), true, [
+        ca,
+        -sa * cb,
+        sa * sb,
+        sa,
+        ca * cb,
+        -ca * sb,
+        0,
+        sb,
+        cb,
+      ]);
       gl.uniform2f(made.at('uAt'), ...how.at);
       gl.uniform1f(made.at('uRound'), how.round);
       gl.uniform1f(made.at('uSeed'), how.seed);
       gl.uniform1f(made.at('uFade'), how.fade);
-      gl.uniform1f(made.at('uFine'), Math.min(Math.max(Math.log2(how.round * size[1]) - 3.5, 1), 6));
+      gl.uniform1f(
+        made.at('uFine'),
+        Math.min(Math.max(Math.log2(how.round * size[1]) - 3.5, 1), 6)
+      );
       const { shape, many } = shapes[how.round * size[1] > 60 ? 0 : 1];
       gl.bindVertexArray(shape);
       gl.drawElements(gl.TRIANGLES, many, gl.UNSIGNED_INT, 0);
@@ -181,4 +214,3 @@ export async function rock(gl: WebGL2RenderingContext, fine: number) {
     gl.disable(gl.DEPTH_TEST);
   };
 }
-

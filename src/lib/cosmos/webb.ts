@@ -57,7 +57,12 @@ export async function webb(gl: WebGL2RenderingContext, full: WebGLVertexArrayObj
   const made = await program(gl, FULL, telescope);
   return (
     how: Webb,
-    { body, mirror, nebula, shape }: { body: WebGLTexture; mirror: WebGLTexture; nebula: WebGLTexture; shape: number },
+    {
+      body,
+      mirror,
+      nebula,
+      shape,
+    }: { body: WebGLTexture; mirror: WebGLTexture; nebula: WebGLTexture; shape: number },
     size: [number, number]
   ) => {
     if (how.fade < 0.003) return;

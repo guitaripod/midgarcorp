@@ -1,4 +1,5 @@
 import { bind, FULL, program, sheet, SHARED, type Sheet } from './gl';
+import { INSIDE, PANE, setPane, type Pane } from './pane';
 
 /// What makes a picture of numbers into one for the eye: what is brighter than white spills over into what is around
 /// it, as in a lens, and the rest is brought into what a display can show.
@@ -35,11 +36,11 @@ void main() {
 }`;
 
 const last = `#version 300 es
-${SHARED}
+${SHARED}${PANE}
 out vec4 shown;
 uniform sampler2D uFrom, uGlow;
 uniform vec2 uSize;
-uniform float uClock, uBloom, uLight;
+uniform float uClock, uBloom, uLight, uCleared;
 vec3 film(vec3 x) {
   x = max(x, 0.0) * uLight;
   float peak = max(max(x.r, x.g), max(x.b, 1e-5));
@@ -49,7 +50,8 @@ vec3 film(vec3 x) {
 }
 void main() {
   vec2 uv = gl_FragCoord.xy / uSize;
-  vec3 c = textureLod(uFrom, uv, 0.0).rgb + textureLod(uGlow, uv, 0.0).rgb * uBloom;
+  float own = uCleared > 0.0 ? 1.0 - uCleared * within((uv - 0.5) * vec2(uSize.x / uSize.y, 1.0)) : 1.0;
+  vec3 c = textureLod(uFrom, uv, 0.0).rgb + textureLod(uGlow, uv, 0.0).rgb * uBloom * own;
   vec2 q = uv - 0.5;
   c *= 1.0 - 0.34 * smoothstep(0.18, 0.62, dot(q, q));
   c = film(c * 1.32);
@@ -100,13 +102,9 @@ export async function finish(gl: WebGL2RenderingContext) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, from.frame);
       gl.viewport(0, 0, from.width, from.height);
     },
-    end(
-      clock: number,
-      bloom: number,
-      light: number,
-      full: WebGLVertexArrayObject,
-      into: WebGLFramebuffer | null = null
-    ) {
+    /// Shows the sheet. What spills over from around the pane is kept out of it by `cleared`: a screen does not glow
+    /// with what stands behind it.
+    end(clock: number, light: number, full: WebGLVertexArrayObject, pane?: Pane, cleared = 0) {
       if (!from) return;
       gl.disable(gl.BLEND);
       gl.disable(gl.DEPTH_TEST);
@@ -138,7 +136,7 @@ export async function finish(gl: WebGL2RenderingContext) {
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       gl.disable(gl.BLEND);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, into);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, from.width, from.height);
       end.use();
       bind(gl, 0, from.image);
@@ -147,8 +145,10 @@ export async function finish(gl: WebGL2RenderingContext) {
       gl.uniform1i(end.at('uGlow'), 1);
       gl.uniform2f(end.at('uSize'), from.width, from.height);
       gl.uniform1f(end.at('uClock'), clock);
-      gl.uniform1f(end.at('uBloom'), bloom / steps.length);
+      gl.uniform1f(end.at('uBloom'), 1 / steps.length);
       gl.uniform1f(end.at('uLight'), light);
+      setPane(gl, end, pane, INSIDE);
+      gl.uniform1f(end.at('uCleared'), pane ? cleared : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);
     },

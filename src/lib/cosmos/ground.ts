@@ -1,4 +1,5 @@
 import { bind, dress, FULL, program, SHARED } from './gl';
+import { INSIDE, PANE, setPane, type Pane } from './pane';
 
 /// The land one stands on: mountains behind hills, a valley with a town in it, and a slope with pines close by. It is
 /// drawn by the direction it lies in, so it turns with the sky.
@@ -24,10 +25,10 @@ void main() {
 }`;
 
 const land = `#version 300 es
-${SHARED}
+${SHARED}${PANE}
 out vec4 shown;
 uniform vec2 uSize;
-uniform float uFocal, uTilt, uTurn, uFall, uClock, uVeil, uGrain;
+uniform float uFocal, uTilt, uTurn, uFall, uClock, uVeil, uGrain, uCleared;
 uniform sampler2D uProfile;
 
 float pine(vec2 q, float high, float seed, float soft) {
@@ -52,8 +53,9 @@ void main() {
   float rough = (drift(vec3(az * 260.0, 3.0, 1.0)) - 0.5) * 0.0022;
   vec4 made = vec4(0.0);
 
-  vec3 night = mix(vec3(0.0032, 0.0056, 0.0105), vec3(0.0125, 0.0115, 0.0145), uVeil);
-  vec3 haze = mix(vec3(0.017, 0.016, 0.021), vec3(0.120, 0.074, 0.042), uVeil);
+  float cleared = uCleared > 0.0 ? uCleared * within(p) : 0.0, veil = uVeil * (1.0 - cleared);
+  vec3 night = mix(vec3(0.0032, 0.0056, 0.0105), vec3(0.0125, 0.0115, 0.0145), veil);
+  vec3 haze = mix(vec3(0.017, 0.016, 0.021), vec3(0.120, 0.074, 0.042), veil) * (1.0 - 0.4 * cleared);
   float far = smoothstep(soft, -soft, alt - edge.x);
   made = mix(made, vec4(mix(night, haze, 0.75 * exp(-max(alt + 0.012, 0.0) * 21.0)), 1.0), far);
   float mid = smoothstep(soft, -soft, alt - edge.y - rough);
@@ -73,10 +75,10 @@ void main() {
       vec3 lamp = h.z > 0.93 ? vec3(0.5, 0.8, 1.0) : h.z > 0.62 ? vec3(1.0, 0.84, 0.62) : vec3(1.0, 0.53, 0.19);
       sum += lamp * on * (exp(-dot(off, off) * 0.95) + 0.035 / (1.0 + dot(off, off) * 0.35)) * (0.16 + 2.6 * g.x * g.x * g.x * g.x) * wink;
     }
-    made.rgb += sum * smoothstep(-0.012, 0.012, deep) * smoothstep(0.11, 0.045, deep) * (0.75 + 0.5 * uVeil);
+    made.rgb += sum * smoothstep(-0.012, 0.012, deep) * smoothstep(0.11, 0.045, deep) * (0.75 + 0.5 * veil) * (1.0 - 0.9 * cleared);
   }
 
-  vec3 dark = mix(vec3(0.0011, 0.0017, 0.0032), vec3(0.0030, 0.0027, 0.0031), uVeil);
+  vec3 dark = mix(vec3(0.0011, 0.0017, 0.0032), vec3(0.0030, 0.0027, 0.0031), veil);
   made = mix(made, vec4(dark, 1.0), smoothstep(soft, -soft, alt - edge.z - rough));
   if (alt < 0.05) {
     for (int k = 0; k < 2; k++) {
@@ -108,10 +110,7 @@ export interface Ground {
 }
 
 export async function ground(gl: WebGL2RenderingContext, full: WebGLVertexArrayObject) {
-  const [once, made] = await Promise.all([
-    program(gl, FULL, profile),
-    program(gl, FULL, land),
-  ]);
+  const [once, made] = await Promise.all([program(gl, FULL, profile), program(gl, FULL, land)]);
   const edges = gl.createTexture() as WebGLTexture;
   gl.bindTexture(gl.TEXTURE_2D, edges);
   gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, WIDE, 1);
@@ -127,8 +126,11 @@ export async function ground(gl: WebGL2RenderingContext, full: WebGLVertexArrayO
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.deleteFramebuffer(frame);
 
-  return (how: Ground, size: [number, number], grain: number) => {
+  /// Draws the land, and `cleared` says how much of the town's light is gone from it behind the pane.
+  return (how: Ground, size: [number, number], grain: number, pane?: Pane, cleared = 0) => {
     made.use();
+    setPane(gl, made, pane, INSIDE);
+    gl.uniform1f(made.at('uCleared'), pane ? cleared : 0);
     gl.uniform2f(made.at('uSize'), ...size);
     gl.uniform1f(made.at('uFocal'), how.focal);
     gl.uniform1f(made.at('uTilt'), how.tilt);

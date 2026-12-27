@@ -108,6 +108,13 @@ export function opened(year: number): number {
   return -26.7 * Math.sin(long + 0.056 * 2 * Math.sin(long - 1.6) + 0.09);
 }
 
+/// Where the Sun stands for the rings: nearly behind whoever looks from the Earth, so it always lights the side of them
+/// that is turned to us, and Saturn's shadow lies close behind Saturn.
+export function sunlit(open: number, aside = 0.34): [number, number, number] {
+  const flat = Math.cos(open);
+  return [-Math.sin(aside) * flat, Math.sin(open), Math.cos(aside) * flat];
+}
+
 export async function saturn(gl: WebGL2RenderingContext, full: WebGLVertexArrayObject) {
   const made = await program(gl, FULL, ringed);
   return (how: Saturn, skin: WebGLTexture, size: [number, number]) => {

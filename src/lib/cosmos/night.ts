@@ -31,7 +31,10 @@ export function moonlit(
   if (m[2] < -0.3 || high < -0.03) return undefined;
   const k = (2 * focal) / (1 + m[2]);
   const at: [number, number] = [m[0] * k, m[1] * k];
-  const [right, above] = [[1e-3, 0], [0, 1e-3]].map(([dx, dy]) => {
+  const [right, above] = [
+    [1e-3, 0],
+    [0, 1e-3],
+  ].map(([dx, dy]) => {
     const to = aimed(at[0] + dx, at[1] + dy, focal);
     return unit([to[0] - m[0], to[1] - m[1], to[2] - m[2]]);
   });
@@ -90,7 +93,10 @@ export function apart(list: Name[]): Name[] {
   const kept: (Name & { wide: number; line: number })[] = [];
   for (const name of list) {
     const wide = (name.text.length * LETTER) / 2 + 5;
-    const crowded = kept.some(({ x, y, kind }) => kind !== 'figure' && Math.abs(x - name.x) < 46 && y > name.y && y - name.y < 52);
+    const crowded = kept.some(
+      ({ x, y, kind }) =>
+        kind !== 'figure' && Math.abs(x - name.x) < 46 && y > name.y && y - name.y < 52
+    );
     const line = name.y + (name.kind === 'figure' ? 0 : crowded ? -OFF : OFF);
     let clear = name.clear;
     for (const other of kept) {

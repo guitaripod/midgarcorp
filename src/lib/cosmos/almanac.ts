@@ -103,10 +103,18 @@ export interface Wanderer {
   shine: number;
   /// Its colour, as a star's.
   tint: number;
+  /// How far it is, in kilometres.
+  far?: number;
 }
 
+const SUN = 149597870.7;
+
 /// The Sun, the Moon and the five planets the eye can see, where they are at a moment.
-export function wanderers(when: Date): { sun: Wanderer; moon: Wanderer & { lit: number }; planets: Wanderer[] } {
+export function wanderers(when: Date): {
+  sun: Wanderer;
+  moon: Wanderer & { lit: number };
+  planets: Wanderer[];
+} {
   const d = days(when);
   const sun = sunAt(d);
   const planets = Object.entries(ORBITS).map(([name, orbit]): Wanderer => {
@@ -116,7 +124,8 @@ export function wanderers(when: Date): { sun: Wanderer; moon: Wanderer & { lit: 
     const y = far * (sin(node) * cos(u) + cos(node) * sin(u) * cos(lean)) + sun.y;
     const z = far * sin(u) * sin(lean);
     const away = Math.hypot(x, y, z);
-    const turned = Math.acos((far * far + away * away - sun.far * sun.far) / (2 * far * away)) / DEG;
+    const turned =
+      Math.acos((far * far + away * away - sun.far * sun.far) / (2 * far * away)) / DEG;
     const own: Record<string, number> = {
       Mercury: -0.36 + 0.027 * turned + 2.2e-13 * turned ** 6,
       Venus: -4.34 + 0.013 * turned + 4.2e-7 * turned ** 3,
@@ -125,7 +134,13 @@ export function wanderers(when: Date): { sun: Wanderer; moon: Wanderer & { lit: 
       Saturn: -9.0 + 0.044 * turned,
     };
     const tint = { Mercury: 0.9, Venus: 0.7, Mars: 1.6, Jupiter: 0.75, Saturn: 0.95 }[name] ?? 0.8;
-    return { name, to: placed(x, y, z, d), shine: own[name] + 5 * Math.log10(far * away), tint };
+    return {
+      name,
+      to: placed(x, y, z, d),
+      shine: own[name] + 5 * Math.log10(far * away),
+      tint,
+      far: away * SUN,
+    };
   });
 
   const node = 125.1228 - 0.0529538083 * d;
