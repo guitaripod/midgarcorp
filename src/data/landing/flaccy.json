@@ -184,7 +184,7 @@
     },
     {
       "q": "How much does Flaccy cost?",
-      "a": "Free to download, with a 7-day free trial that starts the first time you play your own music. After that, keep everything with a one-time Lifetime purchase ($34.99), or choose the yearly plan ($14.99 a year, renews until you cancel). One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch. Flaccy for Linux is free and open source."
+      "a": "Free to download, with a 7-day free trial that starts the first time you play your own music. After that, keep everything with a one-time Lifetime purchase ($44.99), or choose the yearly plan ($24.99) or the monthly one ($5.99), which renew until you cancel. One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch. Flaccy for Linux is free and open source."
     },
     {
       "q": "How do I get my music into Flaccy?",
@@ -279,7 +279,7 @@
     ]
   },
   "ctaLine": "Your music deserves a better player.",
-  "pricingNote": "Free to try for 7 days, then a one-time Lifetime purchase or a yearly plan. No account, no ads, nothing uploaded. One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch; Flaccy for Linux is free and open source.",
+  "pricingNote": "Free to try for 7 days, then a one-time Lifetime purchase, or a yearly or monthly plan. No account, no ads, nothing uploaded. One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch; Flaccy for Linux is free and open source.",
   "pricing": {
     "heading": "Free to try. Own it once.",
     "free": {
@@ -293,7 +293,7 @@
     },
     "premium": {
       "title": "Flaccy Lifetime",
-      "price": "$34.99",
+      "price": "$44.99",
       "items": [
         "Keep playing your whole library after the 7 days",
         "AI cleanup, Make a Playlist, Describe the Sound and lyric meanings",
@@ -303,15 +303,22 @@
     "tiers": [
       {
         "name": "Lifetime",
-        "price": "$34.99",
-        "amount": 34.99,
+        "price": "$44.99",
+        "amount": 44.99,
         "note": "One payment"
       },
       {
         "name": "Yearly",
-        "price": "$14.99",
-        "amount": 14.99,
+        "price": "$24.99",
+        "amount": 24.99,
         "period": "year",
+        "note": "Renews until canceled"
+      },
+      {
+        "name": "Monthly",
+        "price": "$5.99",
+        "amount": 5.99,
+        "period": "month",
         "note": "Renews until canceled"
       }
     ],

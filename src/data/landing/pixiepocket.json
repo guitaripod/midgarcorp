@@ -28,7 +28,7 @@
     "Movie Poster: a film poster starring you, or you and someone special",
     "A free edit every day for your first 7 days, no sign-up",
     "14 one-tap edits, from headshots to old-photo restores",
-    "Standard on Nano Banana 3, Max on GPT Image 2.6",
+    "Standard on Nano Banana 3, up to 4K, and Max on GPT Image 2.6",
     "Edit packs that never expire, or Plus for 15 edits a week"
   ],
   "features": [
@@ -59,7 +59,7 @@
     },
     {
       "title": "Two levels of quality",
-      "body": "Standard runs on Nano Banana 3 and suits most edits at one edit per image. Max runs on GPT Image 2.6, the most detailed model, at five edits per image. If one model is busy or declines, another takes over.",
+      "body": "Standard runs on Nano Banana 3 and suits most edits at one edit per image, or two for a 2K image and four for a 4K one. Max runs on GPT Image 2.6, the most detailed model, at five edits per image. If one model is busy or declines, another takes over.",
       "glyph": "◉"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "q": "How much does PixiePocket cost?",
-      "a": "The app is free to download, and your first edit starts a week with 1 free Standard edit a day. After that, packs of 10, 40 or 120 edits cost $2.99, $9.99 and $24.99, or PixiePocket Plus gives 15 edits a week for $1.99. A Standard image costs one edit and a Max image five."
+      "a": "The app is free to download, and your first edit starts a week with 1 free Standard edit a day. After that, packs of 10, 40 or 120 edits cost $2.99, $9.99 and $24.99, or PixiePocket Plus gives 15 edits a week for $1.99. A Standard image costs one edit, a 2K one two and a 4K one four. A Max image costs five."
     },
     {
       "q": "What can I do in one tap?",
@@ -199,7 +199,7 @@
         "note": "once, never expire"
       }
     ],
-    "footnote": "US prices shown; your local price appears in the App Store. Plus renews weekly until you cancel in your Apple Account settings. Edit packs are one-time purchases that never expire, and bring photo ideas while you have edits left. A Standard image costs one edit and a Max image five."
+    "footnote": "US prices shown; your local price appears in the App Store. Plus renews weekly until you cancel in your Apple Account settings. Edit packs are one-time purchases that never expire, and bring photo ideas while you have edits left. A Standard image costs one edit, a 2K one two and a 4K one four. A Max image costs five."
   },
   "video": {
     "src": "/screenshots/pixiepocket/promo.mp4",
