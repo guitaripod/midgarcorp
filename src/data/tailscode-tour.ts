@@ -114,6 +114,31 @@ export const tour: Topic[] = [
     ],
   },
   {
+    id: 'journal',
+    short: 'The Journal',
+    title: 'A page for every day.',
+    lead: 'Open the Journal and read what your agents did today, yesterday or in a whole week: every change, chat and project, on all your computers.',
+    points: [
+      'The day is a lake. The land is as tall as each hour was busy, every light on it is a change, and you drag the sun to any hour to see what happened then.',
+      'Apple Intelligence writes it on your device: a headline, a few lines, and one sentence for each chat. The words dry onto the page as they come.',
+      'The app does the counting. A sentence with a number or a name that is not in the count never reaches the page, and without Apple Intelligence the page is whole all the same.',
+      'Questions still waiting for you stand at the top, and what is not pushed yet is marked. Open a chat’s line to see its changes, or go straight to the chat.',
+    ],
+    shots: [
+      {
+        name: 'phone-journal',
+        alt: 'The Journal on an iPhone: a mountain lake drawn from the hours of a Saturday, a headline and three lines about the day under it, then the day in numbers.',
+        says: 'Saturday, in a headline.',
+      },
+      {
+        name: 'phone-journal-writing',
+        alt: 'The Journal while Apple Intelligence writes it: an aurora over the lake, the headline already there and the lines under it still to come.',
+        says: 'An aurora while it is being written.',
+      },
+    ],
+    fine: 'On iPhone, iPad and Mac.',
+  },
+  {
     id: 'cast',
     short: 'Faces',
     title: 'Every agent has a face.',
