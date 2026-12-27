@@ -70,6 +70,8 @@ export interface Opening {
   files: { base: string; revisions: Record<string, string> };
   /// Draws even where only the processor can, for a picture that may take its time.
   anyway?: boolean;
+  /// The second of its own clock the water and the stars begin at, for a film that is made twice.
+  clock?: number;
 }
 
 export interface Lake {
@@ -610,7 +612,7 @@ export function scaleFor(width: number, height: number, zoom: number): number {
 /// graphics chip away from it for good.
 export async function openLake(
   canvas: HTMLCanvasElement | OffscreenCanvas,
-  { window: opened, first, files, anyway }: Opening,
+  { window: opened, first, files, anyway, clock = 40 }: Opening,
   lost: () => void = () => {}
 ): Promise<Lake> {
   const gl = canvas.getContext('webgl2', {
@@ -877,7 +879,6 @@ export async function openLake(
 
   let stopped = false;
   let frame = 0;
-  let clock = 40;
   let last = 0;
   let drew = 0;
   let slow = 0;
