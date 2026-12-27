@@ -1,792 +1,666 @@
 {
   "schedule": {
-    "reportUrl": "https://www.stsci.edu/files/live/sites/www/files/home/jwst/science-execution/observing-schedules/_documents/20260907_report_20260908.txt",
+    "reportUrl": "https://www.stsci.edu/files/live/sites/www/files/home/jwst/science-execution/observing-schedules/_documents/20261228_report_20261223.txt",
     "sourceUrl": "https://www.stsci.edu/jwst/science-execution/observing-schedules",
-    "coversFrom": "2026-09-07T05:20:40.000Z",
-    "coversTo": "2026-09-14T10:59:04.000Z",
+    "coversFrom": "2026-12-28T01:03:21.000Z",
+    "coversTo": "2027-01-04T03:07:58.000Z",
     "observations": [
       {
-        "visit": "7988:1:1",
-        "start": "2026-09-07T05:20:40.000Z",
-        "seconds": 38562,
-        "instrument": "NIRISS Aperture Masking Interferometry",
-        "target": "IC348-Fld1",
-        "category": "Stellar Cluster",
-        "keywords": "Open star clusters, Stellar asso"
-      },
-      {
-        "visit": "12563:2:1",
-        "start": "2026-09-07T16:50:42.000Z",
-        "seconds": 1399,
-        "instrument": "NIRISS External Calibration",
-        "target": "ASTROMETRIC-FIELD",
-        "category": "Calibration",
-        "keywords": "Astrometric"
-      },
-      {
-        "visit": "12786:1:1",
-        "start": "2026-09-07T18:08:57.000Z",
-        "seconds": 4568,
-        "instrument": "NIRSpec IFU Spectroscopy",
-        "target": "SN2026OBC",
+        "visit": "16613:7:1",
+        "start": "2026-12-28T01:03:21.000Z",
+        "seconds": 3778,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "SN2026AHVU",
         "category": "Star",
         "keywords": "Supernovae"
       },
       {
-        "visit": "11831:1:1",
-        "start": "2026-09-07T20:13:51.000Z",
-        "seconds": 49343,
-        "instrument": "NIRISS Single-Object Slitless Spectroscopy",
-        "target": "V-V1298-Tau",
-        "category": "Star",
-        "keywords": "Exoplanet Systems, Exoplanets"
-      },
-      {
-        "visit": "12525:83:1",
-        "start": "2026-09-08T10:41:33.000Z",
-        "seconds": 2106,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "HD-163466-bkg",
-        "category": "Unidentified",
-        "keywords": "Blank field"
-      },
-      {
-        "visit": "12525:84:1",
-        "start": "2026-09-08T11:22:20.000Z",
-        "seconds": 3378,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "HD-163466-wbkg",
-        "category": "Star",
-        "keywords": "A dwarfs"
-      },
-      {
-        "visit": "12640:139:1",
-        "start": "2026-09-08T12:57:09.000Z",
-        "seconds": 1719,
-        "instrument": "WFSC NIRCam Fine Phasing",
-        "target": "2MASS-19124326-0220128",
-        "category": "Calibration",
-        "keywords": "Focus test"
-      },
-      {
-        "visit": "9305:1:1",
-        "start": "2026-09-08T13:42:27.000Z",
-        "seconds": 5761,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "9305:1:2",
-        "start": "2026-09-08T15:23:44.000Z",
-        "seconds": 11317,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "9305:1:3",
-        "start": "2026-09-08T18:37:53.000Z",
-        "seconds": 11317,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "6852:1:1",
-        "start": "2026-09-08T22:36:50.000Z",
-        "seconds": 17298,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "M31-CLUSTER-2710",
-        "category": "Stellar Cluster",
-        "keywords": "Globular star clusters"
-      },
-      {
-        "visit": "6852:2:1",
-        "start": "2026-09-09T03:33:58.000Z",
-        "seconds": 17298,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "M31-CLUSTER-1282",
-        "category": "Stellar Cluster",
-        "keywords": "Globular star clusters"
-      },
-      {
-        "visit": "6852:3:1",
-        "start": "2026-09-09T08:31:08.000Z",
-        "seconds": 17298,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "M31-CLUSTER-445",
-        "category": "Stellar Cluster",
-        "keywords": "Globular star clusters"
-      },
-      {
-        "visit": "6852:4:1",
-        "start": "2026-09-09T13:28:06.000Z",
-        "seconds": 17010,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "M31-CLUSTER-881",
-        "category": "Stellar Cluster",
-        "keywords": "Globular star clusters"
-      },
-      {
-        "visit": "6852:5:1",
-        "start": "2026-09-09T18:20:21.000Z",
-        "seconds": 17010,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "M31-CLUSTER-1969",
-        "category": "Stellar Cluster",
-        "keywords": "Globular star clusters"
-      },
-      {
-        "visit": "6852:6:1",
-        "start": "2026-09-09T23:17:42.000Z",
-        "seconds": 9081,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "BACKGROUND-FIELD",
-        "category": "Calibration",
-        "keywords": "Telescope/sky background"
-      },
-      {
-        "visit": "12786:4:1",
-        "start": "2026-09-10T02:07:44.000Z",
-        "seconds": 3708,
-        "instrument": "MIRI Imaging",
-        "target": "SN2026OBC",
+        "visit": "16613:8:1",
+        "start": "2026-12-28T02:16:06.000Z",
+        "seconds": 2169,
+        "instrument": "NIRSpec Fixed Slit Spectroscopy",
+        "target": "SN2026AHVU",
         "category": "Star",
         "keywords": "Supernovae"
       },
       {
-        "visit": "9305:1:4",
-        "start": "2026-09-10T05:53:19.000Z",
-        "seconds": 5761,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "9305:1:5",
-        "start": "2026-09-10T07:34:36.000Z",
-        "seconds": 11337,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "9305:1:6",
-        "start": "2026-09-10T10:49:05.000Z",
-        "seconds": 11317,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "12502:3:1",
-        "start": "2026-09-10T16:31:25.000Z",
-        "seconds": 3720,
-        "instrument": "NIRSpec IFU Spectroscopy",
-        "target": "1FXT1",
-        "category": "Unidentified",
-        "keywords": "X-ray sources"
-      },
-      {
-        "visit": "9305:1:7",
-        "start": "2026-09-10T18:25:15.000Z",
-        "seconds": 11337,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "9305:1:8",
-        "start": "2026-09-10T21:40:31.000Z",
-        "seconds": 5761,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "9305:1:9",
-        "start": "2026-09-10T23:21:48.000Z",
-        "seconds": 5761,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "9305:1:10",
-        "start": "2026-09-11T01:03:05.000Z",
-        "seconds": 5761,
-        "instrument": "MIRI Imaging",
-        "target": "Kes73",
-        "category": "Ism",
-        "keywords": "Supernova remnants"
-      },
-      {
-        "visit": "7306:12:1",
-        "start": "2026-09-11T03:13:21.000Z",
-        "seconds": 1962,
+        "visit": "11793:19:1",
+        "start": "2026-12-28T03:31:45.000Z",
+        "seconds": 3906,
         "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "IRAS16279-4757-SKY",
-        "category": "Star",
-        "keywords": "Circumstellar disks, Circumstell"
-      },
-      {
-        "visit": "7306:4:1",
-        "start": "2026-09-11T03:52:16.000Z",
-        "seconds": 9684,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "IRAS16279-4757",
-        "category": "Star",
-        "keywords": "Circumstellar disks, Circumstell"
-      },
-      {
-        "visit": "10678:139:1",
-        "start": "2026-09-11T06:59:43.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_139",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "8587:2:1",
-        "start": "2026-09-11T08:07:22.000Z",
-        "seconds": 2468,
-        "instrument": "MIRI Imaging",
-        "target": "G28.333+0.063-CENTER",
-        "category": "Stellar Cluster",
-        "keywords": "Protoclusters, Young star cluste"
-      },
-      {
-        "visit": "8587:2:2",
-        "start": "2026-09-11T08:53:46.000Z",
-        "seconds": 4737,
-        "instrument": "MIRI Imaging",
-        "target": "G28.333+0.063-CENTER",
-        "category": "Stellar Cluster",
-        "keywords": "Protoclusters, Young star cluste"
-      },
-      {
-        "visit": "10678:138:1",
-        "start": "2026-09-11T10:40:53.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_138",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:137:1",
-        "start": "2026-09-11T11:35:16.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_137",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "11793:1:1",
-        "start": "2026-09-11T12:34:34.000Z",
-        "seconds": 4278,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "175_Andromache",
+        "target": "64_Angelina",
         "category": "Solar System",
         "keywords": "Asteroid"
       },
       {
-        "visit": "10678:136:1",
-        "start": "2026-09-11T14:05:44.000Z",
-        "seconds": 2367,
+        "visit": "9622:1:1",
+        "start": "2026-12-28T05:02:33.000Z",
+        "seconds": 5396,
         "instrument": "NIRCam Imaging",
-        "target": "GC_136",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "target": "M-33-Mortar1",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
       },
       {
-        "visit": "8887:40:1",
-        "start": "2026-09-11T15:11:45.000Z",
-        "seconds": 3204,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "IRAS16272-bkg-repeat",
+        "visit": "9622:1:2",
+        "start": "2026-12-28T06:37:50.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar1",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:1:3",
+        "start": "2026-12-28T08:10:04.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar1",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:1:4",
+        "start": "2026-12-28T09:42:18.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar1",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:1:5",
+        "start": "2026-12-28T11:14:32.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar1",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:1:6",
+        "start": "2026-12-28T12:46:46.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar1",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:2:1",
+        "start": "2026-12-28T14:24:23.000Z",
+        "seconds": 2949,
+        "instrument": "MIRI Imaging",
+        "target": "M33-OFF",
         "category": "Calibration",
         "keywords": "Telescope/sky background"
       },
       {
-        "visit": "8887:41:1",
-        "start": "2026-09-11T16:10:31.000Z",
-        "seconds": 3204,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "IRAS16272-4837_mm-repeat",
-        "category": "Star",
-        "keywords": "Protostars"
+        "visit": "12267:11:1",
+        "start": "2026-12-28T15:45:14.000Z",
+        "seconds": 27855,
+        "instrument": "NIRSpec MultiObject Spectroscopy",
+        "target": "uds_v2",
+        "category": "Observation",
+        "keywords": ""
       },
       {
-        "visit": "8887:39:1",
-        "start": "2026-09-11T17:19:18.000Z",
-        "seconds": 2836,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "IRAS16547-4247_IR-repeat",
-        "category": "Star",
-        "keywords": "Protostars"
+        "visit": "9622:3:1",
+        "start": "2026-12-29T00:01:46.000Z",
+        "seconds": 5396,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar2",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
       },
       {
-        "visit": "8887:37:1",
-        "start": "2026-09-11T18:11:36.000Z",
-        "seconds": 2836,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "IRAS16547-bkg-repeat",
+        "visit": "9622:3:2",
+        "start": "2026-12-29T01:37:11.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar2",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:3:3",
+        "start": "2026-12-29T03:09:33.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar2",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:3:4",
+        "start": "2026-12-29T04:41:55.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar2",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:3:5",
+        "start": "2026-12-29T06:14:17.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar2",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:3:6",
+        "start": "2026-12-29T07:46:39.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar2",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:4:1",
+        "start": "2026-12-29T09:24:40.000Z",
+        "seconds": 2949,
+        "instrument": "MIRI Imaging",
+        "target": "M33-OFF",
         "category": "Calibration",
         "keywords": "Telescope/sky background"
       },
       {
-        "visit": "8887:38:1",
-        "start": "2026-09-11T19:03:54.000Z",
-        "seconds": 2836,
-        "instrument": "MIRI Medium Resolution Spectroscopy",
-        "target": "IRAS16547-4247_mm-repeat",
+        "visit": "8140:30:1",
+        "start": "2026-12-29T10:35:41.000Z",
+        "seconds": 1273,
+        "instrument": "MIRI Low Resolution Spectroscopy",
+        "target": "HD3651B",
         "category": "Star",
-        "keywords": "Protostars"
+        "keywords": "Brown dwarfs, Substellar compani"
       },
       {
-        "visit": "12640:46:1",
-        "start": "2026-09-11T20:11:03.000Z",
+        "visit": "9637:201:1",
+        "start": "2026-12-29T11:25:00.000Z",
+        "seconds": 5244,
+        "instrument": "NIRCam Imaging",
+        "target": "PSJ0147+4630",
+        "category": "Galaxy",
+        "keywords": "Einstein rings, Elliptical galax"
+      },
+      {
+        "visit": "9652:19:1",
+        "start": "2026-12-29T13:45:58.000Z",
+        "seconds": 9098,
+        "instrument": "NIRISS Aperture Masking Interferometry",
+        "target": "NGC4579",
+        "category": "Galaxy",
+        "keywords": "Active galactic nuclei, Active g"
+      },
+      {
+        "visit": "9652:45:1",
+        "start": "2026-12-29T16:29:40.000Z",
+        "seconds": 1561,
+        "instrument": "NIRISS Aperture Masking Interferometry",
+        "target": "PSF_M87_NGC4579",
+        "category": "Calibration",
+        "keywords": "Photometric"
+      },
+      {
+        "visit": "7982:4:1",
+        "start": "2026-12-29T18:50:55.000Z",
+        "seconds": 26843,
+        "instrument": "NIRSpec Bright Object Time Series",
+        "target": "NGTS-11",
+        "category": "Star",
+        "keywords": "Exoplanets, K stars"
+      },
+      {
+        "visit": "12071:1:1",
+        "start": "2026-12-30T02:51:18.000Z",
+        "seconds": 3362,
+        "instrument": "MIRI Imaging",
+        "target": "M33-GM-1",
+        "category": "Star",
+        "keywords": "M stars, Nova-like variable star"
+      },
+      {
+        "visit": "12071:2:1",
+        "start": "2026-12-30T03:52:02.000Z",
+        "seconds": 2554,
+        "instrument": "MIRI Low Resolution Spectroscopy",
+        "target": "M33-GM-1",
+        "category": "Star",
+        "keywords": "M stars, Nova-like variable star"
+      },
+      {
+        "visit": "12071:3:1",
+        "start": "2026-12-30T04:44:00.000Z",
+        "seconds": 6404,
+        "instrument": "NIRSpec Fixed Slit Spectroscopy",
+        "target": "M33-GM-1",
+        "category": "Star",
+        "keywords": "M stars, Nova-like variable star"
+      },
+      {
+        "visit": "11465:1:1",
+        "start": "2026-12-30T06:50:21.000Z",
+        "seconds": 9616,
+        "instrument": "NIRCam Imaging",
+        "target": "J0040+2555",
+        "category": "Galaxy",
+        "keywords": "Einstein rings, Elliptical galax"
+      },
+      {
+        "visit": "12773:4:1",
+        "start": "2026-12-30T09:53:36.000Z",
+        "seconds": 5778,
+        "instrument": "NIRSpec IFU Spectroscopy",
+        "target": "5024",
+        "category": "Solar System",
+        "keywords": "Asteroid"
+      },
+      {
+        "visit": "9734:2:1",
+        "start": "2026-12-30T12:20:54.000Z",
+        "seconds": 3052,
+        "instrument": "MIRI Imaging",
+        "target": "NGC4449-MIRI-BKG",
+        "category": "Galaxy",
+        "keywords": "Dwarf irregular galaxies, Magell"
+      },
+      {
+        "visit": "9734:1:1",
+        "start": "2026-12-30T13:23:43.000Z",
+        "seconds": 3052,
+        "instrument": "MIRI Imaging",
+        "target": "NGC4449-MIRI",
+        "category": "Galaxy",
+        "keywords": "Dwarf irregular galaxies, Magell"
+      },
+      {
+        "visit": "9734:1:2",
+        "start": "2026-12-30T14:19:19.000Z",
+        "seconds": 2869,
+        "instrument": "MIRI Imaging",
+        "target": "NGC4449-MIRI",
+        "category": "Galaxy",
+        "keywords": "Dwarf irregular galaxies, Magell"
+      },
+      {
+        "visit": "9734:1:3",
+        "start": "2026-12-30T15:11:52.000Z",
+        "seconds": 2869,
+        "instrument": "MIRI Imaging",
+        "target": "NGC4449-MIRI",
+        "category": "Galaxy",
+        "keywords": "Dwarf irregular galaxies, Magell"
+      },
+      {
+        "visit": "12537:9:1",
+        "start": "2026-12-30T17:04:32.000Z",
+        "seconds": 1611,
+        "instrument": "NIRCam Imaging",
+        "target": "C26202",
+        "category": "Calibration",
+        "keywords": "G stars"
+      },
+      {
+        "visit": "12537:10:1",
+        "start": "2026-12-30T17:36:05.000Z",
+        "seconds": 1508,
+        "instrument": "NIRCam Imaging",
+        "target": "C26202",
+        "category": "Calibration",
+        "keywords": "G stars"
+      },
+      {
+        "visit": "12537:11:1",
+        "start": "2026-12-30T18:05:51.000Z",
+        "seconds": 1452,
+        "instrument": "NIRCam Imaging",
+        "target": "C26202",
+        "category": "Calibration",
+        "keywords": "G stars"
+      },
+      {
+        "visit": "12537:12:1",
+        "start": "2026-12-30T18:34:39.000Z",
+        "seconds": 1468,
+        "instrument": "NIRCam Imaging",
+        "target": "C26202",
+        "category": "Calibration",
+        "keywords": "G stars"
+      },
+      {
+        "visit": "12498:5:1",
+        "start": "2026-12-30T20:15:24.000Z",
+        "seconds": 33772,
+        "instrument": "MIRI Imaging",
+        "target": "LHS_1140",
+        "category": "Star",
+        "keywords": "M dwarfs"
+      },
+      {
+        "visit": "9622:5:1",
+        "start": "2026-12-31T06:12:02.000Z",
+        "seconds": 5396,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:2",
+        "start": "2026-12-31T07:47:19.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:3",
+        "start": "2026-12-31T09:19:49.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:4",
+        "start": "2026-12-31T10:52:03.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "11433:2:1",
+        "start": "2026-12-31T12:50:42.000Z",
+        "seconds": 10474,
+        "instrument": "NIRSpec IFU Spectroscopy",
+        "target": "REBELS-08",
+        "category": "Galaxy",
+        "keywords": "High-redshift galaxies, Lyman-br"
+      },
+      {
+        "visit": "9622:5:5",
+        "start": "2026-12-31T16:17:02.000Z",
+        "seconds": 5396,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:6",
+        "start": "2026-12-31T17:52:19.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:7",
+        "start": "2026-12-31T19:24:49.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:8",
+        "start": "2026-12-31T20:57:03.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:9",
+        "start": "2026-12-31T22:29:17.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:10",
+        "start": "2027-01-01T00:01:47.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:11",
+        "start": "2027-01-01T01:34:01.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:12",
+        "start": "2027-01-01T03:06:31.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:13",
+        "start": "2027-01-01T04:38:45.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:5:14",
+        "start": "2027-01-01T06:11:15.000Z",
+        "seconds": 5213,
+        "instrument": "NIRCam Imaging",
+        "target": "M-33-Mortar3",
+        "category": "Galaxy",
+        "keywords": "Disk galaxies, Spiral galaxies"
+      },
+      {
+        "visit": "9622:6:1",
+        "start": "2027-01-01T07:50:45.000Z",
+        "seconds": 2949,
+        "instrument": "MIRI Imaging",
+        "target": "M33-OFF",
+        "category": "Calibration",
+        "keywords": "Telescope/sky background"
+      },
+      {
+        "visit": "10128:3:1",
+        "start": "2027-01-01T09:41:05.000Z",
+        "seconds": 6535,
+        "instrument": "NIRSpec IFU Spectroscopy",
+        "target": "Ganymede",
+        "category": "Solar System",
+        "keywords": "Satellite"
+      },
+      {
+        "visit": "12641:97:1",
+        "start": "2027-01-01T12:19:54.000Z",
         "seconds": 1719,
         "instrument": "WFSC NIRCam Fine Phasing",
-        "target": "2MASS-16471490-3056026",
+        "target": "2MASS-22155691+7054418",
         "category": "Calibration",
         "keywords": "Focus test"
       },
       {
-        "visit": "10758:2:1",
-        "start": "2026-09-11T21:15:20.000Z",
-        "seconds": 9509,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "GJ-832-seq2",
-        "category": "Star",
-        "keywords": "M dwarfs"
-      },
-      {
-        "visit": "10758:12:1",
-        "start": "2026-09-12T00:02:08.000Z",
-        "seconds": 9077,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "GJ-832-bkg-seq2",
+        "visit": "11420:3:1",
+        "start": "2027-01-01T13:02:34.000Z",
+        "seconds": 1407,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "IRAS23077+6707-BKG",
         "category": "Calibration",
         "keywords": "Telescope/sky background"
       },
       {
-        "visit": "10758:22:1",
-        "start": "2026-09-12T02:52:48.000Z",
-        "seconds": 25587,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "HD-203010-seq2",
+        "visit": "11420:4:1",
+        "start": "2027-01-01T13:31:02.000Z",
+        "seconds": 13379,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "IRAS23077+6707",
         "category": "Star",
-        "keywords": "F stars"
+        "keywords": "Protoplanetary disks"
       },
       {
-        "visit": "10758:32:1",
-        "start": "2026-09-12T10:09:08.000Z",
-        "seconds": 5539,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "HD-203101-bkg-seq2",
+        "visit": "11420:5:1",
+        "start": "2027-01-01T17:22:22.000Z",
+        "seconds": 1407,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "IRAS23077+6707-BKG",
         "category": "Calibration",
         "keywords": "Telescope/sky background"
       },
       {
-        "visit": "10678:135:1",
-        "start": "2026-09-12T12:14:52.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_135",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "11420:6:1",
+        "start": "2027-01-01T17:50:50.000Z",
+        "seconds": 13379,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "IRAS23077+6707",
+        "category": "Star",
+        "keywords": "Protoplanetary disks"
       },
       {
-        "visit": "10678:134:1",
-        "start": "2026-09-12T13:00:05.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_134",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "11420:1:1",
+        "start": "2027-01-01T21:42:10.000Z",
+        "seconds": 1407,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "IRAS23077+6707-BKG",
+        "category": "Calibration",
+        "keywords": "Telescope/sky background"
       },
       {
-        "visit": "10678:133:1",
-        "start": "2026-09-12T13:45:18.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_133",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "11420:2:1",
+        "start": "2027-01-01T22:10:38.000Z",
+        "seconds": 13379,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "IRAS23077+6707",
+        "category": "Star",
+        "keywords": "Protoplanetary disks"
       },
       {
-        "visit": "10678:132:1",
-        "start": "2026-09-12T14:30:31.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_132",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "9637:21:1",
+        "start": "2027-01-02T02:38:49.000Z",
+        "seconds": 40781,
+        "instrument": "NIRSpec IFU Spectroscopy",
+        "target": "WG0214-2105",
+        "category": "Galaxy",
+        "keywords": "Einstein rings, Elliptical galax"
       },
       {
-        "visit": "10678:131:1",
-        "start": "2026-09-12T15:19:18.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_131",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "7041:173:1",
+        "start": "2027-01-02T15:04:53.000Z",
+        "seconds": 5598,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "J1016+3754",
+        "category": "Galaxy",
+        "keywords": "Emission line galaxies"
       },
       {
-        "visit": "10678:130:1",
-        "start": "2026-09-12T16:04:31.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_130",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "7041:174:1",
+        "start": "2027-01-02T16:54:10.000Z",
+        "seconds": 3375,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "J1016+3754-B",
+        "category": "Calibration",
+        "keywords": "Telescope/sky background"
       },
       {
-        "visit": "10678:129:1",
-        "start": "2026-09-12T16:49:44.000Z",
-        "seconds": 2367,
+        "visit": "11867:5:1",
+        "start": "2027-01-02T18:47:09.000Z",
+        "seconds": 5857,
         "instrument": "NIRCam Imaging",
-        "target": "GC_129",
+        "target": "GRB100905A",
         "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "keywords": "X-ray sources"
       },
       {
-        "visit": "10678:128:1",
-        "start": "2026-09-12T17:34:57.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_128",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "10047:2:1",
+        "start": "2027-01-02T22:00:07.000Z",
+        "seconds": 26235,
+        "instrument": "NIRSpec Bright Object Time Series",
+        "target": "TOI-6109",
+        "category": "Star",
+        "keywords": "Exoplanet Systems, G stars"
       },
       {
-        "visit": "10678:127:1",
-        "start": "2026-09-12T18:20:10.000Z",
-        "seconds": 2367,
+        "visit": "10350:16:1",
+        "start": "2027-01-03T06:06:35.000Z",
+        "seconds": 4919,
         "instrument": "NIRCam Imaging",
-        "target": "GC_127",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "target": "NGC-2090",
+        "category": "Galaxy",
+        "keywords": "Galaxy bulges, Spiral galaxies"
       },
       {
-        "visit": "10678:126:1",
-        "start": "2026-09-12T19:05:23.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_126",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "10350:5:1",
+        "start": "2027-01-03T07:48:15.000Z",
+        "seconds": 4486,
+        "instrument": "MIRI Imaging",
+        "target": "NGC-2090",
+        "category": "Galaxy",
+        "keywords": "Galaxy bulges, Spiral galaxies"
       },
       {
-        "visit": "10678:124:1",
-        "start": "2026-09-12T19:53:40.000Z",
-        "seconds": 2367,
+        "visit": "12576:10:1",
+        "start": "2027-01-03T09:39:02.000Z",
+        "seconds": 3950,
         "instrument": "NIRCam Imaging",
-        "target": "GC_124",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "target": "SN-R4",
+        "category": "Star",
+        "keywords": "Type Ia supernovae"
       },
       {
-        "visit": "10678:123:1",
-        "start": "2026-09-12T20:38:53.000Z",
-        "seconds": 2367,
+        "visit": "16602:2:1",
+        "start": "2027-01-03T11:36:07.000Z",
+        "seconds": 9307,
         "instrument": "NIRCam Imaging",
-        "target": "GC_123",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:122:1",
-        "start": "2026-09-12T21:24:06.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_122",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:121:1",
-        "start": "2026-09-12T22:09:20.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_121",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "12786:52:1",
-        "start": "2026-09-12T23:46:34.000Z",
-        "seconds": 3082,
-        "instrument": "MIRI Low Resolution Spectroscopy",
-        "target": "SN2026OBC",
+        "target": "AT2026abck",
         "category": "Star",
         "keywords": "Supernovae"
       },
       {
-        "visit": "12786:53:1",
-        "start": "2026-09-13T00:43:13.000Z",
-        "seconds": 832,
-        "instrument": "MIRI Low Resolution Spectroscopy",
-        "target": "SN2026OBC_background",
-        "category": "Star",
-        "keywords": "Supernovae"
+        "visit": "7041:91:1",
+        "start": "2027-01-03T14:51:30.000Z",
+        "seconds": 6270,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "J1200+1343",
+        "category": "Galaxy",
+        "keywords": "Emission line galaxies"
       },
       {
-        "visit": "10678:125:1",
-        "start": "2026-09-13T01:54:52.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_125",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:120:1",
-        "start": "2026-09-13T02:43:26.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_120",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:119:1",
-        "start": "2026-09-13T03:32:14.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_119",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:118:1",
-        "start": "2026-09-13T04:17:28.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_118",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:117:1",
-        "start": "2026-09-13T05:02:42.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_117",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:116:1",
-        "start": "2026-09-13T05:47:56.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_116",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:115:1",
-        "start": "2026-09-13T06:33:10.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_115",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10758:23:1",
-        "start": "2026-09-13T07:45:56.000Z",
-        "seconds": 25587,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "HD-203010-seq3",
-        "category": "Star",
-        "keywords": "F stars"
-      },
-      {
-        "visit": "10758:3:1",
-        "start": "2026-09-13T15:11:31.000Z",
-        "seconds": 9509,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "GJ-832-seq3",
-        "category": "Star",
-        "keywords": "M dwarfs"
-      },
-      {
-        "visit": "10758:13:1",
-        "start": "2026-09-13T17:57:04.000Z",
-        "seconds": 8894,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "GJ-832-bkg-seq3",
+        "visit": "7041:92:1",
+        "start": "2027-01-03T16:41:06.000Z",
+        "seconds": 3528,
+        "instrument": "MIRI Medium Resolution Spectroscopy",
+        "target": "J1200+1343-B",
         "category": "Calibration",
         "keywords": "Telescope/sky background"
       },
       {
-        "visit": "10758:33:1",
-        "start": "2026-09-13T20:44:49.000Z",
-        "seconds": 5539,
-        "instrument": "MIRI Coronagraphic Imaging",
-        "target": "HD-203101-bkg-seq3",
-        "category": "Calibration",
-        "keywords": "Telescope/sky background"
-      },
-      {
-        "visit": "10678:114:1",
-        "start": "2026-09-13T22:50:25.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_114",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:113:1",
-        "start": "2026-09-13T23:39:13.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_113",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:112:1",
-        "start": "2026-09-14T00:24:27.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_112",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:111:1",
-        "start": "2026-09-14T01:09:41.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_111",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:110:1",
-        "start": "2026-09-14T01:54:55.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_110",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:109:1",
-        "start": "2026-09-14T02:40:09.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_109",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:108:1",
-        "start": "2026-09-14T03:25:23.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_108",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:107:1",
-        "start": "2026-09-14T04:14:11.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_107",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:106:1",
-        "start": "2026-09-14T04:59:25.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_106",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:105:1",
-        "start": "2026-09-14T05:44:39.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_105",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:104:1",
-        "start": "2026-09-14T06:29:53.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_104",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:103:1",
-        "start": "2026-09-14T07:15:07.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_103",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:102:1",
-        "start": "2026-09-14T08:00:21.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_102",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:100:1",
-        "start": "2026-09-14T08:49:09.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_100",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:99:1",
-        "start": "2026-09-14T09:34:23.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_99",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
-      },
-      {
-        "visit": "10678:98:1",
-        "start": "2026-09-14T10:19:37.000Z",
-        "seconds": 2367,
-        "instrument": "NIRCam Imaging",
-        "target": "GC_98",
-        "category": "Unidentified",
-        "keywords": "Infrared sources"
+        "visit": "9101:7:1",
+        "start": "2027-01-03T19:15:55.000Z",
+        "seconds": 28323,
+        "instrument": "NIRSpec Bright Object Time Series",
+        "target": "TOI-1420",
+        "category": "Star",
+        "keywords": "Exoplanet Systems"
       }
     ]
   },
@@ -802,5 +676,5 @@
     "deployIndex": 47,
     "source": "NASA / STScI — Where Is Webb"
   },
-  "fetchedAt": "2026-09-11T15:02:26.677Z"
+  "fetchedAt": "2026-12-27T08:35:30.916Z"
 }
