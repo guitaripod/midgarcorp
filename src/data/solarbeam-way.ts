@@ -39,7 +39,7 @@ export const way: Stop[] = [
     top: '#04060d',
     film: {
       name: 'launch',
-      says: 'The Timeline: a road of days with rockets, moons and meteor showers on it. A launch is opened, followed, and its countdown stands on the Lock Screen.',
+      says: 'The Timeline: a road of days with rockets, moons and meteor showers on it. A launch is opened and followed, its countdown running.',
     },
   },
   {
@@ -107,7 +107,7 @@ export const way: Stop[] = [
     bright: true,
     film: {
       name: 'archive',
-      says: 'The archive of the Picture of the Day, scrolling from today back through the years to 1995.',
+      says: 'The archive of the Picture of the Day, scrolling from today back through one picture after another.',
     },
   },
   { id: 'screens', short: 'At home', far: 0.003, there: 'Your television', top: '#07080c' },

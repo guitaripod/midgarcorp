@@ -422,7 +422,7 @@ export const tour: Topic[] = [
     id: 'mac',
     short: 'Mac',
     title: 'At home on the Mac.',
-    lead: 'A native Mac app, with menus, keys, a trackpad that pinches and pans, and the next launch counting down in your menu bar.',
+    lead: 'A native Mac app, with menus, keys, a trackpad that pinches and pans, and the next launch counting down behind its icon in the menu bar.',
     plate: 'field',
     shots: [
       {
