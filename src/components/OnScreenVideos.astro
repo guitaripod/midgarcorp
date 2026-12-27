@@ -1,7 +1,8 @@
 ---
 /// Plays every video marked `data-on-screen` while it is in view and pauses it once it leaves, so a
 /// clip is downloaded only for a reader who reaches it. A reader who prefers less motion, or whose
-/// browser is saving data, gets the poster and the player's own controls instead.
+/// browser is saving data, gets the poster and the player's own controls instead. A poster named in `data-poster`
+/// is fetched once its clip is less than a screen away.
 ---
 
 <script>
@@ -27,7 +28,19 @@
     },
     { threshold: 0.25 }
   );
+  const nearby = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const clip = target as HTMLVideoElement;
+        if (!isIntersecting) continue;
+        clip.poster = clip.dataset.poster as string;
+        nearby.unobserve(clip);
+      }
+    },
+    { rootMargin: '100% 0px' }
+  );
   clips.forEach((clip) => {
+    if (clip.dataset.poster) nearby.observe(clip);
     if (calm) clip.controls = true;
     else watcher.observe(clip);
   });

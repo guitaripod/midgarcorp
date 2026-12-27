@@ -115,6 +115,13 @@ const OUT = { after: 0.5, lasts: 2.2 };
 /// The sky behind the journey: fixed, so the Milky Way always rises where the pages leave room for it.
 const ROUTE = { when: new Date('2026-12-28T00:00:00Z'), lat: 26, lon: -70, az: 285, alt: 10 };
 
+/// Whether the browser has no graphics chip and draws on the processor, which would leave the page nothing to run on.
+function lacksChip(gl: WebGL2RenderingContext): boolean {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const chip = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip);
+}
+
 export async function startStage(
   canvas: HTMLCanvasElement,
   file: (name: string) => string,
@@ -129,6 +136,7 @@ export async function startStage(
     failIfMajorPerformanceCaveat: !canvas.dataset.anyway,
   });
   if (!gl) throw new Error('no WebGL 2');
+  if (!canvas.dataset.anyway && lacksChip(gl)) throw new Error('no graphics chip');
   if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float'))
     throw new Error('no deep colours');
 
@@ -303,6 +311,7 @@ export async function startStage(
   let moved = 0;
   let slow = 0;
   let quick = 0;
+  let stuck = 0;
   const hand = { az: 0, alt: 0, faz: 0, falt: 0 };
   /// How far the night has come out in the phone since the stage began, from nothing to all of it.
   let out = still ? OUT.after + OUT.lasts : 0;
@@ -551,8 +560,25 @@ export async function startStage(
     end.end(clock, made.light, full, pane, 0.9 * lens);
   };
 
-  /// Draws at the display's own rate while something is on the move and at half of it while the picture only lives on,
-  /// and softens it where the graphics chip cannot keep up.
+  const giveUp = () => {
+    stopped = true;
+    cancelAnimationFrame(frame);
+    canvas.dispatchEvent(new CustomEvent('stage-lost'));
+  };
+
+  /// Keeps the picture in step with the display: it gets softer where the graphics chip cannot keep up, and where even
+  /// that does not help the page goes on with its still pictures.
+  const keepUp = (step: number) => {
+    if (step > 26) slow++;
+    else quick++;
+    if (step > 55) stuck++;
+    if (slow > 20 && slow > quick * 0.5 && scale > 0.6) {
+      scale *= 0.8;
+      slow = quick = stuck = 0;
+    } else if (stuck > 45 && stuck > quick) giveUp();
+  };
+
+  /// Draws at the display's own rate while something is on the move and at half of it while the picture only lives on.
   const tick = (time: number) => {
     if (stopped || still) return;
     frame = requestAnimationFrame(tick);
@@ -569,15 +595,8 @@ export async function startStage(
     hand.alt = held(hand.alt + hand.falt * gone, -24, 48);
     hand.faz *= Math.exp(-gone * 3.2);
     hand.falt *= Math.exp(-gone * 3.2);
-    if (!calm && step > 0 && step < 200) {
-      if (step > 26) slow++;
-      else quick++;
-      if (slow > 20 && slow > quick * 0.5 && scale > 0.6) {
-        scale *= 0.8;
-        slow = quick = 0;
-      }
-    }
-    draw();
+    if (!calm && step > 0 && step < 200) keepUp(step);
+    if (!stopped) draw();
   };
 
   const wake = () => {
@@ -596,8 +615,7 @@ export async function startStage(
   addEventListener('resize', resized);
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
-    stopped = true;
-    canvas.dispatchEvent(new CustomEvent('stage-lost'));
+    giveUp();
   });
 
   draw();

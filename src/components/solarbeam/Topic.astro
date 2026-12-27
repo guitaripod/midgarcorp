@@ -30,6 +30,8 @@ const pictures = shots.map(({ name, alt, says }) => {
     img: figure(`/screenshots/solarbeam/web-${name}.webp`, w, h, alt),
   };
 });
+/// A picture has its own width from a window that is a little wider on, and most of a narrower one.
+const sizes = (across: string) => `(min-width: ${Number.parseInt(across) + 4}rem) ${across}, 90vw`;
 const slim = pictures.filter(({ kind }) => kind !== 'broad');
 const broad = pictures.filter(({ kind }) => kind === 'broad');
 const rows = [slim, broad].filter((row) => row.length > 0);
@@ -63,7 +65,7 @@ const filled = Astro.slots.has('on');
           <div class="row" role="group" aria-label="Pictures" data-row>
             {row.map(({ img, says, across, kind, bare }) => (
               <figure class:list={[kind, { bare }]} style={`--across:${across}`}>
-                <img {...img} sizes={`(min-width: 700px) ${across}, 90vw`} />
+                <img {...img} sizes={sizes(across)} />
                 <figcaption>{says}</figcaption>
               </figure>
             ))}
