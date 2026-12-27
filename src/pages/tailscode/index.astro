@@ -841,6 +841,14 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     overflow-x: clip;
   }
 
+  .edge {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 21;
+    height: 12px;
+    mask-image: linear-gradient(#000, transparent);
+  }
+
   html[data-story] .bar {
     --edge: max(var(--side), 50vw - max(38.75rem, 69svh));
     padding-inline: var(--edge);

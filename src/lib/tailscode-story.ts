@@ -198,6 +198,26 @@ class Projector {
   }
 }
 
+/// Colours what the browser draws above the page like the top of the page's sky. Safari on an iPhone no longer
+/// reads `theme-color`: it takes the colour of whatever stands fixed at the window's upper edge, and looks once,
+/// when that comes, so a strip of the new colour takes the place of the old one there.
+function tinge(meta: HTMLMetaElement | null): (colour: string) => void {
+  const looks = CSS.supports('-webkit-touch-callout', 'none');
+  let strip: HTMLElement | undefined;
+  let shown = '';
+  return (colour) => {
+    if (colour === shown) return;
+    shown = colour;
+    if (meta) meta.content = colour;
+    if (!looks) return;
+    strip?.remove();
+    strip = document.createElement('div');
+    strip.className = 'edge';
+    strip.style.backgroundColor = colour;
+    document.body.append(strip);
+  };
+}
+
 /// Starts the day where the page is dressed for it (`data-story` on the root, which a line in the page's head
 /// decides before anything is painted). Says whether it did.
 export function startStory(root = document.documentElement): boolean {
@@ -215,6 +235,7 @@ export function startStory(root = document.documentElement): boolean {
   const marks = [...document.querySelectorAll<HTMLAnchorElement>('[data-rail] a')];
   const labels = [...document.querySelectorAll<HTMLElement>('[data-house]')];
   const tint = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const colour = tinge(tint);
 
   const pages: Page[] = sections.map((section, i) => ({
     hour: day[i],
@@ -578,7 +599,7 @@ export function startStory(root = document.documentElement): boolean {
       else delete bar.dataset.over;
     }
     const top = morning ? after.top : down > pages.length - 0.5 ? PLAIN : pages[page].hour.top;
-    if (tint && tint.content !== top) tint.content = top;
+    colour(top);
     if (telling || lifting) ask();
   };
 
