@@ -40,7 +40,7 @@ ${SHARED}${PANE}
 out vec4 shown;
 uniform sampler2D uFrom, uGlow;
 uniform vec2 uSize;
-uniform float uClock, uBloom, uLight, uCleared;
+uniform float uClock, uBloom, uLight, uCleared, uBare;
 vec3 film(vec3 x) {
   x = max(x, 0.0) * uLight;
   float peak = max(max(x.r, x.g), max(x.b, 1e-5));
@@ -50,6 +50,7 @@ vec3 film(vec3 x) {
 }
 void main() {
   vec2 uv = gl_FragCoord.xy / uSize;
+  if (uBare > 0.5) { shown = vec4(vec3(textureLod(uFrom, uv, 0.0).a), 1.0); return; }
   float own = uCleared > 0.0 ? 1.0 - uCleared * within((uv - 0.5) * vec2(uSize.x / uSize.y, 1.0)) : 1.0;
   vec3 c = textureLod(uFrom, uv, 0.0).rgb + textureLod(uGlow, uv, 0.0).rgb * uBloom * own;
   vec2 q = uv - 0.5;
@@ -62,7 +63,8 @@ void main() {
 
 const STEPS = 6;
 
-export async function finish(gl: WebGL2RenderingContext) {
+/// With `bare` the picture says how much of each point something solid covers, white on black, and not how it looks.
+export async function finish(gl: WebGL2RenderingContext, bare = false) {
   const [less, more, end] = await Promise.all([
     program(gl, FULL, down),
     program(gl, FULL, up),
@@ -92,7 +94,7 @@ export async function finish(gl: WebGL2RenderingContext) {
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, from.frame);
       gl.viewport(0, 0, width, height);
-      gl.clearColor(0, 0, 0, 1);
+      gl.clearColor(0, 0, 0, bare ? 0 : 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
       return from;
     },
@@ -147,6 +149,7 @@ export async function finish(gl: WebGL2RenderingContext) {
       gl.uniform1f(end.at('uClock'), clock);
       gl.uniform1f(end.at('uBloom'), 1 / steps.length);
       gl.uniform1f(end.at('uLight'), light);
+      gl.uniform1f(end.at('uBare'), bare ? 1 : 0);
       setPane(gl, end, pane, INSIDE);
       gl.uniform1f(end.at('uCleared'), pane ? cleared : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

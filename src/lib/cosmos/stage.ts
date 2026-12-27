@@ -8,7 +8,7 @@ import { field } from './field';
 import { finish } from './finish';
 import { dress, fetched, held, paint, smooth, type Paint } from './gl';
 import { ground } from './ground';
-import { moment, type Moment } from './journey';
+import { moment, type Moment, type Shape } from './journey';
 import { apart, moonlit, shooting, type Name } from './night';
 import { BOTH, INSIDE, OUTSIDE, type Pane } from './pane';
 import { rock } from './rock';
@@ -76,6 +76,14 @@ export interface Start {
   still?: boolean;
   /** Leaves out the streaks of speed between two pages, for a picture taken there. */
   calm?: boolean;
+  /** Another sky than the reader's own: where it is looked at from, when and which way. */
+  sight?: Pick<Tonight, 'lat' | 'lon' | 'when' | 'az' | 'alt'>;
+  /** Puts what stands in the window where a picture needs it, after the journey has had its say. */
+  pose?(made: Moment, shape: Shape): void;
+  /** Draws every pixel it is asked for, for a picture that is drawn once and kept. */
+  fine?: boolean;
+  /** Draws how much of each point something solid covers, to cut it out of its picture by. */
+  bare?: boolean;
   /** The phone's glass, so the brightest of the sky can stand behind it from the beginning. */
   glass?: Rect;
   /** Hears which names stand where, and which way the reader looks, in degrees east of north. */
@@ -154,11 +162,13 @@ export async function startStage(
   };
   const narrow = measure().width < 700;
   const most = narrow ? 2 : 1.75;
-  let scale = Math.min(
-    devicePixelRatio || 1,
-    most,
-    Math.sqrt((narrow ? 2.6e6 : 5.2e6) / (measure().width * measure().height))
-  );
+  let scale = start.fine
+    ? devicePixelRatio
+    : Math.min(
+        devicePixelRatio || 1,
+        most,
+        Math.sqrt((narrow ? 2.6e6 : 5.2e6) / (measure().width * measure().height))
+      );
 
   const pictures = new Map<string, Promise<WebGLTexture>>();
   const picture = (name: string, how: Paint = {}) => {
@@ -184,7 +194,7 @@ export async function startStage(
   const [sky, land, end, bytes, figures, zones] = await Promise.all([
     dome(gl),
     ground(gl, full),
-    finish(gl),
+    finish(gl, start.bare),
     fetch(file('stars.bin')).then((answer) => answer.arrayBuffer()),
     fetch(file('figures.json')).then((answer) => answer.json() as Promise<Figure[]>),
     fetch(file('zones.json')).then((answer) => answer.json() as Promise<Zones>),
@@ -284,7 +294,9 @@ export async function startStage(
   const zone = start.zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const now = start.now ?? new Date();
   const where = placed(zones, zone, now.getTimezoneOffset());
-  const night = darkness(now, where.lat, where.lon);
+  const night = start.sight
+    ? { when: start.sight.when, now: false }
+    : darkness(now, where.lat, where.lon);
   const lights = brightest(bytes);
   const famous = figures.filter(({ id }) => KNOWN[id]).sort((a, b) => KNOWN[b.id] - KNOWN[a.id]);
   const { planets, moon, sun } = wanderers(night.when);
@@ -297,6 +309,7 @@ export async function startStage(
     ...night,
     alt: high,
     az: best({ ...where, ...night }, lights, figures, high, focal, aim(start.glass, box)),
+    ...start.sight,
   };
 
   let at = 0;
@@ -320,9 +333,9 @@ export async function startStage(
 
   /// Where the window looks among the stars at a moment of the way.
   const looks = (made: Moment): { turn: Turn; tilt: number; az: number } => {
-    const sweep = 7 * Math.sin(clock * 0.09);
-    const az = tonight.az + sweep + hand.az;
-    const alt = held(tonight.alt + hand.alt + 1.4 * Math.sin(clock * 0.07), 2, 86);
+    const sweep = start.sight ? 0 : 1;
+    const az = tonight.az + 7 * sweep * Math.sin(clock * 0.09) + hand.az;
+    const alt = held(tonight.alt + hand.alt + 1.4 * sweep * Math.sin(clock * 0.07), 2, 86);
     const mine = look(
       tonight.when,
       tonight.lat,
@@ -403,6 +416,7 @@ export async function startStage(
     if (canvas.width !== size[0] || canvas.height !== size[1]) [canvas.width, canvas.height] = size;
     const grain = held(size[1] / 900, 0.85, 3);
     const made = moment(at, told, clock, box, year);
+    start.pose?.(made, box);
     const { turn, tilt, az } = looks(made);
     const lens = made.lens * smooth(OUT.after, OUT.after + OUT.lasts, out);
 
