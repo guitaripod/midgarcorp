@@ -75,35 +75,6 @@ const elsewhere: Record<string, string[]> = {
                 <Topic {...topic}>
                   <Orrery slot="on" />
                 </Topic>
-              ) : topic.id === 'guided-tour' ? (
-                <Topic {...topic}>
-                  <video
-                    slot="on"
-                    class="reel"
-                    data-on-screen
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    data-poster={files('tour-reel.webp')}
-                    width="1600"
-                    height="840"
-                    aria-label="Guided tours playing in Solar Beam: the Eagle Nebula’s pillars on iPhone, Rho Ophiuchi on iPad and Jupiter’s clouds on a second iPhone, each camera gliding to a stop while its words rise"
-                  >
-                    <source
-                      media="(max-width: 699px)"
-                      src={files('tour-phone.mov')}
-                      type='video/mp4; codecs="hvc1"'
-                    />
-                    <source
-                      media="(max-width: 699px)"
-                      src={files('tour-phone.webm')}
-                      type="video/webm"
-                    />
-                    <source src={files('tour-reel.mov')} type='video/mp4; codecs="hvc1"' />
-                    <source src={files('tour-reel.webm')} type="video/webm" />
-                  </video>
-                </Topic>
               ) : topic.id === 'ambient' ? (
                 <Topic {...topic} shots={[]}>
                   {topic.shots?.map((shot) => (
@@ -122,7 +93,7 @@ const elsewhere: Record<string, string[]> = {
                       sizes="(min-width: 768px) 46rem, 100vw"
                       width={duo.w}
                       height={duo.h}
-                      alt="Solar Beam on iPhone Duo: the outer display in front of the open inner display."
+                      alt="Solar Beam on two iPhone Duos: one open on its side with the winter sky across both pages, and one half folded like a laptop with the night of July 20, 1969 on its upper page and the hours of that night on its lower one."
                       loading="lazy"
                       decoding="async"
                     />
@@ -233,22 +204,6 @@ const elsewhere: Record<string, string[]> = {
 
   .old {
     height: 0;
-  }
-
-  .reel {
-    display: block;
-    width: min(100%, 58rem);
-    height: auto;
-    margin-inline: auto;
-    filter: drop-shadow(0 2rem 3rem #000000a6);
-  }
-
-  @media (max-width: 43.74em) {
-    .reel {
-      width: min(72vw, 19rem);
-      aspect-ratio: 600 / 1236;
-      object-fit: cover;
-    }
   }
 
   .duo {

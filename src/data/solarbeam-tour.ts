@@ -7,6 +7,8 @@ export interface Shot {
   name: string;
   alt: string;
   says: string;
+  /// The film in `screenshots/solarbeam/films` that plays on its screen while it is in view. The picture is its first frame.
+  film?: string;
 }
 
 export interface Topic {
@@ -35,17 +37,17 @@ export const tour: Topic[] = [
     shots: [
       {
         name: 'phone-sky',
-        alt: 'The Sky on iPhone as it opens: the Moon, Jupiter and Mars around the constellation Leo, with telescope pictures glowing between the stars.',
+        alt: 'The Sky on iPhone, facing south on a January evening: Orion in the middle, the Moon and Uranus above it, and telescope pictures glowing between the stars.',
         says: 'How it opens: over you, now.',
       },
       {
-        name: 'phone-sky-orion',
-        alt: 'The Orion Nebula filling an iPhone, with a card: Hubble, 1,350 light-years away, sets at five in the morning.',
+        name: 'phone-orion',
+        alt: 'The Orion Nebula filling an iPhone, with a card: Hubble, 1,350 light-years away, sets at 3:18 in the morning.',
         says: 'One card says what it is, how far away and when it sets.',
       },
       {
-        name: 'ipad-sky-hours',
-        alt: 'The Sky on iPad: the whole sky as a disc with the Milky Way across it, the Moon and three planets named, and a ribbon of the day set to eight in the evening.',
+        name: 'ipad-hours',
+        alt: 'The Sky on iPad: the whole sky as a disc with the Milky Way across it, the Moon and the planets named, and a ribbon of the day set to eight in the evening.',
         says: 'The whole dome over Helsinki, at the hour you choose.',
       },
     ],
@@ -84,9 +86,9 @@ export const tour: Topic[] = [
     plate: 'saturn',
     shots: [
       {
-        name: 'phone-sky',
-        alt: 'The Sky on iPhone with the hours of the night open under it.',
-        says: 'Every hour from 1900 to 2200.',
+        name: 'phone-night',
+        alt: 'The Sky on iPhone turned back to four minutes to eleven on the evening of July 20, 1969, over New York, with the hours of that night in a ribbon under the stars.',
+        says: 'New York, the night of the first Moon landing.',
       },
     ],
     points: [
@@ -113,18 +115,18 @@ export const tour: Topic[] = [
     plate: 'ascent',
     shots: [
       {
-        name: 'phone-sky',
-        alt: 'The Timeline on iPhone.',
+        name: 'phone-timeline',
+        alt: 'The Timeline on iPhone: a road of days with the Earth at its start, and rockets, the Moon’s phases, planets and a meteor shower standing along it.',
         says: 'The next days, with the rest running to the horizon.',
       },
       {
-        name: 'phone-sky-orion',
-        alt: 'The page of a launch on iPhone.',
+        name: 'phone-launch',
+        alt: 'The page of the launch IRIDE 1 on iPhone: its rocket standing beside the road of days, seven hours, three minutes and eleven seconds to go, what it carries, and buttons to follow it, watch it live and be woken for it.',
         says: 'A launch: its rocket, its cargo, its countdown.',
       },
       {
-        name: 'ipad-sky-hours',
-        alt: 'The Timeline on iPad.',
+        name: 'ipad-year',
+        alt: 'The Timeline on iPad from above: a year’s lap around the Sun with rockets, full Moons and an eclipse standing along it, and the list of what is next in a column beside it.',
         says: 'A whole year on an iPad, from above.',
       },
     ],
@@ -156,13 +158,13 @@ export const tour: Topic[] = [
     plate: 'orbit',
     shots: [
       {
-        name: 'phone-sky',
-        alt: 'A countdown to a launch on the Lock Screen of an iPhone.',
+        name: 'phone-lock',
+        alt: 'The Lock Screen of an iPhone with a countdown on it: IRIDE 1, 59 minutes and 39 seconds to go, its rocket beside it and the steps of the flight under it.',
         says: 'On the Lock Screen, to the second.',
       },
       {
-        name: 'phone-sky-orion',
-        alt: 'Widgets on the Home Screen of an iPhone.',
+        name: 'phone-widgets',
+        alt: 'Solar Beam’s widgets on the Home Screen of an iPhone: the rocket of the next launch with its countdown and three more events after it, tonight’s Moon at 80 percent, and the week ahead with what stands on each day.',
         says: 'What is next, on the Home Screen.',
       },
     ],
@@ -190,9 +192,9 @@ export const tour: Topic[] = [
     plate: 'eclipse',
     shots: [
       {
-        name: 'phone-sky',
-        alt: 'The page of the total solar eclipse of August 2, 2027 on iPhone.',
-        says: 'August 2, 2027, from where you are.',
+        name: 'phone-eclipse',
+        alt: 'The page of the total solar eclipse of August 2, 2027 on iPhone: the black Sun in its corona beside the Earth, a countdown of 218 days, and that the Moon covers all of the Sun at Gibraltar.',
+        says: 'August 2, 2027, from Gibraltar.',
       },
     ],
     points: [
@@ -218,14 +220,14 @@ export const tour: Topic[] = [
     plate: 'passing',
     shots: [
       {
-        name: 'asteroids-live',
-        alt: 'The live view at 20 lunar distances: the Earth in the middle, the Moon’s orbit, three rings of distance and the week’s asteroids on their paths, 2026 XE4 chosen at 0.95 lunar distances.',
+        name: 'phone-asteroids',
+        alt: 'The live view on iPhone: the Earth in the middle of its rings of distance, the asteroid 2026 XE4 chosen on its path, and a card that says it comes closer than the Moon in twelve minutes.',
         says: 'This week, out to twenty times as far as the Moon.',
       },
       {
-        name: 'asteroids-flyby',
-        alt: 'A Flyby at its closest point: the asteroid 2026 XT4 in front on its path, 140,679 miles from the Earth at 3.1 miles a second.',
-        says: 'A Flyby, at its closest.',
+        name: 'phone-flyby',
+        alt: 'A Flyby on iPhone: Apophis just in front on its path, the Earth behind it 24,975 miles away, closest in 32 minutes.',
+        says: 'Beside Apophis, half an hour before its closest.',
       },
     ],
     points: [
@@ -248,17 +250,17 @@ export const tour: Topic[] = [
     id: 'record',
     short: 'The Record',
     title: 'The close calls, before and ahead.',
-    lead: '2008 TC3, the first asteroid seen before it fell. Chelyabinsk, 440 kilotons in the air over a city. Apophis, 340 meters across, which passes inside the ring of geostationary satellites on April 13, 2029.',
+    lead: '2008 TC3, the first asteroid seen before it fell. Chelyabinsk, 441 kilotons in the air over a city. Apophis, 340 meters across, which passes inside the ring of geostationary satellites on April 13, 2029.',
     plate: 'beside',
     shots: [
       {
-        name: 'asteroids-record',
-        alt: '2008 TC3’s path ending in a ring over northern Sudan on October 7, 2008, the lights of the Nile and the Mediterranean on the night side.',
-        says: '2008 TC3, over Sudan.',
+        name: 'phone-record',
+        alt: 'The end of 2008 TC3’s Flyby on iPhone: its path stops over northern Sudan in a ring of light, and a card says that it burst 23 miles above the ground.',
+        says: '2008 TC3, the moment it burst over Sudan.',
       },
       {
-        name: 'asteroids-fireballs',
-        alt: 'Fireballs on the globe over Asia, Chelyabinsk ringed: February 15, 2013, 440 kilotons.',
+        name: 'phone-fireballs',
+        alt: 'The fireballs of 2013 on the globe on iPhone, Chelyabinsk ringed: February 15, 441 kilotons, 14.5 miles up, at 12 miles a second.',
         says: 'Every fireball NASA has placed since 1988.',
       },
     ],
@@ -281,8 +283,8 @@ export const tour: Topic[] = [
     plate: 'farther',
     shots: [
       {
-        name: 'ipad-webb-gallery',
-        alt: 'Webb’s nebulae on iPad: a grid of pictures, each with its title, instrument and distance.',
+        name: 'ipad-gallery',
+        alt: 'Webb’s nebulae on iPad: the Pillars of Creation, the Lion Nebula, the Carina Nebula and twenty more, each with its title, instrument and distance.',
         says: 'Nebulae, galaxies, star birth and the planets.',
       },
     ],
@@ -310,8 +312,8 @@ export const tour: Topic[] = [
     plate: 'telescope',
     shots: [
       {
-        name: 'phone-webb-status',
-        alt: 'Webb Status on iPhone: days in space, 50 °C on the sun side, −236 °C in the shade, and the temperature of every instrument.',
+        name: 'phone-status',
+        alt: 'Webb Status on iPhone: 1,828 days in space, 50 °C on the side that faces the Sun and −236 °C behind the shield, and the temperature of every instrument.',
         says: 'Webb’s own page, free.',
       },
     ],
@@ -325,7 +327,7 @@ export const tour: Topic[] = [
     shots: [
       {
         name: 'phone-apod',
-        alt: 'The Picture of the Day on iPhone: Webb’s Rho Ophiuchi, with the pictures of one and two years ago under it.',
+        alt: 'The Picture of the Day on iPhone: Webb’s Rho Ophiuchi, with the pictures of the days before it under it.',
         says: 'Today’s, and the ones from this date in other years.',
       },
     ],
@@ -351,6 +353,14 @@ export const tour: Topic[] = [
     title: 'A guide to every picture.',
     lead: 'Press play on a Picture of the Day. The camera glides to each thing worth a closer look, gold brackets lock on, and a few lines say what it is and why it matters.',
     plate: 'cliffs',
+    shots: [
+      {
+        name: 'phone-tour',
+        film: 'tour',
+        alt: 'A guided tour of Webb’s Cosmic Cliffs playing on iPhone: the camera glides from the spiked starlight at the top to the carved-out cavity and on to a lone spire of dust, and a few lines say what each of them is.',
+        says: 'The Cosmic Cliffs, in five stops.',
+      },
+    ],
     points: [
       {
         head: 'About a minute each',
@@ -382,7 +392,7 @@ export const tour: Topic[] = [
     shots: [
       {
         name: 'tv-ambient',
-        alt: 'Ambient Mode on Apple TV: Webb’s picture of young stars at every stage of their making, from edge to edge.',
+        alt: 'Ambient Mode on Apple TV: Webb’s Cosmic Cliffs from edge to edge, the time in a corner, and one line on how old their light is.',
         says: 'On the television, from edge to edge.',
       },
     ],
@@ -426,9 +436,14 @@ export const tour: Topic[] = [
     plate: 'field',
     shots: [
       {
+        name: 'mac-timeline',
+        alt: 'The Timeline on a MacBook Pro: the road of days running to the horizon, and the list of what is next in a column beside it.',
+        says: 'The Timeline, with its list beside the road.',
+      },
+      {
         name: 'mac-planetarium',
-        alt: 'The Planetarium on a MacBook Air.',
-        says: 'The Planetarium on a MacBook Air.',
+        alt: 'The Planetarium on a MacBook Pro: ten spheres of pictures on golden orbits around a sun.',
+        says: 'The Planetarium, a sphere to fly into for every kind of picture.',
       },
     ],
     points: [
@@ -450,9 +465,14 @@ export const tour: Topic[] = [
     plate: 'orbit',
     shots: [
       {
-        name: 'tv-ambient',
-        alt: 'Solar Beam on Apple TV.',
-        says: 'The Sky on a television.',
+        name: 'tv-sky',
+        alt: 'The Sky on Apple TV: Orion and the winter Milky Way across the screen, the star Cursa chosen with the remote, and a button that says Fly there.',
+        says: 'The remote walks from star to star.',
+      },
+      {
+        name: 'tv-timeline',
+        alt: 'The Timeline on Apple TV: the list of what is next on the left, and the road of days with a launch chosen on it, counting down.',
+        says: 'What is next in space, from the sofa.',
       },
     ],
   },
@@ -467,6 +487,11 @@ export const tour: Topic[] = [
         name: 'vision-surround',
         alt: 'Inside the Galaxies sphere on Apple Vision Pro: pictures float around the viewer against the Milky Way.',
         says: 'Inside the Galaxies sphere.',
+      },
+      {
+        name: 'vision-sky',
+        alt: 'The Sky in a window on Apple Vision Pro, as tall as the wall of a bedroom, with the hours of the night in a ribbon under it.',
+        says: 'The Sky, as large as the wall.',
       },
     ],
   },

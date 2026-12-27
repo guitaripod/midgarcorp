@@ -39,7 +39,7 @@ export const way: Stop[] = [
     top: '#04060d',
     film: {
       name: 'launch',
-      says: 'The Timeline: a road of days with rockets, moons and meteor showers on it. A launch is opened and followed, its countdown running.',
+      says: 'The Timeline: a year’s lap around the Sun comes down to a road of days, a launch opens with its countdown running, and then a rocket, the full Moon and Jupiter fill the screen in turn.',
     },
   },
   {
@@ -50,7 +50,7 @@ export const way: Stop[] = [
     top: '#020307',
     film: {
       name: 'eclipse',
-      says: 'The page of the total solar eclipse of August 2, 2027: its path over the Earth, and what it will look like where the viewer stands.',
+      says: 'A flight down the road of days to August 2, 2027: the page of the total solar eclipse with its countdown, and then the black Sun in its corona alone.',
     },
   },
   {
@@ -72,7 +72,7 @@ export const way: Stop[] = [
     top: '#04060c',
     film: {
       name: 'webb',
-      says: 'One pinch in the Sky: from the whole Milky Way down into the Eagle Nebula, on into Webb’s Pillars of Creation and to single stars behind them.',
+      says: 'One pinch in the Sky: from the whole Milky Way down into the Eagle Nebula, on into Webb’s Pillars of Creation, and all the way out again.',
     },
   },
   {
@@ -83,7 +83,7 @@ export const way: Stop[] = [
     top: '#04060c',
     film: {
       name: 'time',
-      says: 'The Sky turned back to the night of 20 July 1969: the date is chosen, and the Moon and the planets move to where they stood.',
+      says: 'The Sky turned back to the evening of July 20, 1969, and then on to the last evening of 2199: the light of the days goes by, and the Moon and the planets move to where they stand.',
     },
   },
   {
@@ -133,27 +133,27 @@ export const shelf: Kept[] = [
     picture: 'web-phone-planetarium',
     kind: 'phone',
     width: 735,
-    height: 1500,
+    height: 1523,
     title: 'The Planetarium',
     says: 'Ten spheres of pictures around a sun. Fly into one and they hang all around you.',
     topic: 'planetarium',
     alt: 'The Planetarium on iPhone: spheres on their orbits around a sun',
   },
   {
-    picture: 'web-ipad-webb-gallery',
+    picture: 'web-ipad-gallery',
     kind: 'pad',
-    width: 1150,
-    height: 1500,
+    width: 1800,
+    height: 1379,
     title: 'Everything Webb has shown',
     says: 'Every great picture with its story, its distance and who made it. Save it as a 4K wallpaper.',
     topic: 'gallery',
     alt: 'Webb’s nebulae on iPad, each picture with its title, instrument and distance',
   },
   {
-    picture: 'web-phone-webb-status',
+    picture: 'web-phone-status',
     kind: 'phone',
     width: 735,
-    height: 1500,
+    height: 1523,
     title: 'Where Webb is',
     says: 'Its days in space, its orbit, and how hot and how cold its two sides are.',
     topic: 'where-is-webb',
@@ -162,12 +162,12 @@ export const shelf: Kept[] = [
   {
     picture: 'web-mac-planetarium',
     kind: 'mac',
-    width: 1770,
-    height: 1150,
+    width: 1800,
+    height: 1086,
     title: 'At home on the Mac',
     says: 'A native app, with the day’s picture and the next launch in the menu bar.',
     topic: 'mac',
-    alt: 'The Planetarium on a MacBook Air',
+    alt: 'The Planetarium on a MacBook Pro',
   },
   {
     picture: 'web-vision-surround',

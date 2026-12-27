@@ -7,7 +7,8 @@ import { PLATE, PLATES } from '../../lib/solarbeam-still';
 
 /// One topic of the tour: its words, its devices standing before a plate of the sky, and what it comes down to. A
 /// phone that stands alone leaves the plate's own subject beside it; more of them share it, and a wide screen has a
-/// row to itself. What a topic has of its own goes on the plate through `on`, or under it.
+/// row to itself. A phone with a film plays it on its screen while it is in view. What a topic has of its own goes on
+/// the plate through `on`, or under it.
 export type Props = Topic;
 
 const { id, title, lead, points = [], shots = [], plate, fine } = Astro.props;
@@ -18,23 +19,26 @@ const wide = { ipad: '46rem', mac: '52rem', tv: '56rem', vision: '56rem' } as Re
   string
 >;
 
-const pictures = shots.map(({ name, alt, says }) => {
+const films = (name: string) => screenshotUrl(`/screenshots/solarbeam/films/${name}`);
+
+const pictures = shots.map(({ name, alt, says, film }) => {
   const { w, h } = facts[name];
   const device = name.slice(0, name.indexOf('-'));
   const across = wide[device] && w > h ? wide[device] : device === 'ipad' ? '26rem' : '17rem';
   return {
     says,
     across,
+    film: film && { says: alt, light: films(`${film}.av1.mp4`), plain: films(`${film}.mp4`) },
     kind: wide[device] && w > h ? 'broad' : device === 'ipad' ? 'pad' : 'slim',
-    bare: device === 'tv' || device === 'vision' || device === 'asteroids',
-    img: figure(`/screenshots/solarbeam/web-${name}.webp`, w, h, alt),
+    bare: device === 'tv' || device === 'vision',
+    img: figure(`/screenshots/solarbeam/web-${name}.webp`, w, h, film ? '' : alt),
   };
 });
 /// A picture has its own width from a window that is a little wider on, and most of a narrower one.
 const sizes = (across: string) => `(min-width: ${Number.parseInt(across) + 4}rem) ${across}, 90vw`;
 const slim = pictures.filter(({ kind }) => kind !== 'broad');
 const broad = pictures.filter(({ kind }) => kind === 'broad');
-const rows = [slim, broad].filter((row) => row.length > 0);
+const rows = [slim, ...broad.map((one) => [one])].filter((row) => row.length > 0);
 const filled = Astro.slots.has('on');
 ---
 
@@ -63,9 +67,27 @@ const filled = Astro.slots.has('on');
         <slot name="on" />
         {rows.map((row) => (
           <div class="row" role="group" aria-label="Pictures" data-row>
-            {row.map(({ img, says, across, kind, bare }) => (
+            {row.map(({ img, says, across, kind, bare, film }) => (
               <figure class:list={[kind, { bare }]} style={`--across:${across}`}>
-                <img {...img} sizes={sizes(across)} />
+                <div class="held">
+                  <img {...img} sizes={sizes(across)} />
+                  {film && (
+                    <video
+                      data-on-screen
+                      muted
+                      loop
+                      playsinline
+                      disablepictureinpicture
+                      preload="none"
+                      width="880"
+                      height="1912"
+                      aria-label={film.says}
+                    >
+                      <source type='video/mp4; codecs="av01.0.08M.08"' src={film.light} />
+                      <source type="video/mp4" src={film.plain} />
+                    </video>
+                  )}
+                </div>
                 <figcaption>{says}</figcaption>
               </figure>
             ))}
@@ -153,7 +175,8 @@ const filled = Astro.slots.has('on');
     align-items: flex-end;
     justify-content: safe center;
     gap: clamp(1.5rem, 4vw, 3.5rem);
-    overflow-x: auto;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
@@ -169,10 +192,25 @@ const filled = Astro.slots.has('on');
     scroll-snap-align: center;
   }
 
+  .held {
+    position: relative;
+  }
+
   figure img {
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  /* The screen of an iPhone 17 Pro Max in the bezel of the `frames` command. */
+  video {
+    position: absolute;
+    left: 3.7815%;
+    top: 1.5546%;
+    width: 92.437%;
+    height: 96.9246%;
+    object-fit: cover;
+    border-radius: 15.6% / 7.2%;
   }
 
   .bare img {

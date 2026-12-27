@@ -1,63 +1,107 @@
 {
-  "asteroids-fireballs": {
-    "w": 1179,
-    "h": 1474
+  "ipad-gallery": {
+    "w": 1800,
+    "h": 1379
   },
-  "asteroids-flyby": {
-    "w": 1179,
-    "h": 1474
+  "ipad-hours": {
+    "w": 1800,
+    "h": 1379
   },
-  "asteroids-live": {
-    "w": 1179,
-    "h": 1474
-  },
-  "asteroids-record": {
-    "w": 1179,
-    "h": 1474
-  },
-  "hero-planetarium": {
-    "w": 2880,
-    "h": 1020
-  },
-  "ipad-webb-gallery": {
-    "w": 1150,
-    "h": 1500
+  "ipad-year": {
+    "w": 1800,
+    "h": 1379
   },
   "mac-planetarium": {
-    "w": 1770,
-    "h": 1150
+    "w": 1800,
+    "h": 1086
+  },
+  "mac-sky": {
+    "w": 1800,
+    "h": 1086
+  },
+  "mac-timeline": {
+    "w": 1800,
+    "h": 1086
   },
   "phone-apod": {
     "w": 735,
-    "h": 1500
+    "h": 1523
   },
-  "phone-planetarium-inside": {
+  "phone-asteroids": {
     "w": 735,
-    "h": 1500
+    "h": 1523
+  },
+  "phone-eclipse": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-fireballs": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-flyby": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-launch": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-lock": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-night": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-orion": {
+    "w": 735,
+    "h": 1523
   },
   "phone-planetarium": {
     "w": 735,
-    "h": 1500
+    "h": 1523
   },
-  "phone-sky-orion": {
-    "w": 727,
-    "h": 1500
+  "phone-record": {
+    "w": 735,
+    "h": 1523
   },
   "phone-sky": {
-    "w": 727,
-    "h": 1500
-  },
-  "phone-webb-status": {
     "w": 735,
-    "h": 1500
+    "h": 1523
   },
-  "ipad-sky-hours": {
-    "w": 1800,
-    "h": 1281
+  "phone-status": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-timeline": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-tour": {
+    "w": 735,
+    "h": 1523
+  },
+  "phone-widgets": {
+    "w": 735,
+    "h": 1523
   },
   "tv-ambient": {
     "w": 2400,
     "h": 1350
+  },
+  "tv-sky": {
+    "w": 2400,
+    "h": 1350
+  },
+  "tv-timeline": {
+    "w": 2400,
+    "h": 1350
+  },
+  "vision-sky": {
+    "w": 2000,
+    "h": 1125
   },
   "vision-surround": {
     "w": 2000,
