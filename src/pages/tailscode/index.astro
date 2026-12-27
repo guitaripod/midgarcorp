@@ -27,7 +27,7 @@ const topics = [...tour.map(({ id }) => id), 'ratings'].join(' ');
 const installLine =
   'curl -fsSL https://raw.githubusercontent.com/guitaripod/tailscode-server/master/install.sh | bash';
 
-const [yearly, once] = c.pricing?.tiers ?? [];
+const [yearly, once, monthly] = c.pricing?.tiers ?? [];
 const at = Object.fromEntries(day.map((hour) => [hour.id, hour])) as Record<string, Hour>;
 
 /// How much work the open repository shows, as the site already counts it.
@@ -237,7 +237,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
         <div class="pro">
           <h3>{c.pricing?.premium.title}</h3>
           <p class="price">{yearly.price}<span> a year</span></p>
-          <p class="term">{yearly.note}. Or {once.price} once.</p>
+          <p class="term">{yearly.note}. Or {once.price} once, or {monthly.price} a month.</p>
           <ul>{c.pricing?.premium.items.map((item) => <li>{item}</li>)}</ul>
         </div>
       </div>

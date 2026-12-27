@@ -166,7 +166,7 @@ describe('Flaccy page', () => {
     expect(all).toContain('Make a Playlist');
   });
 
-  it('states that the yearly plan renews', () => {
-    expect(page).toContain('The yearly plan renews automatically');
+  it('states that the yearly and monthly plans renew', () => {
+    expect(page).toContain('The yearly and monthly plans renew automatically');
   });
 });

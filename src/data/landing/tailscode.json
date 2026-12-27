@@ -153,9 +153,16 @@
         "amount": 79.99,
         "period": "one-time",
         "note": "No renewal"
+      },
+      {
+        "name": "Pro by the month",
+        "price": "$7.99",
+        "amount": 7.99,
+        "period": "month",
+        "note": "Renews until canceled"
       }
     ],
-    "footnote": "Pro by the year renews until you cancel, with a reminder a week before, and after the third payment it is yours for good. One purchase covers iPhone, iPad and Mac on the same Apple Account. Bought Pro before 2.0? It is yours and nothing changes. The Linux client and the Mac build you compile yourself are free, open-source and complete."
+    "footnote": "Pro by the year renews until you cancel, with a reminder a week before, and after the third payment it is yours for good. Pro by the month renews until you cancel. One purchase covers iPhone, iPad and Mac on the same Apple Account. Bought Pro before 2.0? It is yours and nothing changes. The Linux client and the Mac build you compile yourself are free, open-source and complete."
   },
   "faq": [
     {
@@ -216,7 +223,7 @@
     },
     {
       "q": "What does Pro add?",
-      "a": "Tailscode Pro adds sending, approving and answering, unlimited servers in one list, a Live Activity for every running session on iPhone and the delegate board, a beta that hands routine tasks to a cheaper model and lets a verifier decide. It is $39.99 a year, with a reminder a week before every renewal, and after the third payment it is yours for good. You can also pay $79.99 once. iPhone, iPad and Mac share one purchase on the same Apple Account, and a Pro bought before 2.0 stays yours."
+      "a": "Tailscode Pro adds sending, approving and answering, unlimited servers in one list, a Live Activity for every running session on iPhone and the delegate board, a beta that hands routine tasks to a cheaper model and lets a verifier decide. It is $39.99 a year, with a reminder a week before every renewal, and after the third payment it is yours for good. You can also pay $79.99 once, or $7.99 a month, which stops whenever you like and never becomes yours. iPhone, iPad and Mac share one purchase on the same Apple Account, and a Pro bought before 2.0 stays yours."
     },
     {
       "q": "Where do pictures and clips get made?",
@@ -257,5 +264,5 @@
   },
   "macAppStoreUrl": "https://apps.apple.com/app/id6791660932",
   "ctaLine": "Your agent is already working. Watch it from anywhere.",
-  "pricingNote": "Free to watch and open source under the GPL. Pro adds sending, approving and answering, unlimited servers and a Live Activity per session: $39.99 a year, yours for good after the third payment, or $79.99 once, across iPhone, iPad and Mac."
+  "pricingNote": "Free to watch and open source under the GPL. Pro adds sending, approving and answering, unlimited servers and a Live Activity per session: $39.99 a year, yours for good after the third payment, $79.99 once, or $7.99 a month, across iPhone, iPad and Mac."
 }
