@@ -273,6 +273,7 @@ vec3 lightAt(float az, float el, float grain) {
   float sum = 0.0, core = 0.0;
   for (int i = 0; i < 15; i++) {
     float n = float(i), gone = uBeam.x - uWay * n * 0.0085;
+    if (i == 0) gone = clamp(gone, 0.0, 1.0);
     if (gone < 0.0 || gone > 1.0) continue;
     float far = exp(mix(1.75, 4.72, gone));
     float x = mix(uBeam.y, 13.7, smoothstep(0.0, 1.0, gone));
