@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import manifest from '../../src/data/screenshot-variants.json';
-import solarbeam from '../../src/data/landing/solarbeam.json';
 import flaccy from '../../src/data/landing/flaccy.json';
 
 const ROOT = process.cwd();
@@ -11,13 +10,13 @@ const onDisk = (rel: string) => fs.existsSync(path.join(ROOT, 'public', rel.repl
 const variants = manifest as Record<string, number[]>;
 const appRoute = read('src', 'pages', '[app].astro');
 
-/// The page's markup without the words in it that only look like a company speaking: the Webb
-/// sphere Our Solar System, US dollars, the en-US locale and the first line of Flaccy's demo song.
+/// The page's markup without the words in it that only look like a company speaking: US dollars, the
+/// en-US locale and the first line of Flaccy's demo song.
 const voice = (page: string) =>
   page
     .split('<style>')[0]
     .replace(/\s+/g, ' ')
-    .replace(/Our Solar System|US dollars|'en-US'|We are the miles we never squandered/g, '');
+    .replace(/US dollars|'en-US'|We are the miles we never squandered/g, '');
 
 /// Every webp the page names under /screenshots/, as its public path.
 const figures = (page: string) => [
@@ -29,16 +28,6 @@ const figures = (page: string) => [
 ];
 
 const PAGES = [
-  {
-    slug: 'solarbeam',
-    font: '/fonts/instrument-serif-latin.woff2',
-    prefixed: (page: string) =>
-      [...page.matchAll(/\b(?:phone|pad|mac|screen)\('([^']+)'\)/g)].map((m) => {
-        const kind = m[0].split('(')[0];
-        const name = { phone: 'phone-', pad: 'ipad-', mac: 'mac-', screen: '' }[kind] + m[1];
-        return `/screenshots/solarbeam/web-${name}.webp`;
-      }),
-  },
   {
     slug: 'masterofflags',
     font: '/fonts/fraunces-400-800-latin.woff2',
@@ -92,33 +81,6 @@ describe.each(PAGES)('$slug landing page', ({ slug, font, prefixed }) => {
   it('marks up a rating only beside a visible one', () => {
     expect(page).toContain('ratingShown: showsRating');
     expect(page).toContain('showsRating && ');
-  });
-});
-
-describe('Solar Beam page', () => {
-  const page = read('src', 'pages', 'solarbeam', 'index.astro').replace(/\s+/g, ' ');
-
-  it('keeps the ESA/Webb licence and the independence line', () => {
-    expect(page).toContain('CC BY 4.0');
-    expect(page).toContain('not affiliated with or endorsed by NASA, ESA, CSA or STScI');
-  });
-
-  it('never calls the sunshield temperatures live', () => {
-    expect(page).toContain('commissioning readings');
-  });
-
-  it('never sells a Planetarium sphere on its own', () => {
-    expect(page).not.toMatch(/sphere(s)? (from|for) \$/i);
-    for (const retired of ['$6.99', '$14.99', '$19.99', '$39.99']) {
-      expect(page).not.toContain(retired);
-    }
-  });
-
-  it('textures every sphere of the drawing with a file that exists', () => {
-    const ids = [...page.matchAll(/id: '([a-z]+)', name:/g)].map((m) => m[1]);
-    expect(ids).toHaveLength(10);
-    for (const id of ids)
-      expect(onDisk(`/screenshots/solarbeam/spheres/${id}.webp`), id).toBe(true);
   });
 });
 
