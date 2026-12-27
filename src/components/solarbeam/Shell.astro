@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import GetSolarBeam from './GetSolarBeam.astro';
 import { landingApps, type LandingApp } from '@data/landing';
+import { privacyUrlFor } from '@utils/app-links';
 import { siblingApps } from '@utils/sibling-apps';
 import { markdownPath } from '@utils/llms';
 import { breadcrumbList } from '@utils/structured-data';
@@ -58,6 +59,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     data-bar
     data-quiet={lands ? '' : undefined}
     data-over={lands ? undefined : 'paper'}
+    data-worn={lands ? undefined : ''}
   >
     <Mark class="mark">
       <a href={home}>
@@ -100,7 +102,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
         <a href={`${home}features/`}>Everything it does</a>
         <a href="https://solarbeam.midgarcorp.cc/">Solar Beam on the web</a>
         <a href={`${home}support/`}>Support</a>
-        <a href={`${home}privacy/`}>Privacy</a>
+        <a href={privacyUrlFor(app.slug)}>Privacy</a>
       </nav>
       <p class="credits">
         Pictures: NASA, ESA, CSA, STScI and the teams named with each one; ESA/Webb and ESA/Hubble

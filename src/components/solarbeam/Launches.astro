@@ -1,0 +1,23 @@
+---
+import launches from '@data/solarbeam-launches.json';
+import { launchesAfter } from '../../lib/solarbeam-launches';
+import Log from './Log.astro';
+
+/// The next launches whose hour is set, out of the list the app reads.
+const rows = launchesAfter(launches.next, Date.now())
+  .slice(0, 5)
+  .map(({ title, line, vehicle, place, at }) => ({
+    at,
+    what: title,
+    line,
+    beside: [vehicle, place].filter(Boolean).join(', '),
+  }));
+---
+
+{
+  rows.length > 0 && (
+    <Log title="The next to lift off" rows={rows}>
+      Launches move. This list is made anew every day, and the one in the app every ten minutes.
+    </Log>
+  )
+}

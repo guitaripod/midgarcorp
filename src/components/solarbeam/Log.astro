@@ -1,0 +1,158 @@
+---
+import { utcStamp } from '../../lib/webb-live';
+
+/// What is planned, a row for each: when it starts, what it is and what goes with it. The page is built with its times
+/// in UTC; the browser puts them in the reader's own, and marks what is running now and what is over.
+export interface Row {
+  at: string;
+  what: string;
+  /// A sentence on it, under its name.
+  line?: string;
+  beside: string;
+  /// How long it takes, for what can be running.
+  seconds?: number;
+}
+
+export interface Props {
+  title: string;
+  rows: Row[];
+}
+
+const { title, rows } = Astro.props;
+---
+
+<div class="log">
+  <h3>{title}</h3>
+  <ol>
+    {
+      rows.map(({ at, what, line, beside, seconds = 0 }) => (
+        <li data-planned={at} data-seconds={seconds}>
+          <time datetime={at}>{utcStamp(at)}</time>
+          <span class="what">
+            <strong>
+              {what}
+              <b hidden>now</b>
+            </strong>
+            {line && <span>{line}</span>}
+          </span>
+          <span class="beside">{beside}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p><slot /> <span data-zone>Times are in UTC.</span></p>
+</div>
+
+<script>
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-planned]')];
+  const stamp = new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+  const tick = () => {
+    const now = Date.now();
+    for (const row of rows) {
+      const start = Date.parse(row.dataset.planned ?? '');
+      const end = start + Number(row.dataset.seconds) * 1000;
+      const runs = now >= start && now < end;
+      row.toggleAttribute('data-past', now >= end && now >= start);
+      const badge = row.querySelector('b');
+      if (badge) badge.hidden = !runs;
+    }
+  };
+  for (const row of rows) {
+    const time = row.querySelector('time');
+    if (time) time.textContent = stamp.format(new Date(time.dateTime));
+  }
+  for (const zone of document.querySelectorAll('[data-zone]'))
+    zone.textContent = 'Times are in your own time zone.';
+  tick();
+  setInterval(tick, 60000);
+</script>
+
+<style>
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+  }
+
+  li {
+    display: grid;
+    gap: 0.1rem 1.5rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--rule);
+    line-height: 1.35;
+    color: var(--soft-ink);
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .what {
+    display: grid;
+    gap: 0.15rem;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  b {
+    display: inline-block;
+    margin-left: 0.6rem;
+    padding: 0 0.6rem;
+    border-radius: 1rem;
+    background: var(--sun);
+    color: var(--sun-ink);
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  b[hidden] {
+    display: none;
+  }
+
+  [data-past] {
+    opacity: 0.6;
+  }
+
+  p {
+    max-width: 52rem;
+    margin: 2rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--soft-ink);
+  }
+
+  p :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 43.75em) {
+    li {
+      grid-template-columns: 11.5rem minmax(0, 1fr) auto;
+    }
+
+    .beside {
+      max-width: 14rem;
+      text-align: right;
+    }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import { screenshotUrl } from '@data/landing';
+
+/// The star wheel at the head of the tour: the sky over the reader on paper, turned by hand to any hour. It is drawn in
+/// the browser, so a page without scripts goes without it.
+const files = Object.fromEntries(
+  ['stars.bin', 'figures.json', 'zones.json'].map((name) => [
+    name,
+    screenshotUrl(`/screenshots/solarbeam/stage/${name}`),
+  ])
+);
+---
+
+<div class="wheel" data-wheel data-files={JSON.stringify(files)}>
+  <canvas aria-hidden="true"></canvas>
+  <input type="range" min="0" max="1439" step="10" aria-label="Hour of the night sky" />
+  <p>
+    <output></output>
+    <span data-says></span>
+  </p>
+</div>
+
+<script>
+  import { startWheel, type Wheel } from '../../lib/solarbeam-wheel';
+
+  const box = document.querySelector('[data-wheel]') as HTMLElement;
+  const [canvas, hour, time, says] = ['canvas', 'input', 'output', '[data-says]'].map((part) =>
+    box.querySelector(part)
+  ) as [HTMLCanvasElement, HTMLInputElement, HTMLOutputElement, HTMLElement];
+  const files = JSON.parse(box.dataset.files ?? '{}') as Record<string, string>;
+  const clock = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  let wheel: Wheel | undefined;
+
+  const told = (moment: Date, place: string, now: boolean) => {
+    const over = place ? `The sky over ${place}` : 'The sky over you';
+    time.textContent = clock.format(moment);
+    says.textContent = `${over}${now ? ', right now' : ''}. Turn it.`;
+    hour.setAttribute('aria-valuetext', clock.format(moment));
+    hour.value = String(moment.getHours() * 60 + moment.getMinutes());
+  };
+  startWheel(canvas, (name) => files[name], told, getComputedStyle(box).fontFamily)
+    .then((made) => {
+      wheel = made;
+      box.dataset.up = '';
+    })
+    .catch(() => (box.hidden = true));
+  hour.addEventListener('input', () => wheel?.turnTo(Number(hour.value)));
+</script>
+
+<style>
+  .wheel {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+
+  canvas {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow:
+      0 0.1rem 0.3rem #10151f33,
+      0 2.5rem 5rem -1rem #14284a66;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  canvas:global([data-held]) {
+    cursor: grabbing;
+  }
+
+  input {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1;
+    width: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  input:focus-visible ~ p {
+    outline: 3px solid var(--ring);
+    outline-offset: 4px;
+    border-radius: 0.4rem;
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0 0.8rem;
+    min-height: 2.4rem;
+    margin: 1.4rem 0 0;
+    color: var(--soft-ink);
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  output {
+    font-size: 1.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  @media (scripting: none) {
+    .wheel {
+      display: none;
+    }
+  }
+</style>

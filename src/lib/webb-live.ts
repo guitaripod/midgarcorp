@@ -82,7 +82,8 @@ const world = (target: string) =>
         .replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
     : 'a small world of our own solar system';
 
-function sight({ target, category }: WebbVisit): string | undefined {
+/// What a visit looks at in words a reader knows, or nothing where the plan names only a proposal's shorthand.
+export function sight({ target, category }: WebbVisit): string | undefined {
   if (/solar system/i.test(category)) return world(target);
   const kind = KINDS.find(([says]) => says.test(category))?.[1];
   const [, catalogue = '', number = ''] = CATALOGUES.exec(target) ?? [];

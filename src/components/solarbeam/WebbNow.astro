@@ -1,0 +1,108 @@
+---
+import webbLive from '@data/webb-live.json';
+import {
+  daysInSpace,
+  sight,
+  sunshieldRange,
+  upcomingVisits,
+  visitLength,
+  type WebbLiveData,
+} from '../../lib/webb-live';
+import Log from './Log.astro';
+
+/// Webb's own figures and what stands on its plan this week. Both are as old as the last build, a day at most, and the
+/// browser puts the days in space right.
+const live = webbLive as WebbLiveData;
+const now = Date.now();
+const visits = upcomingVisits(live, now, 6).map((visit) => ({
+  at: visit.start,
+  what: sight(visit) ?? visit.target,
+  beside: `${visit.instrument.split(' ')[0]}, ${visitLength(visit.seconds)}`,
+  seconds: visit.seconds,
+}));
+const mission = live.status;
+const figures = mission
+  ? [
+      {
+        value: daysInSpace(mission.launchIso, now).toLocaleString('en-US'),
+        says: 'days in space',
+        days: mission.launchIso,
+      },
+      { value: '1.5 million km', says: 'from the Earth' },
+      {
+        value: `${mission.mirrorDiameterM} m`,
+        says: `across its mirror, in ${mission.mirrorSegments} gold-coated pieces`,
+      },
+      {
+        value: sunshieldRange(mission),
+        says: 'on the two sides of its sunshield, by NASA’s commissioning readings',
+      },
+    ]
+  : [];
+const source =
+  live.schedule?.sourceUrl ?? 'https://www.stsci.edu/jwst/science-execution/observing-schedules';
+---
+
+<div class="webb">
+  {
+    figures.length > 0 && (
+      <dl>
+        {figures.map(({ value, says, days }) => (
+          <div>
+            <dt data-webb-days={days}>{value}</dt>
+            <dd>{says}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  {
+    visits.length > 0 && (
+      <Log title="What it looks at this week" rows={visits}>
+        The plan comes from the
+        <a href={source} target="_blank" rel="noopener noreferrer">
+          Space Telescope Science Institute
+        </a>
+        and is fetched every day.
+      </Log>
+    )
+  }
+</div>
+
+<script>
+  const days = document.querySelector<HTMLElement>('[data-webb-days]');
+  if (days) {
+    const since = Date.now() - Date.parse(days.dataset.webbDays ?? '');
+    days.textContent = Math.floor(since / 86400000).toLocaleString('en-US');
+  }
+</script>
+
+<style>
+  .webb {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1.5rem 2rem;
+    margin: 0;
+  }
+
+  dt {
+    font-size: 2.375rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0.35rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--soft-ink);
+  }
+</style>

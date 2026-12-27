@@ -1,0 +1,245 @@
+---
+import { screenshotUrl } from '@data/landing';
+import fall from '@data/solarbeam-fall.json';
+
+/// The film of the fall, drawn by the app's own camera from the whole sky into Webb's Pillars of Creation, and the five
+/// places it rests at. `field` is how many degrees of the sky are across the picture there; `solarbeam-fall.json` holds
+/// the same for every moment of the film, so the light on the gauge beside it goes with it.
+const stops = [
+  {
+    field: 105,
+    name: 'The sky over Los Angeles',
+    text: 'A July night, half past midnight. The Milky Way stands on the southern horizon.',
+  },
+  {
+    field: 5.5,
+    name: 'Three nebulae in one picture',
+    text: 'ESO’s VLT Survey Telescope caught them together, in a strip eleven full Moons long.',
+  },
+  {
+    field: 0.42,
+    name: 'The Eagle Nebula',
+    text: 'Inside that strip hangs ESO’s closer picture, about as wide as one full Moon.',
+  },
+  {
+    field: 0.11,
+    name: 'The Pillars of Creation',
+    text: 'Inside that one hangs Webb’s, where it really is.',
+  },
+  {
+    field: 0.02,
+    name: 'Behind the first pillar',
+    text: 'Five thousand times closer than where you began, and there is more to see.',
+  },
+];
+const files = (name: string) => screenshotUrl(`/screenshots/solarbeam/${name}`);
+---
+
+<div class="fall">
+  <video
+    data-on-screen
+    data-fall
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={files('sky-fall.webp')}
+    width="1080"
+    height="1350"
+    aria-label="One continuous fall in Solar Beam: from the night sky over Los Angeles into the Eagle Nebula, on into Webb’s Pillars of Creation and down to the stars behind the first pillar"
+  >
+    <source
+      media="(max-width: 639px)"
+      src={files('sky-fall-phone.mp4')}
+      type='video/mp4; codecs="hvc1"'
+    />
+    <source media="(max-width: 639px)" src={files('sky-fall-phone.webm')} type="video/webm" />
+    <source src={files('sky-fall.mp4')} type='video/mp4; codecs="hvc1"' />
+    <source src={files('sky-fall.webm')} type="video/webm" />
+  </video>
+  <ol data-fall-gauge data-rate={fall.rate} data-fields={JSON.stringify(fall.fields)}>
+    {
+      stops.map(({ field, name, text }) => (
+        <li data-field={field}>
+          <span>{field}°</span>
+          <div>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  const film = document.querySelector<HTMLVideoElement>('[data-fall]');
+  const gauge = document.querySelector<HTMLElement>('[data-fall-gauge]');
+
+  /// Moves the light on the gauge with the film and lights the stop it is nearest to. The line is logarithmic between
+  /// its stops, as falling is.
+  function follow(film: HTMLVideoElement, gauge: HTMLElement) {
+    const rate = Number(gauge.dataset.rate);
+    const depths = (JSON.parse(gauge.dataset.fields ?? '[]') as number[]).map(Math.log);
+    const stops = [...gauge.querySelectorAll('li')];
+    const marks = stops.map((stop) => Math.log(Number(stop.dataset.field)));
+    let places: number[] = [];
+
+    const depth = () => {
+      const moment = film.currentTime * rate;
+      const index = Math.min(Math.floor(moment), depths.length - 1);
+      const next = depths[Math.min(index + 1, depths.length - 1)];
+      return depths[index] + (next - depths[index]) * Math.min(moment - index, 1);
+    };
+
+    const draw = () => {
+      const now = depth();
+      const below = marks.findIndex((mark) => now > mark);
+      const index = below < 0 ? marks.length - 1 : Math.max(below, 1);
+      const way = (marks[index - 1] - now) / (marks[index - 1] - marks[index]);
+      const share = Math.min(Math.max(way, 0), 1);
+      const place = places[index - 1] + (places[index] - places[index - 1]) * share;
+      gauge.style.setProperty('--at', `${place.toFixed(1)}px`);
+      const nearest = share < 0.5 ? index - 1 : index;
+      stops.forEach((stop, position) => stop.toggleAttribute('data-here', position === nearest));
+    };
+
+    const play = () => {
+      if (film.paused) return;
+      draw();
+      requestAnimationFrame(play);
+    };
+
+    new ResizeObserver(() => {
+      places = stops.map((stop) => stop.offsetTop + 18);
+      draw();
+    }).observe(gauge);
+    film.addEventListener('playing', () => {
+      gauge.toggleAttribute('data-live', true);
+      play();
+    });
+    film.addEventListener('seeked', draw);
+  }
+
+  if (film && gauge) follow(film, gauge);
+</script>
+
+<style>
+  .fall {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  }
+
+  ol {
+    --figure: 5rem;
+    --rail: calc(var(--figure) + 0.8rem);
+    position: relative;
+    display: grid;
+    gap: 1.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol::before {
+    content: '';
+    position: absolute;
+    left: var(--rail);
+    top: 0.9rem;
+    bottom: 2rem;
+    width: 1px;
+    background: #ffffff4d;
+  }
+
+  ol::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail) - 0.3rem);
+    top: -0.3rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 1.4rem 0.35rem #ffb454b3;
+    transform: translateY(var(--at, 0));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  ol[data-live]::after {
+    opacity: 1;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: var(--figure) minmax(0, 1fr);
+    gap: 2.2rem;
+  }
+
+  li > span {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-align: right;
+  }
+
+  h3 {
+    margin: 0.25rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.42;
+    color: var(--haze);
+  }
+
+  ol[data-live] li {
+    opacity: 0.6;
+    transition: opacity 0.35s;
+  }
+
+  ol[data-live] li[data-here] {
+    opacity: 1;
+  }
+
+  @media (max-width: 43.74em) {
+    .fall {
+      padding-inline: var(--side);
+    }
+
+    ol {
+      --figure: 4.2rem;
+    }
+
+    li {
+      gap: 1.9rem;
+    }
+
+    li > span {
+      font-size: 1.625rem;
+      line-height: 1.35;
+    }
+  }
+
+  @media (min-width: 56.25em) {
+    .fall {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+</style>

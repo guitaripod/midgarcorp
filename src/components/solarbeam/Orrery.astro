@@ -1,0 +1,184 @@
+---
+import { screenshotUrl } from '@data/landing';
+
+/// The Planetarium as a drawing of itself: its ten spheres in the textures the app wraps them in, on three orbits
+/// around a sun. `ring` picks the orbit and `angle` the place on it, in degrees from the right, clockwise, so a sphere in
+/// the lower half stands in front of the sun and is drawn larger.
+const spheres = [
+  { id: 'firstlight', name: 'First Light', ring: 0, angle: 200, glow: '#ffd48a' },
+  { id: 'nebulae', name: 'Nebulae', ring: 0, angle: 330, glow: '#f0a6ff' },
+  { id: 'galaxies', name: 'Galaxies', ring: 0, angle: 95, glow: '#b8c8ff' },
+  { id: 'starbirth', name: 'Star Birth', ring: 1, angle: 160, glow: '#ff9fc4' },
+  { id: 'solarsystem', name: 'Our Solar System', ring: 1, angle: 285, glow: '#ffd27a' },
+  { id: 'pictureofthemonth', name: 'Picture of the Month', ring: 1, angle: 40, glow: '#9ee7ff' },
+  { id: 'hubble', name: 'Hubble Classics', ring: 2, angle: 215, glow: '#c9b8ff' },
+  { id: 'apollo', name: 'Apollo', ring: 2, angle: 260, glow: '#e6e6e6' },
+  { id: 'mars', name: 'Mars', ring: 2, angle: 345, glow: '#ffb08a' },
+  { id: 'saturn', name: 'Saturn & Cassini', ring: 2, angle: 120, glow: '#f1dfb0' },
+];
+const ORBITS = [
+  { rx: 19, ry: 14 },
+  { rx: 32, ry: 25 },
+  { rx: 44, ry: 36 },
+];
+const placed = spheres.map(({ id, name, ring, angle, glow }) => {
+  const { rx, ry } = ORBITS[ring];
+  const turn = (angle * Math.PI) / 180;
+  const near = Math.sin(turn);
+  const place = {
+    x: `${(50 + rx * Math.cos(turn)).toFixed(2)}%`,
+    y: `${(47 + ry * near).toFixed(2)}%`,
+    size: `${(7.4 + ring * 0.8 + near * 1.8).toFixed(2)}%`,
+    glow,
+    tex: `url('${screenshotUrl(`/screenshots/solarbeam/spheres/${id}.webp`)}')`,
+    spin: `${70 + ring * 25}s`,
+  };
+  const style = Object.entries(place)
+    .map(([key, value]) => `--${key}:${value}`)
+    .join(';');
+  return { name, front: near > 0, style };
+});
+---
+
+<div class="orrery">
+  {ORBITS.map(({ rx, ry }) => <span class="orbit" style={`width:${rx * 2}%;height:${ry * 2}%`} />)}
+  <span class="sun"></span>
+  <ul>
+    {
+      placed.map(({ name, front, style }) => (
+        <li class:list={{ front }} {style}>
+          <span class="ball" />
+          <span class="name">{name}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .orrery {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .orbit,
+  .sun,
+  li {
+    position: absolute;
+    translate: -50% -50%;
+    border-radius: 50%;
+  }
+
+  .orbit,
+  .sun {
+    left: 50%;
+    top: 47%;
+  }
+
+  .orbit {
+    border: 1px solid #ffffff38;
+  }
+
+  .sun {
+    z-index: 2;
+    width: 13%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle at 42% 38%,
+      #fffbe8,
+      #ffe7a3 22%,
+      #f8c062 48%,
+      #d98a1f 74%,
+      #9a5a10
+    );
+    box-shadow:
+      0 0 3rem 0.5rem #ffc86e8c,
+      0 0 9rem 3rem #ffaa3c38;
+  }
+
+  li {
+    z-index: 1;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+  }
+
+  li.front {
+    z-index: 3;
+  }
+
+  .ball {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #111 var(--tex) 0 0 / auto 100% repeat-x;
+    box-shadow:
+      inset -0.9cqi -0.6cqi 1.8cqi #000000c7,
+      inset 0 0 0 1px #ffffff38,
+      inset 0.3cqi 0.25cqi 0.7cqi #ffffff4d,
+      0 0 2.2cqi 0.1cqi color-mix(in srgb, var(--glow) 55%, transparent);
+  }
+
+  .ball::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, #ffffff52, transparent 34%),
+      radial-gradient(circle at 70% 75%, transparent 45%, #0000008c);
+  }
+
+  .name {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 50%;
+    translate: -50%;
+    font-size: max(0.8125rem, 1.75cqi);
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+    color: #dfe5f0;
+    text-shadow: 0 0 0.6rem var(--void);
+  }
+
+  @media (max-width: 43.74em) {
+    .orrery {
+      aspect-ratio: 1;
+    }
+
+    .sun {
+      width: 15%;
+    }
+
+    li {
+      width: calc(var(--size) * 1.35);
+    }
+
+    .name {
+      width: 5.5rem;
+      white-space: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ball {
+      animation: spin var(--spin) linear infinite;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      background-position-x: 200%;
+    }
+  }
+</style>

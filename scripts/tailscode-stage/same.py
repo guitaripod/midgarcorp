@@ -42,6 +42,8 @@ PLACES = {
     "/tailscode/features/": [""],
     "/tailscode/support/": [""],
     "/tailscode/privacy/": [""],
+    "/solarbeam/": ["", "webb", "time", "screens", "pricing", "get"],
+    "/solarbeam/features/": ["", "timeline", "planetarium", "ratings"],
 }
 
 READ = """() => {

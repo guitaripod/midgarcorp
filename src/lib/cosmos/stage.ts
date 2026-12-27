@@ -74,6 +74,8 @@ export interface Start {
   /** Seconds the stage's own clock starts from, so a picture of it can be taken again. */
   clock?: number;
   still?: boolean;
+  /** Leaves out the streaks of speed between two pages, for a picture taken there. */
+  calm?: boolean;
   /** The phone's glass, so the brightest of the sky can stand behind it from the beginning. */
   glass?: Rect;
   /** Hears which names stand where, and which way the reader looks, in degrees east of north. */
@@ -414,7 +416,7 @@ export async function startStage(
       air: made.sky.air,
       veil: made.sky.veil,
       clock,
-      rush: made.sky.rush,
+      rush: start.calm ? 0 : made.sky.rush,
       falling: made.sky.air > 0.5 ? shooting(clock, box.ratio) : undefined,
     };
     const lune =

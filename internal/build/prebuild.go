@@ -30,6 +30,7 @@ func PreBuild() error {
 		"scripts/fetch-app-work.mjs",
 		"scripts/fetch-webb-live.mjs",
 		"scripts/fetch-passes.mjs",
+		"scripts/fetch-launches.mjs",
 		"scripts/fetch-blackwall.mjs",
 		"scripts/fetch-open-stats.mjs",
 		"scripts/fetch-ratings.mjs",

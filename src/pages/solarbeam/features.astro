@@ -1,0 +1,277 @@
+---
+import Constellation from '@components/solarbeam/Constellation.astro';
+import Fall from '@components/solarbeam/Fall.astro';
+import GetSolarBeam from '@components/solarbeam/GetSolarBeam.astro';
+import Launches from '@components/solarbeam/Launches.astro';
+import Orrery from '@components/solarbeam/Orrery.astro';
+import Room from '@components/solarbeam/Room.astro';
+import Shell from '@components/solarbeam/Shell.astro';
+import Topic from '@components/solarbeam/Topic.astro';
+import WebbNow from '@components/solarbeam/WebbNow.astro';
+import Wheel from '@components/solarbeam/Wheel.astro';
+import OnScreenVideos from '@components/OnScreenVideos.astro';
+import WorldRatings from '@components/landing/WorldRatings.astro';
+import { duoCombo } from '@data/duo';
+import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
+import { tour } from '@data/solarbeam-tour';
+import { ratingSource, showsWorld } from '../../lib/rating-words';
+
+export const prerender = true;
+
+const app = landingApps.find((a) => a.slug === 'solarbeam') as LandingApp;
+const title = 'Everything Solar Beam does';
+const description =
+  'The night sky by hand, launches and eclipses with their countdowns, asteroids live, every great Webb picture, guided tours and the Planetarium, one thing at a time.';
+
+const files = (name: string) => screenshotUrl(`/screenshots/solarbeam/${name}`);
+const duo = duoCombo('solarbeam');
+const world = showsWorld(app.worldRating) ? app.worldRating : undefined;
+const rated =
+  app.ratingCount >= 5
+    ? { average: app.rating, source: ratingSource(app.ratingCount, app.worldRating) }
+    : undefined;
+const topics = [...tour, ...(world ? [{ id: 'ratings', short: 'Ratings' }] : [])];
+
+/// Where a link of the old page led, for the parts that go by another name here.
+const elsewhere: Record<string, string[]> = {
+  sky: ['sky-map'],
+  'asteroids-live': ['asteroids'],
+};
+---
+
+<Shell {title} {description} page="tour">
+  <div class="tour">
+    <img
+      class="chart"
+      src={files('stage/atlas.svg')}
+      alt=""
+      width="2560"
+      height="1180"
+      fetchpriority="low"
+      decoding="async"
+    />
+    <div class="band open">
+      <div class="words">
+        <h1 class="headline">Everything it does.</h1>
+        <p>One thing at a time, from your own sky outward.</p>
+      </div>
+      <Wheel />
+    </div>
+
+    <div class="band rows">
+      <Constellation {topics} />
+      <div class="topics">
+        {
+          tour.map((topic) => (
+            <>
+              {elsewhere[topic.id]?.map((id) => (
+                <span {id} class="old" />
+              ))}
+              {topic.id === 'pictures-in-the-sky' ? (
+                <Topic {...topic}>
+                  <Fall slot="on" />
+                </Topic>
+              ) : topic.id === 'planetarium' ? (
+                <Topic {...topic}>
+                  <Orrery slot="on" />
+                </Topic>
+              ) : topic.id === 'guided-tour' ? (
+                <Topic {...topic}>
+                  <video
+                    slot="on"
+                    class="reel"
+                    data-on-screen
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster={files('tour-reel.webp')}
+                    width="1600"
+                    height="840"
+                    aria-label="Guided tours playing in Solar Beam: the Eagle Nebula’s pillars on iPhone, Rho Ophiuchi on iPad and Jupiter’s clouds on a second iPhone, each camera gliding to a stop while its words rise"
+                  >
+                    <source
+                      media="(max-width: 699px)"
+                      src={files('tour-phone.mov')}
+                      type='video/mp4; codecs="hvc1"'
+                    />
+                    <source
+                      media="(max-width: 699px)"
+                      src={files('tour-phone.webm')}
+                      type="video/webm"
+                    />
+                    <source src={files('tour-reel.mov')} type='video/mp4; codecs="hvc1"' />
+                    <source src={files('tour-reel.webm')} type="video/webm" />
+                  </video>
+                </Topic>
+              ) : topic.id === 'ambient' ? (
+                <Topic {...topic} shots={[]}>
+                  {topic.shots?.map((shot) => (
+                    <Room {...shot} />
+                  ))}
+                </Topic>
+              ) : (
+                <Topic {...topic}>
+                  {topic.id === 'timeline' && <Launches />}
+                  {topic.id === 'where-is-webb' && <WebbNow />}
+                  {topic.id === 'iphone-duo' && duo && (
+                    <img
+                      class="duo"
+                      src={duo.src}
+                      srcset={duo.srcset}
+                      sizes="(min-width: 768px) 46rem, 100vw"
+                      width={duo.w}
+                      height={duo.h}
+                      alt="Solar Beam on iPhone Duo: the outer display in front of the open inner display."
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </Topic>
+              )}
+            </>
+          ))
+        }
+        {
+          world && (
+            <section id="ratings" class="ratings">
+              <h2>Rated in {world.countries.length} countries.</h2>
+              <WorldRatings {world} />
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    <section id="get" class="band last">
+      <h2>Look up tonight.</h2>
+      <GetSolarBeam url={app.appStoreUrl} {rated} />
+    </section>
+  </div>
+  <OnScreenVideos />
+</Shell>
+
+<style>
+  .tour {
+    position: relative;
+    isolation: isolate;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: clip;
+  }
+
+  .chart {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    width: 100%;
+    height: 74rem;
+    max-width: none;
+    object-fit: cover;
+    mask-image: linear-gradient(rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.5) 60%, transparent);
+    pointer-events: none;
+  }
+
+  .open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 7.5rem 0 4rem;
+  }
+
+  .open .words {
+    position: relative;
+  }
+
+  .open .words::before {
+    content: '';
+    position: absolute;
+    inset: -5rem -4rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--paper) 55%, transparent);
+  }
+
+  .open .words p {
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    color: var(--soft-ink);
+  }
+
+  @media (min-width: 56.25em) {
+    .open {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      align-items: center;
+      gap: 3rem;
+      padding: 7rem 0 6rem;
+    }
+  }
+
+  .rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4.5rem 3.5rem;
+    padding-top: 2rem;
+  }
+
+  @media (min-width: 68.75em) {
+    .rows {
+      grid-template-columns: 13.5rem minmax(0, 1fr);
+      padding-top: 4rem;
+    }
+  }
+
+  @media (max-width: 68.74em) {
+    .chart {
+      height: 52rem;
+    }
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .old {
+    height: 0;
+  }
+
+  .reel {
+    display: block;
+    width: min(100%, 58rem);
+    height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 2rem 3rem #000000a6);
+  }
+
+  @media (max-width: 43.74em) {
+    .reel {
+      width: min(72vw, 19rem);
+      aspect-ratio: 600 / 1236;
+      object-fit: cover;
+    }
+  }
+
+  .duo {
+    display: block;
+    width: min(100%, 52rem);
+    height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 2rem 3rem #14284a52);
+  }
+
+  .ratings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: 9rem;
+  }
+
+  .last {
+    padding: 5rem 0 7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .last h2 {
+    margin-bottom: 2.5rem;
+  }
+</style>

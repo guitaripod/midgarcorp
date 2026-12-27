@@ -1,0 +1,269 @@
+---
+import figures from '@data/solarbeam-figures.json';
+import { screenshotUrl } from '@data/landing';
+import type { Topic } from '@data/solarbeam-tour';
+import { figure } from '../../lib/tailscode-figure';
+import { PLATE, PLATES } from '../../lib/solarbeam-still';
+
+/// One topic of the tour: its words, its devices standing before a plate of the sky, and what it comes down to. A
+/// phone that stands alone leaves the plate's own subject beside it; more of them share it, and a wide screen has a
+/// row to itself. What a topic has of its own goes on the plate through `on`, or under it.
+export type Props = Topic;
+
+const { id, title, lead, points = [], shots = [], plate, fine } = Astro.props;
+
+const facts = figures as Record<string, { w: number; h: number }>;
+const wide = { ipad: '46rem', mac: '52rem', tv: '56rem', vision: '56rem' } as Record<
+  string,
+  string
+>;
+
+const pictures = shots.map(({ name, alt, says }) => {
+  const { w, h } = facts[name];
+  const device = name.slice(0, name.indexOf('-'));
+  const across = wide[device] && w > h ? wide[device] : device === 'ipad' ? '26rem' : '17rem';
+  return {
+    says,
+    across,
+    kind: wide[device] && w > h ? 'broad' : device === 'ipad' ? 'pad' : 'slim',
+    bare: device === 'tv' || device === 'vision' || device === 'asteroids',
+    img: figure(`/screenshots/solarbeam/web-${name}.webp`, w, h, alt),
+  };
+});
+const slim = pictures.filter(({ kind }) => kind !== 'broad');
+const broad = pictures.filter(({ kind }) => kind === 'broad');
+const rows = [slim, broad].filter((row) => row.length > 0);
+const filled = Astro.slots.has('on');
+---
+
+<section {id} class="topic">
+  <div class="words">
+    <h2>{title}</h2>
+    <p class="lead">{lead}</p>
+  </div>
+  {
+    (rows.length > 0 || filled) && (
+      <div
+        class:list={['plate', { alone: slim.length === 1 && !broad.length && !filled }]}
+        style={plate && `--middle:${PLATES[plate].middle}%`}
+      >
+        {plate && (
+          <img
+            class="behind"
+            src={screenshotUrl(`/screenshots/solarbeam/stage/plate/${plate}.avif`)}
+            alt=""
+            width={PLATE.width}
+            height={PLATE.height}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+        <slot name="on" />
+        {rows.map((row) => (
+          <div class="row" role="group" aria-label="Pictures" data-row>
+            {row.map(({ img, says, across, kind, bare }) => (
+              <figure class:list={[kind, { bare }]} style={`--across:${across}`}>
+                <img {...img} sizes={`(min-width: 700px) ${across}, 90vw`} />
+                <figcaption>{says}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+    )
+  }
+  <slot />
+  {
+    points.length > 0 && (
+      <ul class:list={['points', { even: points.length === 4 }]}>
+        {points.map(({ head, body }) => (
+          <li>
+            <h3>{head}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {fine && <p class="fine">{fine}</p>}
+</section>
+
+<style>
+  .topic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-bottom: 9rem;
+  }
+
+  h2 {
+    max-width: 17em;
+  }
+
+  .topic h2 {
+    font-size: min(clamp(2.125rem, 1.5rem + 2.1vw, 3.25rem), 10.4vw);
+  }
+
+  .lead {
+    max-width: 43rem;
+    margin: 1.2rem 0 0;
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.4375rem);
+    line-height: 1.42;
+    color: var(--soft-ink);
+  }
+
+  .plate {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: end;
+    gap: 3.5rem;
+    min-height: 24rem;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem) 2.25rem;
+    overflow: clip;
+    border-radius: 1.5rem;
+    background: var(--void);
+    color: var(--star);
+  }
+
+  .behind {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--middle) 50%;
+  }
+
+  .plate::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: 12rem;
+    background: linear-gradient(transparent, rgb(3 5 13 / 0.86) 70%);
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: safe center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  figure {
+    flex: 0 1 var(--across);
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: center;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .bare img {
+    border-radius: 0.9rem;
+    box-shadow:
+      0 0 0 1px #ffffff1f,
+      0 1.5rem 4rem #000000b3;
+  }
+
+  figcaption {
+    min-height: 2.8em;
+    margin-top: 1.1rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    color: #d5dcea;
+    text-shadow: 0 0 0.75rem var(--void);
+  }
+
+  .points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.75rem 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 43.75em) {
+    .points.even {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .points h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .points p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: var(--soft-ink);
+  }
+
+  .fine {
+    max-width: 52rem;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--soft-ink);
+  }
+
+  @media (max-width: 43.74em) {
+    .topic {
+      padding-bottom: 6.5rem;
+    }
+
+    .plate {
+      margin-inline: calc(-1 * var(--side));
+      padding-inline: 0;
+      border-radius: 0;
+    }
+
+    .row {
+      justify-content: safe center;
+      padding-inline: var(--side);
+      scroll-padding-inline: var(--side);
+    }
+
+    figure {
+      flex: none;
+      width: min(var(--across), 72vw);
+    }
+
+    .broad {
+      width: min(var(--across), 86vw);
+    }
+  }
+
+  @media (min-width: 43.75em) {
+    .alone .row {
+      justify-content: flex-end;
+      padding-right: 6%;
+    }
+
+    .alone .behind {
+      object-position: calc(var(--middle) + 30%) 50%;
+    }
+  }
+</style>

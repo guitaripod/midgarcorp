@@ -7,6 +7,7 @@ import Shelf from '@components/solarbeam/Shelf.astro';
 import Shell from '@components/solarbeam/Shell.astro';
 import Stage from '@components/solarbeam/Stage.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
+import launches from '@data/solarbeam-launches.json';
 import { way, type Stop } from '@data/solarbeam-way';
 import webbLive from '@data/webb-live.json';
 import { appPageJsonLd } from '@utils/structured-data';
@@ -84,9 +85,10 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   <Chapter stop={at.launches}>
     <h2>Be there when it lifts off.</h2>
     <p>
-      More than 500 launches and missions from 15 countries, on one road ahead of you. Follow one:
-      it counts down on your Lock Screen, and wakes you in time.
+      Rockets from {launches.countries} countries, the next missions to the Moon and every full Moon,
+      on one road ahead of you. Follow one: it counts down on your Lock Screen, and wakes you in time.
     </p>
+    <p class="now" data-launches={JSON.stringify(launches.next)} hidden></p>
   </Chapter>
 
   <Chapter stop={at.eclipses}>
@@ -145,8 +147,8 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   <Chapter stop={at.screens}>
     <h2>Then bring it all home.</h2>
     <p>
-      Ambient Mode makes a window of the television. Premium is one purchase for every screen you
-      own, and your family’s.
+      Ambient Mode makes a window of the television. Premium opens it on every screen you own, and
+      your family’s.
     </p>
   </Chapter>
 

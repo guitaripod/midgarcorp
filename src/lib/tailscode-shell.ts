@@ -32,7 +32,8 @@ export function wornOver(day: boolean, moved: boolean): 'night' | 'day' | 'dawn'
 }
 
 /// Opens the ways to get the app, and dresses the header for what it is over. Its button waits while
-/// one of the page's own is in view. Where the page turns through a day, the day dresses the header itself.
+/// one of the page's own is in view. Where the page turns through a day, the day dresses the header itself, and a
+/// header marked `data-worn` keeps what it came in.
 export function startShell() {
   const sheet = document.querySelector<HTMLDialogElement>('[data-sheet]');
   const bar = document.querySelector<HTMLElement>('[data-bar]');
@@ -62,7 +63,7 @@ export function startShell() {
 
   const day = document.querySelector<HTMLElement>('[data-day]');
   const paint = () => {
-    if (!bar || 'story' in document.documentElement.dataset) return;
+    if (!bar || 'worn' in bar.dataset || 'story' in document.documentElement.dataset) return;
     const over = wornOver(!!day && day.getBoundingClientRect().top < 40, scrollY > 24);
     if (over) bar.dataset.over = over;
     else delete bar.dataset.over;

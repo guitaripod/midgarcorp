@@ -1,0 +1,94 @@
+---
+import figures from '@data/solarbeam-figures.json';
+import { screenshotUrl } from '@data/landing';
+import type { Shot } from '@data/solarbeam-tour';
+import { PLATE } from '../../lib/solarbeam-still';
+import { figure } from '../../lib/tailscode-figure';
+
+/// A picture of the app on the television of the landing page's living room, in the evening. The set stands where the
+/// plate `room` has it, measured in parts of that plate.
+export type Props = Shot;
+
+const { name, alt, says } = Astro.props;
+const { w, h } = (figures as Record<string, { w: number; h: number }>)[name];
+const img = figure(`/screenshots/solarbeam/web-${name}.webp`, w, h, alt);
+---
+
+<figure class="room">
+  <div class="scene">
+    <img
+      src={screenshotUrl('/screenshots/solarbeam/stage/plate/room.avif')}
+      alt=""
+      width={PLATE.width}
+      height={PLATE.height}
+      loading="lazy"
+      decoding="async"
+    />
+    <img class="set" {...img} sizes="(min-width: 700px) 28rem, 90vw" />
+  </div>
+  <figcaption>{says}</figcaption>
+</figure>
+
+<style>
+  .room {
+    position: relative;
+    margin: 0;
+    overflow: clip;
+    border-radius: 1.5rem;
+    background: var(--void);
+  }
+
+  .scene {
+    position: relative;
+    width: 100%;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .set {
+    position: absolute;
+    left: 37.75%;
+    top: 17.25%;
+    width: 44.4%;
+    height: 50.3%;
+    object-fit: cover;
+    box-shadow: 0 0 5rem 0.5rem #6a7fc04d;
+  }
+
+  figcaption {
+    position: absolute;
+    inset: auto 0 1.4rem;
+    font-size: 1.0625rem;
+    text-align: center;
+    color: #d5dcea;
+    text-shadow: 0 0 0.75rem var(--void);
+  }
+
+  @media (min-width: 43.75em) {
+    .scene {
+      width: 118%;
+      margin-left: -14%;
+    }
+  }
+
+  @media (max-width: 43.74em) {
+    .room {
+      margin-inline: calc(-1 * var(--side));
+      border-radius: 0;
+    }
+
+    .scene {
+      width: 200%;
+      margin-left: -69.8%;
+    }
+
+    figcaption {
+      bottom: 1.1rem;
+    }
+  }
+</style>

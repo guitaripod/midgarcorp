@@ -1,0 +1,178 @@
+---
+/// The list of the tour's parts as a figure of stars: one star for each, joined in their order. The line is inked as
+/// far as the reader has come, and the star of what they read shines.
+export interface Props {
+  topics: { id: string; short: string }[];
+}
+
+const { topics } = Astro.props;
+
+/// How far out each star stands, in a wandering line that comes round again.
+const OUT = [0.55, 1.7, 1.05, 2.15, 1.45, 0.5, 1.25, 2.1, 1.5, 0.75];
+const at = (i: number) => OUT[i % OUT.length];
+---
+
+<nav aria-label="On this page" data-stars>
+  <ul style={`--count:${topics.length}`}>
+    {
+      topics.map(({ id, short }, i) => (
+        <li
+          class:list={{ leans: at(i + 1) < at(i), last: i === topics.length - 1 }}
+          style={`--at:${at(i)}rem;--from:${Math.min(at(i), at(i + 1))}rem;--wide:${Math.abs(at(i + 1) - at(i)).toFixed(2)}rem`}
+        >
+          <a href={`#${id}`}>{short}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-stars]');
+  if (nav) {
+    const items = [...nav.querySelectorAll('li')];
+    const links = items.map((item) => item.querySelector('a') as HTMLAnchorElement);
+    const parts = links.map((link) => document.getElementById(link.hash.slice(1)));
+    let here = -1;
+    const look = () => {
+      const line = innerHeight * 0.4;
+      let now = 0;
+      parts.forEach((part, i) => {
+        if (part && part.getBoundingClientRect().top < line) now = i;
+      });
+      if (now === here) return;
+      here = now;
+      items.forEach((item, i) => item.toggleAttribute('data-gone', i < now));
+      links.forEach((link, i) => {
+        if (i === now) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      const link = links[now].getBoundingClientRect();
+      const box = nav.getBoundingClientRect();
+      if (link.top < box.top + 40 || link.bottom > box.bottom - 40)
+        nav.scrollTop += link.top - box.top - box.height / 2;
+    };
+    addEventListener('scroll', () => requestAnimationFrame(look), { passive: true });
+    look();
+  }
+</script>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+  }
+
+  a {
+    display: block;
+    padding: 0.25rem 0;
+    color: var(--soft-ink);
+  }
+
+  a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (min-width: 68.75em) {
+    nav {
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+      max-height: calc(100svh - 5.5rem);
+      margin-left: -0.6rem;
+      padding: 0.5rem 0.5rem 0.5rem 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    ul {
+      --step: clamp(1.75rem, (100svh - 7.5rem) / var(--count), 2.4rem);
+      display: block;
+    }
+
+    li {
+      position: relative;
+      height: var(--step);
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 0 0 3.4rem;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    a::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: calc(var(--at) + 0.3rem);
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background: #8d9bb0;
+      translate: -50% -50%;
+      transition:
+        scale 0.3s,
+        background-color 0.3s,
+        box-shadow 0.3s;
+    }
+
+    li:not(.last)::after {
+      --line: #bac5d3;
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: calc(var(--from) + 0.3rem);
+      width: var(--wide);
+      height: 100%;
+      background: linear-gradient(
+        to top right,
+        transparent calc(50% - 0.7px),
+        var(--line) calc(50% - 0.7px) calc(50% + 0.7px),
+        transparent calc(50% + 0.7px)
+      );
+    }
+
+    li.leans::after {
+      scale: -1 1;
+    }
+
+    li[data-gone]::after {
+      --line: var(--ink);
+    }
+
+    li[data-gone] a::before {
+      background: var(--ink);
+    }
+
+    a[aria-current] {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    a[aria-current]::before {
+      background: #e8912a;
+      scale: 1.75;
+      box-shadow:
+        0 0 0 0.18rem var(--paper),
+        0 0 1rem 0.25rem #ffb454b3;
+    }
+  }
+
+  @media (forced-colors: active) {
+    a::before {
+      forced-color-adjust: none;
+    }
+  }
+</style>

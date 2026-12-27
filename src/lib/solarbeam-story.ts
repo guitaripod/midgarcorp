@@ -3,10 +3,11 @@ import { PASSES, way, type Stop } from '@data/solarbeam-way';
 import { wanderers } from './cosmos/almanac';
 import { startStage, yearAt, type Rect, type Stage } from './cosmos/stage';
 import { between, countsInMiles, dayOf, nextPass, said } from './solarbeam-far';
+import { nextUp, type Launch } from './solarbeam-launches';
 import { compass, Names, overhead } from './solarbeam-night';
 import { depth, smooth } from './tailscode-hours';
 import { Pager } from './tailscode-pager';
-import { watching, type WebbVisit } from './webb-live';
+import { watching } from './webb-live';
 
 /// Runs the landing page's way out and home: which page the window is on, what the cosmos looks like between two of
 /// them, how far away it is, and which film the phone plays.
@@ -606,7 +607,7 @@ export function startStory(root = document.documentElement): boolean {
   });
   takeHold(pages[0].set, glass ?? undefined, () => stage);
   tellTime(find('[data-clock]'));
-  tellWebb();
+  tellNow();
   measure();
   void document.fonts?.ready.then(measure);
   calm();
@@ -631,23 +632,32 @@ function tellTime(face: HTMLElement | null) {
   setInterval(tell, 10000);
 }
 
-/// Says what Webb is looking at this minute, by the observing plan the page was built with.
-export function tellWebb() {
-  const line = document.querySelector<HTMLElement>('[data-visits]');
+/// Keeps a line at what is true this minute, by a list the page was built with, and hides it when that has nothing.
+function keepTelling<Thing>(
+  name: string,
+  tell: (list: Thing[], now: number) => string | undefined
+) {
+  const line = document.querySelector<HTMLElement>(`[data-${name}]`);
   if (!line) return;
-  const visits = JSON.parse(line.dataset.visits as string) as WebbVisit[];
-  const tell = () => {
-    const seen = watching(visits, Date.now());
-    line.hidden = !seen;
-    if (seen) line.textContent = seen;
+  const list = JSON.parse(line.dataset[name] as string) as Thing[];
+  const write = () => {
+    const told = tell(list, Date.now());
+    line.hidden = !told;
+    if (told) line.textContent = told;
   };
-  tell();
-  setInterval(tell, 30000);
+  write();
+  setInterval(write, 30000);
+}
+
+/// Says what lifts off next, and what Webb is looking at.
+function tellNow() {
+  keepTelling<Launch>('launches', nextUp);
+  keepTelling('visits', watching);
 }
 
 /// Plays each film while it is in the window, on a page that is read by scrolling.
 export function startTakes() {
-  tellWebb();
+  tellNow();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const takes = [...document.querySelectorAll<HTMLElement>('[data-page]')]
     .map(takeIn)
