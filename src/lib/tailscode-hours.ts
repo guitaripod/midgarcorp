@@ -7,6 +7,20 @@ export const smooth = (from: number, to: number, at: number) => {
   return k * k * (3 - 2 * k);
 };
 
+/// The way a page moves when a wheel, a key or a link turns it, like something pulled to its place by a spring: it
+/// leaves at once and takes its time to settle.
+export function turned(part: number): number {
+  const sprung = (k: number) => 1 - (1 + 8 * k) * Math.exp(-8 * k);
+  return sprung(Math.min(Math.max(part, 0), 1)) / sprung(1);
+}
+
+/// How long the way over so many pages takes, in milliseconds. It goes straight there, past none of those between, so
+/// a far one takes little longer.
+export const turnTime = (pages: number) => (Math.abs(pages) > 1 ? 1050 : 900);
+
+/// How much of the way from one phone's place to the next is gone.
+export const walked = (part: number) => smooth(0.08, 0.92, part);
+
 /// Where each page's views begin in the line of all of them.
 export function stops(pages: Pick<Hour, 'views'>[]): number[] {
   let from = 0;

@@ -7,7 +7,7 @@ import { along, clock, depth, stops } from '../../src/lib/tailscode-hours';
 import { keyWay, Push, turned, turnTime } from '../../src/lib/tailscode-pager';
 import { empty, fill, reel } from '../../src/lib/tailscode-reel';
 import { goesToStore, wornOver } from '../../src/lib/tailscode-shell';
-import { scaleFor, stripFor, upright } from '../../src/lib/tailscode-lake';
+import { pace, passing, scaleFor, stripFor, upright } from '../../src/lib/tailscode-lake';
 import { cut } from '../../src/lib/tailscode-still';
 
 /// Hands a push one event after another, `every` milliseconds apart, and says which ways it turned. The page
@@ -100,6 +100,44 @@ describe('the hours of the day', () => {
     expect(clock(12 * 60 + 40)).toBe('12:40 PM');
     expect(clock(22 * 60 + 47)).toBe('10:47 PM');
     expect(clock(24 * 60 + 6 * 60 + 58)).toBe('6:58 AM');
+  });
+});
+
+describe('a turn of the lake', () => {
+  const view = (hour: 'night' | 'dawn' | 'rain', az: number) => ({ hour, az, zoom: 1, rise: 0.6 });
+  const pane = { x: 100, y: 10, width: 200, height: 400, shine: 1 };
+  const way = {
+    line: [view('night', 0), view('dawn', 10), view('rain', 20)],
+    from: 0.5,
+    to: 2,
+    ends: [{ pane }, { pane: { ...pane, x: 500, shine: 0.3 } }] as [object, object],
+    began: 0,
+    lasts: 900,
+  };
+
+  it('begins where the page stood and ends where the other one stands, without a jump between', () => {
+    expect(passing(way, 0)).toMatchObject({ from: way.line[0], part: 0.5, pane: { x: 100 } });
+    expect(passing(way, 1)).toMatchObject({ to: way.line[2], part: 1, pane: { x: 500 } });
+    const seen = Array.from({ length: 101 }, (_, i) => passing(way, i / 100));
+    const az = seen.map(({ from, to, part }) => from.az + (to.az - from.az) * part);
+    expect(az).toEqual([...az].sort((a, b) => a - b));
+    expect(Math.max(...az.slice(1).map((at, i) => at - az[i]))).toBeLessThan(0.2);
+  });
+
+  it('puts the light of the phone out while one takes the place of the other', () => {
+    expect(passing(way, 0.5).pane?.shine).toBe(0);
+    expect(passing(way, 1).pane?.shine).toBeCloseTo(0.3);
+  });
+
+  it('keeps pace with any screen as far as the graphics chip can', () => {
+    for (const hertz of [60, 75, 120, 144, 165, 240]) {
+      const beat = 1000 / hertz;
+      expect(pace(beat, 0.5, true)).toBe(1);
+      expect(pace(beat, 100, true) * beat).toBeLessThanOrEqual(18);
+      expect(pace(beat, 0.5, false) * beat).toBeGreaterThanOrEqual(11);
+      expect(pace(beat, 0.5, false) * beat).toBeLessThanOrEqual(1000 / 55);
+      expect(pace(beat, 100, false) * beat).toBeLessThanOrEqual(34);
+    }
   });
 });
 

@@ -1,5 +1,6 @@
 import { openLake, type Lake, type Opening, type View, type Window } from './tailscode-lake';
 import type { Answer, Order } from './tailscode-lake.worker';
+import { unpacker } from './tailscode-unpack';
 
 /// Puts the lake (`tailscode-lake.ts`) behind the page. It is drawn on a thread of its own, so that neither of them
 /// ever waits for the other: unpacking the picture of an hour takes an iPhone a tenth of a second, and a page that is
@@ -41,6 +42,7 @@ function away(canvas: HTMLCanvasElement, opening: Opening, lost: () => void): Pr
   const surface = canvas.transferControlToOffscreen();
   const lake: Lake = {
     look: (sight) => give({ does: 'look', given: [sight] }),
+    glide: (way) => give({ does: 'glide', given: [way] }),
     glow: (glow) => give({ does: 'glow', given: [glow] }),
     send: (back) => give({ does: 'send', given: [back] }),
     touch: (strength) => give({ does: 'touch', given: [strength] }),
@@ -83,7 +85,7 @@ export async function startStage(
   const here = () => {
     shown = canvas.cloneNode() as HTMLCanvasElement;
     canvas.replaceWith(shown);
-    return openLake(shown, opening, lost);
+    return openLake(shown, opening, lost, unpacker());
   };
   const lake = goesAway() ? await away(canvas, opening, lost).catch(here) : await here();
 
