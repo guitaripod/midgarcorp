@@ -165,7 +165,7 @@ export const shelf: Kept[] = [
     width: 1770,
     height: 1150,
     title: 'At home on the Mac',
-    says: 'A native app, with the day’s picture and the next asteroid in the menu bar.',
+    says: 'A native app, with the day’s picture and the next launch in the menu bar.',
     topic: 'mac',
     alt: 'The Planetarium on a MacBook Air',
   },

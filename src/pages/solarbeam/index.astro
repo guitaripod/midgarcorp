@@ -341,7 +341,8 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     box-shadow: 0 0 1.4rem #ffb454b3;
   }
 
-  :global(html:not([data-story])) .years {
+  :global(html:not([data-story])) .years,
+  :global(html[data-plain]) .years {
     display: none;
   }
 
@@ -622,9 +623,9 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   .last > .band::before {
     content: '';
     position: absolute;
-    inset: 4rem -14rem 0;
+    inset: 0 -20rem -4rem;
     z-index: -1;
-    background: radial-gradient(closest-side, rgb(3 5 13 / 0.82), transparent);
+    background: radial-gradient(closest-side, rgb(3 5 13 / 0.88) 38%, transparent);
   }
 
   .last h2 {
