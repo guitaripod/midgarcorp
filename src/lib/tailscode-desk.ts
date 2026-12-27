@@ -20,6 +20,9 @@ const TAKES_OVER = 0.88;
 
 const within = (low: number, value: number, high: number) => Math.min(Math.max(value, low), high);
 
+/// Writes a style of a part of the page, now or into the plan of a turn.
+export type Pen = (part: HTMLElement, name: string, value: string) => void;
+
 /// How the desk lies in a window, in CSS pixels.
 export interface Lie {
   /// How far the picture's top stands from the window's.
@@ -175,14 +178,16 @@ export class Desk {
     this.hides(false);
   }
 
-  /// Draws back from the desk towards the window for a page `off` pages away from its own.
-  dress(off: number) {
+  /// Goes past the desk for a page `off` pages away from its own.
+  dress(off: number, pen: Pen) {
     const gone = Math.abs(off);
-    this.room.style.opacity = gone ? String(1 - smooth(0.04, 0.55, gone)) : '';
-    this.room.style.transform = gone
-      ? `scale(${(1 - 0.16 * smooth(0, 0.7, gone)).toFixed(4)})`
-      : '';
-    if (this.state === 'desk') this.hides(gone < 0.01);
+    pen(this.room, 'opacity', (1 - smooth(0.04, 0.55, gone)).toFixed(3));
+    pen(this.room, 'transform', `scale(${(1 + 0.08 * smooth(0, 0.7, gone)).toFixed(4)})`);
+  }
+
+  /// Has the lake come alive again under a desk that is about to go.
+  opens(off: number) {
+    if (this.state === 'desk') this.hides(Math.abs(off) < 0.01);
   }
 
   rest(still: boolean) {

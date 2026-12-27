@@ -3,8 +3,8 @@ import { asked, day, told } from '../../src/data/tailscode-day';
 import desk from '../../src/data/tailscode-desk.json';
 import glow from '../../src/data/tailscode-glow.json';
 import { laid, lie, seen } from '../../src/lib/tailscode-desk';
-import { along, clock, depth, stops } from '../../src/lib/tailscode-hours';
-import { keyWay, Push, turned, turnTime } from '../../src/lib/tailscode-pager';
+import { along, clock, depth, stops, turned, turnTime } from '../../src/lib/tailscode-hours';
+import { keyWay, Push } from '../../src/lib/tailscode-pager';
 import { empty, fill, reel } from '../../src/lib/tailscode-reel';
 import { goesToStore, wornOver } from '../../src/lib/tailscode-shell';
 import { pace, passing, scaleFor, stripFor, upright } from '../../src/lib/tailscode-lake';
@@ -42,6 +42,19 @@ describe('turning a page', () => {
     expect(pushed(push, flick, 16, 80 * 16)).toEqual([1]);
   });
 
+  it('turns page after page for a wheel that goes on turning as fast as before', () => {
+    const notches = Array.from({ length: 24 }, () => 120);
+    expect(pushed(new Push(), notches, 110).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('asks for a new push at the edge of the plain part, however long the last one goes on', () => {
+    const push = new Push();
+    const ways = Array.from({ length: 24 }, (_, i) => push.feel(-120, i * 110, false, 'edge'));
+    expect(ways.filter(Boolean)).toEqual([-1]);
+    expect(push.tail).toBe(true);
+    expect(push.feel(-120, 24 * 110 + 200, false, 'edge')).toBe(-1);
+  });
+
   it('does not turn for a finger that only rests on the trackpad', () => {
     expect(pushed(new Push(), [1, 0, 2, 1, -1, 1], 16)).toEqual([]);
   });
@@ -71,8 +84,10 @@ describe('turning a page', () => {
     expect(way[0]).toBe(0);
     expect(way[100]).toBe(1);
     expect(way).toEqual([...way].sort((a, b) => a - b));
-    expect(turnTime(1)).toBe(1000);
-    expect(turnTime(9)).toBeLessThan(2000);
+    expect(turned(0.06)).toBeGreaterThan(0.07);
+    expect(turned(0.5)).toBeGreaterThan(0.9);
+    expect(turnTime(1)).toBeLessThan(1000);
+    expect(turnTime(9)).toBeLessThan(turnTime(1) * 1.25);
   });
 });
 
