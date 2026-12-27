@@ -1,11 +1,13 @@
-import { describe, it, expect } from 'vitest';
-import { day } from '../../src/data/tailscode-day';
+import { describe, it, expect, vi } from 'vitest';
+import { asked, day, told } from '../../src/data/tailscode-day';
 import desk from '../../src/data/tailscode-desk.json';
+import glow from '../../src/data/tailscode-glow.json';
 import { laid, lie, seen } from '../../src/lib/tailscode-desk';
 import { along, clock, depth, stops } from '../../src/lib/tailscode-hours';
 import { keyWay, Push, turned, turnTime } from '../../src/lib/tailscode-pager';
+import { empty, fill, reel } from '../../src/lib/tailscode-reel';
 import { goesToStore, wornOver } from '../../src/lib/tailscode-shell';
-import { scaleFor, stripFor, upright } from '../../src/lib/tailscode-stage';
+import { scaleFor, stripFor, upright } from '../../src/lib/tailscode-lake';
 import { cut } from '../../src/lib/tailscode-still';
 
 /// Hands a push one event after another, `every` milliseconds apart, and says which ways it turned. The page
@@ -130,6 +132,43 @@ describe('the lake', () => {
     expect(cut({ rise: 0.8, zoom: 1 }, 'wide').height).toBeGreaterThan(
       cut({ rise: 0.6, zoom: 1 }, 'wide').height
     );
+  });
+});
+
+describe('the films', () => {
+  it('throw their own colours on the water, every one of them', () => {
+    const films = [
+      ...day.flatMap(({ film }) => film ?? []),
+      ...asked.map(({ film }) => film),
+      ...told,
+    ];
+    for (const { name } of films) expect(Object.keys(glow.films)).toContain(name);
+    for (const [first, count] of Object.values(glow.films))
+      expect(first + count).toBeLessThanOrEqual(glow.across * glow.down);
+  });
+
+  it('are let go when nobody is near, and come back from where they came', () => {
+    const film = document.createElement('video');
+    film.preload = 'none';
+    film.innerHTML = '<source src="a.mp4"><source src="b.mp4">';
+    film.load = vi.fn();
+    const one = reel(film);
+    empty(one);
+    expect(film.children).toHaveLength(2);
+    fill(one, 'metadata');
+    expect(film.preload).toBe('metadata');
+    expect(film.load).not.toHaveBeenCalled();
+    empty(one);
+    expect(film.children).toHaveLength(0);
+    expect(film.load).toHaveBeenCalledTimes(1);
+    fill(one, 'auto');
+    expect([...film.children].map((source) => source.getAttribute('src'))).toEqual([
+      'a.mp4',
+      'b.mp4',
+    ]);
+    fill(one, 'metadata');
+    expect(film.preload).toBe('auto');
+    expect(film.load).toHaveBeenCalledTimes(2);
   });
 });
 

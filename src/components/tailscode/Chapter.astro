@@ -28,20 +28,24 @@ const waits = films.find((film) => film.waits)?.waits;
     {
       films.length > 0 && (
         <div class="device">
-          <Phone {priority}>
-            {films.map((film, i) => (
-              <Take {film} on={i === 0} priority={priority && i === 0} />
-            ))}
-            {waits && (
-              <button
-                type="button"
-                class="press"
-                data-press
-                style={`left:${waits.left}%;top:${waits.top}%;width:${waits.width}%;height:${waits.height}%`}
-                aria-label={waits.label}
-              />
-            )}
-          </Phone>
+          <div class="veil">
+            <div class="body">
+              <Phone {priority}>
+                {films.map((film, i) => (
+                  <Take {film} on={i === 0} priority={priority && i === 0} />
+                ))}
+                {waits && (
+                  <button
+                    type="button"
+                    class="press"
+                    data-press
+                    style={`left:${waits.left}%;top:${waits.top}%;width:${waits.width}%;height:${waits.height}%`}
+                    aria-label={waits.label}
+                  />
+                )}
+              </Phone>
+            </div>
+          </div>
         </div>
       )
     }
@@ -244,12 +248,25 @@ const waits = films.find((film) => film.waits)?.waits;
       right: auto;
     }
 
-    .device {
-      mask-image: linear-gradient(rgb(0 0 0 / var(--bare, 1)) 38%, #000 54%);
+    .veil {
+      margin-bottom: calc(var(--phone) * -0.54);
+      padding-bottom: calc(var(--phone) * 0.54);
+      transform: translateY(-35.065%);
+    }
+
+    :is(.low, .veiled) .veil {
+      mask-image: linear-gradient(transparent 24.7%, #000 35.065%);
+    }
+
+    .body {
+      transform: translateY(54%);
+    }
+
+    .low :is(.veil, .body) {
+      transform: none;
     }
 
     .low .device {
-      --bare: 0;
       top: calc(97svh - var(--phone));
     }
   }
@@ -284,14 +301,17 @@ const waits = films.find((film) => film.waits)?.waits;
     content-visibility: auto;
   }
 
-  :global(html[data-story]) .set.near {
+  :global(html[data-story]) .set:is(.near, .by) {
     translate: none;
     content-visibility: visible;
   }
 
+  :global(html[data-story]) .set.by:not(.near) {
+    opacity: 0;
+  }
+
   :global(html[data-story]) .set.here {
     pointer-events: auto;
-    z-index: 2;
   }
 
   :global(html[data-story]) .words {
@@ -299,7 +319,7 @@ const waits = films.find((film) => film.waits)?.waits;
   }
 
   :global(html[data-story]) .words > :global(*) {
-    translate: 0 calc(var(--off, 0) * -1 * (4svh + var(--i) * 5svh));
+    will-change: translate;
   }
 
   :global(html[data-story]) .none .words::before {

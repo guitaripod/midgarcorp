@@ -1,6 +1,6 @@
 {
   "seoTitle": "Crucible for Plex: native Plex for iPhone, iPad and Apple TV",
-  "metaDescription": "A free, open-source Plex client for iPhone, iPad and Apple TV: find a scene in your own words, skip filler and intros, download for offline, watch Live TV.",
+  "metaDescription": "An open-source Plex client for iPhone, iPad and Apple TV: find a scene in your own words, skip filler and intros, download for offline. First week free.",
   "accentColor": "#F97316",
   "keywords": [
     "crucible for plex",
@@ -70,9 +70,9 @@
     "share plex movie link"
   ],
   "heroHeadline": "Plex, done right on iPhone, iPad and Apple TV",
-  "heroSubhead": "A fast, native Plex client for iPhone, iPad and Apple TV. Search in your own words and it finds the scene, skip the filler, the recaps and the intros, blur what would spoil it, ask what to watch from your own library, and pick up on any screen at the second you left. Free on the App Store, open source, with a built-in demo if you have no server to hand.",
+  "heroSubhead": "A fast, native Plex client for iPhone, iPad and Apple TV. Search in your own words and it finds the scene, skip the filler, the recaps and the intros, blur what would spoil it, ask what to watch from your own library, and pick up on any screen at the second you left. A free download with your first week of playing free, open source, with a built-in demo if you have no server to hand.",
   "highlights": [
-    "Free on the App Store for iPhone, iPad and Apple TV, with an optional Crucible Pro that covers all three; it runs on a Mac with Apple silicon too, and Linux has an app of its own",
+    "A free download for iPhone, iPad and Apple TV: play anything for a week, then one Crucible Pro covers all three; it runs on a Mac with Apple silicon too, and Linux has an app of its own",
     "Search in your own words: describe a scene, a plot or half a title, and Crucible finds the episode, says why and plays it from there, with the free Crucible Server and a model on your own network",
     "Essentials skips the anime-only episodes of long shows (Dragon Ball Super: 110 of 131), and every show and movie can keep its own rules for intros, recaps, previews and credits",
     "Spoilers & Scores blurs ratings, comments, synopses and an episode's title, story and picture until you want to see them",
@@ -131,7 +131,7 @@
     },
     {
       "title": "Take it offline",
-      "body": "On iPhone and iPad, download movies, whole seasons or single episodes at the quality you pick. Downloads run in the background, resume on their own and stay on Wi-Fi unless you say otherwise, with a Live Activity on the Lock Screen. One title at a time is free; Crucible Pro lifts the limit.",
+      "body": "On iPhone and iPad, download movies, whole seasons or single episodes at the quality you pick. Downloads run in the background, resume on their own and stay on Wi-Fi unless you say otherwise, with a Live Activity on the Lock Screen. One title at a time in the free app; Crucible Pro lifts the limit.",
       "glyph": "⤓"
     },
     {
@@ -188,7 +188,7 @@
   "howItWorks": [
     {
       "step": "Get it on the App Store",
-      "body": "Crucible for Plex is one free listing for iPhone, iPad and Apple TV. No server yet? Open it and choose Try the demo."
+      "body": "Crucible for Plex is one free download for iPhone, iPad and Apple TV. No server yet? Open it and choose Try the demo."
     },
     {
       "step": "Sign in to Plex",
@@ -202,7 +202,7 @@
   "faq": [
     {
       "q": "What is free, and what is Crucible Pro?",
-      "a": "Browsing, search (in your own words too), playback, every Skip button, Spoilers & Scores, sharing, Live TV, the Discover tab, Trakt with each title's top comments, requests through your Seerr, the last week of Statistics and one download at a time are free, on iPhone, iPad and Apple TV. Crucible Pro unlocks What to Watch, written Previously On recaps, every Trakt comment and member, unlimited downloads, full Statistics with the Year in Review poster, approving everyone's Seerr requests, Top Shelf on Apple TV and, with Crucible Server, Library Research. Pay once or yearly; one purchase covers iPhone, iPad and Apple TV, and Family Sharing is on."
+      "a": "From version 2.22, playing from your server, downloads and Live TV included, is free for 7 days from the first thing you play, and then needs Crucible Pro. Nothing is charged and nothing renews when the week ends. Browsing, search (in your own words too), trailers, Spoilers & Scores, sharing, the Discover tab, Trakt with each title's top comments, requests through your Seerr and the last week of Statistics stay free, on iPhone, iPad and Apple TV. Crucible Pro also unlocks What to Watch, written Previously On recaps, every Trakt comment and member, unlimited downloads, full Statistics with the Year in Review poster, approving everyone's Seerr requests, Top Shelf on Apple TV and, with Crucible Server, Library Research. Pay once, yearly or monthly; one purchase covers iPhone, iPad and Apple TV, and Family Sharing is on. If you had Crucible before version 2.22, a lower lifetime price is kept for you in Settings › Crucible Pro: $14.99, once."
     },
     {
       "q": "How does search in your own words work?",
@@ -234,7 +234,7 @@
     },
     {
       "q": "Can I download movies and shows to watch offline?",
-      "a": "Yes, on iPhone and iPad: movies, full seasons or single episodes at the quality you choose. Downloads run in the background, resume after interruptions, stay on Wi-Fi unless you allow cellular, and play in the same player with skips and resume. One title at a time is free; Crucible Pro removes the limit."
+      "a": "Yes, on iPhone and iPad: movies, full seasons or single episodes at the quality you choose. Downloads run in the background, resume after interruptions, stay on Wi-Fi unless you allow cellular, and play in the same player with skips and resume. One title at a time without Crucible Pro, which removes the limit and plays them after your first week."
     },
     {
       "q": "Does it work with Trakt?",
@@ -297,7 +297,7 @@
     ]
   },
   "ctaLine": "Get it on the App Store.",
-  "pricingNote": "Free to download and open source under GPL-3.0, with an optional Crucible Pro. The built-in demo needs no server.",
+  "pricingNote": "Free to download and open source under GPL-3.0, with a free first week of playing and Crucible Pro after it. The built-in demo needs no server.",
   "install": {
     "title": "Or build it from source,",
     "time": "about 15 minutes",
@@ -344,24 +344,25 @@
     "alt": "Crucible on Apple TV showing a cinematic Home with a Continue Watching hero, next to the iPhone app showing a movie page"
   },
   "pricing": {
-    "heading": "Free, and then optional",
+    "heading": "A week free, then Crucible Pro",
     "free": {
       "title": "Free",
       "price": "$0",
       "items": [
-        "Browsing, playback and every Skip button on iPhone, iPad and Apple TV",
+        "Your first 7 days of playing, with everything in Crucible Pro open",
+        "Browsing, search and trailers on iPhone, iPad and Apple TV",
         "Search in your own words, with the free Crucible Server",
-        "Spoilers & Scores, share links and Live TV in beta",
+        "Spoilers & Scores and share links",
         "Discover, Trakt with each title's top comments, and requests through your Seerr",
-        "Picture in Picture, and one offline download at a time on iPhone and iPad",
-        "The last week of Statistics",
+                "The last week of Statistics",
         "The built-in demo, with everything unlocked"
       ]
     },
     "premium": {
       "title": "Crucible Pro",
-      "price": "$39.99 once · $14.99/yr",
+      "price": "$39.99 once · $14.99/yr · $2.99/mo",
       "items": [
+        "Playing from your server, downloads and Live TV, for good",
         "What to Watch picks and written Previously On recaps, whenever you ask",
         "Every Trakt comment, What People Say, who's watching and the members behind them",
         "Unlimited offline downloads on iPhone and iPad",
@@ -387,9 +388,16 @@
         "amount": 14.99,
         "period": "P1Y",
         "note": "per year, auto-renewing"
+      },
+      {
+        "name": "Monthly",
+        "price": "$2.99",
+        "amount": 2.99,
+        "period": "P1M",
+        "note": "per month, auto-renewing"
       }
     ],
-    "footnote": "Prices are US dollars and vary by region. The annual subscription renews automatically until cancelled in your Apple Account settings, at least 24 hours before the end of the period; the lifetime unlock never renews. Both are family-shareable, and either one unlocks Crucible Pro on iPhone, iPad and Apple TV. A build from source needs neither."
+    "footnote": "Prices are US dollars and vary by region. The annual or monthly subscription renews automatically until cancelled in your Apple Account settings, at least 24 hours before the end of the period; the lifetime unlock never renews. All three are family-shareable, and any one unlocks Crucible Pro on iPhone, iPad and Apple TV. A build from source needs none of them. If you had Crucible before version 2.22, lifetime is $14.99 for you."
   },
   "trustNote": "Crucible has no sign-up, no ads and no third-party analytics. It talks to plex.tv and the server you choose, to Trakt, your own Seerr or your own Crucible Server only if you connect them, to the channel playlists and guides you add, and to Crucible's AI only when you ask it for a pick or a recap; Crucible Pro purchases are recorded with an anonymous Midgar ID in Midgar's purchase ledger, and anonymous usage counts and crash reports, which carry no identifier, stop when you turn off Usage Counts. The app contains no third-party SDK.",
   "installLast": true,

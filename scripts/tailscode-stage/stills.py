@@ -1,6 +1,6 @@
 """stills.py [ID…]: takes the still picture of every page of the landing page's day, or of the pages named.
 
-The stage itself draws them (`src/lib/tailscode-stage.ts`) in a headless Chromium on the graphics card, each cut as
+The lake itself draws them (`src/lib/tailscode-lake.ts`) in a headless Chromium on the graphics card, each cut as
 `src/lib/tailscode-still.ts` says, which `src/components/tailscode/Backdrop.astro` places it by. Run it after the
 stage, its pictures or a page's view changed, then `node scripts/generate-picture-revisions.mjs`.
 """
@@ -22,13 +22,16 @@ STAGE = SITE / "public/screenshots/tailscode/stage"
 SEEN = {"wide": (67, 34), "tall": (26, 46)}
 
 PAGE = """<!doctype html><style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style>
-<canvas data-anyway="1"></canvas><script type="module">
-import { startStage } from '/stage.js';
-window.shoot = async (view) => {
-  const stage = await startStage(document.querySelector('canvas'), (file) => '/stage/' + file, view);
-  await stage.ready(view);
-  stage.show(view, view, 0);
-  await new Promise((done) => setTimeout(done, 400));
+<canvas></canvas><script type="module">
+import { openLake } from '/lake.js';
+window.shoot = async (first) => {
+  const [width, height] = [innerWidth, innerHeight];
+  const window = { width, height, tall: height, ratio: 1 };
+  const files = { base: '/stage', revisions: {} };
+  const lake = await openLake(document.querySelector('canvas'), { window, first, files, anyway: true });
+  lake.rest(true);
+  lake.look({ from: first, to: first, part: 0 });
+  await new Promise((done) => setTimeout(done, 200));
 };
 window.here = true;
 </script>"""
@@ -69,7 +72,7 @@ class Files(http.server.SimpleHTTPRequestHandler):
 def main(wanted):
     with tempfile.TemporaryDirectory() as folder:
         scratch = pathlib.Path(folder)
-        bundle(SITE / "src/lib/tailscode-stage.ts", scratch / "stage.js")
+        bundle(SITE / "src/lib/tailscode-lake.ts", scratch / "lake.js")
         (scratch / "index.html").write_text(PAGE)
         (scratch / "stage").symlink_to(STAGE)
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Files, directory=folder))

@@ -1,5 +1,6 @@
 import desk from '@data/tailscode-desk.json';
 import { smooth } from './tailscode-hours';
+import { empty, fill, reel, type Reel } from './tailscode-reel';
 
 /// The end of the day: a film that flies from the lake through the cabin's window to the desk, the picture it
 /// lands in, and the desktop app at work on the display in that picture.
@@ -80,9 +81,9 @@ export function laid(
 
 export class Desk {
   private readonly room: HTMLElement;
-  private readonly flight: HTMLVideoElement;
+  private readonly flight: Reel;
   private readonly shot: HTMLElement;
-  private readonly glass: HTMLVideoElement;
+  private readonly glass: Reel;
   private lies: Lie | undefined;
   private tall = false;
   private state: 'lake' | 'air' | 'desk' = 'lake';
@@ -96,11 +97,12 @@ export class Desk {
     private hides: (hidden: boolean) => void
   ) {
     this.room = section.querySelector('[data-room]') as HTMLElement;
-    this.flight = section.querySelector('[data-flight]') as HTMLVideoElement;
+    this.flight = reel(section.querySelector('[data-flight]') as HTMLVideoElement);
     this.shot = section.querySelector('[data-shot]') as HTMLElement;
-    this.glass = section.querySelector('[data-glass]') as HTMLVideoElement;
-    this.glass.addEventListener('playing', () => this.glass.classList.add('on'));
-    this.flight.addEventListener('ended', () => this.state === 'air' && this.land());
+    this.glass = reel(section.querySelector('[data-glass]') as HTMLVideoElement);
+    const { film } = this.glass;
+    film.addEventListener('playing', () => film.classList.add('on'));
+    this.flight.film.addEventListener('ended', () => this.state === 'air' && this.land());
   }
 
   get landed(): boolean {
@@ -113,14 +115,20 @@ export class Desk {
     this.section.style.setProperty('--words-top', `${lies.words.toFixed(1)}px`);
     if (tall === this.tall) return;
     this.tall = tall;
-    this.flight.load();
+    this.flight.film.load();
   }
 
   /// Loads the way there and the desk before anybody asks for them.
   near() {
     this.shot.querySelectorAll('img').forEach((image) => (image.loading = 'eager'));
-    if (!this.still) this.flight.preload = 'auto';
-    if (this.glass.preload === 'none') this.glass.preload = 'metadata';
+    if (!this.still) fill(this.flight, 'auto');
+    fill(this.glass, 'metadata');
+  }
+
+  /// Lets go of both films while the desk is far away.
+  far() {
+    empty(this.flight);
+    empty(this.glass);
   }
 
   /// Flies there. Whoever wants no motion, or has waited a second for the film, finds the desk at once.
@@ -132,15 +140,15 @@ export class Desk {
     const turn = ++this.turn;
     const late = setTimeout(() => turn === this.turn && this.state === 'lake' && this.land(), 1200);
     try {
-      this.flight.currentTime = 0;
-      await this.flight.play();
+      this.flight.film.currentTime = 0;
+      await this.flight.film.play();
     } catch {
       if (turn === this.turn && this.state === 'lake') this.land();
       return;
     } finally {
       clearTimeout(late);
     }
-    if (turn !== this.turn || this.state !== 'lake') return this.flight.pause();
+    if (turn !== this.turn || this.state !== 'lake') return this.flight.film.pause();
     this.enter('air');
     if (this.tall) this.follow(turn);
   }
@@ -161,9 +169,9 @@ export class Desk {
     this.state = 'lake';
     this.room.dataset.room = '';
     delete this.section.dataset.landed;
-    this.flight.pause();
-    this.glass.pause();
-    this.glass.classList.remove('on');
+    this.flight.film.pause();
+    this.glass.film.pause();
+    this.glass.film.classList.remove('on');
     this.hides(false);
   }
 
@@ -194,7 +202,7 @@ export class Desk {
   /// Waits for the moment the upright picture takes over from the film.
   private follow(turn: number) {
     if (turn !== this.turn || this.state !== 'air' || !this.lies) return;
-    const [left, , right] = seen(this.flight.currentTime);
+    const [left, , right] = seen(this.flight.film.currentTime);
     const [own, , end] = desk.tall;
     if ((right - left) * innerHeight * WIDE >= (end - own) * this.lies.width * TAKES_OVER)
       return this.land();
@@ -205,7 +213,7 @@ export class Desk {
     const flown = this.state === 'air';
     if (flown && this.tall && this.lies) {
       const { x, y, scale } = laid(
-        this.flight.currentTime,
+        this.flight.film.currentTime,
         innerWidth,
         this.room.offsetHeight,
         this.lies
@@ -222,7 +230,7 @@ export class Desk {
   /// Runs the desktop app on the display for as long as somebody can see it.
   private work() {
     if (this.state !== 'desk') return;
-    if (this.still || this.covered) return this.glass.pause();
-    this.glass.play().catch(() => this.glass.classList.remove('on'));
+    if (this.still || this.covered) return this.glass.film.pause();
+    this.glass.film.play().catch(() => this.glass.film.classList.remove('on'));
   }
 }
