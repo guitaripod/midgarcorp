@@ -53,11 +53,11 @@ describe('Crucible landing page', () => {
     expect(prose).toContain('Remote Watch Pass');
   });
 
-  it('states what Crucible Pro costs and that the annual plan renews', () => {
+  it('states what Crucible Pro costs and that its subscriptions renew', () => {
     expect(page).toContain('c.pricing.tiers.map');
     expect(page).toContain('c.pricing.footnote');
     const tiers = copy.pricing.tiers.map((tier) => tier.price);
-    expect(tiers).toEqual(expect.arrayContaining(['$39.99', '$14.99']));
+    expect(tiers).toEqual(expect.arrayContaining(['$39.99', '$14.99', '$2.99']));
     expect(copy.pricing.footnote).toMatch(/renews automatically/);
   });
 
