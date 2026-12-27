@@ -1,10 +1,10 @@
-import type { View } from './tailscode-stage';
+import type { View } from './tailscode-lake';
 
 /// How the still picture of a page's lake is cut, in degrees and pixels. `Backdrop.astro` places the picture by
 /// it and `scripts/tailscode-stage/stills.py` takes it by it.
 
 /// Degrees from side to side, over the shore and under it, pixels a degree, and how many degrees a window
-/// shows from top to bottom at most, which is what `scaleFor` in `tailscode-stage.ts` gives it.
+/// shows from top to bottom at most, which is what `scaleFor` in `tailscode-lake.ts` gives it.
 const CUTS = {
   wide: { across: 70, over: 22.5, under: 19.1, per: 40, seen: 34 },
   tall: { across: 26, over: 22.5, under: 29.5, per: 50, seen: 46 },

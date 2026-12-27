@@ -1,5 +1,5 @@
 """Packs the world of Tailscode's landing page for the web: what `scripts/store/world/plates.py` in the app's repository
-renders becomes the files that `src/lib/tailscode-stage.ts` draws from.
+renders becomes the files that `src/lib/tailscode-lake.ts` draws from.
 
   python pack.py PLATES WORK [HOUR …]
 

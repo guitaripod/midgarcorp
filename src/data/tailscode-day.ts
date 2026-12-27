@@ -1,4 +1,4 @@
-import type { View } from '../lib/tailscode-stage';
+import type { View } from '../lib/tailscode-lake';
 
 /// What happens on the lake at a moment of a film: a light leaves for the cabin, one comes back from it, or
 /// a ring of waves goes out from under the phone.
