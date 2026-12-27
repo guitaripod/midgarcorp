@@ -180,104 +180,106 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     />
   </Chapter>
 
-  <div class="day" data-day>
-    <section id="setup" class="band setup">
-      <h2>Set up in one line.</h2>
-      <ol>
-        <li>
-          <h3>Run this on the computer your agents live on</h3>
-          <CopyLine line={installLine} />
-          <p>It installs one small server for every agent you have, and prints a code.</p>
-        </li>
-        <li>
-          <h3>Join the two with Tailscale</h3>
-          <p>
-            Sign in to it on the computer and on the phone. It is free for personal use and links
-            them directly.
-          </p>
-        </li>
-        <li>
-          <h3>Scan the code</h3>
-          <p>
-            The app finds your agents, and you can send the first sentence. The built-in demo needs
-            none of this.
-          </p>
-        </li>
-      </ol>
-    </section>
+  <div class="plain">
+    <div class="day" data-day>
+      <section id="setup" class="band setup">
+        <h2>Set up in one line.</h2>
+        <ol>
+          <li>
+            <h3>Run this on the computer your agents live on</h3>
+            <CopyLine line={installLine} />
+            <p>It installs one small server for every agent you have, and prints a code.</p>
+          </li>
+          <li>
+            <h3>Join the two with Tailscale</h3>
+            <p>
+              Sign in to it on the computer and on the phone. It is free for personal use and links
+              them directly.
+            </p>
+          </li>
+          <li>
+            <h3>Scan the code</h3>
+            <p>
+              The app finds your agents, and you can send the first sentence. The built-in demo
+              needs none of this.
+            </p>
+          </li>
+        </ol>
+      </section>
 
-    <section id="more" class="more">
-      <div class="band"><h2>And a good deal more.</h2></div>
-      <Shelf />
-      <div class="band on">
-        <a href={tourUrl} data-topics={topics}>See everything it does</a>
-      </div>
-    </section>
+      <section id="more" class="more">
+        <div class="band"><h2>And a good deal more.</h2></div>
+        <Shelf />
+        <div class="band on">
+          <a href={tourUrl} data-topics={topics}>See everything it does</a>
+        </div>
+      </section>
 
-    <section id="trust" class="band trust">
-      <h2>Nothing of mine sits in between.</h2>
-      <p>
-        Your phone talks to your computer over your own Tailscale network. No relay, no sign-in, no
-        tracking. All of it is open source under <span class="whole">GPL-3.0</span>{counted}. <a
-          href={githubUrl}
-          rel="noopener">Read the code</a
-        > or <a href={`${tourUrl}#trust`}>check what travels where</a>.
-      </p>
-    </section>
+      <section id="trust" class="band trust">
+        <h2>Nothing of mine sits in between.</h2>
+        <p>
+          Your phone talks to your computer over your own Tailscale network. No relay, no sign-in,
+          no tracking. All of it is open source under <span class="whole">GPL-3.0</span>{counted}. <a
+            href={githubUrl}
+            rel="noopener">Read the code</a
+          > or <a href={`${tourUrl}#trust`}>check what travels where</a>.
+        </p>
+      </section>
 
-    <section id="pricing" class="band pricing">
-      <h2>{c.pricing?.heading}</h2>
-      <div class="plans">
+      <section id="pricing" class="band pricing">
+        <h2>{c.pricing?.heading}</h2>
+        <div class="plans">
+          <div>
+            <h3>{c.pricing?.free.title}</h3>
+            <p class="price">{c.pricing?.free.price}</p>
+            <p class="term">On iPhone, iPad and Mac, for as long as you like.</p>
+            <ul>{c.pricing?.free.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+          <div class="pro">
+            <h3>{c.pricing?.premium.title}</h3>
+            <p class="price">{yearly.price}<span> a year</span></p>
+            <p class="term">{yearly.note}. Or {once.price} once, or {monthly.price} a month.</p>
+            <ul>{c.pricing?.premium.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </div>
+        <p class="small">{c.pricing?.footnote}</p>
+      </section>
+
+      <section id="faq" class="band questions">
+        <h2>Questions</h2>
         <div>
-          <h3>{c.pricing?.free.title}</h3>
-          <p class="price">{c.pricing?.free.price}</p>
-          <p class="term">On iPhone, iPad and Mac, for as long as you like.</p>
-          <ul>{c.pricing?.free.items.map((item) => <li>{item}</li>)}</ul>
+          {
+            columns.map((questions) => (
+              <div>
+                {questions.map(({ q, a }) => (
+                  <details>
+                    <summary>
+                      <h3>{q}</h3>
+                    </summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+              </div>
+            ))
+          }
         </div>
-        <div class="pro">
-          <h3>{c.pricing?.premium.title}</h3>
-          <p class="price">{yearly.price}<span> a year</span></p>
-          <p class="term">{yearly.note}. Or {once.price} once, or {monthly.price} a month.</p>
-          <ul>{c.pricing?.premium.items.map((item) => <li>{item}</li>)}</ul>
-        </div>
-      </div>
-      <p class="small">{c.pricing?.footnote}</p>
-    </section>
+      </section>
+    </div>
 
-    <section id="faq" class="band questions">
-      <h2>Questions</h2>
-      <div>
-        {
-          columns.map((questions) => (
-            <div>
-              {questions.map(({ q, a }) => (
-                <details>
-                  <summary>
-                    <h3>{q}</h3>
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
-          ))
-        }
+    <div class="shore"></div>
+    <section id="get" class="last" data-end>
+      <Backdrop hour={after} />
+      <div class="band">
+        <h2>Your agents stay at the desk. <span class="whole">You don’t have to.</span></h2>
+        <GetTailscode
+          phoneUrl={app.appStoreUrl}
+          macUrl={macStoreUrl}
+          releaseUrl={releaseUrl}
+          {rated}
+        />
       </div>
     </section>
   </div>
-
-  <div class="shore"></div>
-  <section id="get" class="last" data-end>
-    <Backdrop hour={after} />
-    <div class="band">
-      <h2>Your agents stay at the desk. <span class="whole">You don’t have to.</span></h2>
-      <GetTailscode
-        phoneUrl={app.appStoreUrl}
-        macUrl={macStoreUrl}
-        releaseUrl={releaseUrl}
-        {rated}
-      />
-    </div>
-  </section>
 </Shell>
 
 <script>
@@ -728,13 +730,22 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     margin-top: 0;
     border-radius: min(2.5rem, 6vw);
     box-shadow: 0 0 5rem #04061a66;
-    scroll-snap-align: start;
   }
 
   :global(html[data-story]) .shore {
     height: 100svh;
     margin-bottom: -100svh;
+  }
+
+  :global(html[data-story]) .plain {
     scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  :global(html[data-story]) .plain::after {
+    content: '';
+    display: block;
+    height: var(--foot, 0px);
   }
 
   :global(html[data-story]) .last {
@@ -819,18 +830,11 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     margin-bottom: calc(var(--foot, 0px) * -1);
   }
 
-  html[data-story] .page::after {
-    content: '';
-    display: block;
-    height: var(--foot, 0px);
-  }
-
   html[data-story] .foot {
     position: relative;
     z-index: 4;
     border-radius: min(2.5rem, 6vw) min(2.5rem, 6vw) 0 0;
     box-shadow: 0 2px 0 var(--morning);
-    scroll-snap-align: end;
   }
 
   html[data-story] .foot.foot .band.band {

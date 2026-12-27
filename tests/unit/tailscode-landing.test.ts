@@ -52,7 +52,7 @@ describe('Tailscode pages', () => {
 
   it("lead with the store's header line and keep the trust claims", () => {
     expect(copy.heroHeadline).toBe('Your coding agents, from your phone.');
-    expect(landing).toMatch(/No relay, no sign-in, no\s+tracking/);
+    expect(landing).toMatch(/No relay,\s+no\s+sign-in,\s+no\s+tracking/);
     expect(landing).toContain('GPL-3.0');
   });
 
@@ -67,7 +67,7 @@ describe('Tailscode pages', () => {
     expect(tourPage).toMatch(/<section id="get"[\s\S]*<GetTailscode/);
     expect(shell).toMatch(/class="get" href="#get" data-get/);
     expect(shell).toMatch(/<dialog[\s\S]*<GetTailscode/);
-    expect(landing).toMatch(/The built-in demo needs\s+none/);
+    expect(landing).toMatch(/The built-in demo\s+needs\s+none/);
   });
 
   it('still answer every link to a part the page once had', () => {

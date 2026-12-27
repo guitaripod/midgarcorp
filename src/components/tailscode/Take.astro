@@ -59,6 +59,10 @@ const file = (kind: string) => screenshotUrl(`/screenshots/tailscode/films/${fil
     background: #000;
   }
 
+  :global(html[data-plain]) .take {
+    border-radius: 0;
+  }
+
   .take:not(.on) {
     display: none;
   }

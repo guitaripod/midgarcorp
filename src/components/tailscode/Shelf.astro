@@ -5,7 +5,8 @@ import { shelf } from '@data/tailscode-day';
 import { figure } from '../../lib/tailscode-figure';
 
 /// What the day had no hour for: the devices stand on one line, each with a thing the app also does, and
-/// each leads to its part of the tour. It is pushed sideways, with the two buttons where there is a mouse.
+/// each leads to its part of the tour. It is pushed sideways by a finger, a trackpad or a mouse that takes hold of it,
+/// and by the two buttons, which lead round from either end to the other.
 const facts = figureFacts as Record<string, { w: number; h: number }>;
 const duo = duoCombo('tailscode');
 
@@ -53,25 +54,11 @@ const sizes = { phone: '15rem', pad: '30rem', mac: '38rem', duo: '27rem' } as Re
 </div>
 
 <script>
+  import { led, pulled } from '../../lib/tailscode-row';
   for (const shelf of document.querySelectorAll<HTMLElement>('[data-shelf]')) {
     const row = shelf.querySelector('[data-row]') as HTMLElement;
-    const buttons = [...shelf.querySelectorAll<HTMLButtonElement>('[data-push]')];
-    const look = () => {
-      const most = row.scrollWidth - row.clientWidth;
-      buttons.forEach((button) => {
-        button.disabled =
-          Number(button.dataset.push) < 0 ? row.scrollLeft < 8 : row.scrollLeft > most - 8;
-      });
-    };
-    for (const button of buttons)
-      button.addEventListener('click', () =>
-        row.scrollBy({
-          left: Number(button.dataset.push) * row.clientWidth * 0.7,
-          behavior: 'smooth',
-        })
-      );
-    row.addEventListener('scroll', look, { passive: true });
-    new ResizeObserver(look).observe(row);
+    pulled(row);
+    led(row, shelf.querySelectorAll<HTMLButtonElement>('[data-push]'));
   }
 </script>
 
@@ -88,8 +75,9 @@ const sizes = { phone: '15rem', pad: '30rem', mac: '38rem', duo: '27rem' } as Re
     gap: clamp(2rem, 4vw, 3.75rem);
     margin: 0;
     padding: 1rem var(--edge) 1.5rem;
-    overflow-x: auto;
+    overflow: auto hidden;
     overscroll-behavior-x: contain;
+    cursor: grab;
     scroll-padding-inline: var(--edge);
     scroll-snap-type: x proximity;
     scrollbar-width: none;
@@ -98,6 +86,12 @@ const sizes = { phone: '15rem', pad: '30rem', mac: '38rem', duo: '27rem' } as Re
 
   ul::-webkit-scrollbar {
     display: none;
+  }
+
+  ul[data-held],
+  ul[data-held] a {
+    cursor: grabbing;
+    user-select: none;
   }
 
   li {
@@ -188,17 +182,11 @@ const sizes = { phone: '15rem', pad: '30rem', mac: '38rem', duo: '27rem' } as Re
     border-radius: 50%;
     background: #e3dcf1;
     color: var(--ink);
-    transition:
-      background-color 0.2s,
-      opacity 0.2s;
+    transition: background-color 0.2s;
   }
 
   button:hover {
     background: #d5cbea;
-  }
-
-  button:disabled {
-    opacity: 0.4;
   }
 
   svg {
@@ -210,9 +198,16 @@ const sizes = { phone: '15rem', pad: '30rem', mac: '38rem', duo: '27rem' } as Re
     stroke-linejoin: round;
   }
 
-  @media (hover: none), (max-width: 43.75em) {
+  @media (max-width: 43.75em) {
     .push {
-      display: none;
+      position: static;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    .shelf {
+      display: flex;
+      flex-direction: column-reverse;
     }
   }
 </style>

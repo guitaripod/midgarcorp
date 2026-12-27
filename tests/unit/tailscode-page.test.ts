@@ -3,11 +3,12 @@ import { asked, day, told } from '../../src/data/tailscode-day';
 import desk from '../../src/data/tailscode-desk.json';
 import glow from '../../src/data/tailscode-glow.json';
 import { laid, lie, seen } from '../../src/lib/tailscode-desk';
-import { along, clock, depth, stops } from '../../src/lib/tailscode-hours';
-import { keyWay, Push, turned, turnTime } from '../../src/lib/tailscode-pager';
+import { along, clock, depth, stops, turned, turnTime } from '../../src/lib/tailscode-hours';
+import { keyWay, Push } from '../../src/lib/tailscode-pager';
 import { empty, fill, reel } from '../../src/lib/tailscode-reel';
 import { goesToStore, wornOver } from '../../src/lib/tailscode-shell';
-import { scaleFor, stripFor, upright } from '../../src/lib/tailscode-lake';
+import { pace, passing, scaleFor, stripFor, upright } from '../../src/lib/tailscode-lake';
+import { leadsTo } from '../../src/lib/tailscode-row';
 import { cut } from '../../src/lib/tailscode-still';
 
 /// Hands a push one event after another, `every` milliseconds apart, and says which ways it turned. The page
@@ -41,6 +42,19 @@ describe('turning a page', () => {
     expect(pushed(push, flick, 16, 80 * 16)).toEqual([1]);
   });
 
+  it('turns page after page for a wheel that goes on turning as fast as before', () => {
+    const notches = Array.from({ length: 24 }, () => 120);
+    expect(pushed(new Push(), notches, 110).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('asks for a new push at the edge of the plain part, however long the last one goes on', () => {
+    const push = new Push();
+    const ways = Array.from({ length: 24 }, (_, i) => push.feel(-120, i * 110, false, 'edge'));
+    expect(ways.filter(Boolean)).toEqual([-1]);
+    expect(push.tail).toBe(true);
+    expect(push.feel(-120, 24 * 110 + 200, false, 'edge')).toBe(-1);
+  });
+
   it('does not turn for a finger that only rests on the trackpad', () => {
     expect(pushed(new Push(), [1, 0, 2, 1, -1, 1], 16)).toEqual([]);
   });
@@ -70,8 +84,10 @@ describe('turning a page', () => {
     expect(way[0]).toBe(0);
     expect(way[100]).toBe(1);
     expect(way).toEqual([...way].sort((a, b) => a - b));
-    expect(turnTime(1)).toBe(1000);
-    expect(turnTime(9)).toBeLessThan(2000);
+    expect(turned(0.06)).toBeGreaterThan(0.07);
+    expect(turned(0.5)).toBeGreaterThan(0.9);
+    expect(turnTime(1)).toBeLessThan(1000);
+    expect(turnTime(9)).toBeLessThan(turnTime(1) * 1.25);
   });
 });
 
@@ -100,6 +116,61 @@ describe('the hours of the day', () => {
     expect(clock(12 * 60 + 40)).toBe('12:40 PM');
     expect(clock(22 * 60 + 47)).toBe('10:47 PM');
     expect(clock(24 * 60 + 6 * 60 + 58)).toBe('6:58 AM');
+  });
+});
+
+describe('a turn of the lake', () => {
+  const view = (hour: 'night' | 'dawn' | 'rain', az: number) => ({ hour, az, zoom: 1, rise: 0.6 });
+  const pane = { x: 100, y: 10, width: 200, height: 400, shine: 1 };
+  const way = {
+    line: [view('night', 0), view('dawn', 10), view('rain', 20)],
+    from: 0.5,
+    to: 2,
+    ends: [{ pane }, { pane: { ...pane, x: 500, shine: 0.3 } }] as [object, object],
+    began: 0,
+    lasts: 900,
+  };
+
+  it('begins where the page stood and ends where the other one stands, without a jump between', () => {
+    expect(passing(way, 0)).toMatchObject({ from: way.line[0], part: 0.5, pane: { x: 100 } });
+    expect(passing(way, 1)).toMatchObject({ to: way.line[2], part: 1, pane: { x: 500 } });
+    const seen = Array.from({ length: 101 }, (_, i) => passing(way, i / 100));
+    const az = seen.map(({ from, to, part }) => from.az + (to.az - from.az) * part);
+    expect(az).toEqual([...az].sort((a, b) => a - b));
+    expect(Math.max(...az.slice(1).map((at, i) => at - az[i]))).toBeLessThan(0.2);
+  });
+
+  it('puts the light of the phone out while one takes the place of the other', () => {
+    expect(passing(way, 0.5).pane?.shine).toBe(0);
+    expect(passing(way, 1).pane?.shine).toBeCloseTo(0.3);
+  });
+
+  it('keeps pace with any screen as far as the graphics chip can', () => {
+    for (const hertz of [60, 75, 120, 144, 165, 240]) {
+      const beat = 1000 / hertz;
+      expect(pace(beat, 0.5, true)).toBe(1);
+      expect(pace(beat, 100, true) * beat).toBeLessThanOrEqual(18);
+      expect(pace(beat, 0.5, false) * beat).toBeGreaterThanOrEqual(11);
+      expect(pace(beat, 0.5, false) * beat).toBeLessThanOrEqual(1000 / 55);
+      expect(pace(beat, 100, false) * beat).toBeLessThanOrEqual(34);
+    }
+  });
+});
+
+describe('a row that is pushed sideways', () => {
+  const stands = [0, 300, 840, 1140, 1800];
+
+  it('leads to what does not show yet, and round to the other end from either', () => {
+    expect(leadsTo(1, 0, stands, 1000, 1500)).toBe(840);
+    expect(leadsTo(1, 840, stands, 1000, 1500)).toBe(1140);
+    expect(leadsTo(1, 1500, stands, 1000, 1500)).toBe(0);
+    expect(leadsTo(-1, 840, stands, 1000, 1500)).toBe(0);
+    expect(leadsTo(-1, 0, stands, 1000, 1500)).toBe(1500);
+  });
+
+  it('moves on even where one thing is wider than the row', () => {
+    expect(leadsTo(1, 0, [0, 900], 400, 1500)).toBe(340);
+    expect(leadsTo(-1, 900, [0, 900], 400, 1500)).toBe(560);
   });
 });
 

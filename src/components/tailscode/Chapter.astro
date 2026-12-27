@@ -161,15 +161,29 @@ const waits = films.find((film) => film.waits)?.waits;
 
   .chapter[data-waits] .press {
     visibility: visible;
+  }
+
+  .press::after {
+    content: '';
+    position: absolute;
+    inset: -1.1em;
+    border: 1.1em solid #ffc46b;
+    border-radius: 2.1em;
+    opacity: 0;
+  }
+
+  .chapter[data-waits] .press::after {
     animation: press 1.5s infinite ease-out;
   }
 
   @keyframes press {
     from {
-      box-shadow: 0 0 0 0 #ffc46bd9;
+      opacity: 0.85;
+      transform: scale(0.86, 0.6);
     }
     to {
-      box-shadow: 0 0 0 1.4em #ffc46b00;
+      opacity: 0;
+      transform: none;
     }
   }
 
@@ -318,7 +332,7 @@ const waits = films.find((film) => film.waits)?.waits;
     will-change: opacity;
   }
 
-  :global(html[data-story]) .words > :global(*) {
+  :global(html[data-story]:not([data-plain])) .words > :global(*) {
     will-change: translate;
   }
 
@@ -351,9 +365,6 @@ const waits = films.find((film) => film.waits)?.waits;
     position: fixed;
     inset: 0 0 auto;
     height: 100svh;
-    transition:
-      opacity 0.7s,
-      visibility 0s 0.7s;
   }
 
   :global(html[data-story]:not([data-plain])) .chapter:not(.close) > :global(.back) {
@@ -363,5 +374,8 @@ const waits = films.find((film) => film.waits)?.waits;
   :global(html[data-live]) .chapter > :global(.back) {
     opacity: 0 !important;
     visibility: hidden;
+    transition:
+      opacity 0.7s,
+      visibility 0s 0.7s;
   }
 </style>

@@ -1,5 +1,7 @@
 import glow from '../data/tailscode-glow.json';
 import world from '../data/tailscode-stage.json';
+import { turned, walked } from './tailscode-hours';
+import { unpack as unpackHere, type Unpack } from './tailscode-unpack';
 
 /// The lake behind Tailscode's page, drawn live: one strip of land rendered at nine hours of a day
 /// (`scripts/tailscode-stage/pack.py`), and everything that moves worked out here. The water mirrors
@@ -54,6 +56,25 @@ export interface Sight {
   pane?: Pane;
 }
 
+/// The way from one look at the lake to another that it goes by itself, in step with a page that is being turned.
+export interface Way {
+  /** The looks it goes through, in the order of the pages. */
+  line: View[];
+  /** Where in that line it begins and where it ends. */
+  from: number;
+  to: number;
+  /** The phone where it begins and where it ends, as bright as it is while the page stands. */
+  ends: [End, End];
+  /** When it began, in milliseconds as every thread counts them, and how many it takes. */
+  began: number;
+  lasts: number;
+}
+
+interface End {
+  pane?: Pane;
+  glow?: Glow;
+}
+
 /// The window in CSS pixels. A page is `tall`, which on a phone is less than the picture behind it is high.
 export interface Window {
   width: number;
@@ -76,6 +97,8 @@ export interface Opening {
 
 export interface Lake {
   look(sight: Sight): void;
+  /** Goes a way by itself. Whatever it is told to look at ends that. */
+  glide(way: Way): void;
   /** Says what the phone shows. */
   glow(glow: Glow | undefined): void;
   /** Sends a light over the water, to the cabin or back from it. */
@@ -112,9 +135,24 @@ const FALL = 0.85;
 /// How many hours stay unpacked: the page's own, the one before it, the two after it and one on the way. A phone has
 /// memory for one less.
 const KEPT = { wide: 5, tall: 4 };
-/// How long the graphics chip may take for a picture, in milliseconds, and how soft one gets for it at most.
-const BUDGET = 9;
+/// How much of the time between two pictures the graphics chip may take for one while the page moves and while it
+/// stands, since the page needs it too, and how soft a picture gets for it at most.
+const SHARE = { moving: 0.6, standing: 0.22 };
 const SOFTEST = 0.9;
+/// How far apart two pictures may lie while the page moves and how near they need to be while it stands, in milliseconds.
+/// A faster screen gets a picture for every second or third of its own then, always as many of them.
+const APART = { moving: 18, standing: 12, most: 34 };
+/// What a picture costs in which only the water is new, as a part of a whole one, and how often the rest of it is
+/// painted again, in milliseconds.
+const WATER = 0.45;
+const AIR = 66;
+/// How long the picture of an hour that came late takes to come up, in seconds.
+const COMES = 0.45;
+
+/// How many pixels of a picture go to the graphics chip at once, and how many milliseconds of a frame may go into that
+/// while the page waits for the picture and while it does not. An iPhone takes some 8 over so many of them.
+const BAND = 300_000;
+const POURS = { wanted: 7, unasked: 3 };
 /// How many random numbers a side the drifting things are made of.
 const NOISE = 256;
 /// How far the slope of a wave can throw the eye past what lies straight behind the water, in degrees.
@@ -384,6 +422,8 @@ flat in vec3 vShade;
 uniform vec4 uRings[3];
 uniform float uFine;
 uniform int uTaps;
+uniform sampler2D uAir;
+uniform int uKeeps;
 
 vec2 rainRings(vec2 p, float grain) {
   vec2 sum = vec2(0.0);
@@ -500,6 +540,14 @@ void main() {
   float lod = max(log2(max(uTexels * grain, 0.001)), 0.0);
   vec3 c;
   float edge = clamp((shore - el) / grain + 0.5, 0.0, 1.0);
+  if (uKeeps == 1 && edge >= 1.0) {
+    shown = vec4(0.0);
+    return;
+  }
+  if (uKeeps == 2 && edge <= 0.0) {
+    shown = texelFetch(uAir, ivec2(gl_FragCoord.xy), 0);
+    return;
+  }
   if (edge < 1.0) {
     c = above(az, el, lod, grain);
     float haze = uFog * exp(-pow((el - shore - 0.25) / (0.7 + 0.7 * drift(vec2(az * 0.21 - uTime * 0.02, 3.0))), 2.0));
@@ -517,6 +565,36 @@ void main() {
   float grit = fract(52.9829189 * fract(dot(gl_FragCoord.xy + fract(uTime) * 61.0, vec2(0.06711056, 0.00583715))));
   shown = vec4(c + (grit - 0.5) / 200.0, 1.0);
 }`;
+
+/// Where a way has come to once so much of it is gone.
+export function passing({ line, from, to, ends }: Way, gone: number): Sight & { glow?: Glow } {
+  const at = from + (to - from) * gone;
+  const step = Math.min(Math.floor(at), line.length - 2);
+  const { pane, glow } = ends[gone < 0.5 ? 0 : 1];
+  const [a, b] = ends.map((end) => (end.pane ?? pane)?.x ?? 0);
+  return {
+    from: line[step],
+    to: line[step + 1],
+    part: at - step,
+    pane: pane && {
+      ...pane,
+      x: a + (b - a) * walked(gone),
+      shine: Math.abs(gone - 0.5) * 2 * pane.shine,
+    },
+    glow,
+  };
+}
+
+/// How many of the screen's own pictures, `beat` milliseconds apart, one of the lake stands for: while the page moves
+/// and while only the water does. `cost` is what a whole picture takes, `bare` whether the water alone can be new.
+export function pace(beat: number, cost: number, moves: boolean, bare = true): number {
+  const least = moves ? 0 : APART.standing;
+  const share = moves ? SHARE.moving : SHARE.standing;
+  const takes = moves || !bare ? cost : cost * WATER;
+  const wants = Math.max(1, Math.ceil(least / beat - 0.05), Math.ceil(takes / share / beat));
+  const most = Math.max(1, Math.floor((moves ? APART.moving : APART.most) / beat));
+  return Math.min(wants, most);
+}
 
 /// Lets the page do its own work between two long pieces of this one.
 const breath = () => new Promise<void>((go) => setTimeout(go, 6));
@@ -566,16 +644,6 @@ async function program(gl: WebGL2RenderingContext, vertex: string, fragment: str
   };
 }
 
-/// Fetches a picture and unpacks it away from the page's own thread.
-async function fetched(url: string): Promise<ImageBitmap> {
-  const answer = await fetch(url);
-  if (!answer.ok) throw new Error(`${answer.status} for ${url}`);
-  return createImageBitmap(await answer.blob(), {
-    colorSpaceConversion: 'none',
-    premultiplyAlpha: 'none',
-  });
-}
-
 /// Random numbers in a square, for things that drift: looked up, one costs a tenth of what working it out does.
 function scattered(side: number): Uint8Array {
   let seed = 20261227;
@@ -613,7 +681,8 @@ export function scaleFor(width: number, height: number, zoom: number): number {
 export async function openLake(
   canvas: HTMLCanvasElement | OffscreenCanvas,
   { window: opened, first, files, anyway, clock = 40 }: Opening,
-  lost: () => void = () => {}
+  lost: () => void = () => {},
+  unpack: Unpack = unpackHere
 ): Promise<Lake> {
   const gl = canvas.getContext('webgl2', {
     alpha: false,
@@ -630,6 +699,8 @@ export async function openLake(
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const stretch = gl.getExtension('EXT_texture_filter_anisotropic');
+  /// Where a picture is held that is being painted: no program looks for one there, so those of the lake stay hung.
+  const spare = gl.TEXTURE0 + 15;
 
   const texture = (mips: boolean, repeat = false) => {
     const made = gl.createTexture() as WebGLTexture;
@@ -651,6 +722,37 @@ export async function openLake(
     if (mips) gl.generateMipmap(gl.TEXTURE_2D);
     bitmap.close();
     return made;
+  };
+
+  /// Unpacks a picture onto the graphics chip band by band, since a whole one takes as long as several frames.
+  const pour = (bitmap: ImageBitmap, mips: boolean) => {
+    const { width, height } = bitmap;
+    const image = texture(mips);
+    const bands = Math.ceil((width * height) / BAND);
+    const levels = mips ? Math.floor(Math.log2(Math.max(width, height))) + 1 : 1;
+    const steps = Array.from({ length: bands }, (_, i) => () => {
+      const [top, foot] = [i, i + 1].map((band) => Math.floor((height * band) / bands));
+      gl.activeTexture(spare);
+      gl.bindTexture(gl.TEXTURE_2D, image);
+      if (!i) gl.texStorage2D(gl.TEXTURE_2D, levels, gl.SRGB8_ALPHA8, width, height);
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, top);
+      gl.texSubImage2D(
+        gl.TEXTURE_2D,
+        0,
+        0,
+        top,
+        width,
+        foot - top,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        bitmap
+      );
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
+      if (foot < height) return;
+      if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+      bitmap.close();
+    });
+    return { image, steps };
   };
 
   const [ripples, paintVault, paintMirror, paintPicture] = await Promise.all([
@@ -707,10 +809,8 @@ export async function openLake(
     scattered(NOISE)
   );
 
-  /// A picture that is painted anew for every frame, for the next one to look things up in. It is held where no
-  /// program looks for one, so the pictures of the lake stay hung.
-  const spare = gl.TEXTURE0 + 15;
-  const board = (mips: boolean) => {
+  /// A picture that is painted anew for every frame, for the next one to look things up in.
+  const board = (mips: boolean, exact = false) => {
     const image = texture(mips);
     const frame = gl.createFramebuffer();
     let [wide, high] = [0, 0];
@@ -720,8 +820,10 @@ export async function openLake(
       if (wide !== width || high !== height) {
         [wide, high] = [width, height];
         gl.bindTexture(gl.TEXTURE_2D, image);
-        const kind = gl.UNSIGNED_INT_2_10_10_10_REV;
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB10_A2, wide, high, 0, gl.RGBA, kind, null);
+        const [form, kind] = exact
+          ? [gl.RGBA8, gl.UNSIGNED_BYTE]
+          : [gl.RGB10_A2, gl.UNSIGNED_INT_2_10_10_10_REV];
+        gl.texImage2D(gl.TEXTURE_2D, 0, form, wide, high, 0, gl.RGBA, kind, null);
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, image, 0);
       }
       gl.viewport(0, 0, wide, high);
@@ -736,6 +838,8 @@ export async function openLake(
   };
   const dome = board(false);
   const pool = board(true);
+  /// The sky and the land as they were last painted, for the pictures in which only the water is new.
+  const air = board(false, true);
 
   /// Dark until the films' colours are there.
   let screen = texture(false);
@@ -770,23 +874,46 @@ export async function openLake(
   const lampsComing = new Map<HourName, Promise<void>>();
 
   let sight: Sight = { from: first, to: first, part: 0 };
+  let gliding: Way | undefined;
   let glowing: Glow | undefined;
   let still = false;
   let running = false;
-  /// Pictures that are unpacked and on their way to the graphics chip, which takes longer over one than a frame lasts:
-  /// they go there while nothing but the water moves, or when the page is on its way to their hour.
-  let waiting: { hour: HourName; hang: () => void }[] = [];
-  const hang = (hour: HourName, work: () => void) =>
+  /// Which hours the last picture was made of, and the one that has to give way to another that came late.
+  let made: [HourName, HourName] = [first.hour, first.hour];
+  let most = first.hour;
+  let late: { from: HourName; began: number } | undefined;
+  /// Pictures that are unpacked and on their way to the graphics chip, step by step: they go there while nothing but the
+  /// water moves, or when the page is on its way to their hour.
+  let waiting: { hour: HourName; steps: (() => void)[] }[] = [];
+  const hang = (hour: HourName, steps: (() => void)[]) =>
     new Promise<void>((done) => {
-      const one = { hour, hang: () => (work(), done()) };
+      const one = { hour, steps: [...steps, done] };
       if (running && !still) waiting.push(one);
-      else one.hang();
+      else for (const step of one.steps) step();
     });
-  const looksAt = (hour: HourName) => hour === sight.from.hour || hour === sight.to.hour;
+  const hangAll = () => {
+    for (const { steps } of waiting.splice(0)) for (const step of steps) step();
+  };
+  /// Goes on with the one that is wanted most, for as long as a frame has time for it. Says whether the lake looks at
+  /// its hour.
+  const hangOn = (): boolean => {
+    const next =
+      performance.now() - moved > 160 ? waiting[0] : waiting.find(({ hour }) => looksAt(hour));
+    if (!next) return false;
+    const wanted = looksAt(next.hour);
+    const until = performance.now() + (wanted ? POURS.wanted : POURS.unasked);
+    do next.steps.shift()?.();
+    while (next.steps.length && performance.now() < until);
+    if (!next.steps.length) waiting = waiting.filter((one) => one !== next);
+    return wanted;
+  };
+  const looksAt = (hour: HourName) =>
+    [sight.from.hour, sight.to.hour, most, late?.from].includes(hour) ||
+    !!gliding?.line.some((view) => view.hour === hour);
 
   const cutOut = () => {
     const mine = strip;
-    shapeLoad ??= fetched(file(`shape-${mine}.webp`)).then((bitmap) => {
+    shapeLoad ??= unpack(file(`shape-${mine}.webp`)).then((bitmap) => {
       if (mine !== strip) return bitmap.close();
       shape = texture(true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, bitmap);
@@ -806,24 +933,30 @@ export async function openLake(
     let load = coming.get(hour);
     if (!load) {
       const mine = strip;
-      load = Promise.all([fetched(file(`${hour}-${mine}.avif`)), fetched(file(`${hour}-sky.avif`))])
-        .then(([land, sky]) =>
-          hang(hour, () => {
-            if (mine !== strip) return;
-            hours.set(hour, { land: paint(land, true), sky: paint(sky, false) });
-            for (const [name, { land: a, sky: b }] of hours) {
-              if (
-                hours.size <= KEPT[isNarrow() ? 'tall' : 'wide'] ||
-                name === hour ||
-                looksAt(name)
-              )
-                continue;
-              gl.deleteTexture(a);
-              gl.deleteTexture(b);
-              hours.delete(name);
-            }
-          })
-        )
+      load = Promise.all([unpack(file(`${hour}-${mine}.avif`)), unpack(file(`${hour}-sky.avif`))])
+        .then(([landscape, heaven]) => {
+          const [land, sky] = [pour(landscape, true), pour(heaven, false)];
+          return hang(hour, [
+            ...land.steps,
+            ...sky.steps,
+            () => {
+              if (mine !== strip)
+                return [land, sky].forEach(({ image }) => gl.deleteTexture(image));
+              hours.set(hour, { land: land.image, sky: sky.image });
+              for (const [name, { land: a, sky: b }] of hours) {
+                if (
+                  hours.size <= KEPT[isNarrow() ? 'tall' : 'wide'] ||
+                  name === hour ||
+                  looksAt(name)
+                )
+                  continue;
+                gl.deleteTexture(a);
+                gl.deleteTexture(b);
+                hours.delete(name);
+              }
+            },
+          ]);
+        })
         .finally(() => coming.get(hour) === load && coming.delete(hour));
       coming.set(hour, load);
     }
@@ -833,9 +966,10 @@ export async function openLake(
   const light = (hour: HourName) => {
     const load =
       lampsComing.get(hour) ??
-      fetched(file(`${hour}-lit.avif`)).then((bitmap) =>
-        hang(hour, () => void lamps.set(hour, paint(bitmap, true)))
-      );
+      unpack(file(`${hour}-lit.avif`)).then((bitmap) => {
+        const { image, steps } = pour(bitmap, true);
+        return hang(hour, [...steps, () => void lamps.set(hour, image)]);
+      });
     lampsComing.set(hour, load);
     return load;
   };
@@ -851,7 +985,39 @@ export async function openLake(
   let beam: { began: number; back: boolean } | undefined;
   const rings: { x: number; y: number; began: number; strength: number }[] = [];
 
-  await ready(first);
+  /// How far apart the screen's own pictures are, what a whole one of the lake takes, and how many of them it stands
+  /// for while the page moves.
+  let beat = 1000 / 60;
+  let cost = 0;
+  let every = 1;
+
+  /// Hears how fast the screen is from the times it asks for pictures. One that came late says nothing about it.
+  const beats: number[] = [];
+  const hear = (step: number) => {
+    if (step < 2 || step > 60) return;
+    beats.push(step);
+    if (beats.length < 12) return;
+    beat = beats.sort((a, b) => a - b)[4];
+    beats.length = 0;
+    every = Math.max(every, pace(beat, cost, true));
+  };
+  const listen = () =>
+    new Promise<void>((done) => {
+      let before = 0;
+      const enough = setTimeout(done, 500);
+      const look = (time: number) => {
+        if (before) beats.push(time - before);
+        before = time;
+        if (beats.length < 9) return void requestAnimationFrame(look);
+        beat = Math.min(Math.max(beats.sort((a, b) => a - b)[3], 4), 1000 / 30);
+        beats.length = 0;
+        clearTimeout(enough);
+        done();
+      };
+      requestAnimationFrame(look);
+    });
+
+  await Promise.all([ready(first), anyway ? undefined : listen()]);
 
   const units = [
     'uLandA',
@@ -867,6 +1033,7 @@ export async function openLake(
     'uNoise',
     'uVault',
     'uMirror',
+    'uAir',
   ];
   const samplers = Object.fromEntries(units.map((name, unit) => [name, [unit]]));
   /// Puts the pictures where the programs look for them.
@@ -881,9 +1048,13 @@ export async function openLake(
   let frame = 0;
   let last = 0;
   let drew = 0;
+  let asked = 0;
   let slow = 0;
   let quick = 0;
   let moved = 0;
+  /// Which piece of the sky and the land is painted next while only the water moves. None of it is there at -1.
+  let piece = -1;
+  let fine = 1;
 
   const fall = { az: 0, el: 0, way: 0, began: -9, next: clock + 3.5 };
 
@@ -895,29 +1066,51 @@ export async function openLake(
     return [from + tile, from + Math.min(tile + 1, count - 1), gone - tile];
   };
 
-  const draw = () => {
+  /// Which two hours the picture is made of and how far it is from the one to the other. An hour that is not there yet
+  /// leaves the one that was seen in its place, and comes up over it once it is.
+  const mix = (): [HourName, HourName, number] => {
+    const [from, to] = [sight.from.hour, sight.to.hour];
+    const k = eased(sight.part);
+    const there = [from, to].filter((hour) => hours.has(hour));
+    const now: [HourName, HourName] =
+      there.length === 2 ? [from, to] : there.length ? [there[0], there[0]] : [most, most];
+    const seen = now[k > 0.5 ? 1 : 0];
+    const jumps = seen !== most && now.join() !== made.join();
+    if (jumps && running && !still && !anyway) late = { from: most, began: clock };
+    [made, most] = [now, seen];
+    const gone = late ? (clock - late.began) / COMES : 1;
+    if (!late || gone >= 1 || still || !hours.has(late.from)) {
+      late = undefined;
+      return [...now, k];
+    }
+    return [late.from, seen, eased(gone)];
+  };
+
+  /// Draws the lake. One that `stands` takes the sky and the land from the pictures before, but for a piece.
+  const draw = (stands = false) => {
     const width = Math.round(size.width * scale);
     const height = Math.round(size.height * scale);
     if (!width || !height || !shape) return;
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
+      piece = -1;
     }
     const { from, to, pane } = sight;
-    const a = hours.get(from.hour) ?? hours.get(to.hour);
-    if (!a) return;
+    const [one, two, m] = mix();
+    const [a, b] = [hours.get(one), hours.get(two)];
+    if (!a || !b) return;
     const { left, right, wide } = world.strips[strip];
-    const b = hours.get(to.hour);
     const k = eased(sight.part);
-    const part = b && b !== a ? k : 0;
-    const A = world.hours[from.hour] as Hour;
-    const B = world.hours[to.hour] as Hour;
+    const part = b === a ? 0 : m;
+    const A = world.hours[one] as Hour;
+    const B = world.hours[two] as Hour;
     const at = (
       name: 'az' | 'zoom' | 'rise' | 'stars' | 'aurora' | 'rain' | 'lamp' | 'spin',
       otherwise = 0
     ) => between(from[name] ?? otherwise, to[name] ?? otherwise, k);
     const tint = (x: number[] = [0, 0, 0], y: number[] = [0, 0, 0]) =>
-      x.map((c, i) => linear(between(c, y[i], k)));
+      x.map((c, i) => linear(between(c, y[i], m)));
 
     const per = scaleFor(size.width, size.tall, at('zoom', 1)) * scale;
     const half = width / 2 / per;
@@ -930,13 +1123,13 @@ export async function openLake(
     const answered = beam && !beam.back ? Math.exp(-((since - 1.12) ** 2) / 0.05) : 0;
     const flicker = 1 + 0.05 * Math.sin(clock * 5.3) * Math.sin(clock * 3.1);
     const count = between(from.lit ?? 0, to.lit ?? 0, k);
-    const lampsA = lamps.get(from.hour) ?? lamps.get(to.hour);
-    const lampsB = lamps.get(to.hour) ?? lampsA;
+    const lampsA = lamps.get(one) ?? lamps.get(two);
+    const lampsB = lamps.get(two) ?? lampsA;
     const lit = [4, 2, 0, 1, 3].map((turn) =>
       lampsA ? eased(Math.min(Math.max(count - turn, 0), 1)) : 0
     );
     const shine = pane && glowing && glows ? pane.shine : 0;
-    const [one, other, along] = shine && glowing ? tiles(glowing) : [0, 0, 0];
+    const [tile, other, along] = shine && glowing ? tiles(glowing) : [0, 0, 0];
     const x = pane ? (pane.x + pane.width / 2) * scale : 0;
     const waves = rings.slice(-3).flatMap(({ x, y, began, strength }) => {
       const age = clock - began;
@@ -957,9 +1150,9 @@ export async function openLake(
       uDeep: tint(A.deep, B.deep),
       uMist: tint(A.mist, B.mist),
       uWarm: tint(A.warm ?? B.warm, B.warm ?? A.warm),
-      uSun: sunA.map((from, i) => between(from, sunB[i], k)),
-      uFog: [between(from.fog ?? A.fog, to.fog ?? B.fog, k)],
-      uChop: [between(A.chop, B.chop, k)],
+      uSun: sunA.map((from, i) => between(from, sunB[i], m)),
+      uFog: [between(from.fog ?? A.fog, to.fog ?? B.fog, m)],
+      uChop: [between(A.chop, B.chop, m)],
       uHigh: [...(A.high ?? [1, 1]), ...(B.high ?? [1, 1])],
       uFalls: [fall.az, fall.el, fall.way, (clock - fall.began) / FALL],
       uStars: [at('stars')],
@@ -971,7 +1164,7 @@ export async function openLake(
       uPane: pane
         ? [x, (pane.y + pane.height) * scale, (pane.width / 2) * scale, pane.height * scale]
         : [0, 0, 1, 1],
-      uTiles: [one, other],
+      uTiles: [tile, other],
       uBetween: [along],
       uShine: [shine],
       uWay: [beam?.back ? -1 : 1],
@@ -982,12 +1175,14 @@ export async function openLake(
       ],
       uRings: [...waves, ...Array(12 - waves.length).fill(0)],
       uTaps: [3],
+      uKeeps: [0],
+      uFine: [fine],
     };
     hung({
       uLandA: a.land,
-      uLandB: (part ? b : a)?.land as WebGLTexture,
+      uLandB: b.land,
       uSkyA: a.sky,
-      uSkyB: (part ? b : a)?.sky as WebGLTexture,
+      uSkyB: b.sky,
       uShape: shape,
       uShore: shoreline,
       uWaves: swells,
@@ -997,19 +1192,42 @@ export async function openLake(
       uNoise: noise,
       uVault: dome.image,
       uMirror: pool.image,
+      uAir: noise,
     });
-    dome.paint(Math.ceil(width / 4), Math.ceil(height / 4), (uSize) =>
-      paintVault({ ...values, uSize })
-    );
-    pool.paint(Math.ceil(width / 2), Math.ceil(height / 4), (uSize) => {
-      paintMirror({ ...values, uSize });
-      const [across, up] = [(east - west) / uSize[0], (deepest - FLOOR) / uSize[1]];
-      values.uFine = [1 / per / Math.sqrt(across * up)];
-    });
+    /// Paints what the picture looks things up in: the sky without what is sharp in it, and all that the water mirrors.
+    const scenery = () => {
+      dome.paint(Math.ceil(width / 4), Math.ceil(height / 4), (uSize) =>
+        paintVault({ ...values, uSize })
+      );
+      pool.paint(Math.ceil(width / 2), Math.ceil(height / 4), (uSize) => {
+        paintMirror({ ...values, uSize });
+        const [across, up] = [(east - west) / uSize[0], (deepest - FLOOR) / uSize[1]];
+        values.uFine = [(fine = 1 / per / Math.sqrt(across * up))];
+      });
+    };
+    /// Paints the next piece of what lies over the water, or all of it where there is none.
+    const renew = () => {
+      const pieces = Math.max(2, Math.round(AIR / (beat * pace(beat, cost, false))));
+      const foot = Math.max(0, Math.floor(height - level - 2.2 * per));
+      const tall = Math.ceil((height - foot) / pieces);
+      air.paint(width, height, (uSize) => {
+        if (piece >= 0) {
+          gl.enable(gl.SCISSOR_TEST);
+          gl.scissor(0, foot + piece * tall, width, tall);
+        }
+        paintPicture({ ...values, uSize, uKeeps: [1] });
+        gl.disable(gl.SCISSOR_TEST);
+      });
+      hung({ uAir: air.image });
+      piece = piece < 0 ? 0 : (piece + 1) % pieces;
+    };
+    const keeps = stands && at('rain') < 0.003 && clock - fall.began > FALL;
+    if (!keeps) piece = -1;
+    if (piece <= 0) scenery();
+    if (keeps) renew();
     gl.viewport(0, 0, width, height);
-    paintPicture({ ...values, uSize: [width, height] });
+    paintPicture({ ...values, uSize: [width, height], uKeeps: [keeps ? 2 : 0] });
   };
-
   /// Finds how sharp a picture this graphics chip has time for, before anybody sees one: draws the sky that costs the
   /// most a few times over and waits for it. The quickest of them counts, since a chip that was idle takes a moment to
   /// come up to speed and the page has other things for it to do while it opens.
@@ -1027,38 +1245,59 @@ export async function openLake(
       return performance.now() - from;
     });
     sight = seen;
-    const least = Math.min(...each.slice(2));
-    if (least > BUDGET)
-      scale = Math.max(scale * Math.sqrt(BUDGET / least), Math.min(SOFTEST, scale));
+    cost = Math.min(...each.slice(2));
+    const budget = Math.max(1, Math.floor(APART.moving / beat)) * beat * SHARE.moving;
+    if (cost > budget) {
+      const softer = Math.max(scale * Math.sqrt(budget / cost), Math.min(SOFTEST, scale));
+      cost *= (softer / scale) ** 2;
+      scale = softer;
+    }
+    every = pace(beat, cost, true);
   };
 
-  /// Draws at the screen's own rate while the page turns and at half of it while only the water moves, and
-  /// softens the picture where the graphics chip cannot keep up.
+  /// Draws at the screen's own rate while the page turns and some sixty times a second while only the water moves, and
+  /// draws less often, then softer, where the graphics chip cannot keep up.
   const tick = (time: number) => {
-    if (stopped || still) return;
+    if (stopped || (still && !gliding)) return;
     frame = requestAnimationFrame(tick);
+    hear(time - asked);
+    asked = time;
     const step = time - last;
-    const calm = time - moved > 400 && !beam && !rings.some(({ began }) => clock - began < 4);
-    if (calm && time - drew < 30) return;
-    last = time;
-    drew = time;
-    clock += Math.min(step, 80) / 1000;
+    const calm =
+      !gliding &&
+      time - moved > 400 &&
+      !beam &&
+      !late &&
+      !rings.some(({ began }) => clock - began < 4);
+    const due = calm ? pace(beat, cost, false, !sight.from.rain) : every;
+    if (!anyway && time - drew < (due - 0.5) * beat) return;
+    last = drew = time;
+    if (!still) clock += Math.min(step, 80) / 1000;
+    if (gliding) glides();
     wish();
     if (beam && (clock - beam.began) / BEAM > 1.3) beam = undefined;
     if (!calm && step > 0 && step < 200) {
-      if (step > 26) slow++;
+      if (step > every * beat * 1.55) slow++;
       else quick++;
-      if (slow > 24 && slow > quick * 0.6 && scale > 0.7) {
-        scale *= 0.8;
+      if (slow > 24 && slow > quick * 0.6) {
+        if ((every + 1) * beat <= APART.moving) every++;
+        else if (scale > 0.7) scale *= 0.8;
         slow = quick = 0;
       }
     }
-    const due = time - moved > 160 ? waiting[0] : waiting.find(({ hour }) => looksAt(hour));
-    if (due) {
-      waiting = waiting.filter((one) => one !== due);
-      due.hang();
-    }
-    draw();
+    const wanted = hangOn();
+    draw(calm && !wanted);
+  };
+
+  /// Goes on along its own way.
+  const glides = () => {
+    if (!gliding) return;
+    moved = performance.now();
+    const gone = (performance.timeOrigin + moved - gliding.began) / gliding.lasts;
+    const { glow: glowed, ...seen } = passing(gliding, turned(gone));
+    sight = seen;
+    glowing = glowed ?? glowing;
+    if (gone >= 1) gliding = undefined;
   };
 
   /// Lets a star fall somewhere over the mountains every so often, never two alike.
@@ -1076,9 +1315,9 @@ export async function openLake(
   const wake = () => {
     cancelAnimationFrame(frame);
     if (stopped) return;
-    last = performance.now();
-    if (still) {
-      for (const { hang: work } of waiting.splice(0)) work();
+    last = asked = performance.now();
+    if (still && !gliding) {
+      hangAll();
       draw();
     } else frame = requestAnimationFrame(tick);
   };
@@ -1094,7 +1333,7 @@ export async function openLake(
   draw();
   running = true;
   wake();
-  void fetched(file('glow.webp'))
+  void unpack(file('glow.webp'))
     .then((bitmap) => {
       gl.activeTexture(gl.TEXTURE0 + 8);
       screen = paint(bitmap, true);
@@ -1106,8 +1345,13 @@ export async function openLake(
   return {
     look(next) {
       moved = performance.now();
+      gliding = undefined;
       sight = next;
       if (still) draw();
+    },
+    glide(way) {
+      gliding = way;
+      if (still) wake();
     },
     glow(next) {
       glowing = next;
@@ -1137,11 +1381,12 @@ export async function openLake(
       if (other) {
         strip = stripNow();
         scale = sharpest();
+        hangAll();
         for (const { land, sky } of hours.values())
           for (const one of [land, sky]) gl.deleteTexture(one);
         hours.clear();
+        late = undefined;
         coming.clear();
-        waiting = [];
         if (shape) gl.deleteTexture(shape);
         shape = shapeLoad = undefined;
       }

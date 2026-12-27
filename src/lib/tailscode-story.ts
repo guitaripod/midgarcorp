@@ -1,10 +1,18 @@
 import { after, day, type Cue, type Film, type Hour } from '@data/tailscode-day';
-import { Chores, later, rememberStopped, stoppedBefore, tinge, wear } from './page-turns';
-import { Desk, lie } from './tailscode-desk';
-import { along, clock, depth, smooth, stops } from './tailscode-hours';
+import { Desk, lie, type Pen } from './tailscode-desk';
+import {
+  along,
+  clock,
+  depth,
+  smooth,
+  stops,
+  turned,
+  turnTime,
+  walked as moved,
+} from './tailscode-hours';
 import { Pager } from './tailscode-pager';
 import { empty, fill, reel, type Reel } from './tailscode-reel';
-import { scaleFor, upright, type Glow, type Pane, type View } from './tailscode-lake';
+import { scaleFor, upright, type Glow, type Pane, type View, type Way } from './tailscode-lake';
 import { startStage, type Stage } from './tailscode-stage';
 
 /// Runs the landing page's day: which page the window is on, what the lake looks like on the way from one
@@ -21,9 +29,102 @@ const RISES = 0.1;
 /// How much of a night has to be gone for its sky to be bright enough for dark letters.
 const DARK = 0.34;
 
+/// How many moments of a turn are worked out beforehand. The browser goes evenly from each to the next.
+const MOMENTS = 72;
+
+/// The same for each page a finger can turn to.
+const STEPS = 36;
+
+/// In how many steps a still of the lake comes up where the processor puts the page together, which has to do the whole
+/// window over for each.
+const FADES = 4;
+
+/// How long a turn waits at most for a page that was not looked for, in milliseconds.
+const PATIENCE = 160;
+
 /// The page the window is on while it is on none of them: under them all, and before it was looked for.
 const UNDER = -1;
 const NOWHERE = -2;
+
+/// Whether the visitor stopped the motion on an earlier visit. A browser that keeps nothing says no.
+function stoppedBefore(): boolean {
+  try {
+    return localStorage.getItem(STILL) === 'yes';
+  } catch {
+    return false;
+  }
+}
+
+function rememberStopped(stopped: boolean) {
+  try {
+    localStorage.setItem(STILL, stopped ? 'yes' : 'no');
+  } catch {
+    return;
+  }
+}
+
+/// Does something once the page has loaded and has a moment for it.
+function later(work: () => void) {
+  const rest = () =>
+    'requestIdleCallback' in window
+      ? requestIdleCallback(work, { timeout: 1200 })
+      : setTimeout(work, 150);
+  if (document.readyState === 'complete') rest();
+  else addEventListener('load', rest, { once: true });
+}
+
+/// What was last written into each style. A browser works a part of the page out anew for whatever is written, changed
+/// or not, and a page that is being turned has no time for that.
+const worn = new WeakMap<HTMLElement, Map<string, string>>();
+
+function wear(part: HTMLElement, name: string, value: string) {
+  let has = worn.get(part);
+  if (!has) worn.set(part, (has = new Map()));
+  if (has.get(name) === value) return;
+  has.set(name, value);
+  part.style.setProperty(name, value);
+}
+
+/// What every part of the page wears at so many moments on end.
+type Plan = Map<HTMLElement, Map<string, string[]>>;
+
+function planned(moments: number, set: (moment: number, pen: Pen) => void): Plan {
+  const plan: Plan = new Map();
+  for (let i = 0; i <= moments; i++)
+    set(i, (part, name, value) => {
+      const styles = plan.get(part) ?? plan.set(part, new Map()).get(part)!;
+      const values = styles.get(name) ?? styles.set(name, []).get(name)!;
+      values[i] = value;
+    });
+  return plan;
+}
+
+/// Has the browser take every part through its plan. It does so on the thread that puts the page on the screen, at the
+/// screen's own rate, whatever else the page has to do meanwhile. What goes `whole` goes from moment to moment without
+/// anything in between.
+const run = (plan: Plan, how: KeyframeAnimationOptions, whole = false): Animation[] =>
+  [...plan].flatMap(([part, styles]) => {
+    const moving = [...styles].filter(([, values]) => values.some((value) => value !== values[0]));
+    const easing = whole ? 'step-end' : 'linear';
+    return moving.length ? part.animate({ ...Object.fromEntries(moving), easing }, how) : [];
+  });
+
+/// Works out all that a turn moves before it begins, and plays it.
+function played(lasts: number, whole: boolean, set: (part: number, pen: Pen) => void): Animation[] {
+  const plan = planned(MOMENTS, (i, pen) => set(turned(i / MOMENTS), pen));
+  for (const [part, styles] of plan)
+    for (const [name, values] of styles) wear(part, name, values[MOMENTS]);
+  return run(plan, { duration: lasts }, whole);
+}
+
+/// Whether the browser can tie what moves to how far the window is scrolled. A finger then turns a page at the screen's
+/// own rate, which is twice what an iPhone's browser draws at. Safari has done so by itself since 26.4, which is also
+/// when it learned `WebTransport`; one before that only takes the page's time for it.
+declare const ScrollTimeline: new (of: { source: Element; axis: 'block' }) => AnimationTimeline;
+const ties =
+  'ScrollTimeline' in window &&
+  'WebTransport' in window &&
+  matchMedia('(any-pointer: coarse)').matches;
 
 /// A film on the phone: the box that slides, the still in it, the film over the still and the dusk over both.
 interface Take extends Reel {
@@ -93,7 +194,6 @@ class Projector {
   private timer = 0;
   private pressed = false;
   private watching = 0;
-  private glowed = 0;
   still = false;
 
   constructor(
@@ -149,16 +249,13 @@ class Projector {
     if (!this.still && this.take) void roll(this.take);
   }
 
+  /// Looks at the film some fifteen times a second, and in time for the moment it has to wait at.
   private watch = () => {
-    cancelAnimationFrame(this.watching);
+    clearTimeout(this.watching);
     const { take, page } = this;
     if (!take || !page || this.still) return;
     const at = take.film.currentTime;
-    const time = performance.now();
-    if (time - this.glowed > 60) {
-      this.glowed = time;
-      this.lake()?.glow({ film: take.plan.name, at });
-    }
+    this.lake()?.glow({ film: take.plan.name, at });
     for (const cue of take.plan.cues ?? []) {
       if (this.told.has(cue) || at < cue.at || at > cue.at + 0.6) continue;
       this.told.add(cue);
@@ -173,13 +270,19 @@ class Projector {
       page.section.dataset.waits = '';
       this.timer = window.setTimeout(() => this.press(), 6500);
     }
-    this.watching = requestAnimationFrame(this.watch);
+    const left = waits && !this.pressed ? (waits.at - at) * 1000 : Infinity;
+    this.watching = window.setTimeout(this.watch, Math.min(Math.max(left, 4), 66));
   };
 
-  close() {
+  /// Stops the film where it is, for a page that is about to be turned.
+  hold() {
     clearTimeout(this.timer);
-    cancelAnimationFrame(this.watching);
+    clearTimeout(this.watching);
     this.take?.film.pause();
+  }
+
+  close() {
+    this.hold();
     this.page?.section.removeAttribute('data-waits');
     this.page = undefined;
   }
@@ -194,6 +297,26 @@ class Projector {
     if (this.take && !this.take.film.ended) void roll(this.take);
     this.watch();
   }
+}
+
+/// Colours what the browser draws above the page like the top of the page's sky. Safari on an iPhone no longer
+/// reads `theme-color`: it takes the colour of whatever stands fixed at the window's upper edge, and looks once,
+/// when that comes, so a strip of the new colour takes the place of the old one there.
+function tinge(meta: HTMLMetaElement | null): (colour: string) => void {
+  const looks = CSS.supports('-webkit-touch-callout', 'none');
+  let strip: HTMLElement | undefined;
+  let shown = '';
+  return (colour) => {
+    if (colour === shown) return;
+    shown = colour;
+    if (meta) meta.content = colour;
+    if (!looks) return;
+    strip?.remove();
+    strip = document.createElement('div');
+    strip.className = 'edge';
+    strip.style.backgroundColor = colour;
+    document.body.append(strip);
+  };
 }
 
 /// Starts the day where the page is dressed for it (`data-story` on the root, which a line in the page's head
@@ -264,8 +387,11 @@ export function startStory(root = document.documentElement): boolean {
   let covered = false;
   let indoors = false;
   let stage: Stage | undefined;
+  /// Whether the processor has to put the page together, as it does where no graphics chip draws the lake. One phone
+  /// stands in the window then, never two, and all the words of a page are one piece.
+  let flat = false;
   let raised = 0;
-  let still = stoppedBefore(STILL);
+  let still = stoppedBefore();
   let current = NOWHERE;
   /// Whether the page's own pictures are in, before which no film and no lake asks for the line.
   let begun = false;
@@ -273,6 +399,15 @@ export function startStory(root = document.documentElement): boolean {
   let arriving = location.hash.length > 1;
   let frame = 0;
   let since = performance.now();
+  /// The turn that is under way: where it leaves the window, what the browser plays for it and the lake's own part.
+  let leaping: { top: number; motions: Animation[]; way: Way } | undefined;
+  /// The pages that a finger may turn between right now, which hang on how far the window is scrolled.
+  let strings: { first: number; end: number; motions: Animation[] } | undefined;
+  let tying = 0;
+  /// When a phone last was on its way to the other half of its screen.
+  let lifted = 0;
+  /// The page that stays in the window wherever that is scrolled to, while the plain part slides over it or off it.
+  let pinned: number | undefined;
   /// Where the window stood at the last look, and since when it has.
   let stood = -1;
   let stands = 0;
@@ -308,6 +443,7 @@ export function startStory(root = document.documentElement): boolean {
       box.classList.toggle('on', i === film);
       if (i !== film) each.pause();
     });
+    untie();
     page.shown = film;
     page.section
       .querySelectorAll('[data-ask]')
@@ -317,6 +453,8 @@ export function startStory(root = document.documentElement): boolean {
   };
 
   const measure = () => {
+    leaping?.motions.forEach((motion) => motion.finish());
+    untie();
     const now = upright(innerWidth, innerHeight);
     const turned = views.length > 0 && now !== held;
     if (now !== held || !views.length) {
@@ -385,9 +523,6 @@ export function startStory(root = document.documentElement): boolean {
     ask();
   };
 
-  /// How much of the way from one phone's place to the next is gone.
-  const moved = (part: number) => smooth(0.08, 0.92, part);
-
   /// How far a phone held upright has gone up for the bottom of its screen to show, as `Chapter.astro` places
   /// one that always shows it.
   const raisedBy = ({ lift, tall }: Page) =>
@@ -414,69 +549,84 @@ export function startStory(root = document.documentElement): boolean {
 
   /// How much of the top of an upright phone shows. What hides it goes up past the phone, painted once, while the
   /// phone within goes down by as much: `Chapter.astro` has the same two numbers.
-  const bare = ({ veil, body }: Page, part: number) => {
+  const bare = ({ veil, body }: Page, part: number, pen: Pen) => {
     if (!veil || !body) return;
-    wear(veil, 'transform', held ? `translate3d(0, ${(part * -35.065).toFixed(3)}%, 0)` : 'none');
-    wear(body, 'transform', held ? `translate3d(0, ${(part * 54).toFixed(3)}%, 0)` : 'none');
+    pen(veil, 'transform', held ? `translate3d(0, ${(part * -35.065).toFixed(3)}%, 0)` : 'none');
+    pen(body, 'transform', held ? `translate3d(0, ${(part * 54).toFixed(3)}%, 0)` : 'none');
   };
 
   /// Moves a page's phone and the film on it for a window `off` pages below the page. Two pages with a phone
   /// share one: it walks from the one's place to the other's while the later film rises over the earlier.
-  const place = (page: Page, off: number, other: Page | undefined) => {
+  const place = (page: Page, off: number, other: Page | undefined, pen: Pen) => {
     const { device, stand } = page;
     const take = page.takes[page.shown];
     if (!device || !stand || !take) return;
     const gone = Math.abs(off);
+    /// A processor copies what lies on whole pixels and works out anew what lies between them.
+    const fine = flat ? 0 : 2;
     const shows = bareness(page);
     const own = raisedBy(page);
     if (!other?.stand) {
-      wear(take.box, 'transform', 'none');
-      wear(take.dusk, 'opacity', '0');
-      wear(
+      pen(take.box, 'transform', 'none');
+      pen(take.dusk, 'opacity', '0');
+      pen(
         device,
         'transform',
-        `translate3d(0, ${(own + smooth(0, 0.9, gone) * 0.7 * height).toFixed(2)}px, 0)`
+        `translate3d(0, ${(own + smooth(0, 0.9, gone) * 0.7 * height).toFixed(fine)}px, 0)`
       );
-      wear(device, 'opacity', (1 - smooth(0.4, 0.85, gone)).toFixed(3));
-      bare(page, shows);
+      pen(device, 'opacity', (1 - smooth(0.4, 0.85, gone)).toFixed(3));
+      bare(page, shows, pen);
       return;
     }
     const k = moved(gone);
     const x = (other.stand.x - stand.x) * k;
     const y = own + (other.stand.y + raisedBy(other) - stand.y - own) * k;
-    wear(device, 'transform', `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`);
-    bare(page, shows + (bareness(other) - shows) * k);
+    pen(device, 'transform', `translate3d(${x.toFixed(fine)}px, ${y.toFixed(fine)}px, 0)`);
+    bare(page, shows + (bareness(other) - shows) * k, pen);
+    if (flat) {
+      pen(device, 'opacity', gone < 0.5 ? '1' : '0');
+      pen(take.box, 'transform', 'none');
+      pen(take.dusk, 'opacity', '0');
+      return;
+    }
     const rises = smooth(RISES, 0.9, off < 0 ? 1 - gone : gone);
-    wear(device, 'opacity', off < 0 && !rises ? '0' : '1');
-    wear(
+    pen(device, 'opacity', off < 0 && !rises ? '0' : '1');
+    pen(
       take.box,
       'transform',
       off < 0
         ? `translate3d(0, ${((1 - rises) * 101).toFixed(3)}%, 0)`
         : `translate3d(0, ${(rises * -7).toFixed(3)}%, 0) scale(${(1 - rises * 0.06).toFixed(4)})`
     );
-    wear(take.dusk, 'opacity', off < 0 ? '0' : (rises * 0.55).toFixed(3));
+    pen(take.dusk, 'opacity', off < 0 ? '0' : (rises * 0.55).toFixed(3));
   };
 
-  /// Sets one page for a window that stands `off` pages below it.
-  const dress = (page: Page, off: number, other: Page | undefined) => {
+  /// Has only these pages stand in the window.
+  const near = (...these: number[]) =>
+    pages.forEach(({ set, back }, i) => {
+      const on = these.includes(i);
+      set.classList.toggle('near', on);
+      if (!on && back && !stage) wear(back, 'opacity', '0');
+    });
+
+  /// Has the words of a page go their own ways, line by line.
+  const spread = ({ lines }: Page, off: number, pen: Pen) =>
+    lines.forEach((line, i) => {
+      const way = -off * height * (0.09 + 0.05 * Math.min(i, 2));
+      pen(line, 'translate', flat ? 'none' : `0 ${way.toFixed(2)}px`);
+    });
+
+  /// Sets one page, but for its words' ways, for a window that stands `off` pages below it.
+  const dress = (page: Page, off: number, other: Page | undefined, pen: Pen) => {
     const gone = Math.abs(off);
-    const near = gone < 0.999;
-    page.set.classList.toggle('near', near);
-    if (page.back && !stage)
-      wear(
-        page.back,
-        'opacity',
-        near ? (off > 0 ? 1 : 1 - smooth(0.2, 0.8, gone)).toFixed(3) : '0'
-      );
-    if (!near) return;
-    page.lines.forEach((line, i) =>
-      wear(line, 'translate', `0 ${(-off * height * (0.09 + 0.05 * Math.min(i, 2))).toFixed(2)}px`)
-    );
+    if (page.back && !stage) {
+      const comes = off > 0 ? 1 : 1 - smooth(0.2, 0.8, gone);
+      pen(page.back, 'opacity', (flat ? Math.round(comes * FADES) / FADES : comes).toFixed(3));
+    }
     const seen = (1 - smooth(0.05, 0.42, gone)).toFixed(3);
-    for (const part of page.fades) wear(part, 'opacity', seen);
-    for (const pin of page.pins) wear(pin, 'opacity', (1 - smooth(0, RISES, gone)).toFixed(3));
-    place(page, off, other);
+    for (const part of page.fades) pen(part, 'opacity', seen);
+    for (const pin of page.pins) pen(pin, 'opacity', (1 - smooth(0, RISES, gone)).toFixed(3));
+    place(page, off, other, pen);
   };
 
   /// What of the phone falls on the water, and where it stands between two pages.
@@ -497,14 +647,13 @@ export function startStory(root = document.documentElement): boolean {
   };
 
   /// Loads and unpacks the pictures of a page, and lays it out unseen, before it is turned to.
-  const near = (page: Page | undefined) => {
+  const warm = async (page: Page | undefined) => {
     if (!page) return;
     page.section.classList.add('close');
     page.set.classList.add('by');
-    page.takes.forEach(({ still: image }) => {
-      image.loading = 'eager';
-      void image.decode().catch(() => {});
-    });
+    const pictures = page.takes.map(({ still: image }) => image);
+    for (const image of pictures) image.loading = 'eager';
+    await Promise.all(pictures.map((image) => image.decode().catch(() => {})));
   };
 
   /// Lets go of what is more than a page away: the films, all but the ones that show, and the layers of the pages.
@@ -518,7 +667,19 @@ export function startStory(root = document.documentElement): boolean {
       });
     });
 
-  const chores = new Chores(() => performance.now() - stands);
+  /// What is still to be done for the pages beside the one that stands, a piece at a time and none of them while a page
+  /// is on its way.
+  let chores: (() => void)[] = [];
+  let chore = 0;
+  const tidy = (work: (() => void)[]) => {
+    clearTimeout(chore);
+    chores = work;
+    const next = () => {
+      if (performance.now() - stands > 180) chores.shift()?.();
+      if (chores.length) chore = window.setTimeout(next, 90);
+    };
+    chore = window.setTimeout(next, 240);
+  };
 
   /// Has the film of the page before ready for whoever turns back. One that tells its night only once is at its end.
   const back = ({ hour, takes, shown }: Page) => {
@@ -547,15 +708,20 @@ export function startStory(root = document.documentElement): boolean {
     else take.film.addEventListener('canplaythrough', rest, { once: true });
   };
 
+  /// Has the list of pages say which one this is.
+  const point = (page: number) =>
+    marks.forEach((mark, i) =>
+      i === page ? mark.setAttribute('aria-current', 'true') : mark.removeAttribute('aria-current')
+    );
+
   const settle = (page: number) => {
     if (page === current) return;
     const from = current;
     current = page;
-    projector.open(pages[page], !!pages[page]?.hour.once && from > page);
+    const ended = page >= 0 && told[page] > 0 && told[page] === day[page].views.length - 1;
+    projector.open(pages[page], ended && !!day[page].once);
     pages.forEach(({ set }, i) => set.classList.toggle('here', i === page));
-    marks.forEach((mark, i) =>
-      i === page ? mark.setAttribute('aria-current', 'true') : mark.removeAttribute('aria-current')
-    );
+    point(page);
     if (page === last) void (from >= 0 && from < page ? desk?.come() : desk?.stay());
     else if (page === UNDER) desk?.stay(true);
     else desk?.leave();
@@ -564,9 +730,9 @@ export function startStory(root = document.documentElement): boolean {
       pages[by]?.hour.views.forEach(
         (_, i) => void stage?.ready(views[starts[by] + i]).catch(() => {})
       );
-    chores.take([
+    tidy([
       () => part(beside),
-      ...beside.flatMap((by) => [() => near(pages[by]), hours(by)]),
+      ...beside.flatMap((by) => [() => void warm(pages[by]), hours(by)]),
       () => page !== UNDER && queue(page),
       () => page === last - 1 && desk?.near(),
       () => page !== UNDER && page < last - 1 && desk?.far(),
@@ -590,15 +756,13 @@ export function startStory(root = document.documentElement): boolean {
     return telling;
   };
 
-  let named = true;
   /// Writes the neighbours' names over their cabins, each as its lamp comes on. One behind the phone, among the
   /// page's own words or beyond the window's edge gets none.
-  const name = (at: number, view: View) => {
-    const seen = 1 - smooth(0.05, 0.35, Math.abs(at - lit));
+  const name = () => {
+    if (lit < 0) return;
+    const view = views[starts[lit] + Math.round(told[lit])];
     const per = scaleFor(width, height, view.zoom);
     const { stand } = pages[lit];
-    if (!seen && !named) return;
-    named = seen > 0;
     labels.forEach((label, i) => {
       const { half, high } = names[i];
       const x = width / 2 + (Number(label.dataset.house) - view.az) * per;
@@ -611,7 +775,8 @@ export function startStory(root = document.documentElement): boolean {
         'transform',
         `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`
       );
-      wear(label, 'opacity', String(behind || beyond ? 0 : seen * smooth(0, 1, told[lit] * 5 - i)));
+      const shows = behind || beyond ? 0 : smooth(0, 1, told[lit] * 5 - i);
+      wear(label, 'opacity', shows.toFixed(3));
     });
   };
 
@@ -638,8 +803,182 @@ export function startStory(root = document.documentElement): boolean {
     colour(morning ? after.top : past ? PLAIN : pages[page].hour.top);
   };
 
+  /// The hour a page's clock shows once it has gone `views` into its own.
+  const hourOf = (page: number, gone: number) => {
+    const from = starts[page] + Math.floor(gone);
+    const next = Math.min(from + 1, minutes.length - 1);
+    return minutes[from] + (minutes[next] - minutes[from]) * (gone % 1);
+  };
+  const tellTime = (hour: number) => {
+    const says = clock(hour);
+    if (clockFace && clockFace.textContent !== says) clockFace.textContent = says;
+  };
+
+  /// What the lake does while a page is turned: from the look it has to the one the other page begins with, and what the
+  /// two phones throw on it.
+  const wayTo = (from: number, to: number, lasts: number): Way => {
+    const gone = told[from];
+    const seen = views.slice(starts[from] + Math.floor(gone), starts[from] + Math.ceil(gone) + 1);
+    const other = views[starts[to] + told[to]];
+    const down = to > from;
+    return {
+      line: down ? [...seen, other] : [other, ...seen],
+      from: down ? gone % 1 : 1 + (gone % 1),
+      to: down ? seen.length : 0,
+      ends: [from, to].map((page) => {
+        const { stand, takes, shown, hour } = pages[page];
+        const take = takes[shown];
+        if (!stand || !take) return {};
+        return {
+          pane: { ...stand, shine: hour.day ? 0.3 : 1 },
+          glow: { film: take.plan.name, at: page === from ? take.film.currentTime : 0 },
+        };
+      }) as Way['ends'],
+      began: 0,
+      lasts,
+    };
+  };
+
+  /// Goes from one page straight to another, whatever lies between: the window is on the other at once, where nothing
+  /// shows of it since all of a page stands fixed, and the browser and the lake each play their part of the way.
+  const leap = async (from: number, to: number) => {
+    const down = to > from;
+    const [up, low] = down ? [from, to] : [to, from];
+    const known = pages[to].set.classList.contains('by');
+    untie();
+    projector.hold();
+    point(to);
+    told[to] = to === from - 1 ? pages[to].hour.views.length - 1 : 0;
+    const loads = Promise.all([warm(pages[to]), stage?.ready(views[starts[to] + told[to]])]);
+    if (!known)
+      await Promise.race([loads.catch(() => {}), new Promise((go) => setTimeout(go, PATIENCE))]);
+    if (hides[from] || hides[to])
+      for (const page of [from, to]) pages[page].section.classList.add('veiled');
+    if (to === lit) name();
+    if (low === last) desk?.opens(1);
+    near(from, to);
+    const lasts = turnTime(to - from);
+    const way = wayTo(from, to, lasts);
+    const hours = [hourOf(from, told[from]), hourOf(to, told[to])];
+    const motions = played(lasts, flat, (gone, pen) => {
+      const at = down ? gone : 1 - gone;
+      dress(pages[up], at, pages[low], pen);
+      dress(pages[low], at - 1, pages[up], pen);
+      spread(pages[up], at, pen);
+      spread(pages[low], at - 1, pen);
+      if (low === last) desk?.dress(at - 1, pen);
+    });
+    leaping = { top: tops[to], motions, way };
+    scrollTo({ top: tops[to], behavior: 'instant' });
+    const [first] = motions;
+    await first?.ready.catch(() => {});
+    way.began = performance.timeOrigin + Number(first?.startTime ?? performance.now());
+    stage?.glide(way);
+    const { film } = pages[to].takes[pages[to].shown] ?? {};
+    if (film && !still) fill(pages[to].takes[pages[to].shown], 'auto');
+    let trimmed = false;
+    const count = () => {
+      if (!leaping) return;
+      const gone = turned((performance.timeOrigin + performance.now() - way.began) / way.lasts);
+      tellTime(hours[0] + (hours[1] - hours[0]) * gone);
+      if (gone > 0.4 && !trimmed) trim(tops[to], to, views[starts[to] + told[to]]);
+      trimmed ||= gone > 0.4;
+      setTimeout(count, 40);
+    };
+    count();
+    await first?.finished.catch(() => {});
+    leaping = undefined;
+    ask();
+  };
+
+  /// Gets a turn over with, for whoever wants to be elsewhere already.
+  const hurry = () => {
+    if (!leaping) return;
+    const { motions, way } = leaping;
+    for (const motion of motions) motion.updatePlaybackRate(3);
+    const now = performance.timeOrigin + performance.now();
+    const left = way.lasts / 3;
+    way.began = now - ((now - way.began) / way.lasts) * left;
+    way.lasts = left;
+    stage?.glide(way);
+  };
+
+  /// Ties the page in the window and the two beside it to how far the window is scrolled, for the next finger. That
+  /// takes some milliseconds, so it is done while a page stands and nothing on it is on its way.
+  const tie = () => {
+    clearTimeout(tying);
+    tying = 0;
+    const at = depth(scrollY, tops);
+    const page = Math.round(at);
+    if (!stage || leaping || pinned !== undefined || page > last || Math.abs(at - page) > 0.004)
+      return;
+    const first = Math.max(page - 1, 0);
+    const end = Math.min(page + 1, pages.length - 1);
+    if (strings?.first === first && strings.end === end) return;
+    untie();
+    const beyond = (by: number, pen: Pen): Pen =>
+      by < 0.999 ? pen : (part, name, value) => pen(part, name, name === 'opacity' ? '0' : value);
+    const plan = planned((end - first) * STEPS, (i, pen) => {
+      const now = first + i / STEPS;
+      for (let page = first; page <= end; page++) {
+        const off = now - page;
+        const by = Math.min(Math.max(off, -1), 1);
+        dress(pages[page], by, pages[off > 0 ? page + 1 : page - 1], beyond(Math.abs(off), pen));
+        if (page === last) desk?.dress(by, pen);
+      }
+    });
+    const timeline = new ScrollTimeline({ source: document.documentElement, axis: 'block' });
+    const motions = run(plan, {
+      timeline,
+      rangeStart: `${tops[first]}px`,
+      rangeEnd: `${tops[end]}px`,
+      fill: 'both',
+    } as KeyframeAnimationOptions);
+    strings = { first, end, motions };
+    near(...Array.from({ length: end - first + 1 }, (_, i) => first + i));
+  };
+
+  const tieSoon = () => {
+    if (!ties || tying || !stage) return;
+    const look = () => {
+      if (performance.now() - Math.max(stands, lifted) > 120 && !leaping) tie();
+      else tying = window.setTimeout(look, 60);
+    };
+    tying = window.setTimeout(look, 130);
+  };
+
+  /// Lets go of them, each part where it is.
+  const untie = () => {
+    if (!strings) return;
+    const { motions } = strings;
+    strings = undefined;
+    const at = Math.min(depth(scrollY, tops), pages.length - 1);
+    clothe(at);
+    for (const motion of motions) motion.cancel();
+  };
+
+  /// The page whose neighbours hang on the scroll place.
+  const tied = () => strings && (strings.first ? strings.first + 1 : strings.end - 1);
+
+  /// Sets the one or two pages that show in a window `at` pages down, but for what hangs on the scroll place. The words
+  /// never do: Safari draws them anew when it begins to move them by itself, and nobody sees how often they move while
+  /// they fade.
+  const clothe = (at: number) => {
+    const shown = [Math.floor(at), Math.ceil(at)];
+    for (const i of new Set(shown)) spread(pages[i], at - i, wear);
+    if (strings) return;
+    near(...shown);
+    for (const i of new Set(shown)) dress(pages[i], at - i, pages[at > i ? i + 1 : i - 1], wear);
+    if (at > last - 1) desk?.dress(at - last, wear);
+  };
+
   const draw = (time: number) => {
     frame = 0;
+    if (leaping) {
+      if (Math.abs(scrollY - leaping.top) < 2) return;
+      for (const motion of leaping.motions) motion.finish();
+      leaping = undefined;
+    }
     const step = Math.min(time - since, 80) / 1000;
     since = time;
     const y = scrollY;
@@ -648,7 +987,7 @@ export function startStory(root = document.documentElement): boolean {
       stands = performance.now();
     }
     const down = depth(y, tops);
-    const at = Math.min(down, pages.length - 1);
+    const at = pinned ?? Math.min(down, pages.length - 1);
     const page = Math.round(at);
     const telling = tell(at, step);
     const lifting = lift(step);
@@ -660,10 +999,12 @@ export function startStory(root = document.documentElement): boolean {
       easy();
     }
 
-    pages.forEach((each, i) =>
-      dress(each, morning ? pages.length : at - i, pages[at > i ? i + 1 : i - 1])
-    );
-    if (at > last - 1) desk?.dress(at - last);
+    if (lifting) lifted = time;
+    if (strings && (lifting || at < strings.first || at > strings.end)) untie();
+    if (!over && page !== tied()) tieSoon();
+    if (morning) near();
+    else clothe(at);
+    if (at > last - 1) desk?.opens(at - last);
     const to = down > pages.length - 0.1 ? UNDER : page;
     const lands = (begun || page > 0) && to !== current && Math.abs(at - page) < 0.04;
     /// A page that is all but there gets what it needs once the last of the way takes no more care.
@@ -673,7 +1014,6 @@ export function startStory(root = document.documentElement): boolean {
     const line = along(at, starts, told);
     const from = Math.min(Math.floor(line), views.length - 1);
     const next = Math.min(from + 1, views.length - 1);
-    const view = views[Math.round(line)];
     if (morning) {
       stage?.look({ from: ending, to: ending, part: 0 });
     } else {
@@ -681,11 +1021,8 @@ export function startStory(root = document.documentElement): boolean {
       stage?.look({ from: views[from], to: views[next], part: line - from, pane });
       stage?.glow(glow);
     }
-    if (labels.length && lit >= 0) name(at, view);
-    if (clockFace) {
-      const says = clock(minutes[from] + (minutes[next] - minutes[from]) * (line - from));
-      if (clockFace.textContent !== says) clockFace.textContent = says;
-    }
+    if (Math.abs(at - lit) < 1) name();
+    tellTime(minutes[from] + (minutes[next] - minutes[from]) * (line - from));
 
     if (morning || down > pages.length - 0.98 || landed) {
       const part = line - from;
@@ -713,6 +1050,13 @@ export function startStory(root = document.documentElement): boolean {
     return views[Math.min(Math.round(line), views.length - 1)];
   };
 
+  const flatten = () => {
+    untie();
+    root.dataset.plain = '';
+    flat = true;
+    ask();
+  };
+
   /// Starts the live lake.
   const raise = async () => {
     try {
@@ -724,8 +1068,7 @@ export function startStory(root = document.documentElement): boolean {
         () => {
           stage = undefined;
           delete root.dataset.live;
-          root.dataset.plain = '';
-          ask();
+          flatten();
         }
       );
       stage.fit();
@@ -733,7 +1076,7 @@ export function startStory(root = document.documentElement): boolean {
       current = NOWHERE;
       calm();
     } catch {
-      root.dataset.plain = '';
+      flatten();
     }
   };
 
@@ -751,9 +1094,23 @@ export function startStory(root = document.documentElement): boolean {
     ask();
   };
 
-  const pager = new Pager(() => tops);
+  const pager = new Pager({
+    tops: () => tops,
+    leap,
+    hurry,
+    pin(page) {
+      untie();
+      if (page !== undefined && page !== current) {
+        void warm(pages[page]);
+        void stage?.ready(views[starts[page] + told[page]]).catch(() => {});
+      }
+      pinned = page;
+      ask();
+    },
+  });
   for (const moves of ['touchstart', 'wheel', 'keydown', 'pointerdown'])
     addEventListener(moves, () => (arriving = false), { capture: true, once: true, passive: true });
+  if (ties) addEventListener('touchstart', () => tie(), { passive: true });
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', resized);
   const grown = new ResizeObserver(reach);
@@ -764,13 +1121,29 @@ export function startStory(root = document.documentElement): boolean {
   });
   document.addEventListener('click', (event) => {
     const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
-      'a[href^="#"]:not([data-get])'
+      'a[href*="#"]:not([data-get])'
     );
-    const on = link ? pages.findIndex(({ section }) => `#${section.id}` === link.hash) : -1;
-    if (!link || on < 0 || event.metaKey || event.ctrlKey) return;
+    if (link?.pathname !== location.pathname) return;
+    if (!link || event.metaKey || event.ctrlKey) return;
+    const on = pages.findIndex(({ section }) => `#${section.id}` === link.hash);
+    const part = on < 0 && rest.querySelector<HTMLElement>(link.hash);
+    if (on < 0 && !part) return;
     event.preventDefault();
     history.replaceState(null, '', on ? link.hash : location.pathname);
-    pager.turnTo(on);
+    if (!part) return pager.turnTo(on);
+    const down = part.getBoundingClientRect().top - rest.getBoundingClientRect().top;
+    pager.turnTo(pages.length, down - parseFloat(getComputedStyle(part).scrollMarginTop));
+  });
+  /// A page that is pointed at in the list is likely to be asked for next.
+  marks.forEach((mark, i) => {
+    let waits = 0;
+    mark.addEventListener('pointerenter', () => {
+      waits = window.setTimeout(() => {
+        void warm(pages[i]);
+        void stage?.ready(views[starts[i]]).catch(() => {});
+      }, 60);
+    });
+    mark.addEventListener('pointerleave', () => clearTimeout(waits));
   });
   for (const page of pages) {
     page.section
@@ -784,7 +1157,7 @@ export function startStory(root = document.documentElement): boolean {
   }
   hush?.addEventListener('click', () => {
     still = !still;
-    rememberStopped(STILL, still);
+    rememberStopped(still);
     calm();
   });
   measure();

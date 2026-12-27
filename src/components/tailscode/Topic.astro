@@ -176,7 +176,8 @@ const sentences = title.split(/(?<=\.) /);
   .phones {
     display: flex;
     gap: 1.75rem;
-    overflow-x: auto;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
