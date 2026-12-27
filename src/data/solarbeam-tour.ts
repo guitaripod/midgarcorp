@@ -173,7 +173,7 @@ export const tour: Topic[] = [
       },
       {
         head: 'Widgets and StandBy',
-        body: 'Next in space, the Moon tonight and the week ahead, on the Home Screen, the Lock Screen and StandBy.',
+        body: 'What is next in space and tonight’s Moon, on the Home Screen, the Lock Screen and in StandBy, and the whole week where there is room.',
       },
       {
         head: 'Ask Siri',
