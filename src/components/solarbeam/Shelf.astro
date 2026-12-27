@@ -1,0 +1,208 @@
+---
+import { screenshotUrl } from '@data/landing';
+import screenshotVariants from '@data/screenshot-variants.json';
+import { shelf } from '@data/solarbeam-way';
+
+/// What the way had no stop for: the devices stand on one line, each with a thing the app also does, and each leads to
+/// its part of the tour. It is pushed sideways, with the two buttons where there is a mouse.
+const variants = screenshotVariants as Record<string, number[]>;
+const sizes = {
+  phone: '15rem',
+  pad: '22rem',
+  mac: '36rem',
+  tv: '40rem',
+  vision: '40rem',
+  duo: '27rem',
+};
+
+const stand = shelf.map(({ picture, width, height, alt, ...words }) => {
+  const src = `/screenshots/solarbeam/${picture}.webp`;
+  const srcset = [
+    ...(variants[src] ?? []).map(
+      (wide) => `${screenshotUrl(src.replace(/\.webp$/, `@${wide}.webp`))} ${wide}w`
+    ),
+    `${screenshotUrl(src)} ${width}w`,
+  ].join(', ');
+  return { ...words, img: { src: screenshotUrl(src), srcset, width, height, alt } };
+});
+---
+
+<div class="shelf" data-shelf>
+  <div class="push">
+    <button type="button" data-push="-1" aria-label="Back along the shelf">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg>
+    </button>
+    <button type="button" data-push="1" aria-label="On along the shelf">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg>
+    </button>
+  </div>
+  <ul data-row>
+    {
+      stand.map(({ title, says, topic, kind, img }) => (
+        <li class={kind}>
+          <a href={`/solarbeam/features/#${topic}`}>
+            <img {...img} sizes={sizes[kind]} loading="lazy" decoding="async" />
+            <h3>{title}</h3>
+            <p>{says}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  for (const shelf of document.querySelectorAll<HTMLElement>('[data-shelf]')) {
+    const row = shelf.querySelector('[data-row]') as HTMLElement;
+    const buttons = [...shelf.querySelectorAll<HTMLButtonElement>('[data-push]')];
+    const look = () => {
+      const most = row.scrollWidth - row.clientWidth;
+      buttons.forEach((button) => {
+        button.disabled =
+          Number(button.dataset.push) < 0 ? row.scrollLeft < 8 : row.scrollLeft > most - 8;
+      });
+    };
+    for (const button of buttons)
+      button.addEventListener('click', () =>
+        row.scrollBy({
+          left: Number(button.dataset.push) * row.clientWidth * 0.7,
+          behavior: 'smooth',
+        })
+      );
+    row.addEventListener('scroll', look, { passive: true });
+    new ResizeObserver(look).observe(row);
+  }
+</script>
+
+<style>
+  .shelf {
+    --edge: max(var(--side), 50vw - 38.75rem);
+    --clear: 0 0 0.25rem var(--paper), 0 0 0.4rem var(--paper), 0 0 0.6rem var(--paper);
+    position: relative;
+    margin-top: 2.5rem;
+  }
+
+  ul {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(2rem, 4vw, 3.75rem);
+    margin: 0;
+    padding: 1rem var(--edge) 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  li {
+    --wide: 15rem;
+    flex: none;
+    width: var(--wide);
+    scroll-snap-align: start;
+  }
+
+  .pad {
+    --wide: min(22rem, 86vw);
+  }
+
+  .mac {
+    --wide: min(36rem, 90vw);
+  }
+
+  :is(.tv, .vision) {
+    --wide: min(40rem, 90vw);
+  }
+
+  :is(.tv, .vision) img {
+    border-radius: 0.75rem;
+  }
+
+  .duo {
+    --wide: min(27rem, 82vw);
+  }
+
+  a {
+    display: grid;
+    grid-template-rows: auto auto 5.2rem;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  a:hover img {
+    translate: 0 -0.5rem;
+  }
+
+  h3 {
+    margin: 1.6rem 0 0;
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    text-shadow: var(--clear);
+  }
+
+  p {
+    text-shadow: var(--clear);
+    max-width: 21rem;
+    margin: 0.35rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.38;
+    color: var(--soft-ink);
+  }
+
+  .push {
+    position: absolute;
+    right: var(--edge);
+    bottom: calc(100% + 2.6rem);
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid #a9b4c3;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    transition:
+      background-color 0.2s,
+      opacity 0.2s;
+  }
+
+  button:hover {
+    background: #dde3ea;
+  }
+
+  button:disabled {
+    opacity: 0.4;
+  }
+
+  svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: none), (max-width: 43.75em) {
+    .push {
+      display: none;
+    }
+  }
+</style>

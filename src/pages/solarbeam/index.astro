@@ -1,2520 +1,736 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
-import FaqAccordion from '@components/landing/FaqAccordion.astro';
-import OnScreenVideos from '@components/OnScreenVideos.astro';
-import AppIcon from '@components/landing/AppIcon.astro';
-import HeroRating from '@components/landing/HeroRating.astro';
+import Chapter from '@components/solarbeam/Chapter.astro';
+import GetSolarBeam from '@components/solarbeam/GetSolarBeam.astro';
+import Glass from '@components/solarbeam/Glass.astro';
+import Backdrop from '@components/solarbeam/Backdrop.astro';
+import Shelf from '@components/solarbeam/Shelf.astro';
+import Shell from '@components/solarbeam/Shell.astro';
+import Stage from '@components/solarbeam/Stage.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
-import screenshotVariants from '@data/screenshot-variants.json';
+import { way, type Stop } from '@data/solarbeam-way';
 import webbLive from '@data/webb-live.json';
-import fall from '@data/solarbeam-fall.json';
-import { duoCombo } from '@data/duo';
-import { siblingApps } from '@utils/sibling-apps';
-import WorldRatings from '@components/landing/WorldRatings.astro';
 import { appPageJsonLd } from '@utils/structured-data';
-import { showsWorld } from '../../lib/rating-words';
-import { markdownPath } from '@utils/llms';
-import { newIn } from '../../lib/app-release';
-import { privacyUrlFor, supportPath } from '../../utils/app-links';
-import {
-  daysInSpace,
-  sunshieldRange,
-  upcomingVisits,
-  utcStamp,
-  visitLength,
-  type WebbLiveData,
-} from '../../lib/webb-live';
+import { ratingSource } from '../../lib/rating-words';
+import { upcomingVisits, type WebbLiveData } from '../../lib/webb-live';
 
 export const prerender = true;
 
 const app = landingApps.find((a) => a.slug === 'solarbeam') as LandingApp;
 const c = app.content;
-const accent = c.accentColor || app.primaryColor;
+const tourUrl = '/solarbeam/features/';
 
-const OG_REV = '15';
-const ogImage = `/og/solarbeam.png?v=${OG_REV}`;
+/// The parts the page once had that are on the tour now, so that an old link still leads to them.
+const topics = 'planetarium where-is-webb ratings sky-map asteroids gallery';
 
-const variants = screenshotVariants as Record<string, number[]>;
+const [, yearly] = c.pricing?.tiers ?? [];
+const [monthly, , once] = c.pricing?.tiers ?? [];
+const at = Object.fromEntries(way.map((stop) => [stop.id, stop])) as Record<string, Stop>;
+const visits = upcomingVisits(webbLive as WebbLiveData, Date.now(), 90).map(
+  ({ visit, start, seconds, instrument, target, category, keywords }) => ({
+    visit,
+    start,
+    seconds,
+    instrument,
+    target,
+    category,
+    keywords,
+  })
+);
 
-/// A figure of the page: a capture of Solar Beam's demo mode, device-framed by the frames CLI
-/// where the device has a bezel, with the widths the variants script wrote beside it.
-const figure = (name: string, w: number, h: number) => {
-  const src = `/screenshots/solarbeam/web-${name}.webp`;
-  const srcset = [
-    ...(variants[src] ?? []).map(
-      (wide) => `${screenshotUrl(src.replace(/\.webp$/, `@${wide}.webp`))} ${wide}w`
-    ),
-    `${screenshotUrl(src)} ${w}w`,
-  ].join(', ');
-  return { src: screenshotUrl(src), srcset, w, h };
-};
-const phone = (name: string) => figure(`phone-${name}`, 735, 1500);
-const pad = (name: string) => figure(`ipad-${name}`, 1150, 1500);
-const mac = (name: string) => figure(`mac-${name}`, 1770, 1150);
-const screen = (name: string) => figure(name, 2400, 1350);
-
-const heroArt = figure('hero-planetarium', 2880, 1020);
-const planetarium = { phone: phone('planetarium'), inside: phone('planetarium-inside') };
-const surround = figure('vision-surround', 2000, 1125);
-const gallery = { pad: pad('webb-gallery') };
-const today = phone('apod');
-const status = phone('webb-status');
-const ambient = screen('tv-ambient');
-const macPlanetarium = mac('planetarium');
-
-/// The ten spheres of the Planetarium with the textures the app wraps them in, placed on three
-/// orbits of the drawing: `ring` picks the orbit and `angle` the place on it, in degrees from
-/// the right, clockwise, so spheres in the lower half sit in front of the sun.
-const spheres = [
-  { id: 'firstlight', name: 'First Light', group: 'Webb', ring: 0, angle: 200, glow: '#ffd48a' },
-  { id: 'nebulae', name: 'Nebulae', group: 'Webb', ring: 0, angle: 330, glow: '#f0a6ff' },
-  { id: 'galaxies', name: 'Galaxies', group: 'Webb', ring: 0, angle: 95, glow: '#b8c8ff' },
-  { id: 'starbirth', name: 'Star Birth', group: 'Webb', ring: 1, angle: 160, glow: '#ff9fc4' },
-  {
-    id: 'solarsystem',
-    name: 'Our Solar System',
-    group: 'Webb',
-    ring: 1,
-    angle: 285,
-    glow: '#ffd27a',
-  },
-  {
-    id: 'pictureofthemonth',
-    name: 'Picture of the Month',
-    group: 'Webb',
-    ring: 1,
-    angle: 40,
-    glow: '#9ee7ff',
-  },
-  { id: 'hubble', name: 'Hubble Classics', group: 'NASA', ring: 2, angle: 215, glow: '#c9b8ff' },
-  { id: 'apollo', name: 'Apollo', group: 'NASA', ring: 2, angle: 260, glow: '#e6e6e6' },
-  { id: 'mars', name: 'Mars', group: 'NASA', ring: 2, angle: 345, glow: '#ffb08a' },
-  { id: 'saturn', name: 'Saturn & Cassini', group: 'NASA', ring: 2, angle: 120, glow: '#f1dfb0' },
-];
-const ORBITS = [
-  { rx: 21, ry: 15 },
-  { rx: 33, ry: 24 },
-  { rx: 45, ry: 33 },
-];
-/// Where a sphere sits in the drawing, in percent of its box, and how large it is: spheres nearer
-/// the viewer (lower on the ellipse) are drawn larger and above the sun.
-const placed = spheres.map((s) => {
-  const orbit = ORBITS[s.ring];
-  const rad = (s.angle * Math.PI) / 180;
-  const depth = Math.sin(rad);
-  return {
-    ...s,
-    x: 50 + orbit.rx * Math.cos(rad),
-    y: 50 + orbit.ry * Math.sin(rad),
-    size: 7.2 + s.ring * 0.9 + depth * 1.6,
-    front: depth > 0,
-  };
-});
-const webbSpheres = spheres.filter((s) => s.group === 'Webb');
-const nasaSpheres = spheres.filter((s) => s.group === 'NASA');
-
-const live = webbLive as WebbLiveData;
-const now = Date.now();
-const visits = upcomingVisits(live, now, 6);
-const mission = live.status;
-const launchIso = mission?.launchIso ?? '';
-const missionStats = mission
-  ? [
-      {
-        value: daysInSpace(mission.launchIso, now).toLocaleString('en-US'),
-        label: 'days in space',
-        days: true,
-      },
-      { value: '1.5M km', label: 'from Earth, around Lagrange Point 2' },
-      {
-        value: `${mission.mirrorDiameterM} m`,
-        label: `primary mirror, ${mission.mirrorSegments} segments`,
-      },
-      {
-        value: sunshieldRange(mission),
-        label: 'sunshield, sun side to shaded side',
-      },
-    ]
-  : [];
-
-const versionLabel = app.version ? `Version ${app.version}` : null;
-const requires = 'iOS 18, macOS 15, tvOS 18 or visionOS 26';
-const privacyUrl = privacyUrlFor(app.slug);
-const duo = duoCombo('solarbeam');
+/// The questions in two halves, a column each on a wide page. CSS columns will not do: WebKit counts the answers
+/// folded away and leaves every question in the first.
+const half = Math.ceil(c.faq.length / 2);
+const columns = [c.faq.slice(0, half), c.faq.slice(half)];
 
 const showsRating = app.ratingCount >= 5;
-
-/// A section's kicker, which calls what it shows new while the store still serves the release that brought it.
-const kicker = (topic: string, release: string) =>
-  [topic, newIn(release, app.version)].filter(Boolean).join(' · ');
-
-/// The film of the fall, drawn by Solar Beam's own camera from the whole sky into Webb's Pillars of Creation, and the
-/// five places it rests at. `field` is how many degrees of the sky are across the picture there; `fall` holds the same
-/// for every moment of the film, so the gauge beside it can follow.
-const fallStops = [
-  {
-    field: 105,
-    name: 'The sky over Los Angeles',
-    text: 'A July night, half past midnight. The Milky Way stands on the southern horizon.',
-  },
-  {
-    field: 5.5,
-    name: 'Three nebulae in one picture',
-    text: 'ESO’s VLT Survey Telescope caught NGC 6604, the Eagle and the Omega Nebula together, in a strip eleven full Moons long.',
-  },
-  {
-    field: 0.42,
-    name: 'The Eagle Nebula',
-    text: 'Inside that strip hangs ESO’s closer picture, about as wide as one full Moon.',
-  },
-  {
-    field: 0.11,
-    name: 'The Pillars of Creation',
-    text: 'Inside that one hangs Webb’s, at the place, size and angle it has in the sky.',
-  },
-  {
-    field: 0.02,
-    name: 'Behind the first pillar',
-    text: 'Five thousand times closer than where you began, and Webb’s picture has more to give.',
-  },
-];
-const fallFilm = {
-  w: 1080,
-  h: 1350,
-  poster: screenshotUrl('/screenshots/solarbeam/sky-fall.webp'),
-};
-
-/// The sky as it looks in the hand: captures from the app, framed by the frames CLI.
-const skyScreens = [
-  {
-    ...figure('sky-ipad-hours', 1800, 1281),
-    label: 'Any hour',
-    caption:
-      'The whole dome over Helsinki at eight in the evening. Slide the ribbon and the sky turns with your finger, night by night if you like.',
-    alt: 'Sky on iPad: the whole sky as a disc with the Milky Way across it, the Moon, Uranus, Neptune and Saturn named, and a ribbon of the day set to 8:09 in the evening',
-    sizes: '(min-width: 1024px) 52vw, 92vw',
-  },
-  {
-    ...figure('phone-sky', 727, 1500),
-    label: 'By hand',
-    caption: 'How it opens: the sky over you, now. No camera, no compass and no questions first.',
-    alt: 'Sky on iPhone as it opens: the Moon, Jupiter and Mars around the constellation Leo, with telescope pictures glowing between the stars',
-    sizes: '(min-width: 1024px) 19vw, 44vw',
-  },
-  {
-    ...figure('phone-sky-orion', 727, 1500),
-    label: 'One card',
-    caption: 'What it is, how far away, when it rises or sets, and who took the picture.',
-    alt: 'The Orion Nebula filling an iPhone, with a card: Hubble, 1,350 light-years away, sets at 5 in the morning',
-    sizes: '(min-width: 1024px) 19vw, 44vw',
-  },
-];
-
-/// Solar Beam 7.0's Asteroids tab as its own renderer draws it, cropped from the phone renders to
-/// one frame: the live board, a Flyby closing on the Earth, The Record and the fireballs.
-const asteroidView = (name: string) => figure(`asteroids-${name}`, 1179, 1474);
-const asteroidViews = [
-  {
-    ...asteroidView('live'),
-    label: 'This week, live',
-    caption:
-      'Every asteroid passing this week on its real path, on rings out to 20 lunar distances. Drag the strip to move the week in time.',
-    alt: 'The live view at 20 lunar distances: the Earth at the centre, the Moon’s orbit and three range rings, and the week’s asteroids on their paths, 2026 XE4 chosen at 0.95 lunar distances, 227,500 miles away',
-  },
-  {
-    ...asteroidView('flyby'),
-    label: 'The Flyby',
-    caption:
-      'Ride just behind one rock as it passes the Earth at true scale, the distance counting down to the closest point.',
-    alt: 'A Flyby at its closest point: the asteroid 2026 XT4 in the foreground on its path, 140,679 miles from the Earth at 3.1 miles a second',
-  },
-  {
-    ...asteroidView('record'),
-    label: 'The Record',
-    caption:
-      '2008 TC3 over Sudan, the first asteroid seen before it hit. Next: Apophis, 340 meters across, inside the ring of geostationary satellites on 13 April 2029.',
-    alt: '2008 TC3’s path ending in a ring over northern Sudan at 02:45:44 UTC on 7 October 2008, the lights of the Nile and the Mediterranean on the night side',
-  },
-  {
-    ...asteroidView('fireballs'),
-    label: 'Fireballs',
-    caption:
-      'Every fireball NASA has located since 1988, sized by its energy. The largest, over Chelyabinsk in 2013, released about 440 kilotons.',
-    alt: 'Fireballs on the globe over Asia, Chelyabinsk ringed: 15 February 2013, 440 kilotons',
-  },
-];
-
-/// The guided tour reel: three takes of the app's tours, slowed while recorded and played back at life speed,
-/// each in its device's frame from the frames CLI, laid side by side on a transparent canvas. Narrow screens get
-/// the iPhone alone.
-const tourReel = {
-  wide: { w: 1600, h: 840, poster: screenshotUrl('/screenshots/solarbeam/tour-reel.webp') },
-  phone: { w: 600, h: 1236, poster: screenshotUrl('/screenshots/solarbeam/tour-phone.webp') },
-};
+const rated = showsRating
+  ? { average: app.rating, source: ratingSource(app.ratingCount, app.worldRating) }
+  : undefined;
 const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
-const siblings = siblingApps(landingApps, 'solarbeam');
 ---
 
-<BaseLayout
-  title={c.seoTitle}
-  description={c.metaDescription}
-  image={ogImage}
-  markdown={markdownPath(app.slug)}
-  appStoreId={app.trackId > 0 ? app.trackId : undefined}
-  fonts={['instrument-serif-latin', 'instrument-serif-italic-latin']}
->
-  <div class="sb" style={`--accent:${accent}`}>
-    <nav
-      aria-label="Breadcrumb"
-      class="hidden pb-5 pt-8 text-xs text-paper-faint dark:text-term-faint sm:block"
-    >
-      <ol class="flex flex-wrap items-center gap-1.5 font-mono">
-        <li><a href="/" class="hover:text-paper-green dark:hover:text-term-green">home</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href="/apps/" class="hover:text-paper-green dark:hover:text-term-green">apps</a></li>
-        <li aria-hidden="true">/</li>
-        <li class="text-paper-muted dark:text-term-muted" aria-current="page">solarbeam</li>
-      </ol>
-    </nav>
+<Shell title={c.seoTitle} description={c.metaDescription} page="landing" {jsonLd}>
+  <script is:inline>
+    if (
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      innerHeight >= 340 &&
+      CSS.supports('translate: 0') &&
+      CSS.supports('height: 1svh')
+    )
+      document.documentElement.dataset.story = '';
+  </script>
+  <Stage />
 
-    <section class="hero bleed" aria-labelledby="app-name">
-      <img
-        class="hero-art"
-        src={heroArt.src}
-        srcset={heroArt.srcset}
-        sizes="100vw"
-        width={heroArt.w}
-        height={heroArt.h}
-        alt=""
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-app">
-          {
-            app.iconLocal && (
-              <AppIcon
-                src={app.iconLocal}
-                width={56}
-                height={56}
-                displayWidths={[48, 56]}
-                priority
-                class="hero-icon h-12 w-12 rounded-[0.9rem] object-cover sm:h-14 sm:w-14"
-              />
-            )
-          }
-          <h1 id="app-name">Solar Beam</h1>
-          <span>James Webb Images</span>
-        </div>
-        <p class="display hero-title">The sky <em>Webb</em> sees.</p>
-        <p class="hero-sub">
-          Every great image from the James Webb Space Telescope, and the whole night sky to fall
-          into, with those images where they really hang. NASA’s picture of the day every morning
-          and the asteroids passing Earth this week, live. Free to download on iPhone, iPad, Mac,
-          Apple TV and Vision Pro.
-        </p>
-        <div class="hero-actions">
-          <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-          <a href="#sky" class="ghost-btn">Fall into the sky</a>
-        </div>
-        {
-          showsRating && (
-            <p class="hero-rating-row">
-              <HeroRating rating={app.rating} count={app.ratingCount} world={app.worldRating} />
-            </p>
-          )
-        }
-        <p class="hero-note">
-          <span class="readout">{newIn('6.3', app.version) ?? 'Every day'}</span>A guided tour of
-          the Picture of the Day: the camera flies to each place worth a closer look while a guide
-          tells you what you are seeing. <a href="#guided-tour">Watch one</a>
-        </p>
+  <Chapter stop={at.sky} priority>
+    <p class="headline">{c.heroHeadline.replace('of space', 'of\u00a0space')}</p>
+    <p>
+      The sky over you tonight, every launch and eclipse on its way, the asteroids passing right now
+      and all that Webb has seen.
+    </p>
+    <p class="act">
+      <a class="get large" href="#get" data-get>Get Solar Beam</a>
+      <span class="terms">
+        For iPhone, iPad, Mac, Apple TV and Vision Pro.
+        <a href="#pricing">Free to look up, {yearly.price} a year for all of it.</a>
+      </span>
+    </p>
+    <Glass slot="glass" />
+    <p slot="beside" class="yours" data-fades>
+      <span data-over-you>This is the sky over you, right now.</span> Drag it.
+    </p>
+    <a slot="beside" class="get large pin" href="#get" data-get data-fades>Get Solar Beam</a>
+  </Chapter>
+
+  <Chapter stop={at.launches}>
+    <h2>Be there when it lifts off.</h2>
+    <p>
+      More than 500 launches and missions from 15 countries, on one road ahead of you. Follow one:
+      it counts down on your Lock Screen, and wakes you in time.
+    </p>
+  </Chapter>
+
+  <Chapter stop={at.eclipses}>
+    <h2>Know when the sky puts on a show.</h2>
+    <p>
+      Eclipses, meteor showers and planets side by side, worked out for the place you stand. The
+      next total eclipse of the Sun is on August 2, 2027.
+    </p>
+  </Chapter>
+
+  <Chapter stop={at['asteroids-live']}>
+    <h2>Watch them miss.</h2>
+    <p>
+      Every asteroid passing this week, live, on its real path. Tap one for its size and its speed.
+      Then ride along as it goes by.
+    </p>
+  </Chapter>
+
+  <Chapter stop={at.webb}>
+    <h2>See what Webb sees.</h2>
+    <p>
+      Its pictures hang in the sky where they were taken. One pinch, and you fall from the Milky Way
+      to a single star.
+    </p>
+    <p class="now" data-visits={JSON.stringify(visits)} hidden></p>
+  </Chapter>
+
+  <Chapter stop={at.time}>
+    <h2>Turn the sky to any night.</h2>
+    <p>
+      The night you were born, or one in 2200. Every planet stands where it did or will, and
+      Saturn’s rings close and open again.
+    </p>
+    <div class="years" data-years>
+      <output for="year">1900</output>
+      <input id="year" type="range" min="1900" max="2200" value="1900" aria-label="Year" />
+    </div>
+  </Chapter>
+
+  <Chapter stop={at['guided-tour']}>
+    <h2>Let a guide take you through it.</h2>
+    <p>
+      Press play on a picture. The camera flies to each thing worth a closer look, and a few lines
+      say what it is, in 16 languages.
+    </p>
+  </Chapter>
+
+  <Chapter stop={at.archive}>
+    <h2>A new picture every day since 1995.</h2>
+    <p>
+      NASA’s Astronomy Picture of the Day, with the story an astronomer wrote for it. More than
+      11,000 so far, and there is another tomorrow.
+    </p>
+  </Chapter>
+
+  <Chapter stop={at.screens}>
+    <h2>Then bring it all home.</h2>
+    <p>
+      Ambient Mode makes a window of the television. Premium is one purchase for every screen you
+      own, and your family’s.
+    </p>
+  </Chapter>
+
+  <div class="atlas" data-atlas>
+    <img
+      class="chart"
+      src={screenshotUrl('/screenshots/solarbeam/stage/atlas.svg')}
+      alt=""
+      width="2560"
+      height="1180"
+      loading="lazy"
+      decoding="async"
+    />
+    <section id="more" class="more">
+      <div class="band"><h2>And a good deal more.</h2></div>
+      <Shelf />
+      <div class="band on">
+        <a href={tourUrl} data-topics={topics}>See everything it does</a>
       </div>
     </section>
 
-    <section id="sky" class="scene sky bleed" aria-labelledby="sky-title">
-      <div class="scene-inner">
-        <div class="sky-grid">
-          <div class="sky-words">
-            <p class="kicker">The night sky</p>
-            <h2 id="sky-title" class="display scene-title">
-              The whole sky, to <em>fall into</em>.
-            </h2>
-            <p class="scene-lede">
-              The night over your head, live: 1.6 million stars, the planets, the Moon and this
-              week’s asteroids. Drag it, pinch it or type a name; you never have to point your phone
-              at anything or go outside. Under the stars hang 667 pictures from Webb, Hubble, ESO
-              and NOIRLab, each where it really is, and one pinch goes all the way in.
-            </p>
-          </div>
-
-          <figure class="sky-film">
-            <video
-              data-on-screen
-              data-fall
-              muted
-              loop
-              playsinline
-              preload="none"
-              poster={fallFilm.poster}
-              width={fallFilm.w}
-              height={fallFilm.h}
-              aria-label="One continuous fall in Solar Beam: from the night sky over Los Angeles into the Eagle Nebula, on into Webb’s Pillars of Creation and down to the stars behind the first pillar"
-            >
-              <source
-                media="(max-width: 639px)"
-                src={screenshotUrl('/screenshots/solarbeam/sky-fall-phone.mp4')}
-                type='video/mp4; codecs="hvc1"'
-              />
-              <source
-                media="(max-width: 639px)"
-                src={screenshotUrl('/screenshots/solarbeam/sky-fall-phone.webm')}
-                type="video/webm"
-              />
-              <source
-                src={screenshotUrl('/screenshots/solarbeam/sky-fall.mp4')}
-                type='video/mp4; codecs="hvc1"'
-              />
-              <source
-                src={screenshotUrl('/screenshots/solarbeam/sky-fall.webm')}
-                type="video/webm"
-              />
-            </video>
-            <p class="sky-readout readout" data-fall-readout aria-hidden="true">105° across</p>
-          </figure>
-
-          <ol
-            class="sky-depths"
-            data-fall-gauge
-            data-rate={fall.rate}
-            data-fields={JSON.stringify(fall.fields)}
-          >
-            {
-              fallStops.map((stop) => (
-                <li data-field={stop.field}>
-                  <span class="display sky-figure">{stop.field}°</span>
-                  <div>
-                    <h3>{stop.name}</h3>
-                    <p>{stop.text}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-
-        <ul class="sky-screens">
-          {
-            skyScreens.map((view) => (
-              <li>
-                <figure>
-                  <img
-                    src={view.src}
-                    srcset={view.srcset}
-                    sizes={view.sizes}
-                    width={view.w}
-                    height={view.h}
-                    alt={view.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>
-                    <span class="readout">{view.label}</span>
-                    {view.caption}
-                  </figcaption>
-                </figure>
-              </li>
-            ))
-          }
-        </ul>
-
-        <ul class="tour-facts">
-          <li>
-            <span class="readout">Type a name</span>
-            Search knows stars, planets, constellations, nebulae, galaxies and asteroids in sixteen languages,
-            and flies you there.
-          </li>
-          <li>
-            <span class="readout">120 times a second</span>
-            Drawn in Metal as often as the screen can show it. Zooming never stops to load: a picture
-            is soft for a moment, then sharp.
-          </li>
-          <li>
-            <span class="readout">Stays with you</span>
-            Your time zone tells it roughly where you are. Share your location or pick a city for the
-            exact sky; it never leaves your device.
-          </li>
-        </ul>
-
-        <p class="mission-note">
-          Sky is on iPhone and iPad. The whole sky, every name, search and a day either way are
-          free, and so is one picture down to its last pixel; Premium opens every picture in full
-          and any night from 1900 to 2200. Stars: Yale Bright Star Catalogue, SAO and 2MASS. In the
-          film: ESO; NASA, ESA, CSA, STScI, J. DePasquale, A. Koekemoer, A. Pagan (STScI), CC BY
-          4.0.
-        </p>
-      </div>
-    </section>
-
-    <section
-      id="asteroids-live"
-      class="scene asteroids bleed"
-      aria-labelledby="asteroids-live-title"
-    >
-      <div class="scene-inner">
-        <div class="tour-head">
-          <div>
-            <p class="kicker">{kicker('Asteroids, live', '7.0')}</p>
-            <h2 id="asteroids-live-title" class="display scene-title">
-              Everything passing the Earth, <em>live</em>.
-            </h2>
-          </div>
-          <p class="scene-lede">
-            Rocks the size of houses and stadiums pass the Earth every week, some closer than the
-            Moon. The Asteroids tab is a live view of near-Earth space, drawn in Metal: the Earth
-            with its real day and night, the Moon, and every asteroid passing this week on its real
-            path from NASA/JPL’s Horizons system.
-          </p>
-        </div>
-
-        <ul class="asteroid-views">
-          {
-            asteroidViews.map((view) => (
-              <li>
-                <figure>
-                  <img
-                    src={view.src}
-                    srcset={view.srcset}
-                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
-                    width={view.w}
-                    height={view.h}
-                    alt={view.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>
-                    <span class="readout">{view.label}</span>
-                    {view.caption}
-                  </figcaption>
-                </figure>
-              </li>
-            ))
-          }
-        </ul>
-
-        <ul class="tour-facts">
-          <li>
-            <span class="readout">If it did not miss</span>
-            Tap a rock for its size, its speed, how far it will miss by and the energy it would release
-            if it hit.
-          </li>
-          <li>
-            <span class="readout">1900 to 2200</span>
-            Run the week forward or back, jump to any date, or ask what passed the Earth on a day that
-            matters to you.
-          </li>
-          <li>
-            <span class="readout">Told in time</span>
-            An alert on iPhone and iPad when something passes inside the Moon’s orbit, a widget, and
-            the closest asteroid by asking Siri.
-          </li>
-        </ul>
-
-        <p class="mission-note">
-          The live view is free. Every device gets one Flyby and one trip through time to try;
-          Premium opens every Flyby, any date from 1900 to 2200, The Record and every fireball.
-          Paths and passes: NASA/JPL-Caltech (CNEOS close-approach data, the fireball record and
-          Horizons). The pictures are the view as Solar Beam draws it.
-          <a href="https://solarbeam.midgarcorp.cc/asteroids"
-            >See this week’s passes in your browser</a
-          >
-        </p>
-      </div>
-    </section>
-
-    <section id="guided-tour" class="scene tour bleed" aria-labelledby="tour-title">
-      <div class="scene-inner">
-        <div class="tour-head">
-          <div>
-            <p class="kicker">{kicker('Guided tours', '6.3')}</p>
-            <h2 id="tour-title" class="display scene-title">Every picture, <em>guided</em>.</h2>
-          </div>
-          <p class="scene-lede">
-            Press play on a Picture of the Day and a guide takes you through it. The camera glides
-            to each place worth a closer look, gold brackets lock on, and a few lines tell you what
-            you are seeing and why it matters. Each tour is written once for its picture and kept
-            for everyone, in your language.
-          </p>
-        </div>
-
-        <figure class="tour-reel">
-          <video
-            data-on-screen
-            muted
-            loop
-            playsinline
-            preload="none"
-            poster={tourReel.wide.poster}
-            width={tourReel.wide.w}
-            height={tourReel.wide.h}
-            aria-label="Guided tours playing in Solar Beam: the Eagle Nebula's pillars on iPhone, Rho Ophiuchi on iPad and Jupiter's clouds on a second iPhone, each camera gliding to a stop while its words rise"
-          >
-            <source
-              media="(max-width: 639px)"
-              src={screenshotUrl('/screenshots/solarbeam/tour-phone.mov')}
-              type='video/mp4; codecs="hvc1"'
-            />
-            <source
-              media="(max-width: 639px)"
-              src={screenshotUrl('/screenshots/solarbeam/tour-phone.webm')}
-              type="video/webm"
-            />
-            <source
-              src={screenshotUrl('/screenshots/solarbeam/tour-reel.mov')}
-              type='video/mp4; codecs="hvc1"'
-            />
-            <source
-              src={screenshotUrl('/screenshots/solarbeam/tour-reel.webm')}
-              type="video/webm"
-            />
-          </video>
-          <figcaption>
-            <span class="reel-wide"
-              >Recorded in the app: three pictures, three tours, playing as they do.</span
-            >
-            <span class="reel-narrow"
-              >Recorded in the app: the Eagle Nebula’s tour, playing as it does.</span
-            >
-          </figcaption>
-        </figure>
-
-        <ul class="tour-facts">
-          <li>
-            <span class="readout">3 to 5 stops</span>
-            About a minute a picture. Pause on any stop, or swipe on.
-          </li>
-          <li>
-            <span class="readout">Every day since 1995</span>
-            Every device can take one tour free. Premium opens the tour of every day in the archive.
-          </li>
-          <li>
-            <span class="readout">Every screen</span>
-            iPhone, iPad, Mac, Apple TV and Vision Pro, with the object’s other years at the end.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="planetarium" class="scene planetarium bleed" aria-labelledby="planetarium-title">
-      <div class="scene-inner">
-        <div class="planetarium-head">
-          <div>
-            <p class="kicker">The Planetarium</p>
-            <h2 id="planetarium-title" class="display scene-title">Ten spheres around a sun.</h2>
-          </div>
-          <p class="scene-lede">
-            Spheres of Webb and NASA pictures orbit a sun, drawn live in Metal with HDR light. Tap
-            one to fly to it and watch it ignite star by star as its pictures arrive. Premium opens
-            all ten, on every Apple device you use.
-          </p>
-        </div>
-
-        <div class="orrery" aria-hidden="true">
-          {
-            ORBITS.map((o) => (
-              <span class="orbit" style={`width:${o.rx * 2}%;height:${o.ry * 2}%`} />
-            ))
-          }
-          <span class="sun"></span>
-          {
-            placed.map((s) => (
-              <span
-                class:list={['sphere', { front: s.front }]}
-                style={`--x:${s.x.toFixed(2)}%;--y:${s.y.toFixed(2)}%;--size:${s.size.toFixed(2)}%;--glow:${s.glow};--tex:url('${screenshotUrl(`/screenshots/solarbeam/spheres/${s.id}.webp`)}');--spin:${70 + s.ring * 25}s`}
-              >
-                <span class="sphere-label">{s.name}</span>
-              </span>
-            ))
-          }
-        </div>
-
-        <div class="catalog">
-          <div>
-            <h3>Webb</h3>
-            <ul>{webbSpheres.map((s) => <li>{s.name}</li>)}</ul>
-          </div>
-          <div>
-            <h3>NASA</h3>
-            <ul>{nasaSpheres.map((s) => <li>{s.name}</li>)}</ul>
-          </div>
-          <p class="catalog-note">
-            Picture of the Month keeps growing. Your Sky, also part of Premium, keeps every picture
-            you open on your device and shines at the center. A sphere bought on its own before
-            Premium held them all stays yours. The Planetarium needs iOS, iPadOS, macOS, tvOS or
-            visionOS 26.4 or later.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene inside bleed" aria-labelledby="inside-title">
-      <div class="scene-inner inside-grid">
-        <div class="inside-text">
-          <h2 id="inside-title" class="display scene-title">Then fly inside.</h2>
-          <p class="scene-lede">
-            Step into a sphere and its pictures hang all around you, Webb’s at their real places in
-            the sky. Tilt your iPhone to look around. On Apple Vision Pro the Planetarium surrounds
-            you.
-          </p>
-          <div class="inside-phones">
-            <img
-              src={planetarium.phone.src}
-              srcset={planetarium.phone.srcset}
-              sizes="(min-width: 1024px) clamp(200px, 11vw, 360px), 40vw"
-              width={planetarium.phone.w}
-              height={planetarium.phone.h}
-              alt="The Planetarium on iPhone: spheres on their orbits around the sun, with Tap a sphere at the bottom"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              src={planetarium.inside.src}
-              srcset={planetarium.inside.srcset}
-              sizes="(min-width: 1024px) clamp(200px, 11vw, 360px), 40vw"
-              width={planetarium.inside.w}
-              height={planetarium.inside.h}
-              alt="Inside the Nebulae sphere on iPhone: sixty pictures hang around the viewer against a violet nebula"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-        <figure class="inside-vision">
-          <img
-            src={surround.src}
-            srcset={surround.srcset}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            width={surround.w}
-            height={surround.h}
-            alt="Inside the Galaxies sphere on Apple Vision Pro: pictures float around the viewer against the Milky Way"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Inside Galaxies, on Apple Vision Pro.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="feature feature-wide" aria-labelledby="gallery-title">
-      <div class="feature-text">
-        <h2 id="gallery-title" class="display feature-title">Every picture, with its story.</h2>
-        <p>
-          A curated gallery of Webb’s most breathtaking images from the ESA/Webb archive: the Cosmic
-          Cliffs, the Pillars of Creation, Webb’s first deep field and hundreds more, each with its
-          real caption, credit, distance and sky position. Browse Nebulae, Galaxies, Star Birth, Our
-          Solar System or Deep &amp; Distant, or search for any target.
-        </p>
-        <figure class="label-card">
-          <figcaption class="label-title">NIRCam Image of the “Cosmic Cliffs” in Carina</figcaption>
-          <dl>
-            <div><dt>Object</dt><dd>Carina Nebula · NGC 3324</dd></div>
-            <div><dt>Instrument</dt><dd>NIRCam</dd></div>
-            <div><dt>Distance</dt><dd>7,600 light-years</dd></div>
-            <div><dt>Sky position</dt><dd>RA 159.213° · Dec −58.620°</dd></div>
-            <div><dt>Released</dt><dd>2022</dd></div>
-            <div><dt>Image</dt><dd>NASA, ESA, CSA, and STScI · CC BY 4.0</dd></div>
-          </dl>
-        </figure>
-        <p class="aside">
-          The three newest images are free. Premium opens the whole gallery and its search, and
-          saves any image as a 4K wallpaper or a full-resolution download.
-        </p>
-      </div>
-      <img
-        class="feature-pad"
-        src={gallery.pad.src}
-        srcset={gallery.pad.srcset}
-        sizes="(min-width: 1024px) 40vw, (min-width: 768px) 55vw, 100vw"
-        width={gallery.pad.w}
-        height={gallery.pad.h}
-        alt="The Nebulae collection on iPad: a grid of Webb images, each with its title, instrument and distance"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section class="feature feature-flip" aria-labelledby="today-title">
-      <div class="feature-text">
-        <p class="readout readout-day">Picture of the Day · every morning</p>
-        <h2 id="today-title" class="display feature-title">A new picture every morning.</h2>
-        <p>
-          NASA’s Astronomy Picture of the Day with the story an astronomer wrote for it, a guided
-          tour of what you are looking at, and On This Day: the picture from today’s date one, two,
-          five, ten and up to thirty years ago. It sits on your Home Screen and Lock Screen as a
-          widget, free.
-        </p>
-        <p class="aside">
-          Today’s picture is free. Premium opens the archive back to 1995 and Webb Daily, a new Webb
-          image on your Home Screen every day.
-          <a href="https://solarbeam.midgarcorp.cc/">See today’s picture in your browser</a>
-        </p>
-      </div>
-      <img
-        class="feature-phone"
-        src={today.src}
-        srcset={today.srcset}
-        sizes="(min-width: 768px) clamp(300px, 15vw, 520px), 70vw"
-        width={today.w}
-        height={today.h}
-        alt="Picture of the Day on iPhone: Webb’s Rho Ophiuchi, with On This Day pictures from one and two years ago below"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section id="where-is-webb" class="scene mission bleed" aria-labelledby="mission-title">
-      <div class="scene-inner mission-grid">
-        <div class="mission-text">
-          <p class="kicker">Where Is Webb</p>
-          <h2 id="mission-title" class="display scene-title">Where Webb is, right now.</h2>
-          <p class="scene-lede">
-            A dashboard for the telescope itself: days in space, its orbit around Lagrange Point 2,
-            1.5 million km from Earth, and the temperatures of its sunny and shaded sides.
-          </p>
-          {
-            missionStats.length > 0 && (
-              <dl class="mission-stats" data-webb-live>
-                {missionStats.map((s) => (
-                  <div>
-                    <dt>
-                      <span data-webb-days={s.days ? '' : undefined}>{s.value}</span>
-                    </dt>
-                    <dd>{s.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            )
-          }
-          {
-            visits.length > 0 && (
-              <div class="log" data-webb-log>
-                <h3>On Webb’s observing plan this week</h3>
-                <ol>
-                  {visits.map((v) => (
-                    <li class="visit" data-start={v.start} data-seconds={v.seconds}>
-                      <time datetime={v.start}>{utcStamp(v.start)} UTC</time>
-                      <span class="visit-target">
-                        <span class="visit-now" hidden>
-                          on target now
-                        </span>
-                        {v.target}
-                      </span>
-                      <span class="visit-meta">
-                        {v.instrument} · {visitLength(v.seconds)}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )
-          }
-          <p class="mission-note">
-            The observing plan comes from the{' '}
-            <a
-              href={live.schedule?.sourceUrl ??
-                'https://www.stsci.edu/jwst/science-execution/observing-schedules'}
-              target="_blank"
-              rel="noopener noreferrer">Space Telescope Science Institute</a
-            >, refreshed every day this page is built; times are UTC. The sunshield temperatures are
-            NASA’s commissioning readings, which it no longer updates.
-          </p>
-        </div>
-        <img
-          class="mission-phone"
-          src={status.src}
-          srcset={status.srcset}
-          sizes="(min-width: 1024px) clamp(260px, 15vw, 480px), 60vw"
-          width={status.w}
-          height={status.h}
-          alt="Webb Status on iPhone: Science operations, 1,780 days in space, 50 °C on the sun side, −236 °C shielded, and every instrument’s temperature"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </section>
-
-    <section class="scene screens bleed" aria-labelledby="screens-title">
-      <div class="scene-inner">
-        <div class="screens-head">
-          <h2 id="screens-title" class="display scene-title">Deep space on any screen.</h2>
-          <p class="scene-lede">
-            Ambient Mode drifts through the gallery on every device you own. On the Mac, Solar Beam
-            can live in the menu bar, and on Vision Pro, Spatial Scenes turn a picture into a scene
-            with real depth.
-          </p>
-        </div>
-        <figure class="screens-tv">
-          <img
-            src={ambient.src}
-            srcset={ambient.srcset}
-            sizes="(min-width: 1280px) 76vw, 100vw"
-            width={ambient.w}
-            height={ambient.h}
-            alt="Ambient Mode on Apple TV: Webb’s picture of young stars at every stage of formation, edge to edge"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Ambient Mode on Apple TV.</figcaption>
-        </figure>
-        <figure class="screens-mac">
-          <img
-            src={macPlanetarium.src}
-            srcset={macPlanetarium.srcset}
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            width={macPlanetarium.w}
-            height={macPlanetarium.h}
-            alt="The Planetarium on a MacBook Air"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>The Planetarium on Mac.</figcaption>
-        </figure>
-        {
-          duo && (
-            <figure class="duo">
-              <img
-                src={duo.src}
-                srcset={duo.srcset}
-                sizes="(min-width: 1024px) min(40vw, 960px), 100vw"
-                width={duo.w}
-                height={duo.h}
-                alt="Solar Beam on iPhone Duo: the outer display in front of the open inner display"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                Both displays of iPhone Duo: the outer display in front, the open inner display
-                behind.
-              </figcaption>
-            </figure>
-          )
-        }
-      </div>
-    </section>
-
-    {
-      showsWorld(app.worldRating) && (
-        <section id="ratings" class="band" aria-labelledby="ratings-title">
-          <h2 id="ratings-title" class="display band-title">
-            Rated in {app.worldRating.countries.length} countries.
-          </h2>
-          <WorldRatings world={app.worldRating} />
-        </section>
-      )
-    }
-
-    {
-      c.pricing && (
-        <section class="band" aria-labelledby="pricing-title">
-          <h2 id="pricing-title" class="display band-title">
-            Free to look up. Premium to go further.
-          </h2>
-          <div class="plans">
-            <div class="plan">
-              <h3>
-                {c.pricing.free.title}
-                <span>{c.pricing.free.price}</span>
-              </h3>
-              <ul>
-                {c.pricing.free.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="plan plan-pro">
-              <h3>{c.pricing.premium.title}</h3>
-              <p class="tiers">
-                {c.pricing.tiers.map((tier) => (
-                  <span>
-                    <strong>{tier.price}</strong> {tier.name.toLowerCase()}
-                    {tier.note && <small>{tier.note}</small>}
-                  </span>
-                ))}
-              </p>
-              <ul>
-                {c.pricing.premium.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p class="fine">
-            Subscriptions renew automatically until cancelled in your App Store account; the
-            lifetime unlock never renews. Premium works with Family Sharing and unlocks on iPhone,
-            iPad, Mac, Apple TV and Vision Pro. Prices are in US dollars; the App Store shows your
-            local price before you buy.
-          </p>
-        </section>
-      )
-    }
-
-    <section class="band trust" aria-labelledby="trust-title">
-      <h2 id="trust-title" class="display band-title">Straight from the source.</h2>
+    <section id="trust" class="band trust">
+      <h2>Straight from the source.</h2>
       <p>
-        The pictures and the data come from NASA, ESA, CSA and STScI: the Astronomy Picture of the
-        Day, the ESA/Webb archive under CC BY 4.0 with its credit on every image, and NASA/JPL’s
-        close-approach, fireball and Horizons data. There is no account, no ads and no third-party
-        tracking. Solar Beam keeps your purchase history so Premium follows you between devices, and
-        counts first opens each day, week and month without an identifier; I publish those totals on <a
-          href="/open/">midgarcorp.cc/open</a
-        >.
-        {
-          privacyUrl && (
-            <>
-              {' '}
-              <a href={privacyUrl}>Read the privacy policy</a>.
-            </>
-          )
-        }
+        The pictures and the numbers come from NASA, ESA, JPL and the observatories themselves, each
+        with its credit. No account, no ads, no tracking. If you share your location for the sky, it
+        never leaves your device.
       </p>
     </section>
 
-    <section class="band" aria-labelledby="faq-title">
-      <div class="faq-layout">
-        <h2 id="faq-title" class="display band-title">Questions.</h2>
-        <div class="faq">
-          <FaqAccordion faq={c.faq} accent={accent} />
+    <section id="pricing" class="band pricing">
+      <h2>{c.pricing?.heading}</h2>
+      <div class="plans">
+        <div>
+          <h3>{c.pricing?.free.title}</h3>
+          <p class="price">{c.pricing?.free.price}</p>
+          <p class="term">For as long as you like.</p>
+          <ul>{c.pricing?.free.items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>{c.pricing?.premium.title}</h3>
+          <p class="price">{yearly.price}<span> a year</span></p>
+          <p class="term">Or {monthly.price} a month, or {once.price} once and never again.</p>
+          <ul>{c.pricing?.premium.items.map((item) => <li>{item}</li>)}</ul>
         </div>
       </div>
+      <p class="small">{c.pricing?.footnote}</p>
     </section>
 
-    <section class="closing bleed" aria-labelledby="closing-title">
-      <div class="scene-inner closing-inner">
+    <section id="faq" class="band questions">
+      <h2>Questions</h2>
+      <div>
         {
-          app.iconLocal && (
-            <AppIcon
-              src={app.iconLocal}
-              width={72}
-              height={72}
-              displayWidths={[64, 72]}
-              class="hero-icon h-16 w-16 rounded-[1.1rem] object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
-            />
-          )
-        }
-        <h2 id="closing-title" class="display scene-title">Look up.</h2>
-        <p class="scene-lede">
-          Free on the App Store for iPhone, iPad, Mac, Apple TV and Apple Vision Pro.
-        </p>
-        <div class="hero-actions">
-          <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-        </div>
-        <ul class="meta">
-          {versionLabel && <li>{versionLabel}</li>}
-          <li>Requires {requires}; the Planetarium needs 26.4 or later</li>
-          <li><a href={supportPath(app.slug)}>Support</a></li>
-          {
-            privacyUrl && (
-              <li>
-                <a href={privacyUrl}>Privacy</a>
-              </li>
-            )
-          }
-          <li>By {app.sellerName ?? 'Midgar Oy'}</li>
-        </ul>
-        <p class="legal">
-          Image credits: NASA, ESA, CSA, STScI, JPL-Caltech and the mission teams named with each
-          picture. ESA/Webb imagery under CC BY 4.0. Solar Beam is an independent app by Midgar Oy
-          and is not affiliated with or endorsed by NASA, ESA, CSA or STScI.
-        </p>
-      </div>
-    </section>
-
-    <section class="border-t border-paper-border py-10 font-mono dark:border-term-border">
-      <p class="prompt-line mb-5">ls ~/apps</p>
-      <div class="flex flex-wrap gap-3">
-        {
-          siblings.map((s) => (
-            <a
-              href={`/${s.slug}/`}
-              class="group inline-flex items-center gap-2.5 rounded-sm border border-paper-border px-3 py-2 text-sm transition-colors hover:border-paper-border2 dark:border-term-border dark:hover:border-term-border2"
-            >
-              {s.iconLocal && (
-                <AppIcon
-                  src={s.iconLocal}
-                  width={24}
-                  height={24}
-                  displayWidths={[24]}
-                  class="h-6 w-6 rounded-md object-cover"
-                />
-              )}
-              <span class="font-medium text-paper-muted group-hover:text-paper-green dark:text-term-muted dark:group-hover:text-term-green">
-                {s.shortName}
-              </span>
-            </a>
+          columns.map((questions) => (
+            <div>
+              {questions.map(({ q, a }) => (
+                <details>
+                  <summary>
+                    <h3>{q}</h3>
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
           ))
         }
-        <a
-          href="/apps/"
-          class="inline-flex items-center gap-2 rounded-sm border border-paper-border px-3 py-2 text-sm font-medium text-paper-muted transition-colors hover:border-paper-border2 hover:text-paper-green dark:border-term-border dark:text-term-muted dark:hover:border-term-border2 dark:hover:text-term-green"
-        >
-          all apps
-        </a>
       </div>
     </section>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <OnScreenVideos />
-</BaseLayout>
+
+  <div class="shore"></div>
+  <section id="get" class="last" data-end>
+    <Backdrop id="night" />
+    <div class="band" data-clear>
+      <h2>Look up tonight.</h2>
+      <GetSolarBeam url={app.appStoreUrl} {rated} />
+    </div>
+  </section>
+</Shell>
 
 <script>
-  const film = document.querySelector<HTMLVideoElement>('[data-fall]');
-  const gauge = document.querySelector<HTMLElement>('[data-fall-gauge]');
-  const readout = document.querySelector<HTMLElement>('[data-fall-readout]');
-
-  /// Says how much of the sky is across the picture, as finely as the size of it asks for.
-  const across = (field: number) =>
-    `${field >= 10 ? Math.round(field) : field >= 1 ? field.toFixed(1) : field.toFixed(2)}° across`;
-
-  /// Moves the light on the gauge with the film and lights the stop it is nearest to. The line is logarithmic between its
-  /// stops, as falling is.
-  function follow(film: HTMLVideoElement, gauge: HTMLElement, readout: HTMLElement) {
-    const rate = Number(gauge.dataset.rate);
-    const depths = (JSON.parse(gauge.dataset.fields ?? '[]') as number[]).map(Math.log);
-    const stops = [...gauge.querySelectorAll('li')];
-    const marks = stops.map((stop) => Math.log(Number(stop.dataset.field)));
-    let places: number[] = [];
-
-    const measure = () => {
-      places = stops.map((stop) => stop.offsetTop + 16);
-    };
-
-    const depth = () => {
-      const moment = film.currentTime * rate;
-      const index = Math.min(Math.floor(moment), depths.length - 1);
-      const next = depths[Math.min(index + 1, depths.length - 1)];
-      return depths[index] + (next - depths[index]) * Math.min(moment - index, 1);
-    };
-
-    const draw = () => {
-      const now = depth();
-      const below = marks.findIndex((mark) => now > mark);
-      const index = below < 0 ? marks.length - 1 : Math.max(below, 1);
-      const way = (marks[index - 1] - now) / (marks[index - 1] - marks[index]);
-      const share = Math.min(Math.max(way, 0), 1);
-      const place = places[index - 1] + (places[index] - places[index - 1]) * share;
-      gauge.style.setProperty('--at', `${place.toFixed(1)}px`);
-      const nearest = share < 0.5 ? index - 1 : index;
-      stops.forEach((stop, position) => stop.toggleAttribute('data-here', position === nearest));
-      readout.textContent = across(Math.exp(now));
-    };
-
-    const play = () => {
-      if (film.paused) return;
-      draw();
-      requestAnimationFrame(play);
-    };
-
-    new ResizeObserver(() => {
-      measure();
-      draw();
-    }).observe(gauge);
-    film.addEventListener('playing', () => {
-      gauge.toggleAttribute('data-live', true);
-      play();
-    });
-    film.addEventListener('seeked', draw);
-  }
-
-  if (film && gauge && readout) follow(film, gauge, readout);
-</script>
-
-<script is:inline define:vars={{ launchIso }}>
-  (function () {
-    const days = document.querySelector('[data-webb-days]');
-    const launch = launchIso ? Date.parse(launchIso) : NaN;
-    const visits = Array.from(document.querySelectorAll('[data-webb-log] .visit'));
-    function tick() {
-      const now = Date.now();
-      if (days && !Number.isNaN(launch)) {
-        days.textContent = Math.floor((now - launch) / 86400000).toLocaleString('en-US');
-      }
-      for (const row of visits) {
-        const start = Date.parse(row.dataset.start);
-        const end = start + Number(row.dataset.seconds) * 1000;
-        const current = now >= start && now < end;
-        row.classList.toggle('is-now', current);
-        row.classList.toggle('is-past', now >= end);
-        const badge = row.querySelector('.visit-now');
-        if (badge) badge.hidden = !current;
-      }
-    }
-    tick();
-    setInterval(tick, 60000);
-  })();
+  import { startStory, startTakes } from '../../lib/solarbeam-story';
+  import { followOldLink } from '../../lib/tailscode-shell';
+  followOldLink();
+  if (!startStory()) startTakes();
 </script>
 
 <style>
-  @font-face {
-    font-family: 'Instrument Serif';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
-  }
-
-  @font-face {
-    font-family: 'Instrument Serif';
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
-  }
-
-  @font-face {
-    font-family: 'Times as Instrument Serif';
-    font-weight: 400;
-    src:
-      local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
-      local('LiberationSerif');
-    size-adjust: 79.6%;
-    ascent-override: 124.4%;
-    descent-override: 38.9%;
-    line-gap-override: 0%;
-  }
-
-  @font-face {
-    font-family: 'Times as Instrument Serif';
-    font-style: italic;
-    font-weight: 400;
-    src:
-      local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
-      local('Liberation Serif Italic'), local('LiberationSerif-Italic');
-    size-adjust: 82.8%;
-    ascent-override: 119.6%;
-    descent-override: 37.4%;
-    line-gap-override: 0%;
-  }
-
-  :global(body) {
-    overflow-x: clip;
-  }
-
-  .sb {
-    --display: 'Instrument Serif', 'Times as Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --void: #04050c;
-    --void-2: #0a0c1d;
-    --star: #f5f2ea;
-    --dust: #aab1c9;
-    --dim: #7f87a3;
-    --sun: #f5b041;
-    --sun-deep: #b26a00;
-    --nebula: #b18cff;
-    --ink: #073642;
-    --body: #34505a;
-    --soft: #52676d;
-    --rule: #dcd3b8;
-    --link: #8a5300;
-    --focus: #8a5300;
-    font-family:
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      sans-serif;
-  }
-
-  :global(.dark) .sb {
-    --ink: #f3efe6;
-    --body: #c3c8d6;
-    --soft: #959cb3;
-    --rule: #2d333b;
-    --link: #ffc266;
-    --focus: #f5b041;
-  }
-
-  .display {
-    font-family: var(--display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 0.98;
-    text-wrap: balance;
-  }
-
-  .display em {
-    font-style: italic;
-    color: var(--sun);
-  }
-
-  .readout,
-  .kicker {
-    text-wrap: balance;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .kicker {
-    color: var(--sun);
-    margin-bottom: 1rem;
-  }
-
-  .bleed {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-  }
-
-  .hero,
-  .scene,
-  .closing {
-    --focus: var(--sun);
-  }
-
-  .hero {
-    position: relative;
-    isolation: isolate;
-    min-height: min(92svh, 56rem);
-    display: flex;
-    align-items: flex-end;
-    background: var(--void);
-    color: var(--star);
-    overflow: hidden;
-  }
-
-  .hero-art {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 62% 45%;
-    z-index: -2;
-  }
-
-  .hero-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(
-        90deg,
-        rgb(4 5 12 / 0.95) 0%,
-        rgb(4 5 12 / 0.86) 40%,
-        rgb(4 5 12 / 0.45) 60%,
-        rgb(4 5 12 / 0) 80%
-      ),
-      linear-gradient(0deg, rgb(4 5 12 / 0.92) 0%, rgb(4 5 12 / 0) 42%);
-  }
-
-  .hero-inner,
-  .scene-inner {
-    width: 100%;
-    max-width: var(--shell-max);
-    margin-inline: auto;
-    padding-inline: var(--shell-gutter);
-  }
-
-  .hero-inner {
-    padding-block: clamp(5rem, 12vh, 9rem) clamp(2rem, 5vh, 3.5rem);
-  }
-
-  .hero-app {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-    font-size: 1.05rem;
-    color: #ffd79a;
-  }
-
-  .hero-app h1 {
-    font: inherit;
-    color: var(--star);
-    white-space: nowrap;
-  }
-
-  .hero-app span {
-    color: var(--dust);
-    font-weight: 500;
-  }
-
-  .sb :global(.hero-icon) {
-    box-shadow: 0 16px 44px -14px rgb(245 176 65 / 0.6);
-  }
-
-  .hero-title {
-    font-size: clamp(3.4rem, 10vw, 9rem);
-    max-width: 9ch;
-    margin-bottom: 1.25rem;
-  }
-
-  .hero-sub {
-    max-width: 36rem;
-    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
-    line-height: 1.55;
-    color: #dfe2ec;
-    margin-bottom: 2rem;
-  }
-
-  .hero-actions {
+  .act {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.9rem 1.1rem;
+    gap: 1em 1.4em;
+    margin: 1.8em 0 0;
   }
 
-  .ghost-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 3rem;
-    padding: 0 1.15rem;
-    border-radius: 999px;
-    border: 1px solid rgb(245 242 234 / 0.35);
-    color: var(--star);
-    font-weight: 600;
-    font-size: 0.95rem;
-    background: rgb(245 242 234 / 0.06);
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease;
+  .get.large {
+    min-height: 3.1em;
+    padding: 0 1.7em;
+    border-radius: 2em;
+    font-size: 1.15em;
   }
 
-  .ghost-btn:hover {
-    background: rgb(245 242 234 / 0.14);
-    border-color: rgb(245 242 234 / 0.6);
+  .terms {
+    font-size: 1em;
+    line-height: 1.4;
+    color: var(--haze);
   }
 
-  .hero-rating-row {
-    margin-top: 1.5rem;
-    color: var(--dust);
-    --star-on: var(--sun);
-    --star-off: rgb(245 242 234 / 0.3);
-  }
-
-  .hero-note {
-    margin-top: clamp(2.5rem, 8vh, 4.5rem);
-    max-width: 30rem;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: var(--dust);
-  }
-
-  .hero-note .readout {
+  .terms a {
     display: block;
-    color: var(--sun);
-    margin-bottom: 0.4rem;
+    width: fit-content;
+    text-decoration: underline;
+    text-decoration-color: #ffffff55;
+    text-underline-offset: 0.25em;
   }
 
-  .scene {
-    background: var(--void);
-    color: var(--star);
-    padding-block: clamp(4rem, 9vw, 7.5rem);
-  }
-
-  .scene-title {
-    font-size: clamp(2.6rem, 6vw, 5.4rem);
-    max-width: 14ch;
-    margin-bottom: 1rem;
-  }
-
-  .scene-lede {
-    max-width: 38rem;
-    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.18rem);
-    line-height: 1.6;
-    color: var(--dust);
-  }
-
-  .planetarium {
-    background:
-      radial-gradient(50% 45% at 50% 62%, rgb(245 176 65 / 0.14), transparent 70%),
-      radial-gradient(40% 50% at 15% 30%, rgb(139 92 246 / 0.16), transparent 70%),
-      radial-gradient(35% 40% at 85% 20%, rgb(56 189 248 / 0.1), transparent 70%),
-      linear-gradient(180deg, #05060f 0%, var(--void) 100%);
-  }
-
-  .tour {
-    background:
-      radial-gradient(55% 45% at 50% 60%, rgb(245 176 65 / 0.12), transparent 70%),
-      radial-gradient(40% 40% at 12% 20%, rgb(56 189 248 / 0.08), transparent 70%),
-      linear-gradient(180deg, var(--void) 0%, #05060f 100%);
-  }
-
-  .tour-head {
-    display: grid;
-    gap: 1.25rem 3rem;
-    align-items: end;
-  }
-
-  .tour-reel {
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
-    margin-inline: auto;
-    width: min(100%, 18rem);
-  }
-
-  .reel-wide {
+  .yours,
+  .get.pin {
     display: none;
   }
 
-  @media (min-width: 640px) {
-    .tour-reel {
-      width: min(100%, 72rem);
+  .now {
+    max-width: 26em;
+    margin: 1.4em 0 0;
+    padding-left: 1.5em;
+    font-size: 1.1em;
+    line-height: 1.4;
+    color: var(--haze);
+    background: radial-gradient(circle at 0.4em 0.7em, var(--sun) 0.24em, transparent 0.3em)
+      no-repeat;
+  }
+
+  .years {
+    display: grid;
+    gap: 0.5em;
+    width: min(21em, 100%);
+    margin-top: 1.9em;
+  }
+
+  .years output {
+    font-size: 2.6em;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .years input {
+    --gone: 0%;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: grab;
+  }
+
+  .years input:active {
+    cursor: grabbing;
+  }
+
+  .years input::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(90deg, var(--sun) var(--gone), rgb(243 241 234 / 0.35) var(--gone));
+  }
+
+  .years input::-moz-range-track {
+    height: 2px;
+    background: linear-gradient(90deg, var(--sun) var(--gone), rgb(243 241 234 / 0.35) var(--gone));
+  }
+
+  .years input::-webkit-slider-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: calc(1px - 0.6875rem);
+    appearance: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--star);
+    box-shadow: 0 0 1.4rem #ffb454b3;
+  }
+
+  .years input::-moz-range-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--star);
+    box-shadow: 0 0 1.4rem #ffb454b3;
+  }
+
+  :global(html:not([data-story])) .years {
+    display: none;
+  }
+
+  :global(html[data-live]) .yours {
+    position: absolute;
+    right: calc(var(--rail-in) + var(--phone) * 0.4826 + 1.6rem);
+    bottom: 33svh;
+    display: block;
+    max-width: 12em;
+    margin: 0;
+    text-align: right;
+    line-height: 1.35;
+    color: var(--haze);
+    text-shadow: 0 0 1rem var(--void);
+    animation: come 1.4s 1.6s both;
+  }
+
+  @keyframes come {
+    from {
+      opacity: 0;
+    }
+  }
+
+  :global(html[data-live]) :global(#sky .set) {
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  :global(html[data-live]) :global(#sky .set[data-held]) {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .act,
+    :global(html[data-live]) .yours {
+      display: none;
     }
 
-    .reel-wide {
-      display: inline;
+    .get.pin {
+      position: absolute;
+      z-index: 3;
+      left: var(--side);
+      right: var(--side);
+      top: calc(100svh - 5.25rem);
+      max-width: 26rem;
+      margin-inline: auto;
+      display: flex;
+      min-height: 3.5rem;
+      font-size: 1.25rem;
+      box-shadow: 0 0 2.5rem 1rem #03050da6;
     }
 
-    .reel-narrow {
+    .now {
+      margin-top: 0.8em;
+      font-size: 1em;
+    }
+
+    .years {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1em;
+      width: 100%;
+      margin-top: 0.7em;
+    }
+
+    .years output {
+      font-size: 1.8em;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) and (max-height: 46rem) {
+    .years {
+      width: calc(100% - 2.75rem);
+      margin-top: 0.3em;
+    }
+  }
+
+  @media (max-height: 32rem) {
+    .act {
+      margin-top: 1.1em;
+    }
+
+    :global(html[data-live]) .yours {
       display: none;
     }
   }
 
-  .tour-reel video {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.65));
-  }
-
-  .tour-reel figcaption {
-    margin-top: 1rem;
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--dim);
-  }
-
-  .tour-facts {
-    display: grid;
-    gap: 1.5rem 2.5rem;
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
-    color: var(--dust);
-    font-size: 0.95rem;
-    line-height: 1.55;
-  }
-
-  .tour-facts .readout,
-  .sky-screens .readout,
-  .asteroid-views .readout {
-    display: block;
-    color: var(--sun);
-    margin-bottom: 0.45rem;
-  }
-
-  .sky {
-    background:
-      radial-gradient(45% 40% at 82% 22%, rgb(177 140 255 / 0.14), transparent 70%),
-      radial-gradient(40% 40% at 10% 62%, rgb(56 189 248 / 0.08), transparent 70%),
-      linear-gradient(180deg, var(--void) 0%, #05060f 100%);
-  }
-
-  .sky-grid {
-    display: grid;
-    gap: clamp(2rem, 5vw, 3rem) clamp(2.5rem, 6vw, 6rem);
-  }
-
-  .sky-film {
+  .atlas {
     position: relative;
-    width: min(100%, 36rem);
-    margin-inline: auto;
+    isolation: isolate;
+    background: var(--paper);
+    color: var(--ink);
   }
 
-  .sky-film video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: clamp(0.9rem, 1.6vw, 1.5rem);
-    box-shadow:
-      0 0 0 1px rgb(245 242 234 / 0.12),
-      0 40px 90px -30px rgb(120 90 220 / 0.45);
-  }
-
-  .sky-readout {
+  .chart {
     position: absolute;
-    left: 1rem;
-    bottom: 1rem;
-    padding: 0.4rem 0.7rem;
-    border-radius: 999px;
-    background: rgb(4 5 12 / 0.72);
-    color: var(--star);
-    font-variant-numeric: tabular-nums;
+    inset: 0 0 auto;
+    z-index: -1;
+    width: 100%;
+    height: 74rem;
+    max-width: none;
+    object-fit: cover;
+    mask-image: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.42) 55%, transparent);
     pointer-events: none;
   }
 
-  /* The gauge of the fall. Its line runs from the first stop to the last, and the light on it stands where the film is. */
-  .sky-depths {
-    --figure: clamp(4rem, 3.2rem + 2.4vw, 5.4rem);
-    --rail: calc(var(--figure) + 0.6rem);
-    position: relative;
-    display: grid;
-    gap: clamp(1.4rem, 3vw, 2rem);
-    align-content: start;
+  .atlas h3 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
 
-  .sky-depths::before {
-    content: '';
-    position: absolute;
-    left: var(--rail);
-    top: 0.75rem;
-    bottom: 0.5rem;
-    width: 1px;
-    background: linear-gradient(180deg, rgb(245 242 234 / 0.35), rgb(177 140 255 / 0.6));
+  .atlas p {
+    color: var(--soft-ink);
   }
 
-  .sky-depths::after {
-    content: '';
-    position: absolute;
-    left: calc(var(--rail) - 4px);
-    top: -4px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--star);
-    box-shadow: 0 0 1.1rem 0.3rem rgb(177 140 255 / 0.75);
-    transform: translateY(var(--at, 0));
-    opacity: 0;
-    transition: opacity 0.3s;
+  .more {
+    padding: 8rem 0 0;
+    overflow: clip;
   }
 
-  .sky-depths[data-live]::after {
-    opacity: 1;
+  .on {
+    margin-top: 0.5rem;
   }
 
-  .sky-depths li {
-    display: grid;
-    grid-template-columns: var(--figure) minmax(0, 1fr);
-    gap: 2.1rem;
-  }
-
-  .sky-figure {
-    font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem);
-    line-height: 1;
-    color: var(--star);
-    font-variant-numeric: lining-nums;
-  }
-
-  .sky-depths h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--star);
-  }
-
-  .sky-depths p {
-    margin-top: 0.25rem;
-    max-width: 34rem;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--dust);
-  }
-
-  .sky-depths[data-live] li {
-    opacity: 0.55;
-    transition: opacity 0.35s;
-  }
-
-  .sky-depths[data-live] li[data-here] {
-    opacity: 1;
-  }
-
-  .sky-screens {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem 1.25rem;
-    margin-top: clamp(3.5rem, 8vw, 6rem);
-  }
-
-  .sky-screens li:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .sky-screens img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 30px 45px rgb(0 0 0 / 0.65));
-  }
-
-  .sky-screens figcaption {
-    margin-top: 1rem;
-    max-width: 34rem;
-    color: var(--dust);
-    font-size: 0.95rem;
-    line-height: 1.55;
-  }
-
-  .asteroids {
-    background:
-      radial-gradient(50% 45% at 50% 55%, rgb(56 189 248 / 0.1), transparent 70%),
-      radial-gradient(40% 40% at 88% 15%, rgb(245 176 65 / 0.08), transparent 70%),
-      linear-gradient(180deg, #05060f 0%, var(--void) 100%);
-  }
-
-  .asteroid-views {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1rem;
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  }
-
-  .asteroid-views figcaption {
-    margin-top: 1rem;
-    color: var(--dust);
-    font-size: 0.95rem;
-    line-height: 1.55;
-  }
-
-  .hero-note a {
-    color: #ffd79a;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .planetarium-head {
-    display: grid;
-    gap: 1.5rem 4rem;
-    align-items: end;
-  }
-
-  .orrery {
-    container-type: inline-size;
-    position: relative;
-    width: min(100%, 72rem);
-    aspect-ratio: 16 / 10;
-    margin: clamp(2rem, 5vw, 4rem) auto 0;
-  }
-
-  .orbit {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    border: 1px solid rgb(245 242 234 / 0.14);
-    border-radius: 50%;
-  }
-
-  .sun {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 15%;
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    z-index: 2;
-    background: radial-gradient(
-      circle at 42% 38%,
-      #fffbe8 0%,
-      #ffe7a3 22%,
-      #f8c062 48%,
-      #d98a1f 74%,
-      #9a5a10 100%
-    );
-    box-shadow:
-      0 0 3rem 0.5rem rgb(255 200 110 / 0.55),
-      0 0 9rem 3rem rgb(255 170 60 / 0.22);
-  }
-
-  .sphere {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: var(--size);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    z-index: 1;
-    background-color: #111;
-    background-image: var(--tex);
-    background-size: auto 100%;
-    background-repeat: repeat-x;
-    box-shadow:
-      inset -0.9em -0.6em 1.8em rgb(0 0 0 / 0.78),
-      inset 0 0 0 1px rgb(255 255 255 / 0.22),
-      inset 0.3em 0.25em 0.7em rgb(255 255 255 / 0.3),
-      0 0 2.2em 0.1em color-mix(in srgb, var(--glow) 55%, transparent);
-    font-size: clamp(0.45rem, 1vw, 1rem);
-  }
-
-  .sphere.front {
-    z-index: 3;
-  }
-
-  .sphere::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.32), transparent 34%),
-      radial-gradient(circle at 70% 75%, transparent 45%, rgb(0 0 0 / 0.55) 100%);
-  }
-
-  .sphere-label {
-    position: absolute;
-    left: 50%;
-    top: calc(100% + 0.5rem);
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font-family: theme('fontFamily.mono');
-    font-size: clamp(0.68rem, 0.35rem + 0.9cqi, 1.25rem);
-    letter-spacing: 0.06em;
-    color: var(--dust);
-    display: none;
-  }
-
-  .catalog {
-    display: grid;
-    gap: 1.75rem 3rem;
-    margin-top: clamp(2rem, 4vw, 3rem);
-  }
-
-  .catalog h3 {
-    font-family: theme('fontFamily.mono');
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--sun);
-    margin-bottom: 0.75rem;
-  }
-
-  .catalog ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .catalog li {
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
-    background: rgb(245 242 234 / 0.07);
-    border: 1px solid rgb(245 242 234 / 0.12);
-    font-size: 0.95rem;
-    color: var(--star);
-  }
-
-  .catalog-note {
-    color: var(--dust);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    max-width: 34rem;
-  }
-
-  .inside {
-    padding-top: 0;
-    background:
-      radial-gradient(45% 60% at 80% 50%, rgb(139 92 246 / 0.16), transparent 70%), var(--void);
-  }
-
-  .inside-grid {
-    display: grid;
-    gap: clamp(2rem, 5vw, 4.5rem);
+  .on a {
+    display: inline-flex;
     align-items: center;
-  }
-
-  .inside-phones {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    width: min(100%, clamp(24rem, 24vw, 40rem));
-    margin-top: 2.25rem;
-  }
-
-  .inside-phones img,
-  .inside-vision img,
-  .screens figure img,
-  .asteroid-views img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .inside-phones img {
-    filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.6));
-  }
-
-  .inside-phones img:last-child {
-    margin-top: 2.5rem;
-  }
-
-  .inside-vision img,
-  .screens-tv img,
-  .asteroid-views img {
-    border-radius: clamp(0.6rem, 1vw, 1rem);
-    box-shadow:
-      0 0 0 1px rgb(245 242 234 / 0.1),
-      0 40px 80px -30px rgb(0 0 0 / 0.9);
-  }
-
-  .inside-vision figcaption,
-  .screens figcaption {
-    margin-top: 0.85rem;
-    font-size: 0.85rem;
-    color: var(--dim);
-  }
-
-  .feature {
-    display: grid;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-    padding-block: clamp(4rem, 8vw, 6.5rem);
-    border-top: 1px solid var(--rule);
-    color: var(--body);
-  }
-
-  .feature-text {
-    max-width: 38rem;
-  }
-
-  .feature-text > p {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    margin-bottom: 1rem;
-  }
-
-  .feature-title {
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border: 1px solid var(--ink);
+    border-radius: 2rem;
+    background: var(--paper);
     color: var(--ink);
-    margin-bottom: 1.25rem;
+    font-weight: 500;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
 
-  .feature .aside {
-    color: var(--soft);
-    font-size: 0.95rem;
+  .on a:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  .feature-phone {
-    width: min(70vw, clamp(18.75rem, 18vw, 28rem));
-    height: auto;
-    justify-self: center;
-    filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
+  .trust {
+    padding: 8rem 0;
   }
 
-  .feature-pad {
-    width: 100%;
-    max-width: clamp(34rem, 30vw, 52rem);
-    height: auto;
-    justify-self: center;
-    filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
+  .trust p {
+    max-width: 50rem;
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.375rem, 1.1rem + 0.95vw, 1.75rem);
+    line-height: 1.4;
   }
 
-  .label-card {
-    margin: 1.75rem 0;
-    padding: 1.25rem 1.4rem;
-    border: 1px solid var(--rule);
-    border-radius: 0.75rem;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
-
-  .label-card dl {
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .label-card .label-title {
-    display: block;
-    font-family: var(--display);
-    font-size: 1.45rem;
-    line-height: 1.15;
-    color: var(--ink);
-    margin-bottom: 0.4rem;
-  }
-
-  .label-card div {
-    display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .label-card div dt {
-    color: var(--soft);
-    letter-spacing: 0.04em;
-  }
-
-  .label-card dd {
-    color: var(--ink);
-  }
-
-  .readout-day {
-    color: var(--link);
-    margin-bottom: 1rem;
-  }
-
-  .mission {
-    background:
-      radial-gradient(40% 50% at 85% 30%, rgb(245 176 65 / 0.12), transparent 70%),
-      radial-gradient(60% 60% at 20% 90%, rgb(56 189 248 / 0.08), transparent 70%), var(--void-2);
-  }
-
-  .mission-grid {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 5rem);
-    align-items: center;
-  }
-
-  .mission-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    margin-top: 2.5rem;
-    border: 1px solid rgb(245 242 234 / 0.12);
-    border-radius: 0.75rem;
-    overflow: hidden;
-    background: rgb(245 242 234 / 0.12);
-  }
-
-  .mission-stats div {
-    background: var(--void-2);
-    padding: 1.1rem 1.25rem;
-  }
-
-  .mission-stats dt {
-    font-family: theme('fontFamily.mono');
-    font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
-    font-weight: 600;
-    color: var(--sun);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .mission-stats dd {
-    margin-top: 0.3rem;
-    font-size: 0.85rem;
-    color: var(--dust);
-  }
-
-  .log {
-    margin-top: 2.5rem;
-  }
-
-  .log h3 {
-    font-family: theme('fontFamily.mono');
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--dust);
-    margin-bottom: 0.75rem;
-  }
-
-  .log ol {
-    border-top: 1px solid rgb(245 242 234 / 0.12);
-  }
-
-  .visit {
-    display: grid;
-    gap: 0.15rem 1.5rem;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid rgb(245 242 234 / 0.12);
-  }
-
-  .visit time {
-    font-family: theme('fontFamily.mono');
-    font-size: 0.78rem;
-    color: var(--dim);
-  }
-
-  .visit-target {
-    font-weight: 600;
-    color: var(--star);
-    overflow-wrap: anywhere;
-  }
-
-  .visit-now {
-    margin-right: 0.6rem;
-    font-family: theme('fontFamily.mono');
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--sun);
-  }
-
-  .visit-meta {
-    font-size: 0.85rem;
-    color: var(--dust);
-  }
-
-  .visit.is-past {
-    opacity: 0.5;
-  }
-
-  .mission-note {
-    margin-top: 1.5rem;
-    max-width: 72ch;
-    font-size: 0.8rem;
-    line-height: 1.6;
-    color: var(--dim);
-  }
-
-  .mission-note a {
-    color: #ffd79a;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .mission-phone {
-    width: min(64vw, clamp(17.5rem, 18vw, 30rem));
-    height: auto;
-    justify-self: center;
-    filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.7));
-  }
-
-  .screens {
-    background:
-      radial-gradient(60% 40% at 50% 100%, rgb(245 176 65 / 0.1), transparent 70%), var(--void);
-  }
-
-  .screens .scene-inner {
-    display: grid;
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-
-  .duo {
-    justify-self: center;
-    width: min(100%, clamp(34rem, 40vw, 60rem));
-  }
-
-  .duo img {
-    width: 100%;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.55));
-  }
-
-  .duo figcaption {
-    margin-top: 0.85rem;
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--dim);
-  }
-
-  .band {
-    padding-block: clamp(3.5rem, 7vw, 5.5rem);
-    border-top: 1px solid var(--rule);
-    color: var(--body);
-  }
-
-  .band-title {
-    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
-    color: var(--ink);
-    margin-bottom: 2rem;
-    max-width: 20ch;
+  .pricing {
+    padding-bottom: 8rem;
   }
 
   .plans {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem 3rem;
+    gap: 3rem;
+    margin: 2.75rem 0 2rem;
   }
 
-  .plan h3 {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    font-family: var(--display);
-    font-size: 2rem;
+  .plans .price {
+    margin: 0.4rem 0 0;
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: -0.04em;
     line-height: 1.1;
     color: var(--ink);
-    margin-bottom: 1rem;
   }
 
-  .plan h3 span {
-    font-family: system-ui, sans-serif;
-    font-size: 1.1rem;
-    color: var(--soft);
-    font-weight: 600;
+  .plans .price span {
+    font-size: 1.375rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
-  .plan ul {
+  .plans .term {
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .plans ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plans li {
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .small {
+    max-width: 60rem !important;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .questions {
+    padding-bottom: 8rem;
+  }
+
+  .questions > div {
     display: grid;
-    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: start;
+    column-gap: 3.5rem;
+    margin-top: 2.5rem;
   }
 
-  .plan li {
+  .questions details {
+    border-top: 1px solid var(--rule);
+  }
+
+  .questions summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .questions summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .questions summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #6a7a90;
+  }
+
+  .questions [open] summary::after {
+    content: '−';
+  }
+
+  .questions h3 {
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .questions p {
+    margin: 0 0 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .last {
+    --ways: var(--haze);
     position: relative;
-    padding-left: 1.4rem;
-    line-height: 1.5;
+    isolation: isolate;
+    overflow: clip;
+    min-height: 100svh;
+    color: var(--star);
   }
 
-  .plan li::before {
+  .last > .band {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 74svh;
+    padding-top: 4.5rem;
+    width: fit-content;
+    margin-left: max(var(--side), 50vw - max(38.75rem, 69svh));
+  }
+
+  .last > .band::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    border: 2px solid var(--soft);
+    inset: 4rem -14rem 0;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(3 5 13 / 0.82), transparent);
   }
 
-  .plan-pro .tiers {
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-    gap: 1rem 1.5rem;
+  .last h2 {
+    margin-bottom: 2.5rem;
+    font-size: min(clamp(3rem, 1.5rem + 4.6vw, 6rem), 14.6vw);
   }
 
-  .plan-pro li::before {
-    border-color: var(--sun);
-    background: var(--sun);
+  @media (max-aspect-ratio: 9/10) {
+    .last > .band {
+      min-height: 66svh;
+      margin-inline: max(var(--side), 50vw - 21rem);
+    }
+
+    .last h2 {
+      margin-bottom: 1.75rem;
+    }
   }
 
-  .tiers {
-    display: grid;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    color: var(--ink);
+  @media (min-width: 56.25em) {
+    .plans {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
   }
 
-  .tiers strong {
-    font-size: 1.35rem;
-    font-weight: 800;
+  :global(html[data-story]) .atlas {
+    z-index: 4;
+    box-shadow: 0 0 6rem #000000b3;
+    scroll-snap-align: start;
   }
 
-  .tiers small {
+  :global(html[data-story]) .shore {
+    height: 100svh;
+    margin-bottom: -100svh;
+    scroll-snap-align: start;
+  }
+
+  :global(html[data-story]) .last {
+    position: sticky;
+    top: var(--climb, 0px);
+    z-index: 3;
+  }
+
+  :global(html[data-live]) .last > :global(.back) {
+    visibility: hidden;
+  }
+
+  .atlas section[id] {
+    scroll-margin-top: 5rem;
+  }
+</style>
+
+<style is:global>
+  html[data-story]:has(.sb) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+  }
+
+  html[data-story] .page {
+    margin-bottom: calc(var(--foot, 0px) * -1);
+  }
+
+  html[data-story] .page::after {
+    content: '';
     display: block;
-    color: var(--soft);
-    font-size: 0.85rem;
-    line-height: 1.45;
+    height: var(--foot, 0px);
   }
 
-  .fine {
-    margin-top: 2rem;
-    max-width: 72ch;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--soft);
+  html[data-story] .foot {
+    position: relative;
+    z-index: 4;
+    box-shadow: 0 2px 0 var(--paper);
+    scroll-snap-align: end;
   }
 
-  .trust p {
-    max-width: 44rem;
-    font-size: 1.1rem;
-    line-height: 1.7;
+  html[data-story] .foot.foot .band.band {
+    border-top: 0;
   }
 
-  .feature .aside a,
-  .trust a {
-    color: var(--link);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+  html[data-story] body {
+    overflow-x: clip;
   }
 
-  .faq-layout {
-    display: grid;
-    gap: 0 4rem;
+  .edge {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 21;
+    height: 12px;
+    mask-image: linear-gradient(#000, transparent);
   }
 
-  .faq-layout > h2 {
-    align-self: start;
+  html[data-story] .bar {
+    --edge: max(var(--side), 50vw - max(38.75rem, 69svh));
+    padding-inline: var(--edge);
+    font-size: clamp(1.0625rem, 1.9svh, 1.3rem);
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      padding 0.5s cubic-bezier(0.3, 0, 0.1, 1);
   }
 
-  .closing {
-    background:
-      radial-gradient(55% 70% at 50% 0%, rgb(178 106 0 / 0.35), transparent 70%),
-      radial-gradient(30% 40% at 50% 0%, rgb(255 215 154 / 0.18), transparent 70%), var(--void);
-    color: var(--star);
-    padding-block: clamp(4.5rem, 9vw, 7rem);
-    text-align: center;
+  html[data-story] .bar[data-over='paper'] {
+    --edge: max(var(--side), 50vw - 38.75rem);
   }
 
-  .closing-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .closing .scene-title {
-    margin-top: 1.75rem;
-    font-size: clamp(3rem, 8vw, 6.5rem);
-  }
-
-  .closing .scene-lede {
-    margin-bottom: 2rem;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.5rem 1.5rem;
-    margin-top: 2.5rem;
-    font-size: 0.85rem;
-    color: var(--dust);
-  }
-
-  .meta a {
-    display: inline-block;
-    padding-block: 0.3rem;
-    color: #ffd79a;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  .legal {
-    max-width: 72ch;
-    margin-top: 1.75rem;
-    font-size: 0.78rem;
-    line-height: 1.6;
-    color: var(--dim);
-  }
-
-  .sb :global(:focus-visible) {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  @media (min-width: 640px) {
-    .sphere-label {
-      display: block;
-    }
-
-    .visit {
-      grid-template-columns: 11rem minmax(0, 1fr);
-    }
-
-    .visit-meta {
-      grid-column: 2;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .tour-facts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .feature {
-      grid-template-columns: 1.1fr 0.9fr;
-    }
-
-    .feature-flip .feature-text {
-      order: 2;
-    }
-
-    .feature-wide {
-      grid-template-columns: 0.85fr 1.15fr;
-    }
-
-    .catalog {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1.75rem 4rem;
-      align-items: start;
-    }
-
-    .catalog-note {
-      grid-column: 1 / -1;
-    }
-
-    .plans {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .planetarium-head,
-    .tour-head {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .sky-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas:
-        'words film'
-        'depths film';
-      grid-template-rows: auto 1fr;
-    }
-
-    .sky-words {
-      grid-area: words;
-    }
-
-    .sky-film {
-      grid-area: film;
-      position: sticky;
-      top: 5.5rem;
-      align-self: start;
-      margin-inline: 0;
-      justify-self: end;
-    }
-
-    .sky-depths {
-      grid-area: depths;
-    }
-
-    .sky-screens {
-      grid-template-columns: minmax(0, 2.62fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
-      grid-template-rows: auto auto;
-      gap: 0 2.5rem;
-    }
-
-    .sky-screens li,
-    .sky-screens figure {
-      display: grid;
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-    }
-
-    .sky-screens li:first-child {
-      grid-column: auto;
-    }
-
-    .sky-screens img {
-      align-self: end;
-    }
-
-    .asteroid-views {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    .inside-grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    }
-
-    .mission-grid {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-    }
-
-    .screens .scene-inner {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      align-items: center;
-    }
-
-    .screens-head {
-      grid-column: 1 / -1;
-    }
-
-    .screens .duo {
-      grid-column: 1 / -1;
-    }
-
-    .plans {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: 4rem;
-    }
-
-    .plan-pro ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 2.5rem;
-    }
-
-    .faq-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-    }
-
-    .faq-layout > h2 {
-      position: sticky;
-      top: 6rem;
-    }
-  }
-
-  @media (max-width: 639px) {
-    .label-card div {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.05rem;
-    }
-
-    .label-card dd {
-      margin-bottom: 0.35rem;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .hero {
-      min-height: auto;
-    }
-
-    .hero-art {
-      object-position: 50% 30%;
-      height: 58%;
-    }
-
-    .hero-scrim {
-      background: linear-gradient(
-        0deg,
-        var(--void) 45%,
-        rgb(4 5 12 / 0.74) 66%,
-        rgb(4 5 12 / 0.62) 78%,
-        rgb(4 5 12 / 0.05) 92%
-      );
-    }
-
-    .hero-app {
-      gap: 0.65rem;
-    }
-
-    .hero-app span {
-      color: var(--star);
-    }
-
-    .hero-inner {
-      padding-top: 13rem;
-    }
-
-    .orrery {
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-art {
-      animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-
-    .hero-inner > * {
-      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-delay: 0.25s;
-    }
-
-    .sphere {
-      animation: spin var(--spin) linear infinite;
-    }
-
-    .sun {
-      animation: breathe 6s ease-in-out infinite alternate;
-    }
-  }
-
-  @keyframes settle {
-    from {
-      transform: scale(1.06);
-      opacity: 0.4;
-    }
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes spin {
-    to {
-      background-position-x: 200%;
-    }
-  }
-
-  @keyframes breathe {
-    to {
-      box-shadow:
-        0 0 3.6rem 0.8rem rgb(255 200 110 / 0.6),
-        0 0 11rem 4rem rgb(255 170 60 / 0.26);
+  @media (max-aspect-ratio: 9/10) {
+    html[data-story] .bar:not([data-over='paper']) {
+      --edge: max(var(--side), 50vw - 21rem);
     }
   }
 </style>

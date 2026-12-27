@@ -1,0 +1,350 @@
+---
+import revisions from '@data/picture-revisions.json';
+import { way } from '@data/solarbeam-way';
+import { said } from '../../lib/solarbeam-far';
+
+/// What stays while the pages turn: the live cosmos behind them with the names of what stands in it, how far away it
+/// is, the list of pages and the button that stops the motion. None of it is there where the page is read by scrolling.
+const base = '/screenshots/solarbeam/stage';
+const files = Object.fromEntries(
+  Object.entries(revisions)
+    .filter(([file]) => file.startsWith(`${base}/`) && !file.startsWith(`${base}/still/`))
+    .map(([file, revision]) => [file.slice(base.length + 1), revision])
+);
+const far = (km: number) => {
+  const { count, unit } = said(km);
+  return `${count} ${unit}`;
+};
+---
+
+<div class="cosmos" aria-hidden="true">
+  <canvas data-cosmos data-files={JSON.stringify({ base, revisions: files })}></canvas>
+  <div class="names" data-names></div>
+</div>
+
+<div class="round">
+  <p class="far" aria-hidden="true">
+    <span class="count"><span data-count>0</span>{' '}<span class="unit" data-unit>km</span></span>
+    <span class="there" data-there>{way[0].there}</span>
+  </p>
+  <button type="button" class="hush" data-hush aria-pressed="false" aria-label="Pause motion">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path class="pause" d="M6.5 4.5v11M13.5 4.5v11"></path>
+      <path class="play" d="M6 4.2v11.6L15.6 10z"></path>
+    </svg>
+  </button>
+  <nav class="rail" data-rail aria-label="Pages">
+    {
+      way.map(({ id, short, far: km }) => (
+        <a href={`#${id}`}>
+          <span>
+            {short}
+            <i>{far(km)}</i>
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<style>
+  .cosmos,
+  .round {
+    display: none;
+  }
+
+  :global(html[data-story]) .cosmos {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 0;
+    display: block;
+    height: 100lvh;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s;
+  }
+
+  :global(html[data-live]) canvas {
+    opacity: 1;
+  }
+
+  .names {
+    position: absolute;
+    inset: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 1.2;
+    contain: strict;
+  }
+
+  .names :global(span) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #dfe6f2;
+    font-weight: 500;
+    white-space: nowrap;
+    text-shadow: 0 0 4px #03050dcc;
+    will-change: transform;
+  }
+
+  .names :global(.planet) {
+    color: #fff0cb;
+    font-weight: 600;
+  }
+
+  .names :global(.figure) {
+    color: #8fa9d4;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+    text-transform: uppercase;
+  }
+
+  :global(html[data-story]) .round {
+    display: contents;
+    color: var(--star);
+  }
+
+  .far {
+    position: fixed;
+    z-index: 3;
+    left: max(var(--side), 50vw - max(38.75rem, 69svh));
+    bottom: 3.4svh;
+    display: grid;
+    margin: 0;
+    line-height: 1;
+    transition: opacity 0.4s;
+    text-shadow: 0 0 1.4rem #03050d;
+  }
+
+  .far::before {
+    content: '';
+    position: absolute;
+    inset: -4.5rem -9rem -5rem -12rem;
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      rgb(3 5 13 / 0.6),
+      rgb(3 5 13 / 0.45) 45%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .count {
+    font-size: clamp(1.75rem, 5.6svh, 4rem);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .unit {
+    font-size: 0.5em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .there {
+    margin-top: 0.45em;
+    font-size: clamp(1rem, 2svh, 1.4rem);
+    color: var(--haze);
+  }
+
+  .hush {
+    position: fixed;
+    z-index: 3;
+    right: 0.75rem;
+    bottom: 2.4svh;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+
+  .hush:hover {
+    background: rgb(160 180 220 / 0.2);
+  }
+
+  .hush svg {
+    width: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hush[aria-pressed='false'] .play,
+  .hush[aria-pressed='true'] .pause {
+    display: none;
+  }
+
+  .rail {
+    position: fixed;
+    z-index: 3;
+    top: 50svh;
+    right: 0;
+    display: grid;
+    padding: 0.4rem 0;
+    translate: 0 -50%;
+  }
+
+  .rail a {
+    position: relative;
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    width: 3.5rem;
+    height: clamp(1.75rem, 4.4svh, 3rem);
+  }
+
+  .rail a::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 0.45rem;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 calc(20% - 1px),
+        currentColor calc(20% - 1px) 20%
+      )
+      right / 100% 100% no-repeat;
+    opacity: 0.22;
+  }
+
+  .rail a::after {
+    content: '';
+    width: 1rem;
+    height: 1.5px;
+    background: currentColor;
+    opacity: 0.6;
+    transition:
+      width 0.35s,
+      background-color 0.35s,
+      opacity 0.35s;
+  }
+
+  .rail a:hover::after {
+    width: 1.5rem;
+    opacity: 1;
+  }
+
+  .rail a[aria-current]::after {
+    width: 2.25rem;
+    height: 2px;
+    background: var(--sun);
+    opacity: 1;
+  }
+
+  .rail span {
+    position: absolute;
+    right: calc(100% + 0.25rem);
+    padding: 0.3rem 0.85rem;
+    border-radius: 1rem;
+    background: var(--star);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    translate: 0.4rem 0;
+    transition:
+      opacity 0.15s,
+      translate 0.15s;
+    pointer-events: none;
+  }
+
+  .rail i {
+    margin-left: 0.4em;
+    font-style: normal;
+    font-weight: 400;
+    color: #56607a;
+  }
+
+  .rail a:is(:hover, :focus-visible) span {
+    opacity: 1;
+    translate: none;
+  }
+
+  @media (max-aspect-ratio: 9/10), (max-height: 32rem), (hover: none) {
+    .rail {
+      display: none;
+    }
+  }
+
+  @media (max-height: 32rem) {
+    .far {
+      display: none;
+    }
+
+    .hush {
+      right: auto;
+      left: 0.35rem;
+      bottom: 0.5rem;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .far {
+      left: var(--side);
+      right: var(--side);
+      bottom: 2.6svh;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .count {
+      font-size: clamp(1.5rem, 4svh, 3rem);
+    }
+
+    .there {
+      margin-top: 0.3em;
+    }
+
+    .far::before {
+      content: '';
+      position: fixed;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 24svh;
+      background: linear-gradient(transparent, rgb(3 5 13 / 0.62) 45%, rgb(3 5 13 / 0.9));
+    }
+
+    :global(html[data-near]) .far {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    :global(html[data-home]) .far::before {
+      opacity: 0;
+    }
+
+    .hush {
+      top: calc(48svh - 3.25rem);
+      right: 0.35rem;
+      bottom: auto;
+    }
+
+    :global(html[data-home]) .hush {
+      top: auto;
+      bottom: 2.4svh;
+    }
+  }
+
+  :global(html[data-past]) .round > * {
+    visibility: hidden;
+    opacity: 0;
+  }
+</style>

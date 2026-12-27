@@ -1,0 +1,527 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AppIcon from '@components/landing/AppIcon.astro';
+import GetSolarBeam from './GetSolarBeam.astro';
+import { landingApps, type LandingApp } from '@data/landing';
+import { siblingApps } from '@utils/sibling-apps';
+import { markdownPath } from '@utils/llms';
+import { breadcrumbList } from '@utils/structured-data';
+import { ratingSource } from '../../lib/rating-words';
+
+/// What every page about Solar Beam stands in: its own header, the sheet with the ways to get the app, and its own
+/// footer, in one look that is the same under both of the site's themes.
+export interface Props {
+  title: string;
+  description: string;
+  /** The landing page is night and has a large button of its own; the tour is paper from its first line. */
+  page: 'landing' | 'tour';
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, page, jsonLd } = Astro.props;
+const lands = page === 'landing';
+const Mark = lands ? 'h1' : 'div';
+
+const app = landingApps.find((a) => a.slug === 'solarbeam') as LandingApp;
+const home = '/solarbeam/';
+const siblings = siblingApps(landingApps, app.slug);
+const showsRating = app.ratingCount >= 5;
+const rated = showsRating
+  ? { average: app.rating, source: ratingSource(app.ratingCount, app.worldRating) }
+  : undefined;
+
+const OG_REV = '16';
+
+/// Where the page stands in the site, for the foot of the page and for a search result.
+const trail = [
+  { name: 'Apps', path: '/apps/' },
+  { name: app.shortName, path: home },
+  ...(lands ? [] : [{ name: 'Everything it does', path: `${home}features/` }]),
+];
+const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbList(trail) };
+---
+
+<BaseLayout
+  {title}
+  {description}
+  image={`/og/solarbeam.png?v=${OG_REV}`}
+  width="full"
+  markdown={lands ? markdownPath(app.slug) : undefined}
+  appStoreId={app.trackId > 0 ? app.trackId : undefined}
+  opensInMono={false}
+  fonts={['jost-300-600-latin']}
+  themeColor={lands ? '#0d1424' : '#eef1f4'}
+>
+  <header
+    slot="header"
+    class="sb bar"
+    data-bar
+    data-quiet={lands ? '' : undefined}
+    data-over={lands ? undefined : 'paper'}
+  >
+    <Mark class="mark">
+      <a href={home}>
+        {
+          app.iconLocal && (
+            <AppIcon src={app.iconLocal} width={32} height={32} displayWidths={[32, 40]} priority />
+          )
+        }
+        {app.shortName}
+      </a>
+    </Mark>
+    <nav aria-label="Solar Beam">
+      <a href={`${home}features/`}>Everything it does</a>
+      <a href={`${home}#pricing`}>Pricing</a>
+      <a href={`${home}#faq`}>Questions</a>
+      <a href="https://solarbeam.midgarcorp.cc/">Today’s picture</a>
+    </nav>
+    <a class="get" href="#get" data-get={app.appStoreUrl}>Get Solar Beam</a>
+  </header>
+
+  <div class="sb page"><slot /></div>
+
+  <footer slot="footer" class="sb foot">
+    <div class="band">
+      <nav class="siblings" aria-label="More of my apps">
+        <p>More of my apps</p>
+        {
+          siblings.map((sibling) => (
+            <a href={`/${sibling.slug}/`}>
+              {sibling.iconLocal && (
+                <AppIcon src={sibling.iconLocal} width={36} height={36} displayWidths={[36]} />
+              )}
+              {sibling.shortName}
+            </a>
+          ))
+        }
+        <a href="/apps/">All apps</a>
+      </nav>
+      <nav aria-label="More about Solar Beam">
+        <a href={`${home}features/`}>Everything it does</a>
+        <a href="https://solarbeam.midgarcorp.cc/">Solar Beam on the web</a>
+        <a href={`${home}support/`}>Support</a>
+        <a href={`${home}privacy/`}>Privacy</a>
+      </nav>
+      <p class="credits">
+        Pictures: NASA, ESA, CSA, STScI and the teams named with each one; ESA/Webb and ESA/Hubble
+        imagery under CC BY 4.0. The Milky Way: ESO/S. Brunier. Clouds and Saturn: Solar System
+        Scope, CC BY 4.0. Solar Beam is an independent app by Midgar Oy and is not affiliated with
+        or endorsed by NASA, ESA, CSA or STScI.
+      </p>
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Midgar Oy</a></li>
+          {
+            trail.map(({ name, path }, i) => (
+              <li>
+                {i < trail.length - 1 ? (
+                  <a href={path}>{name}</a>
+                ) : (
+                  <span aria-current="page">{name}</span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog slot="footer" class="sb sheet" data-sheet aria-labelledby="sheet-title">
+    <form method="dialog">
+      <button aria-label="Close"
+        ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"></path></svg
+        ></button
+      >
+    </form>
+    <h2 id="sheet-title">Get Solar Beam</h2>
+    <GetSolarBeam url={app.appStoreUrl} {rated} />
+  </dialog>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />
+</BaseLayout>
+
+<script>
+  import { reachRows, startShell } from '../../lib/tailscode-shell';
+  startShell();
+  reachRows();
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'Jost';
+    font-weight: 300 600;
+    font-display: swap;
+    src: url('/fonts/jost-300-600-latin.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Arial as Jost';
+    font-weight: 300 600;
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
+    size-adjust: 94%;
+    ascent-override: 113.8%;
+    descent-override: 39.9%;
+    line-gap-override: 0%;
+  }
+
+  html:has(.sb) {
+    background: #03050d;
+    scroll-padding-top: 5rem;
+  }
+
+  html:has(.tour):not(:has([data-sheet][open])) {
+    background: #eef1f4;
+  }
+
+  html:has(.sb) body {
+    background: none;
+    font-family: 'Jost', 'Arial as Jost', system-ui, sans-serif;
+  }
+
+  html:has(.sb) body > a[href='#main']:focus {
+    padding: 0.6rem 1.1rem;
+    border: 0;
+    border-radius: 1.5rem;
+    outline: 3px solid #ffb454;
+    outline-offset: 0;
+    background: #fff;
+    color: #10151f;
+    font:
+      500 1rem/1.5 'Jost',
+      'Arial as Jost',
+      system-ui,
+      sans-serif;
+  }
+
+  .sb {
+    --void: #03050d;
+    --star: #f3f1ea;
+    --haze: #b3bfd4;
+    --sun: #ffb454;
+    --sun-ink: #231503;
+    --paper: #eef1f4;
+    --ink: #10151f;
+    --soft-ink: #4a5567;
+    --rule: #cbd3de;
+    --side: min(1.25rem, 6.25vw);
+    --ring: var(--sun);
+    color: var(--star);
+    font-family: 'Jost', 'Arial as Jost', system-ui, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 400;
+    line-height: 1.48;
+    overflow-wrap: break-word;
+  }
+
+  .sb .headline,
+  .sb h2 {
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: -0.028em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .sb .headline {
+    font-size: min(clamp(3rem, 1.5rem + 4.6vw, 5.25rem), 14.6vw);
+  }
+
+  .sb h2 {
+    font-size: min(clamp(2.375rem, 1.6rem + 2.7vw, 3.875rem), 11.6vw);
+  }
+
+  .sb p {
+    text-wrap: pretty;
+  }
+
+  .sb .whole {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 19.99em) {
+    .sb .whole {
+      white-space: normal;
+    }
+  }
+
+  .sb :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 0.4rem;
+  }
+
+  .sb:is(.foot, .sheet, [data-over='paper']),
+  .sb :is(.atlas, .tour) {
+    --ring: #1e63b8;
+  }
+
+  .sb .band {
+    width: min(100% - 2 * var(--side), 77.5rem);
+    margin-inline: auto;
+  }
+
+  .sb .get {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 min(1.3rem, 5.75vw);
+    border-radius: 2rem;
+    background: var(--sun);
+    color: var(--sun-ink);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.3s;
+  }
+
+  .sb .get:hover {
+    background: #ffc67d;
+    box-shadow: 0 0 2.4rem #ff9d2e80;
+  }
+
+  @media (forced-colors: active) {
+    .sb :is(button, .get),
+    .sb.sheet {
+      border: 1px solid;
+    }
+  }
+</style>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: min(1rem, 5vw);
+    padding: 0.85rem max(var(--side), 50% - 38.75rem);
+    font-size: 1.0625rem;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .bar[data-over='night'] {
+    background: #03050de0;
+    backdrop-filter: blur(14px);
+  }
+
+  .bar[data-over='paper'] {
+    --star: var(--ink);
+    background: #eef1f4e8;
+    color: var(--ink);
+    backdrop-filter: blur(14px);
+  }
+
+  .bar[data-over='paper'] .get {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  @media (scripting: none) {
+    .bar {
+      position: absolute;
+    }
+  }
+
+  .mark {
+    --icon: min(2rem, 10vw);
+    min-width: var(--icon);
+    margin: 0;
+    font-size: 1.3125rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .mark a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem 0.65rem;
+    height: var(--icon);
+    overflow: hidden;
+  }
+
+  .mark :global(img) {
+    width: var(--icon);
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  .bar nav {
+    display: none;
+    gap: 1.75rem;
+    margin-left: auto;
+  }
+
+  .bar nav a:hover,
+  .foot a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .bar > .get {
+    margin-left: auto;
+    min-height: 2.5rem;
+    font-size: min(1rem, 5.4vw);
+  }
+
+  @media (min-width: 58.75em) {
+    .bar {
+      gap: 2rem;
+    }
+
+    .bar nav {
+      display: flex;
+    }
+
+    .bar > .get {
+      margin-left: 0;
+    }
+  }
+
+  @media (scripting: enabled) {
+    .bar > .get {
+      transition:
+        opacity 0.25s,
+        visibility 0.25s,
+        background-color 0.15s,
+        color 0.15s;
+    }
+
+    .bar[data-quiet] > .get {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .bar nav {
+      transition: translate 0.35s cubic-bezier(0.3, 0, 0.1, 1);
+    }
+
+    .bar[data-quiet] nav {
+      translate: 11rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar nav,
+    .bar > .get {
+      transition: none;
+    }
+  }
+
+  .foot {
+    background: var(--paper);
+    color: var(--soft-ink);
+    font-size: 1rem;
+  }
+
+  .foot .band {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .foot nav,
+  .foot ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .foot nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 1.75rem;
+  }
+
+  .foot ol {
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .foot li {
+    display: flex;
+    align-items: center;
+  }
+
+  .foot li:not(:last-child)::after {
+    content: '/';
+    margin-inline: 0.6rem;
+    color: #98a3b3;
+  }
+
+  .foot p {
+    margin: 0;
+  }
+
+  .foot .siblings p {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .foot .credits {
+    max-width: 62rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .foot .siblings :global(img) {
+    width: 2.25rem;
+    border-radius: 0.55rem;
+  }
+
+  .sheet {
+    width: min(100% - 2rem, 34rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 2rem;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .sheet::backdrop {
+    background: #010206d9;
+  }
+
+  .sheet h2 {
+    margin-bottom: 1.75rem;
+    font-size: 2.25rem;
+  }
+
+  .sheet form {
+    float: right;
+  }
+
+  .sheet form button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.5rem -0.5rem 0 0;
+    border-radius: 50%;
+  }
+
+  .sheet form button:hover {
+    background: #10151f12;
+  }
+
+  .sheet form svg {
+    width: 1.25rem;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+</style>

@@ -1,0 +1,291 @@
+---
+import Phone from '@components/tailscode/Phone.astro';
+import type { Stop } from '@data/solarbeam-way';
+import Backdrop from './Backdrop.astro';
+import Take from './Take.astro';
+
+/// One stop of the way: its words, the phone with what the app shows there, and the cosmos behind them. The first one
+/// puts the app's glass on the phone itself, and the last has a television instead of a phone.
+export interface Props {
+  stop: Stop;
+  priority?: boolean;
+}
+
+const { stop, priority = false } = Astro.props;
+const { film } = stop;
+const own = Astro.slots.has('glass');
+---
+
+<section
+  id={stop.id}
+  class:list={[
+    'chapter',
+    { none: !film && !own, low: film?.low, bright: stop.bright, close: priority },
+  ]}
+  data-page
+>
+  <Backdrop id={stop.id} {priority} />
+  <div class:list={['set', { near: priority, here: priority }]}>
+    <div class="words"><slot /></div>
+    {
+      (film || own) && (
+        <div class="device">
+          <Phone {priority}>
+            {film && <Take {film} />}
+            <slot name="glass" />
+          </Phone>
+        </div>
+      )
+    }
+    <slot name="beside" />
+  </div>
+</section>
+
+<style>
+  .chapter {
+    position: relative;
+    isolation: isolate;
+    height: 100svh;
+    min-height: 38rem;
+    overflow: clip;
+    color: var(--star);
+  }
+
+  .set {
+    --side-in: max(var(--side), 50vw - max(38.75rem, 69svh));
+    --rail-in: max(var(--side-in), 4.75rem);
+    --phone: min(82svh, 74rem);
+    position: absolute;
+    inset: 0;
+    font-size: clamp(1rem, min(2.1svh, 1.6vw), 1.7rem);
+  }
+
+  .words {
+    position: absolute;
+    z-index: 1;
+    top: 14.5svh;
+    left: var(--side-in);
+    width: min(38em, 100vw - var(--side-in) - var(--rail-in) - var(--phone) * 0.4826 - 3rem);
+  }
+
+  .words::before {
+    content: '';
+    position: absolute;
+    inset: -7em -9em -6em -14em;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(3 5 13 / 0.5), transparent);
+    pointer-events: none;
+  }
+
+  .bright .words::before {
+    background: radial-gradient(
+      closest-side,
+      rgb(3 5 13 / 0.78),
+      rgb(3 5 13 / 0.62) 48%,
+      transparent
+    );
+  }
+
+  .words > :global(*) {
+    --i: 1;
+  }
+
+  .words > :global(:nth-child(2)) {
+    --i: 2;
+  }
+
+  .words > :global(:nth-child(n + 3)) {
+    --i: 3;
+  }
+
+  .words > :global(:is(h2, .headline)) {
+    max-width: 9em;
+    font-size: 4em;
+  }
+
+  .words > :global(p:not([class])) {
+    max-width: 24em;
+    margin: 1.05em 0 0;
+    font-size: 1.25em;
+    line-height: 1.42;
+  }
+
+  .device {
+    position: absolute;
+    top: calc(50svh - var(--phone) / 2 + 1.4rem);
+    right: var(--rail-in);
+  }
+
+  .none .words {
+    width: calc(50vw - 24.44svh - var(--side-in) - 2.5rem);
+  }
+
+  :global(html:not([data-story])) .chapter:global(.chapter) {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  @media (max-height: 32rem) {
+    .set {
+      --rail-in: var(--side-in);
+    }
+
+    .words {
+      top: 3.9rem;
+    }
+
+    .words::before {
+      inset: -5em -5em -3em -8em;
+      background: radial-gradient(closest-side, rgb(3 5 13 / 0.75) 40%, transparent);
+    }
+
+    .words > :global(:is(h2, .headline)) {
+      font-size: 2.4em;
+    }
+
+    .words > :global(p:not([class])) {
+      margin-top: 0.7em;
+      font-size: 1.05em;
+      line-height: 1.36;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .set {
+      --side-in: max(var(--side), 50vw - 21rem);
+      --phone: calc(min(78vw, 45svh) * 2.0721);
+      font-size: clamp(1rem, 2svh, 1.55rem);
+    }
+
+    .words,
+    .none .words {
+      top: calc(3.75rem + 1.4svh);
+      left: var(--side-in);
+      right: var(--side-in);
+      width: auto;
+    }
+
+    .words::before {
+      inset: -9em calc(var(--side-in) * -1) -5em;
+      background: linear-gradient(
+        transparent,
+        rgb(3 5 13 / 0.2) 9em,
+        rgb(3 5 13 / 0.6) calc(9em + 42%),
+        rgb(3 5 13 / 0.6) calc(100% - 5em),
+        transparent
+      );
+    }
+
+    .none .words::before {
+      inset: -9em calc(var(--side-in) * -1) calc(100% - 9em);
+    }
+
+    .none .words > :global(p:not([class])) {
+      position: absolute;
+      top: calc(40lvh + 26.2vw + 1.5rem - 3.75rem - 1.4svh);
+      margin: 0;
+    }
+
+    .none .words > :global(p:not([class]))::before {
+      content: '';
+      position: absolute;
+      inset: -1.5rem calc(var(--side-in) * -1) -3rem;
+      z-index: -1;
+      background: linear-gradient(transparent, rgb(3 5 13 / 0.55) 40% 60%, transparent);
+    }
+
+    .words > :global(:is(h2, .headline)) {
+      max-width: none;
+      font-size: min(2.6em, 11vw);
+    }
+
+    .words > :global(.headline) {
+      font-size: min(2.6em, 10.1vw);
+    }
+
+    .words > :global(p:not([class])) {
+      max-width: none;
+      margin-top: 0.7em;
+      font-size: 1.125em;
+      line-height: 1.36;
+    }
+
+    .device {
+      top: 48svh;
+      left: calc(50vw - var(--phone) * 0.2413);
+      right: auto;
+    }
+
+    .low .device {
+      top: calc(97svh - var(--phone));
+      mask-image: linear-gradient(transparent 38%, #000 54%);
+    }
+  }
+
+  :global(html[data-story]) .chapter {
+    height: 100svh;
+    min-height: 0;
+    overflow: visible;
+    isolation: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  :global(html[data-story]) .chapter.none {
+    height: 100lvh;
+  }
+
+  :global(html[data-story]) .set {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 100lvh;
+    overflow: clip;
+    pointer-events: none;
+    translate: 0 600lvh;
+    content-visibility: auto;
+  }
+
+  :global(html[data-story]) .set.near {
+    translate: none;
+    content-visibility: visible;
+  }
+
+  :global(html[data-story]) .set.here {
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  :global(html[data-story]) .words {
+    will-change: opacity;
+  }
+
+  :global(html[data-story]) .words > :global(*) {
+    translate: 0 calc(var(--off, 0) * -1 * (4svh + var(--i) * 5svh));
+  }
+
+  :global(html[data-story]) .device {
+    will-change: transform;
+  }
+
+  :global(html[data-story]) .device :global(.screen) {
+    background: none;
+  }
+
+  :global(html[data-story]) .chapter > :global(.back) {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100lvh;
+    transition:
+      opacity 0.7s,
+      visibility 0s 0.7s;
+  }
+
+  :global(html[data-story]:not([data-plain])) .chapter:not(.close) > :global(.back) {
+    display: none;
+  }
+
+  :global(html[data-live]) .chapter > :global(.back) {
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+</style>

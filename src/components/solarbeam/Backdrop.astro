@@ -1,0 +1,55 @@
+---
+import { screenshotUrl } from '@data/landing';
+import { STILLS } from '../../lib/solarbeam-still';
+
+/// One page's picture of the cosmos standing still: what stands there until the live one is drawn, and all there is
+/// where it cannot be. Both are measured in window heights from the middle of the window, so the live one comes up
+/// exactly over it. `scripts/solarbeam-stage/stills.py` takes these pictures with the stage itself.
+export interface Props {
+  id: string;
+  priority?: boolean;
+}
+
+const { id, priority = false } = Astro.props;
+const still = (shape: 'wide' | 'tall') =>
+  screenshotUrl(`/screenshots/solarbeam/stage/still/${id}-${shape}.avif`);
+const { wide, tall } = STILLS;
+---
+
+<picture class="back">
+  <source
+    media="(max-aspect-ratio: 9/10)"
+    srcset={still('tall')}
+    width={tall.width}
+    height={tall.height}
+  />
+  <img
+    src={still('wide')}
+    alt=""
+    width={wide.width}
+    height={wide.height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .back {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: clip;
+    background: var(--void);
+    pointer-events: none;
+  }
+
+  .back img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+</style>
