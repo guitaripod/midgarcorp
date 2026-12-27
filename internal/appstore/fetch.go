@@ -162,7 +162,7 @@ var appEnhancements = map[int]struct {
 		PrimaryColor: "#EC4899",
 		Features: []string{
 			"14 one-tap edits, from headshots to old-photo restores",
-			"Standard on Nano Banana 2.1, Max on GPT Image 2.6",
+			"Standard on Nano Banana 3, up to 4K, and Max on GPT Image 2.6",
 			"Edit packs that never expire, or Plus for 15 edits a week",
 		},
 	},
