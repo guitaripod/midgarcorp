@@ -150,6 +150,9 @@ const OUT = { after: 0.5, lasts: 2.2 };
 /// The moment of a page that is rehearsed, in seconds: everything that comes to it is on it by then.
 const TOLD = 7;
 
+/// How high the hills reach over the horizon, as the sine of it: what stands lower is behind them and goes unnamed.
+const HILLS = 0.105;
+
 /// How many lines the picture on the television has when it is seen from across the room.
 const AFAR = 540;
 
@@ -439,7 +442,7 @@ export async function startStage(
         p[1] - (pane.y - pane.height + floor)
       );
       const high = to[0] * up[0] + to[1] * up[1] + to[2] * up[2];
-      const seen = held((room - 0.004) / 0.03) * held((high - 0.03) / 0.06) * clear * strength;
+      const seen = held((room - 0.004) / 0.03) * held((high - HILLS) / 0.05) * clear * strength;
       if (seen > 0.02)
         list.push({
           id,
