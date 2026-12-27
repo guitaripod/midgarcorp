@@ -14,7 +14,7 @@ import {
 export type Opening = Pick<Start, 'window' | 'glass' | 'still'>;
 
 /// What it is asked to do and gives no answer to.
-export type Does = 'show' | 'hold' | 'turn' | 'fling' | 'bare' | 'year' | 'fit' | 'rest';
+export type Does = 'show' | 'glide' | 'hold' | 'turn' | 'fling' | 'bare' | 'year' | 'fit' | 'rest';
 
 /// One thing to do. What has a `turn` is answered once it is done.
 export type Order =

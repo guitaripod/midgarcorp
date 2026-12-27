@@ -67,6 +67,7 @@ async function away(
     return {
       tonight: (await Promise.race([opened, broke])) as Tonight,
       show: give('show'),
+      glide: give('glide'),
       hold: give('hold'),
       turn: give('turn'),
       fling: give('fling'),
@@ -132,6 +133,10 @@ export async function raiseStage(
       if (at === place && told === undefined) return;
       place = at;
       cosmos.show(at, told);
+    },
+    glide(way) {
+      place = way.to;
+      cosmos.glide(way);
     },
     rest(now) {
       still = now;

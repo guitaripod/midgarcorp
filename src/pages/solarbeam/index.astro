@@ -152,81 +152,83 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     </p>
   </Chapter>
 
-  <div class="atlas" data-atlas>
-    <img
-      class="chart"
-      src={screenshotUrl('/screenshots/solarbeam/stage/atlas.svg')}
-      alt=""
-      width="2560"
-      height="1180"
-      loading="lazy"
-      decoding="async"
-    />
-    <section id="more" class="more">
-      <div class="band"><h2>And a good deal more.</h2></div>
-      <Shelf />
-      <div class="band on">
-        <a href={tourUrl} data-topics={topics}>See everything it does</a>
-      </div>
-    </section>
-
-    <section id="trust" class="band trust">
-      <h2>Straight from the source.</h2>
-      <p>
-        The pictures and the numbers come from NASA, ESA, JPL and the observatories themselves, each
-        with its credit. No account, no ads, no tracking. If you share your location for the sky, it
-        never leaves your device.
-      </p>
-    </section>
-
-    <section id="pricing" class="band pricing">
-      <h2>{c.pricing?.heading}</h2>
-      <div class="plans">
-        <div>
-          <h3>{c.pricing?.free.title}</h3>
-          <p class="price">{c.pricing?.free.price}</p>
-          <p class="term">For as long as you like.</p>
-          <ul>{c.pricing?.free.items.map((item) => <li>{item}</li>)}</ul>
+  <div class="plain">
+    <div class="atlas" data-atlas>
+      <img
+        class="chart"
+        src={screenshotUrl('/screenshots/solarbeam/stage/atlas.svg')}
+        alt=""
+        width="2560"
+        height="1180"
+        loading="lazy"
+        decoding="async"
+      />
+      <section id="more" class="more">
+        <div class="band"><h2>And a good deal more.</h2></div>
+        <Shelf />
+        <div class="band on">
+          <a href={tourUrl} data-topics={topics}>See everything it does</a>
         </div>
-        <div>
-          <h3>{c.pricing?.premium.title}</h3>
-          <p class="price">{yearly.price}<span> a year</span></p>
-          <p class="term">Or {monthly.price} a month, or {once.price} once and never again.</p>
-          <ul>{c.pricing?.premium.items.map((item) => <li>{item}</li>)}</ul>
-        </div>
-      </div>
-      <p class="small">{c.pricing?.footnote}</p>
-    </section>
+      </section>
 
-    <section id="faq" class="band questions">
-      <h2>Questions</h2>
-      <div>
-        {
-          columns.map((questions) => (
-            <div>
-              {questions.map(({ q, a }) => (
-                <details>
-                  <summary>
-                    <h3>{q}</h3>
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
-          ))
-        }
+      <section id="trust" class="band trust">
+        <h2>Straight from the source.</h2>
+        <p>
+          The pictures and the numbers come from NASA, ESA, JPL and the observatories themselves,
+          each with its credit. No account, no ads, no tracking. If you share your location for the
+          sky, it never leaves your device.
+        </p>
+      </section>
+
+      <section id="pricing" class="band pricing">
+        <h2>{c.pricing?.heading}</h2>
+        <div class="plans">
+          <div>
+            <h3>{c.pricing?.free.title}</h3>
+            <p class="price">{c.pricing?.free.price}</p>
+            <p class="term">For as long as you like.</p>
+            <ul>{c.pricing?.free.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+          <div>
+            <h3>{c.pricing?.premium.title}</h3>
+            <p class="price">{yearly.price}<span> a year</span></p>
+            <p class="term">Or {monthly.price} a month, or {once.price} once and never again.</p>
+            <ul>{c.pricing?.premium.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </div>
+        <p class="small">{c.pricing?.footnote}</p>
+      </section>
+
+      <section id="faq" class="band questions">
+        <h2>Questions</h2>
+        <div>
+          {
+            columns.map((questions) => (
+              <div>
+                {questions.map(({ q, a }) => (
+                  <details>
+                    <summary>
+                      <h3>{q}</h3>
+                    </summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="shore"></div>
+    <section id="get" class="last" data-end>
+      <Backdrop id="night" />
+      <div class="band" data-clear>
+        <h2>Look up tonight.</h2>
+        <GetSolarBeam url={app.appStoreUrl} {rated} />
       </div>
     </section>
   </div>
-
-  <div class="shore"></div>
-  <section id="get" class="last" data-end>
-    <Backdrop id="night" />
-    <div class="band" data-clear>
-      <h2>Look up tonight.</h2>
-      <GetSolarBeam url={app.appStoreUrl} {rated} />
-    </div>
-  </section>
 </Shell>
 
 <script>
@@ -651,16 +653,25 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     }
   }
 
+  :global(html[data-story]) .plain {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  :global(html[data-story]) .plain::after {
+    content: '';
+    display: block;
+    height: var(--foot, 0px);
+  }
+
   :global(html[data-story]) .atlas {
     z-index: 4;
     box-shadow: 0 0 6rem #000000b3;
-    scroll-snap-align: start;
   }
 
   :global(html[data-story]) .shore {
     height: 100svh;
     margin-bottom: -100svh;
-    scroll-snap-align: start;
   }
 
   :global(html[data-story]) .last {
@@ -688,17 +699,10 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     margin-bottom: calc(var(--foot, 0px) * -1);
   }
 
-  html[data-story] .page::after {
-    content: '';
-    display: block;
-    height: var(--foot, 0px);
-  }
-
   html[data-story] .foot {
     position: relative;
     z-index: 4;
     box-shadow: 0 2px 0 var(--paper);
-    scroll-snap-align: end;
   }
 
   html[data-story] .foot.foot .band.band {

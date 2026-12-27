@@ -8,7 +8,7 @@ import { field } from './field';
 import { finish } from './finish';
 import { dress, fetched, held, noise, paint, smooth, type Paint } from './gl';
 import { ground } from './ground';
-import { moment, type Moment, type Shape } from './journey';
+import { crossing, lightOn, moment, type Moment, type Shape, type Way } from './journey';
 import { apart, moonlit, shooting, type Name } from './night';
 import { BOTH, INSIDE, OUTSIDE, type Pane } from './pane';
 import { rock } from './rock';
@@ -28,8 +28,9 @@ import {
 } from './tonight';
 import { halfway } from './turns';
 import { webb } from './webb';
+import { turned } from '../tailscode-hours';
 
-export { yearAt } from './journey';
+export { crossing, yearAt, type Way } from './journey';
 export type { Name } from './night';
 export type { Tonight } from './tonight';
 
@@ -70,6 +71,8 @@ export interface Stage {
   tonight: Tonight;
   /** Shows a place on the way. What happens there runs on, or from `told` seconds after it began. */
   show(at: number, told?: number): void;
+  /** Goes a whole turn by itself, even while everything rests. Whatever is shown after that takes its place. */
+  glide(way: Way): void;
   /** Where the phone's glass is on the page: the sky behind it is the one the town hides. */
   hold(glass: Rect | undefined): void;
   /** Turns the sky by a drag of so many CSS pixels. */
@@ -147,8 +150,12 @@ const MOON = 0.0125;
 /// The stars come out in the phone when the stage begins: how long it waits, and how long that takes, in seconds.
 const OUT = { after: 0.5, lasts: 2.2 };
 
-/// The moment of a page that is rehearsed, in seconds: everything that comes to it is on it by then.
-const TOLD = 7;
+/// The moment of a page that is rehearsed, in seconds, and that whoever stopped the motion sees: everything that comes to
+/// it is on it by then.
+export const TOLD = 7;
+
+/// How long a part that came late takes to come up, in milliseconds.
+const COMES = 600;
 
 /// How high the hills reach over the horizon, as the sine of it: what stands lower is behind them and goes unnamed.
 const HILLS = 0.105;
@@ -229,12 +236,20 @@ export async function startStage(
     pictures.set(name, made);
     return made;
   };
+  /// Made when it is first asked for. One that comes late, as on a slow line, shows little by little (`shows`) and does
+  /// not stand there at once.
   const once = <T>(make: () => Promise<T>) => {
     let made: T | undefined;
     let coming: Promise<T> | undefined;
+    let came = 0;
     return {
       get: () => made,
-      come: () => (coming ??= make().then((done) => (made = done))),
+      come: () =>
+        (coming ??= make().then((done) => {
+          came = performance.now();
+          return (made = done);
+        })),
+      shows: () => smooth(0, COMES, performance.now() - came),
     };
   };
 
@@ -365,6 +380,9 @@ export async function startStage(
 
   let at = 0;
   let told = 0;
+  let gliding: Way | undefined;
+  /// How much of its light the picture has, which it loses for a moment on the way to a page further off.
+  let light = 1;
   let glass = start.glass;
   let clock = start.clock ?? 20;
   let still = start.still ?? false;
@@ -464,6 +482,24 @@ export async function startStage(
     named = list.length > 0;
   };
 
+  /// Has what has only just come show no more of itself than it may yet.
+  const comeUp = (made: Moment) => {
+    for (const name of [
+      'earth',
+      'rocket',
+      'eclipse',
+      'webb',
+      'saturn',
+      'cliffs',
+      'field',
+      'room',
+    ] as const) {
+      const part = made[name];
+      if (part) part.fade *= parts[name].shows();
+    }
+    for (const rock of made.rocks ?? []) rock.fade *= parts.rocks.shows();
+  };
+
   /// Draws the moment. In a rehearsal it is drawn where nobody sees it.
   const draw = (rehearsal = false) => {
     const box = measure();
@@ -473,6 +509,7 @@ export async function startStage(
     const grain = held(size[1] / 900, 0.85, 3);
     const made = moment(at, told, clock, box, year);
     start.pose?.(made, box);
+    if (!still && !rehearsal) comeUp(made);
     const { turn, tilt, az } = looks(made);
     const lens = made.lens * smooth(OUT.after, OUT.after + OUT.lasts, out);
 
@@ -629,7 +666,7 @@ export async function startStage(
         size
       );
     } else if (made.field) deep?.draw(made.field, deep.pictures, size, grain);
-    if (!rehearsal) end.end(clock, made.light, full, pane, 0.9 * lens);
+    if (!rehearsal) end.end(clock, made.light * light, full, pane, 0.9 * lens);
   };
 
   /// Draws a page, and the way to it, once through a single pixel while another one stands. A graphics chip takes a
@@ -646,6 +683,7 @@ export async function startStage(
     }
     gl.disable(gl.SCISSOR_TEST);
     [at, told] = [stood, since];
+    if (still) draw();
   };
 
   const giveUp = () => {
@@ -666,16 +704,32 @@ export async function startStage(
     } else if (stuck > 45 && stuck > quick) giveUp();
   };
 
+  /// Goes on along the turn it was given.
+  const glides = () => {
+    if (!gliding) return;
+    moved = performance.now();
+    const past = (performance.timeOrigin + moved - gliding.began) / gliding.lasts;
+    const gone = turned(past);
+    at = crossing(gliding, gone);
+    light = lightOn(gliding, gone);
+    while (gone >= gliding.tells[0]) {
+      told = gliding.told;
+      gliding.tells.shift();
+    }
+    if (past >= 1) gliding = undefined;
+  };
+
   /// Draws at the display's own rate while something is on the move and at half of it while the picture only lives on.
   const tick = (time: number) => {
-    if (stopped || still) return;
+    if (stopped || (still && !gliding)) return;
     frame = requestAnimationFrame(tick);
+    glides();
     const step = time - last;
     const calm = time - moved > 500;
     if (calm && time - drew < 30) return;
     last = time;
     drew = time;
-    const gone = Math.min(step, 80) / 1000;
+    const gone = still ? 0 : Math.min(step, 80) / 1000;
     clock += gone;
     told += gone;
     out += gone;
@@ -691,7 +745,7 @@ export async function startStage(
     cancelAnimationFrame(frame);
     if (stopped || away) return;
     last = performance.now();
-    if (still) draw();
+    if (still && !gliding) draw();
     else frame = requestAnimationFrame(tick);
   };
   canvas.addEventListener('webglcontextlost', (event: Event) => {
@@ -707,8 +761,14 @@ export async function startStage(
     show(next, since) {
       if (next !== at) moved = performance.now();
       at = next;
+      gliding = undefined;
+      light = 1;
       if (since !== undefined) told = since;
       if (still) draw();
+    },
+    glide(way) {
+      gliding = { ...way, tells: [...way.tells] };
+      if (still) wake();
     },
     hold(next) {
       glass = next;

@@ -1,4 +1,5 @@
 import desk from '@data/tailscode-desk.json';
+import type { Pen } from './page-turns';
 import { smooth } from './tailscode-hours';
 import { empty, fill, reel, type Reel } from './tailscode-reel';
 
@@ -19,9 +20,6 @@ const FOOT = { wide: 0.95, tall: 0.86 };
 const TAKES_OVER = 0.88;
 
 const within = (low: number, value: number, high: number) => Math.min(Math.max(value, low), high);
-
-/// Writes a style of a part of the page, now or into the plan of a turn.
-export type Pen = (part: HTMLElement, name: string, value: string) => void;
 
 /// How the desk lies in a window, in CSS pixels.
 export interface Lie {

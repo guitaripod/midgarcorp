@@ -51,6 +51,10 @@ const file = (kind: string) => screenshotUrl(`/screenshots/solarbeam/films/${fil
     background: #000;
   }
 
+  :global(html[data-plain]) .take {
+    border-radius: 0;
+  }
+
   .take :is(img, video) {
     position: absolute;
     inset: 0;

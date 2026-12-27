@@ -64,6 +64,32 @@ export interface Moment {
   light: number;
 }
 
+/// A turn from one page straight to another, which the picture goes by itself once it was told of it.
+export interface Way {
+  from: number;
+  to: number;
+  /** When it began, in milliseconds since 1970, which the page and the picture's own thread both count by. */
+  began: number;
+  lasts: number;
+  /** How much of it is gone each time that what happens in the picture begins anew, and how many seconds into it. */
+  tells: number[];
+  told: number;
+}
+
+/// Where a turn stands once so much of it is gone. To the next page it goes all the way. To one further off it sets out
+/// as if to the next and arrives as if from the last one before it, past none of those between.
+export function crossing({ from, to }: Pick<Way, 'from' | 'to'>, gone: number): number {
+  const way = Math.sign(to - from);
+  return gone < 0.5 ? from + way * gone : to - way * (1 - gone);
+}
+
+/// How much of its light the picture has at that moment: none halfway to a page further off, where one place takes the
+/// other's.
+export function lightOn({ from, to }: Pick<Way, 'from' | 'to'>, gone: number): number {
+  if (Math.abs(to - from) < 2) return 1;
+  return 1 - smooth(0.26, 0.47, gone) * (1 - smooth(0.53, 0.74, gone));
+}
+
 type Keys = readonly (readonly [number, ...number[]])[];
 
 /// A value between keys, each a place on the way and what holds there, moving gently from one to the next.
@@ -211,6 +237,7 @@ export function moment(
       sun: [slat, slon],
       glow: 1 - smooth(1.3, 1.8, x),
       lamps: 1,
+      fade: 1,
     };
   }
 

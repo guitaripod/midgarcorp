@@ -1,5 +1,22 @@
 import { after, day, type Cue, type Film, type Hour } from '@data/tailscode-day';
-import { Desk, lie, type Pen } from './tailscode-desk';
+import {
+  beyond,
+  Chores,
+  comes,
+  later,
+  NOWHERE,
+  PATIENCE,
+  played,
+  rememberStopped,
+  stoppedBefore,
+  tiedUp,
+  ties,
+  tinge,
+  UNDER,
+  wear,
+  type Pen,
+} from './page-turns';
+import { Desk, lie } from './tailscode-desk';
 import {
   along,
   clock,
@@ -28,103 +45,6 @@ const RISES = 0.1;
 
 /// How much of a night has to be gone for its sky to be bright enough for dark letters.
 const DARK = 0.34;
-
-/// How many moments of a turn are worked out beforehand. The browser goes evenly from each to the next.
-const MOMENTS = 72;
-
-/// The same for each page a finger can turn to.
-const STEPS = 36;
-
-/// In how many steps a still of the lake comes up where the processor puts the page together, which has to do the whole
-/// window over for each.
-const FADES = 4;
-
-/// How long a turn waits at most for a page that was not looked for, in milliseconds.
-const PATIENCE = 160;
-
-/// The page the window is on while it is on none of them: under them all, and before it was looked for.
-const UNDER = -1;
-const NOWHERE = -2;
-
-/// Whether the visitor stopped the motion on an earlier visit. A browser that keeps nothing says no.
-function stoppedBefore(): boolean {
-  try {
-    return localStorage.getItem(STILL) === 'yes';
-  } catch {
-    return false;
-  }
-}
-
-function rememberStopped(stopped: boolean) {
-  try {
-    localStorage.setItem(STILL, stopped ? 'yes' : 'no');
-  } catch {
-    return;
-  }
-}
-
-/// Does something once the page has loaded and has a moment for it.
-function later(work: () => void) {
-  const rest = () =>
-    'requestIdleCallback' in window
-      ? requestIdleCallback(work, { timeout: 1200 })
-      : setTimeout(work, 150);
-  if (document.readyState === 'complete') rest();
-  else addEventListener('load', rest, { once: true });
-}
-
-/// What was last written into each style. A browser works a part of the page out anew for whatever is written, changed
-/// or not, and a page that is being turned has no time for that.
-const worn = new WeakMap<HTMLElement, Map<string, string>>();
-
-function wear(part: HTMLElement, name: string, value: string) {
-  let has = worn.get(part);
-  if (!has) worn.set(part, (has = new Map()));
-  if (has.get(name) === value) return;
-  has.set(name, value);
-  part.style.setProperty(name, value);
-}
-
-/// What every part of the page wears at so many moments on end.
-type Plan = Map<HTMLElement, Map<string, string[]>>;
-
-function planned(moments: number, set: (moment: number, pen: Pen) => void): Plan {
-  const plan: Plan = new Map();
-  for (let i = 0; i <= moments; i++)
-    set(i, (part, name, value) => {
-      const styles = plan.get(part) ?? plan.set(part, new Map()).get(part)!;
-      const values = styles.get(name) ?? styles.set(name, []).get(name)!;
-      values[i] = value;
-    });
-  return plan;
-}
-
-/// Has the browser take every part through its plan. It does so on the thread that puts the page on the screen, at the
-/// screen's own rate, whatever else the page has to do meanwhile. What goes `whole` goes from moment to moment without
-/// anything in between.
-const run = (plan: Plan, how: KeyframeAnimationOptions, whole = false): Animation[] =>
-  [...plan].flatMap(([part, styles]) => {
-    const moving = [...styles].filter(([, values]) => values.some((value) => value !== values[0]));
-    const easing = whole ? 'step-end' : 'linear';
-    return moving.length ? part.animate({ ...Object.fromEntries(moving), easing }, how) : [];
-  });
-
-/// Works out all that a turn moves before it begins, and plays it.
-function played(lasts: number, whole: boolean, set: (part: number, pen: Pen) => void): Animation[] {
-  const plan = planned(MOMENTS, (i, pen) => set(turned(i / MOMENTS), pen));
-  for (const [part, styles] of plan)
-    for (const [name, values] of styles) wear(part, name, values[MOMENTS]);
-  return run(plan, { duration: lasts }, whole);
-}
-
-/// Whether the browser can tie what moves to how far the window is scrolled. A finger then turns a page at the screen's
-/// own rate, which is twice what an iPhone's browser draws at. Safari has done so by itself since 26.4, which is also
-/// when it learned `WebTransport`; one before that only takes the page's time for it.
-declare const ScrollTimeline: new (of: { source: Element; axis: 'block' }) => AnimationTimeline;
-const ties =
-  'ScrollTimeline' in window &&
-  'WebTransport' in window &&
-  matchMedia('(any-pointer: coarse)').matches;
 
 /// A film on the phone: the box that slides, the still in it, the film over the still and the dusk over both.
 interface Take extends Reel {
@@ -299,26 +219,6 @@ class Projector {
   }
 }
 
-/// Colours what the browser draws above the page like the top of the page's sky. Safari on an iPhone no longer
-/// reads `theme-color`: it takes the colour of whatever stands fixed at the window's upper edge, and looks once,
-/// when that comes, so a strip of the new colour takes the place of the old one there.
-function tinge(meta: HTMLMetaElement | null): (colour: string) => void {
-  const looks = CSS.supports('-webkit-touch-callout', 'none');
-  let strip: HTMLElement | undefined;
-  let shown = '';
-  return (colour) => {
-    if (colour === shown) return;
-    shown = colour;
-    if (meta) meta.content = colour;
-    if (!looks) return;
-    strip?.remove();
-    strip = document.createElement('div');
-    strip.className = 'edge';
-    strip.style.backgroundColor = colour;
-    document.body.append(strip);
-  };
-}
-
 /// Starts the day where the page is dressed for it (`data-story` on the root, which a line in the page's head
 /// decides before anything is painted). Says whether it did.
 export function startStory(root = document.documentElement): boolean {
@@ -391,7 +291,7 @@ export function startStory(root = document.documentElement): boolean {
   /// stands in the window then, never two, and all the words of a page are one piece.
   let flat = false;
   let raised = 0;
-  let still = stoppedBefore();
+  let still = stoppedBefore(STILL);
   let current = NOWHERE;
   /// Whether the page's own pictures are in, before which no film and no lake asks for the line.
   let begun = false;
@@ -411,6 +311,10 @@ export function startStory(root = document.documentElement): boolean {
   /// Where the window stood at the last look, and since when it has.
   let stood = -1;
   let stands = 0;
+  /// For how long the window has stood still, which it does not while a turn is under way.
+  const rests = () => (leaping ? 0 : performance.now() - stands);
+  const chores = new Chores(rests);
+  const hangs = ties();
 
   const ask = () => {
     frame ||= requestAnimationFrame(draw);
@@ -620,8 +524,8 @@ export function startStory(root = document.documentElement): boolean {
   const dress = (page: Page, off: number, other: Page | undefined, pen: Pen) => {
     const gone = Math.abs(off);
     if (page.back && !stage) {
-      const comes = off > 0 ? 1 : 1 - smooth(0.2, 0.8, gone);
-      pen(page.back, 'opacity', (flat ? Math.round(comes * FADES) / FADES : comes).toFixed(3));
+      const part = off > 0 ? 1 : 1 - smooth(0.2, 0.8, gone);
+      pen(page.back, 'opacity', comes(part, flat));
     }
     const seen = (1 - smooth(0.05, 0.42, gone)).toFixed(3);
     for (const part of page.fades) pen(part, 'opacity', seen);
@@ -666,20 +570,6 @@ export function startStory(root = document.documentElement): boolean {
         if (!(close && film === page.shown) && !(i === current && film === next)) empty(take);
       });
     });
-
-  /// What is still to be done for the pages beside the one that stands, a piece at a time and none of them while a page
-  /// is on its way.
-  let chores: (() => void)[] = [];
-  let chore = 0;
-  const tidy = (work: (() => void)[]) => {
-    clearTimeout(chore);
-    chores = work;
-    const next = () => {
-      if (performance.now() - stands > 180) chores.shift()?.();
-      if (chores.length) chore = window.setTimeout(next, 90);
-    };
-    chore = window.setTimeout(next, 240);
-  };
 
   /// Has the film of the page before ready for whoever turns back. One that tells its night only once is at its end.
   const back = ({ hour, takes, shown }: Page) => {
@@ -730,7 +620,7 @@ export function startStory(root = document.documentElement): boolean {
       pages[by]?.hour.views.forEach(
         (_, i) => void stage?.ready(views[starts[by] + i]).catch(() => {})
       );
-    tidy([
+    chores.take([
       () => part(beside),
       ...beside.flatMap((by) => [() => void warm(pages[by]), hours(by)]),
       () => page !== UNDER && queue(page),
@@ -916,10 +806,7 @@ export function startStory(root = document.documentElement): boolean {
     const end = Math.min(page + 1, pages.length - 1);
     if (strings?.first === first && strings.end === end) return;
     untie();
-    const beyond = (by: number, pen: Pen): Pen =>
-      by < 0.999 ? pen : (part, name, value) => pen(part, name, name === 'opacity' ? '0' : value);
-    const plan = planned((end - first) * STEPS, (i, pen) => {
-      const now = first + i / STEPS;
+    const motions = tiedUp(tops, first, end, (now, pen) => {
       for (let page = first; page <= end; page++) {
         const off = now - page;
         const by = Math.min(Math.max(off, -1), 1);
@@ -927,19 +814,12 @@ export function startStory(root = document.documentElement): boolean {
         if (page === last) desk?.dress(by, pen);
       }
     });
-    const timeline = new ScrollTimeline({ source: document.documentElement, axis: 'block' });
-    const motions = run(plan, {
-      timeline,
-      rangeStart: `${tops[first]}px`,
-      rangeEnd: `${tops[end]}px`,
-      fill: 'both',
-    } as KeyframeAnimationOptions);
     strings = { first, end, motions };
     near(...Array.from({ length: end - first + 1 }, (_, i) => first + i));
   };
 
   const tieSoon = () => {
-    if (!ties || tying || !stage) return;
+    if (!hangs || tying || !stage) return;
     const look = () => {
       if (performance.now() - Math.max(stands, lifted) > 120 && !leaping) tie();
       else tying = window.setTimeout(look, 60);
@@ -1110,7 +990,7 @@ export function startStory(root = document.documentElement): boolean {
   });
   for (const moves of ['touchstart', 'wheel', 'keydown', 'pointerdown'])
     addEventListener(moves, () => (arriving = false), { capture: true, once: true, passive: true });
-  if (ties) addEventListener('touchstart', () => tie(), { passive: true });
+  if (hangs) addEventListener('touchstart', () => tie(), { passive: true });
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', resized);
   const grown = new ResizeObserver(reach);
@@ -1157,7 +1037,7 @@ export function startStory(root = document.documentElement): boolean {
   }
   hush?.addEventListener('click', () => {
     still = !still;
-    rememberStopped(still);
+    rememberStopped(STILL, still);
     calm();
   });
   measure();

@@ -7,7 +7,7 @@ const globe = `#version 300 es
 ${SHARED}
 out vec4 shown;
 uniform vec2 uSize;
-uniform float uFocal, uFar, uClock, uCrop, uGlow, uLamps;
+uniform float uFocal, uFar, uClock, uCrop, uGlow, uLamps, uFade;
 uniform vec3 uEye, uRight, uUp, uAhead, uSun;
 uniform vec4 uPatch;
 uniform sampler2D uDay, uNight, uCloud, uNear;
@@ -113,7 +113,7 @@ void main() {
     alpha = 1.0 - min(dot(sees, vec3(0.333)), 1.0);
   }
   float rim = smoothstep(reach, 1.0 + (reach - 1.0) * 0.4, over);
-  shown = vec4(light * (hit > 0.0 ? 1.0 : rim), alpha * rim);
+  shown = vec4(light * (hit > 0.0 ? 1.0 : rim), alpha * rim) * uFade;
 }`;
 
 export interface Earth {
@@ -132,6 +132,7 @@ export interface Earth {
   clock: number;
   glow: number;
   lamps: number;
+  fade: number;
 }
 
 type V3 = [number, number, number];
@@ -210,6 +211,7 @@ export async function earth(gl: WebGL2RenderingContext, full: WebGLVertexArrayOb
       gl.uniform1f(made.at('uClock'), how.clock);
       gl.uniform1f(made.at('uGlow'), how.glow);
       gl.uniform1f(made.at('uLamps'), how.lamps);
+      gl.uniform1f(made.at('uFade'), how.fade);
       gl.uniform3f(made.at('uEye'), ...eye);
       gl.uniform3f(made.at('uRight'), ...right);
       gl.uniform3f(made.at('uUp'), ...up);
