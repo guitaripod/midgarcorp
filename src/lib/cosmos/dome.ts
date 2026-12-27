@@ -27,7 +27,8 @@ export interface Dome {
   falling?: { from: [number, number]; to: [number, number]; bright: number };
 }
 
-const AIR = `
+/// How much light the air takes on its way, by the height it comes from.
+export const AIR = `
 uniform float uAir, uVeil;
 uniform vec3 uUp;
 float air(float alt) { return 1.0 / (max(sin(alt), 0.0) + 0.15 * pow(max(degrees(alt), 0.0) + 3.885, -1.253)); }
