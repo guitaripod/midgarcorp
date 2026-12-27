@@ -1,4 +1,5 @@
 import { after, day, type Cue, type Film, type Hour } from '@data/tailscode-day';
+import { Chores, later, rememberStopped, stoppedBefore, tinge, wear } from './page-turns';
 import { Desk, lie } from './tailscode-desk';
 import { along, clock, depth, smooth, stops } from './tailscode-hours';
 import { Pager } from './tailscode-pager';
@@ -23,45 +24,6 @@ const DARK = 0.34;
 /// The page the window is on while it is on none of them: under them all, and before it was looked for.
 const UNDER = -1;
 const NOWHERE = -2;
-
-/// Whether the visitor stopped the motion on an earlier visit. A browser that keeps nothing says no.
-function stoppedBefore(): boolean {
-  try {
-    return localStorage.getItem(STILL) === 'yes';
-  } catch {
-    return false;
-  }
-}
-
-function rememberStopped(stopped: boolean) {
-  try {
-    localStorage.setItem(STILL, stopped ? 'yes' : 'no');
-  } catch {
-    return;
-  }
-}
-
-/// Does something once the page has loaded and has a moment for it.
-function later(work: () => void) {
-  const rest = () =>
-    'requestIdleCallback' in window
-      ? requestIdleCallback(work, { timeout: 1200 })
-      : setTimeout(work, 150);
-  if (document.readyState === 'complete') rest();
-  else addEventListener('load', rest, { once: true });
-}
-
-/// What was last written into each style. A browser works a part of the page out anew for whatever is written, changed
-/// or not, and a page that is being turned has no time for that.
-const worn = new WeakMap<HTMLElement, Map<string, string>>();
-
-function wear(part: HTMLElement, name: string, value: string) {
-  let has = worn.get(part);
-  if (!has) worn.set(part, (has = new Map()));
-  if (has.get(name) === value) return;
-  has.set(name, value);
-  part.style.setProperty(name, value);
-}
 
 /// A film on the phone: the box that slides, the still in it, the film over the still and the dusk over both.
 interface Take extends Reel {
@@ -234,26 +196,6 @@ class Projector {
   }
 }
 
-/// Colours what the browser draws above the page like the top of the page's sky. Safari on an iPhone no longer
-/// reads `theme-color`: it takes the colour of whatever stands fixed at the window's upper edge, and looks once,
-/// when that comes, so a strip of the new colour takes the place of the old one there.
-function tinge(meta: HTMLMetaElement | null): (colour: string) => void {
-  const looks = CSS.supports('-webkit-touch-callout', 'none');
-  let strip: HTMLElement | undefined;
-  let shown = '';
-  return (colour) => {
-    if (colour === shown) return;
-    shown = colour;
-    if (meta) meta.content = colour;
-    if (!looks) return;
-    strip?.remove();
-    strip = document.createElement('div');
-    strip.className = 'edge';
-    strip.style.backgroundColor = colour;
-    document.body.append(strip);
-  };
-}
-
 /// Starts the day where the page is dressed for it (`data-story` on the root, which a line in the page's head
 /// decides before anything is painted). Says whether it did.
 export function startStory(root = document.documentElement): boolean {
@@ -323,7 +265,7 @@ export function startStory(root = document.documentElement): boolean {
   let indoors = false;
   let stage: Stage | undefined;
   let raised = 0;
-  let still = stoppedBefore();
+  let still = stoppedBefore(STILL);
   let current = NOWHERE;
   /// Whether the page's own pictures are in, before which no film and no lake asks for the line.
   let begun = false;
@@ -576,19 +518,7 @@ export function startStory(root = document.documentElement): boolean {
       });
     });
 
-  /// What is still to be done for the pages beside the one that stands, a piece at a time and none of them while a page
-  /// is on its way.
-  let chores: (() => void)[] = [];
-  let chore = 0;
-  const tidy = (work: (() => void)[]) => {
-    clearTimeout(chore);
-    chores = work;
-    const next = () => {
-      if (performance.now() - stands > 180) chores.shift()?.();
-      if (chores.length) chore = window.setTimeout(next, 90);
-    };
-    chore = window.setTimeout(next, 240);
-  };
+  const chores = new Chores(() => performance.now() - stands);
 
   /// Has the film of the page before ready for whoever turns back. One that tells its night only once is at its end.
   const back = ({ hour, takes, shown }: Page) => {
@@ -634,7 +564,7 @@ export function startStory(root = document.documentElement): boolean {
       pages[by]?.hour.views.forEach(
         (_, i) => void stage?.ready(views[starts[by] + i]).catch(() => {})
       );
-    tidy([
+    chores.take([
       () => part(beside),
       ...beside.flatMap((by) => [() => near(pages[by]), hours(by)]),
       () => page !== UNDER && queue(page),
@@ -854,7 +784,7 @@ export function startStory(root = document.documentElement): boolean {
   }
   hush?.addEventListener('click', () => {
     still = !still;
-    rememberStopped(still);
+    rememberStopped(STILL, still);
     calm();
   });
   measure();
