@@ -1,12 +1,15 @@
 import passes from '@data/solarbeam-passes.json';
 import { PASSES, way, type Stop } from '@data/solarbeam-way';
 import { wanderers } from './cosmos/almanac';
-import { startStage, yearAt, type Rect, type Stage } from './cosmos/stage';
+import { yearAt, type Files, type Rect, type Tonight } from './cosmos/stage';
+import { Chores, later, rememberStopped, stoppedBefore, tinge, wear } from './page-turns';
 import { between, countsInMiles, dayOf, nextPass, said } from './solarbeam-far';
 import { nextUp, type Launch } from './solarbeam-launches';
 import { compass, Names, overhead } from './solarbeam-night';
+import { raiseStage, type Stage } from './solarbeam-stage';
 import { depth, smooth } from './tailscode-hours';
 import { Pager } from './tailscode-pager';
+import { empty, fill, reel, type Reel } from './tailscode-reel';
 import { watching } from './webb-live';
 
 /// Runs the landing page's way out and home: which page the window is on, what the cosmos looks like between two of
@@ -22,42 +25,18 @@ const COVERED = { top: 0.128, foot: 0.172 };
 const UNDER = -1;
 const NOWHERE = -2;
 
+/// How much of a turn is gone when the next page's film comes up on the phone.
+const RISES = 0.1;
+
 /// The pages on which something happens from the moment they are come to: the rocket climbs, the years run, the
 /// television changes its picture. Their time runs until they are left behind.
 const TELLERS = ['launches', 'time', 'screens'];
 
-/// Whether the visitor stopped the motion on an earlier visit. A browser that keeps nothing says no.
-function stoppedBefore(): boolean {
-  try {
-    return localStorage.getItem(STILL) === 'yes';
-  } catch {
-    return false;
-  }
-}
-
-function rememberStopped(stopped: boolean) {
-  try {
-    localStorage.setItem(STILL, stopped ? 'yes' : 'no');
-  } catch {
-    return;
-  }
-}
-
-/// Does something once the page has loaded and has a moment for it.
-function later(work: () => void) {
-  const rest = () =>
-    'requestIdleCallback' in window
-      ? requestIdleCallback(work, { timeout: 1200 })
-      : setTimeout(work, 150);
-  if (document.readyState === 'complete') rest();
-  else addEventListener('load', rest, { once: true });
-}
-
-/// A film on the phone: the box that slides, the still in it and the film over the still.
-interface Take {
+/// A film on the phone: the box that slides, the still in it, the film over the still and the dusk over both.
+interface Take extends Reel {
   box: HTMLElement;
   still: HTMLImageElement;
-  film: HTMLVideoElement;
+  dusk: HTMLElement;
 }
 
 interface Page {
@@ -66,6 +45,8 @@ interface Page {
   set: HTMLElement;
   back?: HTMLElement;
   fades: HTMLElement[];
+  /// Its words, line by line, each of which goes its own way when the page is turned.
+  lines: HTMLElement[];
   device?: HTMLElement;
   take?: Take;
   /// The phone's screen where the page stands still, from the set's own corner.
@@ -76,13 +57,15 @@ function takeIn(section: HTMLElement): Take | undefined {
   const film = section.querySelector<HTMLVideoElement>('video[data-film]');
   const box = film?.parentElement;
   const still = box?.querySelector('img');
-  return film && box && still ? { box, still, film } : undefined;
+  const dusk = box?.querySelector<HTMLElement>('.dusk');
+  return film && box && still && dusk ? { box, still, dusk, ...reel(film) } : undefined;
 }
 
 /// Plays a film, or shows how it ends where the browser plays nothing unasked, as an iPhone that saves its battery
 /// does. A tap on the phone plays it then.
-async function roll({ box, film, still }: Take) {
-  film.preload = 'auto';
+async function roll(take: Take) {
+  const { box, film, still } = take;
+  fill(take, 'auto');
   try {
     await film.play();
     delete box.dataset.refused;
@@ -130,26 +113,6 @@ class Projector {
   }
 }
 
-/// Colours what the browser draws above the page like the top of the picture. Safari on an iPhone no longer reads
-/// `theme-color`: it takes the colour of whatever stands fixed at the window's upper edge, and looks once, when that
-/// comes, so a strip of the new colour takes the place of the old one there.
-function tinge(meta: HTMLMetaElement | null): (colour: string) => void {
-  const looks = CSS.supports('-webkit-touch-callout', 'none');
-  let strip: HTMLElement | undefined;
-  let shown = '';
-  return (colour) => {
-    if (colour === shown) return;
-    shown = colour;
-    if (meta) meta.content = colour;
-    if (!looks) return;
-    strip?.remove();
-    strip = document.createElement('div');
-    strip.className = 'edge';
-    strip.style.backgroundColor = colour;
-    document.body.append(strip);
-  };
-}
-
 /// The way with the distances of today in it: Saturn's, and the next asteroid's to pass between the Moon and Webb.
 function today(now = new Date()): Stop[] {
   const saturn = wanderers(now).planets.find(({ name }) => name === 'Saturn');
@@ -173,6 +136,10 @@ class Count {
     private there: HTMLElement
   ) {}
 
+  private write(line: HTMLElement, says: string) {
+    if (line.textContent !== says) line.textContent = says;
+  }
+
   show(stops: Stop[], at: number) {
     const from = Math.floor(at);
     const part = smooth(0.04, 0.96, at - from);
@@ -181,25 +148,27 @@ class Count {
     const { count, unit } = said(km, { miles: this.miles, runs });
     if (`${count} ${unit}` !== this.said) {
       this.said = `${count} ${unit}`;
-      this.number.textContent = count;
-      this.unit.textContent = unit;
+      this.write(this.number, count);
+      this.write(this.unit, unit);
     }
     const nearest = Math.round(at);
-    const { there } = stops[nearest];
-    if (this.there.textContent !== there) this.there.textContent = there;
-    this.there.style.opacity = String(1 - smooth(0.12, 0.4, Math.abs(at - nearest)));
+    this.write(this.there, stops[nearest].there);
+    wear(this.there, 'opacity', (1 - smooth(0.12, 0.4, Math.abs(at - nearest))).toFixed(3));
   }
 }
 
-/// The years Saturn runs through on its page, and the slider that takes them over.
+/// The years Saturn runs through on its page, and the slider that takes them over. They stand at the first one until the
+/// page does, and while it is turned away from nothing is written of them.
 class Years {
   private timer = 0;
   private since = 0;
+  private written = NaN;
 
   constructor(
     private slider: HTMLInputElement,
     private label: HTMLElement,
-    private stage: () => Stage | undefined
+    private stage: () => Stage | undefined,
+    private stands: () => boolean
   ) {
     slider.addEventListener('input', () => {
       clearInterval(this.timer);
@@ -209,6 +178,8 @@ class Years {
   }
 
   private write(year: number) {
+    if (year === this.written) return;
+    this.written = year;
     this.slider.value = String(year);
     this.slider.style.setProperty('--gone', `${((year - 1900) / 300) * 100}%`);
     this.label.textContent = String(Math.round(year));
@@ -219,16 +190,16 @@ class Years {
     this.stop();
     this.stage()?.year(undefined);
     this.since = performance.now();
-    const step = () => this.write(yearAt((performance.now() - this.since) / 1000));
-    step();
-    this.timer = window.setInterval(step, 60);
+    this.timer = window.setInterval(() => {
+      if (this.stands()) this.write(yearAt((performance.now() - this.since) / 1000));
+    }, 60);
   }
 
   stop() {
     clearInterval(this.timer);
   }
 
-  /// Holds one year, for whoever stopped the motion.
+  /// Holds one year: the first of them while the page comes, and another for whoever stopped the motion.
   hold(year = 1987) {
     this.stop();
     this.write(year);
@@ -291,6 +262,8 @@ export function startStory(root = document.documentElement): boolean {
   const marks = [...document.querySelectorAll<HTMLAnchorElement>('[data-rail] a')];
   const colour = tinge(find<HTMLMetaElement>('meta[name="theme-color"]'));
   const stops = today();
+  const round = find('[data-round]') as HTMLElement;
+  const far = find('[data-far]') as HTMLElement;
   const names = new Names(find('[data-names]') as HTMLElement);
   const count = new Count(
     find('[data-count]') as HTMLElement,
@@ -302,9 +275,10 @@ export function startStory(root = document.documentElement): boolean {
     stop: stops[i],
     section,
     set: find('.set', section) as HTMLElement,
-    back: find('.back', section) ?? undefined,
+    back: find<HTMLElement>('.back', section) ?? undefined,
     fades: [...section.querySelectorAll<HTMLElement>('.words, [data-fades]')],
-    device: find('.device', section) ?? undefined,
+    lines: [...section.querySelectorAll<HTMLElement>('.words > *')],
+    device: find<HTMLElement>('.device', section) ?? undefined,
     take: takeIn(section),
   }));
   const tells = stops.map(({ id }) => TELLERS.includes(id));
@@ -318,10 +292,13 @@ export function startStory(root = document.documentElement): boolean {
   /// it is taller than the window.
   let climb = 0;
   let height = 1;
+  let width = 0;
+  /// Whether the pages stand upright, as on a phone, where the count is out of the way of the first one's button.
+  let upright = false;
   let covered = false;
   let night = false;
   let stage: Stage | undefined;
-  let still = stoppedBefore();
+  let still = stoppedBefore(STILL);
   let current = NOWHERE;
   let teller = NOWHERE;
   /// Whether the page's own pictures are in, before which no film and no cosmos asks for the line.
@@ -329,12 +306,18 @@ export function startStory(root = document.documentElement): boolean {
   /// Whether the page is still on its way to the part its address names.
   let arriving = location.hash.length > 1;
   let frame = 0;
+  /// Where the window stood at the last look, and since when it has.
+  let stood = -1;
+  let stands = 0;
+  const rests = () => performance.now() - stands;
+  const chores = new Chores(rests);
 
   const projector = new Projector();
   const years = new Years(
     find<HTMLInputElement>('input', dates as ParentNode) as HTMLInputElement,
     find('output', dates as ParentNode) as HTMLElement,
-    () => stage
+    () => stage,
+    () => rests() > 80
   );
   const ask = () => {
     frame ||= requestAnimationFrame(draw);
@@ -345,11 +328,13 @@ export function startStory(root = document.documentElement): boolean {
 
   const measure = () => {
     height = sections[0].offsetHeight;
+    width = innerWidth;
+    upright = matchMedia('(max-aspect-ratio: 9/10)').matches;
     tops = [...sections, rest].map((part) => part.getBoundingClientRect().top + scrollY);
     for (const page of pages) {
       const screen = page.device && find('.screen', page.device);
       if (!page.device || !screen) continue;
-      page.device.style.transform = '';
+      wear(page.device, 'transform', 'none');
       const at = screen.getBoundingClientRect();
       const from = page.set.getBoundingClientRect();
       page.stand = {
@@ -361,8 +346,15 @@ export function startStory(root = document.documentElement): boolean {
         under: [at.height * COVERED.top, at.height * COVERED.foot],
       };
     }
+    stage?.fit();
     reach();
     arrive();
+  };
+
+  /// A phone's browser says that the window changed whenever its own bars come or go, which the pages do not feel.
+  const resized = () => {
+    if (innerWidth === width && sections[0].offsetHeight === height) reach();
+    else measure();
   };
 
   /// Goes to the part of the page its address names. Safari on an iPhone looks for it before its own bars have taken
@@ -391,23 +383,26 @@ export function startStory(root = document.documentElement): boolean {
     if (!device) return;
     const gone = Math.abs(off);
     if (!other?.device) {
-      device.style.transform = `translate3d(0, ${(smooth(0, 0.9, gone) * 0.7 * height).toFixed(2)}px, 0)`;
-      device.style.opacity = String(1 - smooth(0.4, 0.85, gone));
-      if (take) take.box.style.transform = take.box.style.filter = '';
+      const sinks = smooth(0, 0.9, gone) * 0.7 * height;
+      wear(device, 'transform', `translate3d(0, ${sinks.toFixed(2)}px, 0)`);
+      wear(device, 'opacity', (1 - smooth(0.4, 0.85, gone)).toFixed(3));
+      if (!take) return;
+      wear(take.box, 'transform', 'none');
+      wear(take.dusk, 'opacity', '0');
       return;
     }
-    device.style.transform = device.style.opacity = '';
+    const rises = smooth(RISES, 0.9, off < 0 ? 1 - gone : gone);
+    wear(device, 'transform', 'none');
+    wear(device, 'opacity', off < 0 && !rises ? '0' : '1');
     if (!take) return;
-    const rises = smooth(0.1, 0.9, off < 0 ? 1 - gone : gone);
-    if (off < 0) {
-      take.box.style.transform = `translate3d(0, ${((1 - rises) * 101).toFixed(3)}%, 0)`;
-      take.box.style.filter = '';
-    } else {
-      take.box.style.transform = rises
-        ? `translate3d(0, ${(rises * -7).toFixed(3)}%, 0) scale(${(1 - rises * 0.06).toFixed(4)})`
-        : '';
-      take.box.style.filter = rises ? `brightness(${(1 - rises * 0.6).toFixed(3)})` : '';
-    }
+    wear(
+      take.box,
+      'transform',
+      off < 0
+        ? `translate3d(0, ${((1 - rises) * 101).toFixed(3)}%, 0)`
+        : `translate3d(0, ${(rises * -7).toFixed(3)}%, 0) scale(${(1 - rises * 0.06).toFixed(4)})`
+    );
+    wear(take.dusk, 'opacity', off < 0 ? '0' : (rises * 0.6).toFixed(3));
   };
 
   /// Sets one page for a window that stands `off` pages below it.
@@ -415,51 +410,77 @@ export function startStory(root = document.documentElement): boolean {
     const gone = Math.abs(off);
     const near = gone < 0.999;
     page.set.classList.toggle('near', near);
-    page.set.classList.toggle('here', gone < 0.5);
-    if (page.back)
-      page.back.style.opacity = near ? String(off > 0 ? 1 : 1 - smooth(0.2, 0.8, gone)) : '0';
+    if (page.back && !stage)
+      wear(
+        page.back,
+        'opacity',
+        near ? (off > 0 ? 1 : 1 - smooth(0.2, 0.8, gone)).toFixed(3) : '0'
+      );
     if (!near) return;
-    page.set.style.setProperty('--off', off.toFixed(4));
-    const seen = String(1 - smooth(0.05, 0.42, gone));
-    for (const part of page.fades) part.style.opacity = seen;
+    page.lines.forEach((line, i) =>
+      wear(line, 'translate', `0 ${(-off * height * (0.09 + 0.05 * Math.min(i, 2))).toFixed(2)}px`)
+    );
+    const seen = (1 - smooth(0.05, 0.42, gone)).toFixed(3);
+    for (const part of page.fades) wear(part, 'opacity', seen);
+    if (glass && page === pages[0]) wear(glass, 'opacity', Math.max(1 - 4 * off, 0).toFixed(3));
     place(page, off, other);
   };
 
-  /// Loads the pictures of a page before it is turned to.
+  /// Loads and unpacks the pictures of a page, and lays it out unseen, before it is turned to.
   const near = (page: Page | undefined) => {
-    page?.section.classList.add('close');
-    if (page?.take) page.take.still.loading = 'eager';
+    if (!page) return;
+    page.section.classList.add('close');
+    page.set.classList.add('by');
+    if (!page.take) return;
+    page.take.still.loading = 'eager';
+    void page.take.still.decode().catch(() => {});
   };
 
-  /// Loads the film a visitor may see next once the one that shows has all it needs, so that it never takes the line
+  /// Lets go of what is more than a page away: the films, and the layers of the pages.
+  const part = (beside: number[]) =>
+    pages.forEach(({ set, take }, i) => {
+      if (beside.includes(i)) return;
+      set.classList.remove('by');
+      if (take) empty(take);
+    });
+
+  /// Loads the films a visitor may see next once the one that shows has all it needs, so that they never take the line
   /// from it.
   const queue = (page: number) => {
-    const film = pages[page].take?.film;
+    const { take } = pages[page];
     const next = () => {
-      const coming = pages[page + 1]?.take;
-      if (current === page && coming) coming.film.preload = 'auto';
+      if (current !== page) return;
+      const [coming, before] = [pages[page + 1]?.take, pages[page - 1]?.take];
+      if (coming) fill(coming, 'auto');
+      if (before) fill(before, 'metadata');
     };
-    if (film) film.preload = 'auto';
-    if (!film || film.readyState > 3) next();
-    else film.addEventListener('canplaythrough', next, { once: true });
+    if (take) fill(take, 'auto');
+    if (!take || take.film.readyState > 3) next();
+    else take.film.addEventListener('canplaythrough', next, { once: true });
   };
 
   const settle = (page: number) => {
     if (page === current) return;
     current = page;
     projector.open(pages[page]?.take);
+    pages.forEach(({ set }, i) => set.classList.toggle('here', i === page));
     marks.forEach((mark, i) =>
       i === page ? mark.setAttribute('aria-current', 'true') : mark.removeAttribute('aria-current')
     );
     const beside = page === UNDER ? [pages.length - 1] : [page, page + 1, page - 1];
-    for (const by of beside) {
-      near(pages[by]);
-      if (pages[by]) void stage?.ready(by).catch(() => {});
-    }
-    if (page === UNDER) return;
-    queue(page);
-    if (stops[page].id !== 'time') years.stop();
+    const ready = (by: number) => () => pages[by] && void stage?.ready(by).catch(() => {});
+    chores.take([
+      () => part(beside),
+      ...beside.flatMap((by) => [() => near(pages[by]), ready(by)]),
+      () => page !== UNDER && queue(page),
+      () => stops[page]?.id !== 'time' && !still && years.hold(yearAt(0)),
+    ]);
+    if (stops[page]?.id !== 'time') years.stop();
     else if (still) years.hold();
+    else {
+      stage?.show(page, 0);
+      years.run();
+    }
   };
 
   /// Whose time the cosmos runs by: the page the window comes from while its own story still runs, else the page it
@@ -468,17 +489,47 @@ export function startStory(root = document.documentElement): boolean {
     const page = tells[Math.floor(at)] ? Math.floor(at) : Math.ceil(at);
     if (page === teller) return undefined;
     teller = page;
-    if (stops[page].id === 'time' && !still) years.run();
+    if (stops[page].id === 'time' && !still) years.hold(yearAt(0));
     return 0;
+  };
+
+  /// Colours the header and what the browser draws above the page for what lies under them, and puts away what belongs to
+  /// the pages alone. The browser works all of it out anew, so a page that is being turned gets it when it stands.
+  const trim = (y: number, down: number) => {
+    const past = down > pages.length - 0.5;
+    round.toggleAttribute('data-home', down > pages.length - 1.5);
+    round.toggleAttribute('data-past', past);
+    if (bar) {
+      const under = y - shore - innerHeight;
+      const wears =
+        down > pages.length - 0.08
+          ? under < -40
+            ? 'paper'
+            : Math.min(under, climb) > 24
+              ? 'night'
+              : undefined
+          : undefined;
+      if (wears !== bar.dataset.over) {
+        if (wears) bar.dataset.over = wears;
+        else delete bar.dataset.over;
+      }
+    }
+    const page = Math.min(Math.round(down), pages.length - 1);
+    colour(night ? stops[0].top : past ? PAPER : stops[page].top);
   };
 
   const draw = () => {
     frame = 0;
-    const down = depth(scrollY, tops);
+    const y = scrollY;
+    if (y !== stood) {
+      stood = y;
+      stands = performance.now();
+    }
+    const down = depth(y, tops);
     const at = Math.min(down, pages.length - 1);
     const page = Math.round(at);
     const over = down > pages.length - 0.08;
-    const out = scrollY > shore + 1;
+    const out = y > shore + 1;
     if (covered !== (over && !out) || night !== out) {
       covered = over && !out;
       night = out;
@@ -488,13 +539,16 @@ export function startStory(root = document.documentElement): boolean {
     pages.forEach((each, i) =>
       dress(each, night ? pages.length : at - i, pages[at > i ? i + 1 : i - 1])
     );
-    if ((begun || page) && Math.abs(at - page) < 0.04)
-      settle(down > pages.length - 0.1 ? UNDER : page);
+    const to = down > pages.length - 0.1 ? UNDER : page;
+    const lands = (begun || page > 0) && to !== current && Math.abs(at - page) < 0.04;
+    /// A page that is all but there gets what it needs once the last of the way takes no more care.
+    const landed = Math.abs(at - page) < 0.004 || rests() > 60;
+    if (lands && landed) settle(to);
 
     if (night) {
       teller = NOWHERE;
       stage?.hold(undefined);
-      stage?.bare(smooth(0.1, 0.75, (scrollY - shore) / innerHeight));
+      stage?.bare(smooth(0.1, 0.75, (y - shore) / innerHeight));
       stage?.show(0);
     } else {
       stage?.bare(0);
@@ -502,18 +556,10 @@ export function startStory(root = document.documentElement): boolean {
       stage?.show(at, telling(at));
     }
     count.show(stops, at);
+    wear(far, 'opacity', (upright ? smooth(0.5, 0.9, at) : 1).toFixed(3));
 
-    root.toggleAttribute('data-near', at < 0.5);
-    root.toggleAttribute('data-home', at > pages.length - 1.5);
-    root.toggleAttribute('data-past', down > pages.length - 0.5);
-    root.toggleAttribute('data-out', night);
-    if (bar) {
-      const under = scrollY - shore - innerHeight;
-      if (over && under < -40) bar.dataset.over = 'paper';
-      else if (over && Math.min(under, climb) > 24) bar.dataset.over = 'night';
-      else delete bar.dataset.over;
-    }
-    colour(night ? stops[0].top : down > pages.length - 0.5 ? PAPER : stops[page].top);
+    if (night || down > pages.length - 0.98 || landed) trim(y, down);
+    if (!landed) ask();
   };
 
   const calm = () => {
@@ -532,7 +578,7 @@ export function startStory(root = document.documentElement): boolean {
 
   /// Names the reader's own place under the count and beside the phone, and says whether the sky is the one of this
   /// minute or of the evening to come.
-  const greet = ({ tonight }: Stage) => {
+  const greet = (tonight: Tonight) => {
     const { place, now } = tonight;
     if (place) stops[0].there = `You are here, in ${place}`;
     for (const line of document.querySelectorAll('[data-over-you]'))
@@ -543,26 +589,30 @@ export function startStory(root = document.documentElement): boolean {
 
   /// Starts the live cosmos.
   const raise = async () => {
-    const { base, revisions } = JSON.parse(canvas.dataset.files as string) as {
-      base: string;
-      revisions: Record<string, string>;
-    };
+    const files = JSON.parse(canvas.dataset.files as string) as Files;
     const needle = glass && find('[data-needle]', glass);
     const letters = glass && find('[data-facing]', glass);
     const clear = find('[data-clear]', end);
+    const first = { glass: pages[0].stand, still };
     try {
-      stage = await startStage(canvas, (file) => `${base}/${file}?v=${revisions[file]}`, {
-        glass: pages[0].stand,
-        still,
+      stage = await raiseStage(canvas, files, first, {
         names: (list, facing) => {
           names.show(list, night ? clear?.getBoundingClientRect() : undefined);
-          if (letters) letters.textContent = compass(facing);
-          if (needle) needle.style.rotate = `${-facing}deg`;
+          if (letters && letters.textContent !== compass(facing))
+            letters.textContent = compass(facing);
+          if (needle) wear(needle, 'rotate', `${(-facing).toFixed(1)}deg`);
+        },
+        lost: () => {
+          stage = undefined;
+          delete root.dataset.live;
+          root.dataset.plain = '';
+          ask();
         },
       });
+      stage.fit();
       root.dataset.live = '';
       current = teller = NOWHERE;
-      greet(stage);
+      greet(stage.tonight);
       calm();
     } catch {
       root.dataset.plain = '';
@@ -573,15 +623,9 @@ export function startStory(root = document.documentElement): boolean {
   for (const moves of ['touchstart', 'wheel', 'keydown', 'pointerdown'])
     addEventListener(moves, () => (arriving = false), { capture: true, once: true, passive: true });
   addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', measure);
+  addEventListener('resize', resized);
   const grown = new ResizeObserver(reach);
   for (const part of [rest, end, foot]) if (part) grown.observe(part);
-  canvas.addEventListener('stage-lost', () => {
-    stage = undefined;
-    delete root.dataset.live;
-    root.dataset.plain = '';
-    ask();
-  });
   document.addEventListener('focusin', ({ target }) => {
     const on = pages.findIndex(({ section }) => section.contains(target as Node));
     if (on >= 0 && on !== pager.page) pager.turnTo(on);
@@ -602,7 +646,7 @@ export function startStory(root = document.documentElement): boolean {
     });
   hush?.addEventListener('click', () => {
     still = !still;
-    rememberStopped(still);
+    rememberStopped(STILL, still);
     calm();
   });
   takeHold(pages[0].set, glass ?? undefined, () => stage);

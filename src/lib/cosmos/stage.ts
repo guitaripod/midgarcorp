@@ -47,6 +47,24 @@ export interface Rect {
   under?: [number, number];
 }
 
+/// Where the stage's files are, and the revision of each.
+export interface Files {
+  base: string;
+  revisions: Record<string, string>;
+}
+
+export const reads =
+  ({ base, revisions }: Files) =>
+  (file: string) =>
+    `${base}/${file}?v=${revisions[file]}`;
+
+/// The window in CSS pixels, and how many of the display's own go into one of them.
+export interface Window {
+  width: number;
+  height: number;
+  ratio: number;
+}
+
 export interface Stage {
   /** Where the reader's sky is, and when. */
   tonight: Tonight;
@@ -64,7 +82,10 @@ export interface Stage {
   year(year: number | undefined): void;
   /** Loads what a page needs before it is shown. */
   ready(page: number): Promise<void>;
-  rest(still: boolean): void;
+  /** Hears of a window of another size. */
+  fit(window: Window): void;
+  /** Stops all that moves, with every star out, or lets it go on. While nobody sees it (`away`) nothing is drawn. */
+  rest(still: boolean, away?: boolean): void;
   end(): void;
 }
 
@@ -86,6 +107,12 @@ export interface Start {
   bare?: boolean;
   /** The phone's glass, so the brightest of the sky can stand behind it from the beginning. */
   glass?: Rect;
+  /** The window it fills. One that is told none takes the canvas as it stands on the page. */
+  window?: Window;
+  /** Draws even where the browser has no graphics chip. */
+  anyway?: boolean;
+  /** Hears that the graphics chip is gone, or cannot keep up at all. */
+  lost?(): void;
   /** Hears which names stand where, and which way the reader looks, in degrees east of north. */
   names?(list: Name[], facing: number): void;
 }
@@ -130,8 +157,15 @@ function lacksChip(gl: WebGL2RenderingContext): boolean {
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip);
 }
 
+/// A canvas as it stands on its page.
+const standing = (canvas: HTMLCanvasElement): Window => ({
+  width: canvas.clientWidth,
+  height: canvas.clientHeight,
+  ratio: devicePixelRatio,
+});
+
 export async function startStage(
-  canvas: HTMLCanvasElement,
+  canvas: HTMLCanvasElement | OffscreenCanvas,
   file: (name: string) => string,
   start: Start = {}
 ): Promise<Stage> {
@@ -141,10 +175,10 @@ export async function startStage(
     depth: false,
     stencil: false,
     powerPreference: 'high-performance',
-    failIfMajorPerformanceCaveat: !canvas.dataset.anyway,
-  });
+    failIfMajorPerformanceCaveat: !start.anyway,
+  }) as WebGL2RenderingContext | null;
   if (!gl) throw new Error('no WebGL 2');
-  if (!canvas.dataset.anyway && lacksChip(gl)) throw new Error('no graphics chip');
+  if (!start.anyway && lacksChip(gl)) throw new Error('no graphics chip');
   if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float'))
     throw new Error('no deep colours');
 
@@ -156,19 +190,22 @@ export async function startStage(
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.bindVertexArray(null);
 
+  let seen = start.window ?? standing(canvas as HTMLCanvasElement);
   const measure = () => {
-    const [width, height] = [canvas.clientWidth || 1, canvas.clientHeight || 1];
+    const [width, height] = [seen.width || 1, seen.height || 1];
     return { width, height, ratio: width / height, tall: width <= height * 0.9 };
   };
   const narrow = measure().width < 700;
-  const most = narrow ? 2 : 1.75;
-  let scale = start.fine
-    ? devicePixelRatio
-    : Math.min(
-        devicePixelRatio || 1,
-        most,
-        Math.sqrt((narrow ? 2.6e6 : 5.2e6) / (measure().width * measure().height))
-      );
+  /// How many of the display's pixels are drawn for one of the page's: never more than the graphics chip has time for.
+  const sharp = () =>
+    start.fine
+      ? seen.ratio
+      : Math.min(
+          seen.ratio || 1,
+          narrow ? 2 : 1.75,
+          Math.sqrt((narrow ? 2.6e6 : 5.2e6) / (measure().width * measure().height))
+        );
+  let scale = sharp();
 
   const pictures = new Map<string, Promise<WebGLTexture>>();
   const picture = (name: string, how: Paint = {}) => {
@@ -317,6 +354,7 @@ export async function startStage(
   let glass = start.glass;
   let clock = start.clock ?? 20;
   let still = start.still ?? false;
+  let away = false;
   let stopped = false;
   let frame = 0;
   let last = 0;
@@ -330,6 +368,8 @@ export async function startStage(
   let out = still ? OUT.after + OUT.lasts : 0;
   let dark = 0;
   let year: number | undefined;
+  /// Whether any name stood on the picture when it was last drawn.
+  let named = false;
 
   /// Where the window looks among the stars at a moment of the way.
   const looks = (made: Moment): { turn: Turn; tilt: number; az: number } => {
@@ -406,7 +446,8 @@ export async function startStage(
       for (const { id, name, at } of figures)
         if (!KNOWN[id]) add(id, name, 'figure', direction(...at), 1);
     }
-    start.names(apart(list), ((facing % 360) + 360) % 360);
+    if (list.length || named) start.names(apart(list), ((facing % 360) + 360) % 360);
+    named = list.length > 0;
   };
 
   const draw = () => {
@@ -577,7 +618,7 @@ export async function startStage(
   const giveUp = () => {
     stopped = true;
     cancelAnimationFrame(frame);
-    canvas.dispatchEvent(new CustomEvent('stage-lost'));
+    start.lost?.();
   };
 
   /// Keeps the picture in step with the display: it gets softer where the graphics chip cannot keep up, and where even
@@ -615,19 +656,12 @@ export async function startStage(
 
   const wake = () => {
     cancelAnimationFrame(frame);
-    if (stopped) return;
+    if (stopped || away) return;
     last = performance.now();
-    if (still || document.hidden) draw();
+    if (still) draw();
     else frame = requestAnimationFrame(tick);
   };
-  const shut = () => (document.hidden ? cancelAnimationFrame(frame) : wake());
-  const resized = () => {
-    moved = performance.now();
-    if (still) draw();
-  };
-  document.addEventListener('visibilitychange', shut);
-  addEventListener('resize', resized);
-  canvas.addEventListener('webglcontextlost', (event) => {
+  canvas.addEventListener('webglcontextlost', (event: Event) => {
     event.preventDefault();
     giveUp();
   });
@@ -672,16 +706,21 @@ export async function startStage(
       if (still) draw();
     },
     ready,
-    rest(quiet) {
+    fit(window) {
+      seen = window;
+      scale = Math.min(scale, sharp());
+      moved = performance.now();
+      if (still) draw();
+    },
+    rest(quiet, gone = false) {
       still = quiet;
+      away = gone;
       if (still) out = OUT.after + OUT.lasts;
       wake();
     },
     end() {
       stopped = true;
       cancelAnimationFrame(frame);
-      document.removeEventListener('visibilitychange', shut);
-      removeEventListener('resize', resized);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };

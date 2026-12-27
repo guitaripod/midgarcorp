@@ -39,6 +39,7 @@ const file = (kind: string) => screenshotUrl(`/screenshots/solarbeam/films/${fil
     <source type='video/mp4; codecs="av01.0.08M.08"' src={file('.av1.mp4')} />
     <source type="video/mp4" src={file('.mp4')} />
   </video>
+  <i class="dusk"></i>
 </div>
 
 <style>
@@ -58,5 +59,13 @@ const file = (kind: string) => screenshotUrl(`/screenshots/solarbeam/films/${fil
     height: 100%;
     max-width: none;
     object-fit: cover;
+  }
+
+  .dusk {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
   }
 </style>

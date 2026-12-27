@@ -22,8 +22,8 @@ const far = (km: number) => {
   <div class="names" data-names></div>
 </div>
 
-<div class="round">
-  <p class="far" aria-hidden="true">
+<div class="round" data-round>
+  <p class="far" data-far aria-hidden="true">
     <span class="count"><span data-count>0</span>{' '}<span class="unit" data-unit>km</span></span>
     <span class="there" data-there>{way[0].there}</span>
   </p>
@@ -121,8 +121,8 @@ const far = (km: number) => {
     display: grid;
     margin: 0;
     line-height: 1;
-    transition: opacity 0.4s;
     text-shadow: 0 0 1.4rem #03050d;
+    will-change: opacity;
   }
 
   .far::before {
@@ -322,12 +322,7 @@ const far = (km: number) => {
       background: linear-gradient(transparent, rgb(3 5 13 / 0.62) 45%, rgb(3 5 13 / 0.9));
     }
 
-    :global(html[data-near]) .far {
-      visibility: hidden;
-      opacity: 0;
-    }
-
-    :global(html[data-home]) .far::before {
+    .round[data-home] .far::before {
       opacity: 0;
     }
 
@@ -337,14 +332,13 @@ const far = (km: number) => {
       bottom: auto;
     }
 
-    :global(html[data-home]) .hush {
+    .round[data-home] .hush {
       top: auto;
       bottom: 2.4svh;
     }
   }
 
-  :global(html[data-past]) .round > * {
+  .round[data-past] > * {
     visibility: hidden;
-    opacity: 0;
   }
 </style>

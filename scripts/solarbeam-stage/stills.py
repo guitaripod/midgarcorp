@@ -26,11 +26,11 @@ TOLD = {"launches": 6.2, "time": 9.6}
 """How long after its page is come to a picture is taken, where something happens on it."""
 
 PAGE = """<!doctype html><style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style>
-<canvas data-anyway="1"></canvas><script type="module">
+<canvas></canvas><script type="module">
 import { startStage } from '/stage.js';
 window.shoot = async ({ at, told, bare, calm }) => {
   const stage = await startStage(document.querySelector('canvas'), (file) => '/stage/' + file, {
-    zone: 'America/New_York', now: new Date('2026-12-28T03:00:00Z'), clock: 24, still: true, calm,
+    zone: 'America/New_York', now: new Date('2026-12-28T03:00:00Z'), clock: 24, still: true, anyway: true, calm,
   });
   await stage.ready(Math.floor(at));
   await stage.ready(Math.ceil(at));

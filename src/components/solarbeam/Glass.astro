@@ -118,7 +118,7 @@ const tabs = [
     font-size: calc(17 * var(--pt));
     line-height: 1.2;
     letter-spacing: 0;
-    opacity: calc(1 - 4 * var(--off, 0));
+    will-change: opacity;
   }
 
   .glass:focus-visible {

@@ -86,18 +86,6 @@ const own = Astro.slots.has('glass');
     );
   }
 
-  .words > :global(*) {
-    --i: 1;
-  }
-
-  .words > :global(:nth-child(2)) {
-    --i: 2;
-  }
-
-  .words > :global(:nth-child(n + 3)) {
-    --i: 3;
-  }
-
   .words > :global(:is(h2, .headline)) {
     max-width: 9em;
     font-size: 4em;
@@ -245,14 +233,17 @@ const own = Astro.slots.has('glass');
     content-visibility: auto;
   }
 
-  :global(html[data-story]) .set.near {
+  :global(html[data-story]) .set:is(.near, .by) {
     translate: none;
     content-visibility: visible;
   }
 
+  :global(html[data-story]) .set.by:not(.near) {
+    opacity: 0;
+  }
+
   :global(html[data-story]) .set.here {
     pointer-events: auto;
-    z-index: 2;
   }
 
   :global(html[data-story]) .words {
@@ -260,7 +251,7 @@ const own = Astro.slots.has('glass');
   }
 
   :global(html[data-story]) .words > :global(*) {
-    translate: 0 calc(var(--off, 0) * -1 * (4svh + var(--i) * 5svh));
+    will-change: translate;
   }
 
   :global(html[data-story]) .device {
