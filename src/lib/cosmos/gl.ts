@@ -4,12 +4,18 @@ export const FULL = `#version 300 es
 layout(location = 0) in vec2 at;
 void main() { gl_Position = vec4(at, 0.0, 1.0); }`;
 
+/// How many dice the noise holds each way before it starts again, and the texture unit it stands on for every program.
+const [DICE, NOISE] = [64, 7];
+
 /// Sums that several shaders share: dice, clouds, and the way from a point of the window to a direction. The window is
 /// measured in its own heights from its middle, and \`F\` is how strongly it magnifies. The projection is stereographic,
-/// as in the app: a circle stays a circle, however wide the view.
+/// as in the app: a circle stays a circle, however wide the view. The clouds are read from \`noise\`: thrown anew for
+/// every point, their dice cost an iPhone more than all the rest of a picture.
 export const SHARED = `
 precision highp float;
 precision highp int;
+precision highp sampler3D;
+uniform sampler3D uNoise;
 const float PI = 3.14159265359;
 uvec3 scramble(uvec3 v) {
   v = v * 1664525u + 1013904223u;
@@ -22,10 +28,7 @@ vec3 dice(vec3 p) { return vec3(scramble(uvec3(ivec3(floor(p)) + 8192))) / 42949
 float drift(vec3 p) {
   vec3 i = floor(p), f = fract(p);
   f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  return mix(
-    mix(mix(dice(i).x, dice(i + vec3(1, 0, 0)).x, f.x), mix(dice(i + vec3(0, 1, 0)).x, dice(i + vec3(1, 1, 0)).x, f.x), f.y),
-    mix(mix(dice(i + vec3(0, 0, 1)).x, dice(i + vec3(1, 0, 1)).x, f.x), mix(dice(i + vec3(0, 1, 1)).x, dice(i + vec3(1, 1, 1)).x, f.x), f.y),
-    f.z);
+  return textureLod(uNoise, (i + f + 0.5) / ${DICE}.0, 0.0).r;
 }
 float billow(vec3 p, int most) {
   float sum = 0.0, size = 0.5;
@@ -43,6 +46,29 @@ vec3 bulb(float bv) {
   return bv < 0.1 ? mix(a, b, clamp((bv + 0.3) / 0.4, 0.0, 1.0)) : bv < 0.7 ? mix(b, c, (bv - 0.1) / 0.6) : bv < 1.3 ? mix(c, d, (bv - 0.7) / 0.6) : mix(d, e, clamp((bv - 1.3) / 0.6, 0.0, 1.0));
 }
 `;
+
+/// The first of the three dice `SHARED` throws for a place.
+function thrown(x: number, y: number, z: number): number {
+  let [a, b, c] = [x, y, z].map((n) => (Math.imul(n + 8192, 1664525) + 1013904223) | 0);
+  a = (a + Math.imul(b, c)) | 0;
+  b = (b + Math.imul(c, a)) | 0;
+  c = (c + Math.imul(a, b)) | 0;
+  [a, b, c] = [a ^ (a >>> 16), b ^ (b >>> 16), c ^ (c >>> 16)];
+  return ((a + Math.imul(b, c)) >>> 0) / 4294967295;
+}
+
+/// Throws the dice of the clouds once for all, and leaves them where every program finds them.
+export function noise(gl: WebGL2RenderingContext) {
+  const all = new Float32Array(DICE ** 3);
+  for (let i = 0; i < all.length; i++)
+    all[i] = thrown(i % DICE, Math.floor(i / DICE) % DICE, Math.floor(i / DICE / DICE));
+  gl.activeTexture(gl.TEXTURE0 + NOISE);
+  gl.bindTexture(gl.TEXTURE_3D, gl.createTexture());
+  gl.texImage3D(gl.TEXTURE_3D, 0, gl.R16F, DICE, DICE, DICE, 0, gl.RED, gl.FLOAT, all);
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.activeTexture(gl.TEXTURE0);
+}
 
 /// Lets the page do its own work between two long pieces of this one.
 export const breath = () => new Promise<void>((go) => setTimeout(go, 4));
@@ -75,6 +101,11 @@ export async function program(
   if (!gl.getProgramParameter(made, gl.LINK_STATUS)) {
     const why = shaders.map((shader) => gl.getShaderInfoLog(shader)).join('\n');
     throw new Error(`${gl.getProgramInfoLog(made) ?? 'no program'}\n${why}`);
+  }
+  const clouds = gl.getUniformLocation(made, 'uNoise');
+  if (clouds) {
+    gl.useProgram(made);
+    gl.uniform1i(clouds, NOISE);
   }
   const places = new Map<string, WebGLUniformLocation | null>();
   return {

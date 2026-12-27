@@ -6,7 +6,7 @@ import { earth, placedOver, spot } from './earth';
 import { eclipse } from './eclipse';
 import { field } from './field';
 import { finish } from './finish';
-import { dress, fetched, held, paint, smooth, type Paint } from './gl';
+import { dress, fetched, held, noise, paint, smooth, type Paint } from './gl';
 import { ground } from './ground';
 import { moment, type Moment, type Shape } from './journey';
 import { apart, moonlit, shooting, type Name } from './night';
@@ -147,6 +147,12 @@ const MOON = 0.0125;
 /// The stars come out in the phone when the stage begins: how long it waits, and how long that takes, in seconds.
 const OUT = { after: 0.5, lasts: 2.2 };
 
+/// The moment of a page that is rehearsed, in seconds: everything that comes to it is on it by then.
+const TOLD = 7;
+
+/// How many lines the picture on the television has when it is seen from across the room.
+const AFAR = 540;
+
 /// The sky behind the journey: fixed, so the Milky Way always rises where the pages leave room for it.
 const ROUTE = { when: new Date('2026-12-28T00:00:00Z'), lat: 26, lon: -70, az: 285, alt: 10 };
 
@@ -182,6 +188,7 @@ export async function startStage(
   if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float'))
     throw new Error('no deep colours');
 
+  noise(gl);
   const full = gl.createVertexArray() as WebGLVertexArrayObject;
   gl.bindVertexArray(full);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -310,7 +317,7 @@ export async function startStage(
         picture('room.avif'),
         picture('room-night.avif', { mips: false }),
       ]);
-      return { draw, lights, dark, show: television(gl) };
+      return { draw, lights, dark, near: television(gl), far: television(gl) };
     }),
   };
   const needs: (keyof typeof parts)[][] = [
@@ -324,8 +331,12 @@ export async function startStage(
     ['field'],
     ['room', 'field', 'cliffs'],
   ];
+  let rehearse: ((page: number) => void) | undefined;
   const ready = async (page: number) => {
-    await Promise.all((needs[page] ?? []).map((name) => parts[name].come()));
+    const names = needs[page] ?? [];
+    const all = names.every((name) => parts[name].get());
+    await Promise.all(names.map((name) => parts[name].come()));
+    if (!all) rehearse?.(page);
   };
 
   const zone = start.zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -450,7 +461,8 @@ export async function startStage(
     named = list.length > 0;
   };
 
-  const draw = () => {
+  /// Draws the moment. In a rehearsal it is drawn where nobody sees it.
+  const draw = (rehearsal = false) => {
     const box = measure();
     const size: [number, number] = [Math.round(box.width * scale), Math.round(box.height * scale)];
     if (size[0] < 2 || size[1] < 2) return;
@@ -508,15 +520,16 @@ export async function startStage(
       part?.draw({ ...lune.ball, round: MOON, fade: made.sky.air }, part.skin, size);
     }
     const window: Pane = { x: 0, y: 0, width: box.ratio / 2, height: 0.5, round: 0 };
-    names(
-      turn,
-      how,
-      pane ?? (dark ? window : undefined),
-      pane ? lens : dark,
-      box.height,
-      box.width,
-      az / DEG
-    );
+    if (!rehearsal)
+      names(
+        turn,
+        how,
+        pane ?? (dark ? window : undefined),
+        pane ? lens : dark,
+        box.height,
+        box.width,
+        az / DEG
+      );
 
     if (made.land)
       land(
@@ -581,8 +594,9 @@ export async function startStage(
     const deep = parts.field.get();
     const home = parts.room.get();
     if (made.room && home) {
-      const tv = home.show;
-      const [w, h] = tv.begin(Math.min(size[1], 1080));
+      const close = made.room.tall * size[1] > AFAR;
+      const tv = close ? home.near : home.far;
+      const [w, h] = tv.begin(close ? Math.min(size[1], 1080) : AFAR);
       const shown = programme(at, told);
       if (deep && made.field && shown.field > 0)
         deep.draw(
@@ -612,7 +626,23 @@ export async function startStage(
         size
       );
     } else if (made.field) deep?.draw(made.field, deep.pictures, size, grain);
-    end.end(clock, made.light, full, pane, 0.9 * lens);
+    if (!rehearsal) end.end(clock, made.light, full, pane, 0.9 * lens);
+  };
+
+  /// Draws a page, and the way to it, once through a single pixel while another one stands. A graphics chip takes a
+  /// picture in and makes its programs ready only when they are first drawn, an iPhone a tenth of a second for the Webb
+  /// telescope, and the page would halt for it in the middle of its turn.
+  rehearse = (page) => {
+    if (stopped) return;
+    const [stood, since] = [at, told];
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(0, 0, 1, 1);
+    for (const place of [page - 0.4, page]) {
+      [at, told] = [place, TOLD];
+      draw(true);
+    }
+    gl.disable(gl.SCISSOR_TEST);
+    [at, told] = [stood, since];
   };
 
   const giveUp = () => {

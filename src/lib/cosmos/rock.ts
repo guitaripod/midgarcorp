@@ -11,6 +11,7 @@ uniform vec2 uSize, uAt;
 uniform float uRound, uSeed;
 uniform mat3 uTurn;
 uniform vec4 uCrater[${CRATERS}];
+uniform float uReach[${CRATERS}];
 out vec3 seat;
 out vec3 facing;
 out float hollow;
@@ -19,8 +20,9 @@ float high(vec3 n) {
   float h = (billow(n * 1.25 + uSeed, 3) - 0.44) * 0.62;
   h += (billow(n * 4.2 + uSeed * 2.0, 4) - 0.47) * 0.15;
   for (int i = 0; i < ${CRATERS}; i++) {
-    float d = acos(clamp(dot(n, uCrater[i].xyz), -1.0, 1.0)) / uCrater[i].w;
-    if (d > 1.9) continue;
+    float by = dot(n, uCrater[i].xyz);
+    if (by < uReach[i]) continue;
+    float d = acos(min(by, 1.0)) / uCrater[i].w;
     float bowl = d < 1.0 ? (d * d - 1.0) * 0.34 : 0.0;
     float rim = exp(-pow((d - 1.0) / 0.20, 2.0)) * 0.105;
     h += (bowl + rim) * uCrater[i].w;
@@ -165,6 +167,8 @@ export async function rock(gl: WebGL2RenderingContext, fine: number) {
       ];
     }).flat()
   );
+  /// How near to the middle of a crater its rim ends, as the cosine of the way there.
+  const reaches = craters.filter((_, i) => i % 4 === 3).map((wide) => Math.cos(1.9 * wide));
 
   return (
     list: Rock[],
@@ -180,6 +184,7 @@ export async function rock(gl: WebGL2RenderingContext, fine: number) {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform2f(made.at('uSize'), ...size);
     gl.uniform4fv(made.at('uCrater'), craters);
+    gl.uniform1fv(made.at('uReach'), reaches);
     gl.uniform3f(made.at('uSun'), ...sun);
     gl.uniform3f(made.at('uBlue'), ...blue);
     for (const how of list) {
