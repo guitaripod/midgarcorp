@@ -8,6 +8,7 @@ import { keyWay, Push, turned, turnTime } from '../../src/lib/tailscode-pager';
 import { empty, fill, reel } from '../../src/lib/tailscode-reel';
 import { goesToStore, wornOver } from '../../src/lib/tailscode-shell';
 import { pace, passing, scaleFor, stripFor, upright } from '../../src/lib/tailscode-lake';
+import { leadsTo } from '../../src/lib/tailscode-row';
 import { cut } from '../../src/lib/tailscode-still';
 
 /// Hands a push one event after another, `every` milliseconds apart, and says which ways it turned. The page
@@ -138,6 +139,23 @@ describe('a turn of the lake', () => {
       expect(pace(beat, 0.5, false) * beat).toBeLessThanOrEqual(1000 / 55);
       expect(pace(beat, 100, false) * beat).toBeLessThanOrEqual(34);
     }
+  });
+});
+
+describe('a row that is pushed sideways', () => {
+  const stands = [0, 300, 840, 1140, 1800];
+
+  it('leads to what does not show yet, and round to the other end from either', () => {
+    expect(leadsTo(1, 0, stands, 1000, 1500)).toBe(840);
+    expect(leadsTo(1, 840, stands, 1000, 1500)).toBe(1140);
+    expect(leadsTo(1, 1500, stands, 1000, 1500)).toBe(0);
+    expect(leadsTo(-1, 840, stands, 1000, 1500)).toBe(0);
+    expect(leadsTo(-1, 0, stands, 1000, 1500)).toBe(1500);
+  });
+
+  it('moves on even where one thing is wider than the row', () => {
+    expect(leadsTo(1, 0, [0, 900], 400, 1500)).toBe(340);
+    expect(leadsTo(-1, 900, [0, 900], 400, 1500)).toBe(560);
   });
 });
 
