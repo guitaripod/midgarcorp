@@ -20,6 +20,7 @@ import {
   played,
   rememberStopped,
   stoppedBefore,
+  thrifty,
   tiedUp,
   ties,
   tinge,
@@ -508,12 +509,31 @@ export function startStory(root = document.documentElement): boolean {
     const next = () => {
       if (current !== page) return;
       const [coming, before] = [pages[page + 1]?.take, pages[page - 1]?.take];
-      if (coming) fill(coming, 'auto');
+      if (coming) fill(coming, thrifty() ? 'metadata' : 'auto');
       if (before) fill(before, 'metadata');
     };
     if (take) fill(take, 'auto');
     if (!take || take.film.readyState > 3) next();
     else take.film.addEventListener('canplaythrough', next, { once: true });
+  };
+
+  /// Has the cosmos make ready what the pages further on need, one page after another while the window stands still, so
+  /// that nobody who turns quickly waits for it. A graphics chip makes a program in a tenth of a second, and the browser
+  /// shows nothing new meanwhile. The film that plays has the line first.
+  const goAhead = async (page: number) => {
+    if (thrifty()) return;
+    const others = [...pages.keys()].filter((i) => Math.abs(i - page) > 1);
+    others.sort((a, b) => Math.abs(a - page) - Math.abs(b - page) || b - a);
+    const film = pages[page].take?.film;
+    const loads = () => !!film && film.networkState === film.NETWORK_LOADING && film.readyState < 4;
+    for (const by of others) {
+      while (rests() < 180 || loads()) {
+        await new Promise((go) => setTimeout(go, 120));
+        if (current !== page) return;
+      }
+      await stage?.ready(by).catch(() => {});
+      if (current !== page) return;
+    }
   };
 
   /// Has the list of pages say which one this is.
@@ -531,10 +551,11 @@ export function startStory(root = document.documentElement): boolean {
     const beside = page === UNDER ? [pages.length - 1] : [page, page + 1, page - 1];
     const ready = (by: number) => () => pages[by] && void stage?.ready(by).catch(() => {});
     chores.take([
-      () => part(beside),
-      ...beside.flatMap((by) => [() => void warm(pages[by]), ready(by)]),
+      ...beside.flatMap((by) => [ready(by), () => void warm(pages[by])]),
       () => page !== UNDER && queue(page),
+      () => part(beside),
       () => stops[page]?.id !== 'time' && !still && years.hold(yearAt(0)),
+      () => page !== UNDER && void goAhead(page),
     ]);
     if (stops[page]?.id !== 'time') years.stop();
     else if (still) years.hold();

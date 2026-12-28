@@ -666,7 +666,27 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 
   :global(html[data-story]) .atlas {
     z-index: 4;
-    box-shadow: 0 0 6rem #000000b3;
+  }
+
+  :global(html[data-story]) .atlas:is(::before, ::after) {
+    --dusk:
+      rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.216) 25%, rgb(0 0 0 / 0.111) 50%, rgb(0 0 0 / 0.047) 75%,
+      transparent;
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 6rem;
+    pointer-events: none;
+  }
+
+  :global(html[data-story]) .atlas::before {
+    bottom: 100%;
+    background: linear-gradient(to top, var(--dusk));
+  }
+
+  :global(html[data-story]) .atlas::after {
+    top: 100%;
+    background: linear-gradient(to bottom, var(--dusk));
   }
 
   :global(html[data-story]) .shore {

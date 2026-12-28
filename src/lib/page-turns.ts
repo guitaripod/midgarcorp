@@ -48,6 +48,15 @@ export function rememberStopped(name: string, stopped: boolean) {
   }
 }
 
+/// Whether the visitor asked for little to be loaded, or has a line on which what is loaded ahead would hold up what they
+/// are looking at. Only some browsers say; the others count as neither.
+export function thrifty(): boolean {
+  const { connection } = navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  };
+  return !!connection?.saveData || /2g|3g/.test(connection?.effectiveType ?? '');
+}
+
 /// Writes a style of a part of the page, now or into the plan of a turn.
 export type Pen = (part: HTMLElement, name: string, value: string) => void;
 

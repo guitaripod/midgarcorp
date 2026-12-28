@@ -6,6 +6,7 @@ import cloudflare from '@astrojs/cloudflare';
 import { readFileSync, readdirSync } from 'node:fs';
 import { diagrams } from './src/lib/code-diagrams.mjs';
 import { isIndexable, lastmodByPath, postDates, withLastmod } from './src/lib/sitemap.mjs';
+import { wornStyles } from './src/lib/worn-styles.mjs';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
@@ -58,6 +59,7 @@ export default defineConfig({
       serialize: (item) => withLastmod(item, lastmods),
     }),
     tailwind({ applyBaseStyles: false }),
+    wornStyles(),
   ],
   output: 'hybrid',
   adapter: cloudflare({
