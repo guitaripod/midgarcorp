@@ -3,8 +3,8 @@
     {
       "id": "solar-beam",
       "name": "Solar Beam: James Webb Images",
-      "tagline": "The James Webb Telescope, on Every Screen",
-      "description": "A curated gallery of the James Webb Space Telescope's greatest images, each with its real caption, credit, distance and sky coordinates. Plus NASA's Astronomy Picture of the Day, near-Earth asteroid tracking and 4K wallpapers — free to download, with optional Premium.",
+      "tagline": "The whole of space, from where you stand",
+      "description": "A map of the night sky over you, moved by hand, with every launch and eclipse on its way, the asteroids passing right now and the James Webb Space Telescope's pictures at their true places among the stars. Free to download, with optional Premium.",
       "platforms": [
         "iPhone",
         "iPad",
@@ -18,9 +18,10 @@
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a5/ec/a9/a5eca993-0c89-0b5a-c234-da0229693df9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
       "primaryColor": "#F59E0B",
       "features": [
-        "Curated Webb image gallery",
-        "NASA Picture of the Day",
-        "Near-Earth asteroid tracker"
+        "Live map of the night sky",
+        "Countdowns to launches and eclipses",
+        "Every asteroid passing this week",
+        "Webb's pictures and NASA's Picture of the Day"
       ],
       "releaseDate": "2024-09-29T07:00:00Z"
     },
