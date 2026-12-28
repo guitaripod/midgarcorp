@@ -79,6 +79,46 @@ export const tour: Topic[] = [
     fine: 'Zooming never stops to load: a picture is soft for a moment, then sharp. In the film: ESO; NASA, ESA, CSA, STScI, J. DePasquale, A. Koekemoer, A. Pagan (STScI), CC BY 4.0.',
   },
   {
+    id: 'deep-space',
+    short: 'Deep space',
+    title: 'Fly to a nebula, then turn it around.',
+    lead: 'Every nebula, galaxy, cluster, star and constellation you fly to comes out of the sky as a body of its own. Turn it by hand while you read about it.',
+    plate: 'cliffs',
+    shots: [
+      {
+        name: 'phone-deep',
+        film: 'deep',
+        alt: 'The Orion Nebula on iPhone, turning by hand: a cloud of gas with a bright hollow in it, seen from the front and then from both sides, while the words below tell how it is built.',
+        says: 'The Orion Nebula, out of the sky and in your hand.',
+      },
+      {
+        name: 'phone-galaxy',
+        alt: 'The Whirlpool Galaxy on iPhone, tilted so that its spiral lies like a plate in space, over a page about how it is built.',
+        says: 'A galaxy is thinner than it looks. Tilt it.',
+      },
+      {
+        name: 'phone-figure',
+        alt: 'The constellation Orion on iPhone, turned to the side, so that its stars stand at their different distances and the figure comes apart.',
+        says: 'Orion, from beside: its stars are nowhere near each other.',
+      },
+    ],
+    points: [
+      {
+        head: 'It turns to what you read',
+        body: 'Each page has a few short parts: what it is, how it is built, how large it is, where it stands now. The object turns to show what each one tells.',
+      },
+      {
+        head: 'It says what is real',
+        body: 'The front is the photograph. Nobody has seen a nebula from behind, so every page ends with what is photographed and what is worked out.',
+      },
+      {
+        head: 'On every screen',
+        body: 'With a finger, a trackpad, a mouse, the Siri Remote, or a pinch in the air on Vision Pro.',
+      },
+    ],
+    fine: 'Any three are free on each device and stay yours; the rest are part of Premium. In the pictures: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team; NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA).',
+  },
+  {
     id: 'any-night',
     short: 'Any night',
     title: 'Turn the sky to any night.',
