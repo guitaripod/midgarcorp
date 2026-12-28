@@ -21,12 +21,12 @@ const TOOLS = [
     tagline: 'review it the second it ends',
     accent: '#619eeb',
     lines: [
-      'trim · crop · loop the selection',
-      'cut · 9:16 · webp · ≤10 MB',
+      'every frame, as you drag',
+      'see exactly where you cut',
       'H.264 + AAC-LC, upload-ready',
     ],
     stats: 'GTK4 · libmpv · NVENC · GPL-3.0 · cargo install recview',
-    picture: { file: 'recview-window.png', x: 690, y: 176, w: 440, h: 326 },
+    picture: { file: 'recview-window-frames.png', x: 690, y: 176, w: 440, h: 323 },
   },
   {
     slug: 'imago',

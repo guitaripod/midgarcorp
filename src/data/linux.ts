@@ -208,13 +208,13 @@ export const LINUX_SHOWCASE: Record<string, LinuxShowcase> = {
   },
   recview: {
     blurb:
-      'A GPU-accelerated review window for screen recordings: scrub a filmstrip timeline, trim, crop, export or discard. GTK4, libmpv and NVENC.',
+      'A GPU-accelerated review window for screen recordings: scrub every frame, see exactly where you cut, crop, export or discard. GTK4, libmpv and NVENC.',
     accent: '#3584e4',
     shot: {
       src: '/screenshots/linux/recview.webp',
-      w: 1080,
-      h: 800,
-      alt: 'recview reviewing a clip: filmstrip timeline with a waveform, trim handles and export controls',
+      w: 1280,
+      h: 940,
+      alt: 'recview trimming a clip: the frames either side of the cut, a filmstrip timeline, settings on the F-keys and export buttons',
       widths: [480, 960],
     },
     more: [],

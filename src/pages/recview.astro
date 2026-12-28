@@ -9,7 +9,7 @@ import { linuxApps } from '@data/linux';
 
 const site = 'https://midgarcorp.cc';
 const canonical = `${site}/recview/`;
-const ogImage = '/og/recview.png';
+const ogImage = '/og/recview.png?v=2';
 const accent = '#619EEB';
 
 const { seoTitle, metaDescription } = productPage('recview');
@@ -33,9 +33,9 @@ const firstClip = [
 
 const heroHighlights = [
   'Opens on its own when the recording stops',
-  'Scrub rides keyframes, settles frame-exact on release',
-  'Filmstrip + waveform timeline, selection loops as you refine it',
-  'Exports land upload-ready, with no HandBrake pass before posting',
+  'Every frame is ready to scrub, not only the keyframes',
+  'Shows the last frame you cut and the first one you keep',
+  'Format, size, quality and more on F2 to F9 or the wheel',
 ];
 
 const features = [
@@ -45,28 +45,28 @@ const features = [
     glyph: '●',
   },
   {
-    title: 'Scrub without waiting',
-    body: 'Dragging the playhead seeks on keyframes so the picture keeps up with your hand; letting go settles on the exact frame. Playback is libmpv rendered into a GTK4 GLArea with hardware decoding, so 4K stays smooth instead of pinning a core.',
+    title: 'Every frame, as you drag',
+    body: 'Recordings can go seconds between keyframes, so most players scrub either fast or right. recview decodes the clip into memory as it opens, about a second for 11 seconds of 4K60 on an RTX PRO 6000, and then shows the exact frame under your hand within milliseconds.',
     glyph: '⇄',
   },
   {
-    title: 'A timeline you can read',
-    body: '40 filmstrip thumbnails and the audio waveform drawn under them, so a cut can follow the sound. Hovering pops a thumbnail and timecode. Drag the in/out handles and the selection loops sample-exactly inside mpv while you refine it.',
-    glyph: '▤',
+    title: 'See where the cut lands',
+    body: 'Drag a trim handle and the frame at the cut fills the window, with the frames on either side of it above the handle: the one that goes and the one that stays. Trims are counted in frames, and every export except the lossless Cut keeps exactly that range.',
+    glyph: '✂︎',
   },
   {
-    title: 'Crop by dragging',
-    body: 'Draw a rectangle over the video with rule-of-thirds guides, move it, or pull any corner. It maps back through the letterbox to even-numbered source pixels, because every encoder here is 4:2:0.',
-    glyph: '⧉',
+    title: 'Settings on the F-keys',
+    body: 'Eight knobs sit above the buttons: format, size, frame rate, quality, size limit, shape, speed and sound. Press F2 to F9 for the next value, click one, or turn the wheel over it. F10 brings up eight more for the window itself.',
+    glyph: 'F',
   },
   {
-    title: 'Five ways out, all visible',
-    body: 'Cut copies the selection losslessly. 9:16 renders a vertical 1080×1920. WebP makes an animated copy. ≤10 MB sizes itself for a chat box. Save re-encodes trim and crop over the original and trashes the old file. No menus: they are buttons on the surface.',
-    glyph: '⇥',
+    title: 'The wheel does the fine work',
+    body: 'One notch is one frame over the picture or the timeline. Over a trim handle it moves the cut. With Ctrl it zooms the filmstrip and waveform from the whole clip down to a dozen frames, and with Shift it slides along.',
+    glyph: '↕',
   },
   {
     title: 'Upload-ready by default',
-    body: 'Every MP4 preset writes H.264 High in limited-range yuv420p with AAC-LC stereo at 48 kHz and +faststart, fitted inside 4K without upscaling, and starting at timestamp zero. X accepts AV1, Opus or a late timeline and then silently fails to process it, so nothing here emits one.',
+    body: 'Out of the box an export is H.264 High in limited-range yuv420p with AAC-LC stereo at 48 kHz and +faststart, fitted inside 4K without upscaling. X accepts an AV1 or Opus upload and then fails to process it, so AV1 is only written when you pick it.',
     glyph: '↑',
   },
 ];
@@ -74,24 +74,19 @@ const features = [
 const presets = [
   {
     label: 'Cut',
-    detail: 'stream copy · -avoid_negative_ts make_zero · instant, keyframe-accurate in-point',
+    detail: 'stream copy of the selection · instant · starts at the keyframe before the in-point',
   },
-  { label: '9:16', detail: 'NVENC H.264 · scale + centre crop to 1080×1920 · AAC-LC 160k' },
-  { label: 'WebP', detail: 'libwebp_anim · 24 fps · 900 px wide · looping, silent' },
-  {
-    label: '≤10 MB',
-    detail: 'NVENC H.264 CBR · bitrate solved from a 9.5 MiB budget · AAC-LC 96k',
-  },
-  {
-    label: 'Save',
-    detail: 'NVENC H.264 -cq 21 · fits inside 4K · replaces the original via trash',
-  },
+  { label: '9:16', detail: 'vertical 1080×1920 copy, centre-cropped' },
+  { label: 'WebP', detail: 'animated copy · 24 fps · up to 900 px wide · looping, silent' },
+  { label: '≤10 MB', detail: 'chat-sized copy · bitrate worked out from the running time' },
+  { label: 'Export', detail: 'a copy exactly as the knobs say' },
+  { label: 'Save', detail: 'the same, in place of the original, which goes to the trash' },
 ];
 
 const faq = [
   {
     q: 'Do I need an NVIDIA GPU?',
-    a: 'For three of the five exports, yes: Save, 9:16 and ≤10 MB encode with h264_nvenc and there is no software fallback. Cut is a stream copy and WebP goes through libwebp, so both run on any GPU. Playback uses mpv’s hwdec=auto-safe, which picks whatever your machine offers.',
+    a: 'To write H.264, HEVC or AV1, yes: those go through NVENC and there is no software fallback. Cut is a stream copy, and WebP and GIF are made on the CPU, so all three work on any GPU. Playback uses whatever decoder your machine offers, and without NVDEC the scrubbing frames are decoded on the CPU.',
   },
   {
     q: 'Does it work outside KDE and Wayland?',
@@ -103,11 +98,19 @@ const faq = [
   },
   {
     q: 'Is ≤10 MB a guarantee?',
-    a: 'It is a computed target, not an enforced ceiling: the bitrate is solved from a 9.5 MiB budget minus the audio, with a 300 kbps floor. Selections past roughly three and a half minutes hit that floor and come out larger.',
+    a: 'It is a computed target, not an enforced ceiling: the bitrate is solved from the running time to land about 6% under 10 MiB, and it never goes below 120 kbps. Selections past roughly six minutes hit that floor and come out larger. The Limit knob does the same sum for sizes up to 500 MB.',
   },
   {
     q: 'Is Cut frame-exact?',
-    a: 'No. It copies packets, so the in-point lands on the nearest preceding keyframe and the crop is ignored. That is the trade for an instant, generation-loss-free export. Use Save when the frame matters.',
+    a: 'No. It copies packets, so it starts at the keyframe before the in-point, and the crop and the knobs do not apply apart from removing the sound. Hovering the button shades how much earlier it would start. Use Export or Save when the frame matters.',
+  },
+  {
+    q: 'How much memory does the scrubbing take?',
+    a: 'Up to 192 MB, 1.5 GB or something in between: Preview memory is a knob. An 85-second 4K60 recording takes about 380 MB. A clip too long for the limit keeps every frame around the playhead and shows the nearest one it has further out, until you stop there. Nothing is written to disk.',
+  },
+  {
+    q: 'Does it remember my settings?',
+    a: 'Yes, all but shape and speed, which belong to one clip. They live in ~/.config/recview/config, a text file that lists the possible values beside each setting.',
   },
   {
     q: 'What happens to the original when I hit Save?',
@@ -196,13 +199,13 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
         </div>
 
         <img
-          src="/recview-window.png"
-          width="1080"
-          height="800"
+          src="/recview-window-frames.png"
+          width="1280"
+          height="940"
           loading="eager"
           decoding="async"
           class="w-full max-w-2xl rounded-sm border border-paper-border dark:border-term-border lg:max-w-none"
-          alt="The recview window: a video preview with a hover thumbnail, a filmstrip and waveform timeline with the trim selection highlighted, and a row of Discard, Cut, 9:16, WebP, ≤10 MB and Save buttons."
+          alt="The recview window with a trim handle being dragged: the frame at the cut on screen, the frames either side of it above the handle, a filmstrip timeline, a row of settings on F2 to F9, and the Discard, Cut, 9:16, WebP, ≤10 MB, Export and Save buttons."
         />
       </div>
     </header>
@@ -235,8 +238,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
           ))
         }
         <p class="pt-2">
-          <span class="text-paper-text dark:text-term-text font-semibold">Every MP4:</span> H.264 High
-          · yuv420p limited range · bt709 · AAC-LC 48 kHz stereo ·
+          <span class="text-paper-text dark:text-term-text font-semibold">MP4 as it starts:</span> H.264
+          High · yuv420p limited range · bt709 · AAC-LC 48 kHz stereo ·
           <code class="text-paper-green dark:text-term-green">+faststart</code>
         </p>
       </div>
@@ -247,15 +250,26 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [structuredData] };
       <div class="term-frame p-5 sm:p-6 text-sm text-paper-muted dark:text-term-muted space-y-2">
         <p>
           <span class="text-paper-text dark:text-term-text font-semibold">Transport:</span> Space or
-          K play · ←/→ one second · Shift+←/→ or , . one frame · J/L slower, faster
+          K play · wheel, Shift+←/→ or , . one frame · ←/→ jump · Home / End ends of the selection ·
+          J/L slower, faster
         </p>
         <p>
-          <span class="text-paper-text dark:text-term-text font-semibold">Edit:</span> I / O trim to
-          the playhead · C crop · R reset · M mute
+          <span class="text-paper-text dark:text-term-text font-semibold">Edit:</span> I / O first and
+          last frame to keep · wheel over a handle moves the cut · C crop · R reset · M mute
         </p>
         <p>
-          <span class="text-paper-text dark:text-term-text font-semibold">Out:</span> Ctrl+S or Enter
-          save · P copy the frame as PNG · Ctrl+C copy the file · X or Delete discard
+          <span class="text-paper-text dark:text-term-text font-semibold">Timeline:</span> Ctrl+wheel
+          or + − zoom · Shift+wheel slide · 0 whole clip
+        </p>
+        <p>
+          <span class="text-paper-text dark:text-term-text font-semibold">Settings:</span> F2 to F9 next
+          value, Shift for the previous · hold one and turn the wheel to run through · F10 window settings,
+          then hidden
+        </p>
+        <p>
+          <span class="text-paper-text dark:text-term-text font-semibold">Out:</span> F12 or E export
+          a copy · Ctrl+S or Enter save · P copy the frame as PNG · Ctrl+C copy the file · X or Delete
+          discard
         </p>
       </div>
     </section>

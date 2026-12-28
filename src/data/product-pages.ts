@@ -28,7 +28,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
     name: 'recview',
     seoTitle: 'recview: review a screen recording the second it ends',
     metaDescription:
-      'A GTK4 review window that opens when a capture stops: scrub on the GPU, trim, crop, export upload-ready H.264 or bin it. Built for gpu-screen-recorder.',
+      'A GTK4 review window that opens when a capture stops: scrub every frame, trim, crop, export upload-ready H.264 or bin it. Built for gpu-screen-recorder.',
   },
   {
     slug: 'imago',
