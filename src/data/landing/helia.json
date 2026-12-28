@@ -25,17 +25,17 @@
   "features": [
     {
       "title": "Sunscreen, on time",
-      "body": "The first reminder comes when the UV index reaches 3. While the sun is strong another one follows every two hours. They are set seven days ahead, so they also come on days you don't open Helia.",
+      "body": "The first reminder comes when the UV index reaches 3. While the sun is strong another one follows every two hours. They are set seven days ahead, so they also come on days you don't open Helia. Tap once when yours is on, and the two hours count from that moment.",
       "glyph": "◉"
     },
     {
       "title": "The UV index, hour by hour",
-      "body": "See where it stands now, when it peaks, the next five days and the hours when your skin needs protection. A widget keeps the same chart on your Home Screen and Lock Screen.",
+      "body": "See where it stands now, when it peaks and the hours when your skin needs protection, for today and for each day of the week ahead. A widget keeps the same chart on your Home Screen and Lock Screen.",
       "glyph": "▰"
     },
     {
       "title": "How long you can stay",
-      "body": "Your skin type, the UV index and the real sky become one number: the minutes you have today. It counts down while you are outside, and it rounds toward caution.",
+      "body": "Your skin type, the UV index and the real sky become one number: the minutes you have today. It counts down while you are outside, and it rounds toward caution. Tomorrow's number is there too, and Pro shows the whole week.",
       "glyph": "✶"
     },
     {
@@ -81,11 +81,11 @@
   "faq": [
     {
       "q": "Is Helia really free?",
-      "a": "Yes. The UV index hour by hour, the widgets, the sunscreen reminders, your minutes in the sun and the session countdown are free forever, with no sign-up and no trial clock. Protecting your skin is never behind the paywall. Pro adds the coaching: morning light, the vitamin D plan, a map of your sessions, history and trends, and the science coach."
+      "a": "Yes. The UV index hour by hour, the widgets, the sunscreen reminders, your minutes in the sun and the session countdown are free forever, with no sign-up and no trial clock. Protecting your skin is never behind the paywall. Pro adds the coaching: your minutes for the whole week, morning light, the vitamin D plan, a map of your sessions, history and trends, and the science coach."
     },
     {
       "q": "How often should I reapply sunscreen, and what does Helia do?",
-      "a": "The usual advice is every two hours, and sooner after swimming or sweating. Helia tells you when the UV index reaches 3 and it is time for the first layer, then reminds you every two hours for as long as the sun stays strong. You turn it on under Settings, Reminders."
+      "a": "The usual advice is every two hours, and sooner after swimming or sweating. Helia tells you when the UV index reaches 3 and it is time for the first layer, then reminds you every two hours for as long as the sun stays strong. You turn it on under Settings, Reminders. When you tap that your sunscreen is on, the two hours start from that moment instead."
     },
     {
       "q": "How does Helia know how long I can stay in the sun?",
@@ -97,7 +97,7 @@
     },
     {
       "q": "What does Helia Pro cost?",
-      "a": "Pro is $9.99 a year or $1.99 a month, with a one-time $29.99 lifetime option that never renews. It unlocks the light and vitamin D plan, morning light timing, the Sun Atlas, history and trends, and the science coach. Cancel anytime in your Apple Account settings."
+      "a": "Pro is $9.99 a year or $1.99 a month, with a one-time $29.99 lifetime option that never renews. It unlocks your minutes in the sun for every day of the week, the light and vitamin D plan, morning light timing, the Sun Atlas, history and trends, and the science coach. Cancel anytime in your Apple Account settings."
     },
     {
       "q": "Is Helia trying to give me a tan?",
@@ -143,9 +143,9 @@
       "title": "Free",
       "price": "$0",
       "items": [
-        "The UV index hour by hour, in the app and as widgets",
+        "The UV index hour by hour for the week ahead, in the app and as widgets",
         "Sunscreen and cover-up reminders",
-        "Your minutes in the sun, with hands-free tracking and a countdown",
+        "Your minutes in the sun today and tomorrow, with hands-free tracking and a countdown",
         "71 short articles with their sources",
         "No sign-up"
       ]
@@ -154,6 +154,7 @@
       "title": "Helia Pro",
       "price": "$1.99/mo · $9.99/yr · $29.99 once",
       "items": [
+        "Your minutes in the sun for every day of the week",
         "Morning light timing and the yearly vitamin D plan",
         "The Sun Atlas: every session and walk on one map",
         "History and trends over weeks and seasons",
