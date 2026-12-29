@@ -262,22 +262,16 @@ async function generate(app) {
 
   // icon
   let cursorY = contentTop + 46;
-  const iconAbs = app.iconLocal && path.join(root, 'public', app.iconLocal.replace(/^\//, ''));
+  const iconAbs = path.join(root, 'public', 'solid', `${app.slug}.webp`);
   let textX = padX;
-  if (iconAbs && fs.existsSync(iconAbs)) {
+  if (fs.existsSync(iconAbs)) {
     const icon = await loadShotPng(iconAbs);
-    const isz = 88;
+    const isz = 104;
     ctx.save();
     ctx.shadowColor = accent;
     ctx.shadowBlur = 30;
-    roundRectPath(ctx, padX, cursorY, isz, isz, 20);
-    ctx.clip();
-    ctx.drawImage(icon, padX, cursorY, isz, isz);
+    ctx.drawImage(icon, padX - 4, cursorY - 8, isz, isz);
     ctx.restore();
-    ctx.strokeStyle = BORDER;
-    ctx.lineWidth = 1;
-    roundRectPath(ctx, padX, cursorY, isz, isz, 20);
-    ctx.stroke();
     textX = padX + isz + 22;
   }
 

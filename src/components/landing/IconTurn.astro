@@ -1,0 +1,211 @@
+---
+import AppIcon from './AppIcon.astro';
+import { solidTurn, type LandingApp } from '../../data/landing';
+
+export interface Props {
+  app: LandingApp;
+  displayWidths: [number] | [number, number];
+  priority?: boolean;
+  class?: string;
+}
+
+const { app, displayWidths, priority = false, class: className } = Astro.props as Props;
+
+const largest = Math.max(...displayWidths);
+const sheet = solidTurn(app.slug);
+---
+
+{
+  app.iconSolid && (
+    <span class:list={['icon-turn', className]} data-sheet={sheet}>
+      <AppIcon
+        src={app.iconSolid}
+        width={largest}
+        height={largest}
+        displayWidths={displayWidths}
+        priority={priority}
+        class="icon-turn__still"
+      />
+    </span>
+  )
+}
+
+<style>
+  .icon-turn {
+    position: relative;
+    display: block;
+    flex: none;
+    filter: drop-shadow(0 0.75rem 1.1rem color-mix(in srgb, var(--accent, #000) 38%, transparent));
+  }
+
+  .icon-turn :global(.icon-turn__still) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  .icon-turn.is-ready {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .icon-turn.is-held {
+    cursor: grabbing;
+  }
+
+  .icon-turn.is-turned :global(.icon-turn__still) {
+    visibility: hidden;
+  }
+
+  .icon-turn :global(.icon-turn__sheet) {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    background-size: 600% 600%;
+  }
+
+  .icon-turn.is-turned :global(.icon-turn__sheet) {
+    visibility: visible;
+  }
+</style>
+
+<script>
+  /// The sheet `tools/icons/build.py` renders: half a turn in 36 steps, six in a row. Both sides of an
+  /// icon carry its drawing, so after half a turn it stands as it did at the start.
+  const STEPS = 36;
+  const ACROSS = 6;
+  const HALF_TURN_MS = 1200;
+  const SETTLE_MS = 700;
+
+  const slowAtBothEnds = (at: number) => (at < 0.5 ? 4 * at ** 3 : 1 - (2 - 2 * at) ** 3 / 2);
+  const slowAtTheEnd = (at: number) => 1 - (1 - at) ** 3;
+
+  /// An icon that turns around once when it is first seen or pointed at, and with the finger that
+  /// drags it.
+  class IconTurn {
+    private angle = 0;
+    private frame = 0;
+    private ready?: Promise<boolean>;
+    private readonly sheet = document.createElement('span');
+
+    constructor(private readonly home: HTMLElement) {
+      this.sheet.className = 'icon-turn__sheet';
+      home.addEventListener('dragstart', (event) => event.preventDefault());
+      home.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') this.turnOnce();
+      });
+      home.addEventListener('pointerdown', (event) => this.hold(event));
+    }
+
+    async turnOnce() {
+      if ((await this.load()) && !this.frame && !this.home.classList.contains('is-held')) {
+        this.glide(this.nearest(this.angle) + STEPS, HALF_TURN_MS, slowAtBothEnds);
+      }
+    }
+
+    private load(): Promise<boolean> {
+      this.ready ??= (async () => {
+        const picture = new Image();
+        picture.src = this.home.dataset.sheet ?? '';
+        try {
+          await picture.decode();
+        } catch {
+          return false;
+        }
+        this.sheet.style.backgroundImage = `url("${picture.src}")`;
+        this.home.append(this.sheet);
+        this.home.classList.add('is-ready');
+        return true;
+      })();
+      return this.ready;
+    }
+
+    private async hold(event: PointerEvent) {
+      if (event.button !== 0 || !(await this.load())) return;
+      this.stop();
+      const { home } = this;
+      const perPixel = STEPS / home.offsetWidth;
+      const start = { across: event.clientX, angle: this.angle };
+      let last = { across: event.clientX, at: event.timeStamp };
+      let speed = 0;
+      const drag = (move: PointerEvent) => {
+        if (move.pointerId !== event.pointerId) return;
+        const passed = Math.max(move.timeStamp - last.at, 1);
+        speed = 0.6 * speed + 0.4 * ((move.clientX - last.across) / passed);
+        last = { across: move.clientX, at: move.timeStamp };
+        this.show(start.angle + (move.clientX - start.across) * perPixel);
+      };
+      const letGo = (end: PointerEvent) => {
+        if (end.pointerId !== event.pointerId) return;
+        home.classList.remove('is-held');
+        window.removeEventListener('pointermove', drag);
+        window.removeEventListener('pointerup', letGo);
+        window.removeEventListener('pointercancel', letGo);
+        const isTap = Math.abs(end.clientX - start.across) < 4;
+        const far = isTap ? STEPS : speed * 220 * perPixel;
+        this.glide(this.nearest(this.angle + far), isTap ? HALF_TURN_MS : SETTLE_MS, slowAtTheEnd);
+      };
+      home.classList.add('is-held');
+      window.addEventListener('pointermove', drag);
+      window.addEventListener('pointerup', letGo);
+      window.addEventListener('pointercancel', letGo);
+    }
+
+    private nearest(angle: number): number {
+      return Math.round(angle / STEPS) * STEPS;
+    }
+
+    private glide(to: number, within: number, ease: (at: number) => number) {
+      this.stop();
+      const from = this.angle;
+      const began = performance.now();
+      const step = (now: number) => {
+        const at = Math.min(Math.max((now - began) / within, 0), 1);
+        this.show(from + (to - from) * ease(at));
+        this.frame = at < 1 ? requestAnimationFrame(step) : 0;
+      };
+      this.frame = requestAnimationFrame(step);
+    }
+
+    private stop() {
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+
+    private show(angle: number) {
+      this.angle = angle;
+      const step = ((Math.round(angle) % STEPS) + STEPS) % STEPS;
+      const share = 100 / (ACROSS - 1);
+      this.sheet.style.backgroundPosition = `${(step % ACROSS) * share}% ${Math.floor(step / ACROSS) * share}%`;
+      this.home.classList.toggle('is-turned', step !== 0);
+    }
+  }
+
+  /// Turns each icon the first time it is in view, once the page itself has loaded, unless the visitor
+  /// is saving data.
+  function greet(icons: Map<Element, IconTurn>) {
+    const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saving) return;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          seen.unobserve(entry.target);
+          icons.get(entry.target)?.turnOnce();
+        }
+      },
+      { threshold: 1 }
+    );
+    icons.forEach((_, home) => seen.observe(home));
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const homes = [...document.querySelectorAll<HTMLElement>('.icon-turn[data-sheet]')];
+    const icons = new Map<Element, IconTurn>(homes.map((home) => [home, new IconTurn(home)]));
+    const start = () => setTimeout(() => greet(icons), 600);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+</script>

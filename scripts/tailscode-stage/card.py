@@ -26,11 +26,12 @@ TOLD = """async () => {
   await still.decode();
 }"""
 DRESS = """
-  .bar nav, .bar > .get, .round, .rail, [data-rail], [data-hush], .words > :not(.headline), .cue, .pin
+  .bar nav, .bar > .get, .round, .rail, [data-rail], [data-hush], .words > :not(.headline), .cue, .pin,
+  astro-dev-toolbar
     { display: none !important }
   html .bar { padding: 2.6rem 3.5rem !important; background: none !important }
   .mark { font-size: 2rem !important }
-  .mark img { width: 3.25rem !important; height: 3.25rem !important; border-radius: 0.8rem !important }
+  .mark img { width: 3.25rem !important; height: 3.25rem !important }
   .mark a { height: 3.25rem !important }
   .set { --phone: 46.5rem !important }
   .words { top: 11rem !important; left: 3.5rem !important; width: 44rem !important }

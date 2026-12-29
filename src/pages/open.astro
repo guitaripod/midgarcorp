@@ -431,9 +431,9 @@ const link =
         familyApps.map((app) => (
           <li>
             <a href={`/${app.slug}/`} aria-label={app.shortName} title={app.shortName}>
-              {app.iconLocal && (
+              {app.iconSolid && (
                 <AppIcon
-                  src={app.iconLocal}
+                  src={app.iconSolid}
                   width={44}
                   height={44}
                   displayWidths={[44]}
@@ -1213,9 +1213,6 @@ const link =
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    border-radius: 0.65rem;
-    border: 1px solid var(--oh-border);
-    object-fit: cover;
   }
 
   @media (min-width: 52rem) {

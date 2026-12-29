@@ -38,6 +38,9 @@ export interface LandingFacts {
   sellerName?: string;
   icon?: string | null;
   iconLocal?: string;
+  /// The app's icon modelled in 3D by `tools/icons`, on a clear ground: what the pages show. The flat
+  /// `iconLocal` stays what the App Store shows, for structured data.
+  iconSolid?: string;
   marketingUrl?: string | null;
   supportUrl?: string | null;
   keywords?: string;
@@ -177,6 +180,7 @@ function landingAppFrom(committed: LandingFacts): LandingApp {
   return {
     ...current,
     iconLocal: current.iconLocal && screenshotUrl(current.iconLocal),
+    iconSolid: solidUrl(current.slug) ?? (current.iconLocal && screenshotUrl(current.iconLocal)),
     description: withoutTrialOffers(current.description),
     content: contentBySlug[committed.slug],
   };
@@ -192,8 +196,8 @@ export function getLandingApp(slug: string): LandingApp | undefined {
   return landingApps.find((a) => a.slug === slug);
 }
 
-/// The address of a picture or clip in `public/screenshots` or `public/duo`, with a revision taken
-/// from its bytes.
+/// The address of a picture or clip in `public/screenshots`, `public/duo` or `public/solid`, with a
+/// revision taken from its bytes.
 ///
 /// Those names are stable (`<device>-<n>.webp`, `icon.webp`) and caches keep them, `/screenshots`
 /// for a week (`_headers`), so a file replaced in place would go on showing the old one.
@@ -203,6 +207,17 @@ export function screenshotUrl(src: string): string {
   const revision = (pictureRevisions as Record<string, string>)[src.replace(/@\d+(?=\.\w+$)/, '')];
   if (!revision) throw new Error(`${src} is not in picture-revisions.json`);
   return `${src}?v=${revision}`;
+}
+
+/// The modelled icon of an app or of a site the links page leads to, if it has one.
+export function solidUrl(name: string): string | undefined {
+  const src = `/solid/${name}.webp`;
+  return src in pictureRevisions ? screenshotUrl(src) : undefined;
+}
+
+/// The sheet an app's modelled icon turns around with, if it has one.
+export function solidTurn(slug: string): string | undefined {
+  return solidUrl(`turn/${slug}`);
 }
 
 export const DEVICE_LABELS: Record<string, string> = {

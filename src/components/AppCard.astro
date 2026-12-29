@@ -101,11 +101,11 @@ const srcset = iconSrcset(app.icon);
         <img
           src={app.icon}
           srcset={srcset}
-          sizes={srcset ? '(min-width: 640px) 80px, 64px' : undefined}
+          sizes={srcset ? '88px' : undefined}
           alt={`${app.name} icon`}
           width="512"
           height="512"
-          class="app-card__icon rounded-lg border border-paper-border dark:border-term-border"
+          class="app-card__icon"
           loading="lazy"
           decoding="async"
         />
@@ -273,8 +273,8 @@ const srcset = iconSrcset(app.icon);
 
   .app-card__icon {
     flex-shrink: 0;
-    width: clamp(3.5rem, 17cqi, 5rem);
-    height: clamp(3.5rem, 17cqi, 5rem);
+    width: clamp(4rem, 19cqi, 5.5rem);
+    height: clamp(4rem, 19cqi, 5.5rem);
   }
 
   .app-card__media :global(.app-shots[data-orientation='portrait'] .shot) {

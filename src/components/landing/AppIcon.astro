@@ -19,13 +19,17 @@ const {
   class: className,
 } = Astro.props as Props;
 
-/// `src` stays the 512px original, for a browser without srcset.
+/// `src` stays the full-size original, for a browser without srcset.
 const srcset = iconSrcset(src);
 const sizes = srcset
   ? displayWidths.length === 2
     ? `(min-width: 640px) ${displayWidths[1]}px, ${displayWidths[0]}px`
     : `${displayWidths[0]}px`
   : undefined;
+
+/// An app without a modelled icon in `public/solid` yet shows the store's square one, which needs its
+/// corners cut here.
+const isSquare = !src.startsWith('/solid/');
 ---
 
 <img
@@ -38,5 +42,5 @@ const sizes = srcset
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
   decoding="async"
-  class={className}
+  class:list={[className, isSquare && 'rounded-[22.5%]']}
 />

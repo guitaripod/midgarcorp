@@ -121,7 +121,7 @@ const cardHighlights = ({ highlights }: LandingApp['content']): string[] =>
 /// An app with a landing page speaks with that page's copy, which is kept in step with each
 /// release, rather than the store listing's opening lines or the fetcher's fallback features.
 /// The curated price beats the iTunes price, which lags a price change by hours, and the
-/// self-hosted icon beats the remote 512px artwork.
+/// modelled icon beats the remote 512px artwork.
 function storeEntry(app: StoreApp, now: Date): AppEntry {
   const id = trackIdFor(app.appStoreUrl);
   const landing = id ? landingByTrack.get(id) : undefined;
@@ -135,7 +135,7 @@ function storeEntry(app: StoreApp, now: Date): AppEntry {
         platforms: landing.platforms,
         primaryColor: landing.content.accentColor || landing.primaryColor,
         price: landing.price,
-        icon: landing.iconLocal ?? app.icon,
+        icon: landing.iconSolid ?? app.icon,
       }
     : app;
   return entryFor(card, landing, now);
@@ -154,7 +154,7 @@ function landingEntry(landing: LandingApp, now: Date): AppEntry {
       category: landing.category ?? 'App',
       price: landing.price,
       appStoreUrl: landing.githubUrl ?? '',
-      icon: landing.iconLocal ?? landing.icon ?? '',
+      icon: landing.iconSolid ?? landing.icon ?? '',
       primaryColor: landing.primaryColor,
       features: cardHighlights(landing.content),
       releaseDate: landing.releaseDate,

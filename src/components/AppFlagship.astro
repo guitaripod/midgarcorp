@@ -49,11 +49,11 @@ const linkClass =
       <img
         src={app.icon}
         srcset={srcset}
-        sizes={srcset ? '72px' : undefined}
+        sizes={srcset ? '(min-width: 640px) 112px, 80px' : undefined}
         alt={`${title} icon`}
-        width="72"
-        height="72"
-        class="w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] rounded-xl border border-paper-border dark:border-term-border flex-shrink-0"
+        width="112"
+        height="112"
+        class="h-20 w-20 flex-shrink-0 sm:h-28 sm:w-28"
         loading="lazy"
         decoding="async"
       />

@@ -106,9 +106,9 @@ const still = `/rings/${pass.slug}.jpg`;
             />
           </video>
           {
-            app.iconLocal && (
+            app.iconSolid && (
               <AppIcon
-                src={app.iconLocal}
+                src={app.iconSolid}
                 width={160}
                 height={160}
                 displayWidths={[80, 128]}
@@ -348,9 +348,8 @@ const still = `/rings/${pass.slug}.jpg`;
     width: 16.5%;
     height: auto;
     aspect-ratio: 1;
-    border-radius: 22.5%;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 60px color-mix(in srgb, var(--own) 35%, transparent);
+    filter: drop-shadow(0 0 1.6rem color-mix(in srgb, var(--own) 35%, transparent));
   }
 
   .words {

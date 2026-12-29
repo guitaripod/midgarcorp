@@ -5,7 +5,7 @@ import GitHubStats from '../components/GitHubStats.astro';
 import GamerProfile from '../components/GamerProfile.astro';
 import TraktStatus from '../components/TraktStatus.astro';
 import AppIcon from '../components/landing/AppIcon.astro';
-import { getLandingApp } from '../data/landing';
+import { getLandingApp, solidUrl } from '../data/landing';
 import { appStats } from '../data/apps';
 import openSourceData from '../data/opensource.json';
 import { listed } from '../utils/listed';
@@ -16,8 +16,7 @@ const links = [
     title: 'GitHub',
     url: 'https://github.com/guitaripod',
     description: `${openSourceData.projects.length} open source projects across Go, Swift, Rust, and more`,
-    iconPath: '/icons/github.svg',
-    brandColor: '#181717',
+    icon: solidUrl('github')!,
     size: 'large',
     widget: 'github',
     priority: 1,
@@ -26,8 +25,7 @@ const links = [
     title: 'Last.fm',
     url: 'https://www.last.fm/user/guitaripod/library/artists',
     description: 'My music listening history',
-    iconPath: '/icons/lastfm.svg',
-    brandColor: '#D51007',
+    icon: solidUrl('lastfm')!,
     size: 'large',
     widget: 'lastfm',
     priority: 2,
@@ -36,8 +34,7 @@ const links = [
     title: 'App Store',
     url: APP_STORE_DEVELOPER_URL,
     description: `${appStats.storeCount} published apps for ${listed(appStats.platforms.filter((platform) => platform !== 'Linux'))}`,
-    iconPath: '/icons/appstore.svg',
-    brandColor: '#0D84FF',
+    icon: solidUrl('appstore')!,
     size: 'medium',
     priority: 5,
   },
@@ -45,8 +42,7 @@ const links = [
     title: 'YouTube',
     url: 'https://youtube.com/@guitaripod',
     description: 'Videos about stuff that I would want to watch.',
-    iconPath: '/icons/youtube.svg',
-    brandColor: '#FF0000',
+    icon: solidUrl('shorts')!,
     size: 'medium',
     priority: 7,
   },
@@ -54,8 +50,7 @@ const links = [
     title: 'X (Twitter)',
     url: 'https://x.com/guitaripod',
     description: 'Builds, launches, and unfiltered takes.',
-    iconPath: '/icons/x.svg',
-    brandColor: '#000000',
+    icon: solidUrl('x')!,
     size: 'medium',
     priority: 8,
   },
@@ -63,8 +58,7 @@ const links = [
     title: 'Twitch',
     url: 'https://twitch.tv/guitaripod',
     description: 'Live coding and gaming streams',
-    iconPath: '/icons/twitch.svg',
-    brandColor: '#9146FF',
+    icon: solidUrl('twitch')!,
     size: 'medium',
     priority: 9,
   },
@@ -102,8 +96,6 @@ const cruciblePlatforms = listed(crucible?.platforms ?? ['iPhone', 'iPad', 'Appl
             const spanClass =
               link.size === 'large' ? 'md:col-span-1 lg:col-span-2' : 'md:col-span-1 lg:col-span-1';
             const padding = link.widget ? 'p-6' : 'p-5';
-            const chipBorder =
-              link.brandColor === '#000000' ? 'dark:border dark:border-term-border' : '';
 
             return (
               <a
@@ -113,19 +105,14 @@ const cruciblePlatforms = listed(crucible?.platforms ?? ['iPhone', 'iPad', 'Appl
                 class={`${spanClass} group relative flex flex-col ${padding} term-frame term-frame-hover overflow-hidden`}
               >
                 <div class="relative flex flex-col h-full">
-                  <div class="flex items-start gap-4 mb-3">
-                    <div
-                      class={`flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-sm ${chipBorder}`}
-                      style={`background-color: ${link.brandColor};`}
-                    >
-                      <img
-                        src={link.iconPath}
-                        alt={`${link.title} icon`}
-                        class="w-6 h-6"
-                        style="filter: brightness(0) saturate(100%) invert(100%);"
-                        loading="lazy"
-                      />
-                    </div>
+                  <div class="flex items-center gap-4 mb-3">
+                    <AppIcon
+                      src={link.icon}
+                      width={56}
+                      height={56}
+                      displayWidths={[56]}
+                      class="h-14 w-14 flex-shrink-0"
+                    />
                     <div class="flex-1">
                       <h2 class="text-lg font-semibold text-paper-text dark:text-term-text group-hover:text-paper-green dark:group-hover:text-term-green transition-colors flex items-center gap-2">
                         {link.title}
@@ -170,30 +157,27 @@ const cruciblePlatforms = listed(crucible?.platforms ?? ['iPhone', 'iPad', 'Appl
         class="md:col-span-2 lg:col-span-4 relative flex flex-col p-6 term-frame term-frame-hover overflow-hidden"
       >
         <div class="flex flex-wrap items-start gap-x-4 gap-y-3 mb-3">
-          <div class="relative flex-shrink-0 w-12 h-12">
+          <div class="relative h-14 w-14 flex-shrink-0">
             {
-              crucible?.iconLocal && (
+              crucible?.iconSolid && (
                 <AppIcon
-                  src={crucible.iconLocal}
-                  width={48}
-                  height={48}
-                  displayWidths={[48]}
-                  class="w-12 h-12 rounded-[0.8rem] border border-paper-border dark:border-term-border object-cover"
+                  src={crucible.iconSolid}
+                  width={56}
+                  height={56}
+                  displayWidths={[56]}
+                  class="h-14 w-14"
                 />
               )
             }
-            <div
-              class="absolute -bottom-1.5 -right-1.5 w-6 h-6 flex items-center justify-center rounded-full bg-[#ED1C24] ring-2 ring-paper-panel dark:ring-term-panel"
-              title="Scrobbled to Trakt"
-            >
-              <img
-                src="/icons/trakt.svg"
-                alt="Trakt"
-                class="w-3.5 h-3.5"
-                style="filter: brightness(0) saturate(100%) invert(100%);"
-                loading="lazy"
+            <span class="absolute -bottom-1.5 -right-1.5" title="Scrobbled to Trakt">
+              <AppIcon
+                src={solidUrl('trakt')!}
+                width={28}
+                height={28}
+                displayWidths={[28]}
+                class="h-7 w-7"
               />
-            </div>
+            </span>
           </div>
           <div class="flex-1 min-w-[12rem]">
             <h2 class="text-lg font-semibold text-paper-text dark:text-term-text">
@@ -245,26 +229,22 @@ const cruciblePlatforms = listed(crucible?.platforms ?? ['iPhone', 'iPad', 'Appl
       <div
         class="md:col-span-2 lg:col-span-4 group relative flex flex-col p-6 term-frame term-frame-hover overflow-hidden"
       >
-        <div class="flex items-start gap-4 mb-3">
+        <div class="flex items-center gap-4 mb-3">
           <div class="flex items-center -space-x-2 flex-shrink-0">
-            <div class="w-12 h-12 flex items-center justify-center rounded-sm bg-[#00adee]">
-              <img
-                src="/icons/steam.svg"
-                alt="Steam icon"
-                class="w-6 h-6"
-                style="filter: brightness(0) saturate(100%) invert(100%);"
-                loading="lazy"
-              />
-            </div>
-            <div class="w-12 h-12 flex items-center justify-center rounded-sm bg-[#c5a253]">
-              <img
-                src="/icons/retroachievements.svg"
-                alt="RetroAchievements icon"
-                class="w-6 h-6"
-                style="filter: brightness(0) saturate(100%) invert(100%);"
-                loading="lazy"
-              />
-            </div>
+            <AppIcon
+              src={solidUrl('steam')!}
+              width={56}
+              height={56}
+              displayWidths={[56]}
+              class="h-14 w-14"
+            />
+            <AppIcon
+              src={solidUrl('retroachievements')!}
+              width={56}
+              height={56}
+              displayWidths={[56]}
+              class="h-14 w-14"
+            />
           </div>
           <div class="flex-1">
             <h2
@@ -287,8 +267,6 @@ const cruciblePlatforms = listed(crucible?.platforms ?? ['iPhone', 'iPad', 'Appl
             const spanClass =
               link.size === 'large' ? 'md:col-span-1 lg:col-span-2' : 'md:col-span-1 lg:col-span-1';
             const padding = link.widget ? 'p-6' : 'p-5';
-            const chipBorder =
-              link.brandColor === '#000000' ? 'dark:border dark:border-term-border' : '';
 
             return (
               <a
@@ -298,19 +276,14 @@ const cruciblePlatforms = listed(crucible?.platforms ?? ['iPhone', 'iPad', 'Appl
                 class={`${spanClass} group relative flex flex-col ${padding} term-frame term-frame-hover overflow-hidden`}
               >
                 <div class="relative flex flex-col h-full">
-                  <div class="flex items-start gap-4 mb-3">
-                    <div
-                      class={`flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-sm ${chipBorder}`}
-                      style={`background-color: ${link.brandColor};`}
-                    >
-                      <img
-                        src={link.iconPath}
-                        alt={`${link.title} icon`}
-                        class="w-6 h-6"
-                        style="filter: brightness(0) saturate(100%) invert(100%);"
-                        loading="lazy"
-                      />
-                    </div>
+                  <div class="flex items-center gap-4 mb-3">
+                    <AppIcon
+                      src={link.icon}
+                      width={56}
+                      height={56}
+                      displayWidths={[56]}
+                      class="h-14 w-14 flex-shrink-0"
+                    />
                     <div class="flex-1">
                       <h2 class="text-lg font-semibold text-paper-text dark:text-term-text group-hover:text-paper-green dark:group-hover:text-term-green transition-colors flex items-center gap-2">
                         {link.title}

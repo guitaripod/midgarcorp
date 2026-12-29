@@ -100,7 +100,7 @@ const wallpaper = dock.map((entry, index) => `--w${index + 1}:${entry.app.primar
                 <img
                   src={entry.app.icon}
                   srcset={srcset}
-                  sizes={srcset ? '72px' : undefined}
+                  sizes={srcset ? '84px' : undefined}
                   alt=""
                   width="512"
                   height="512"
@@ -132,7 +132,7 @@ const wallpaper = dock.map((entry, index) => `--w${index + 1}:${entry.app.primar
                 <img
                   src={entry.app.icon}
                   srcset={srcset}
-                  sizes={srcset ? '72px' : undefined}
+                  sizes={srcset ? '84px' : undefined}
                   alt=""
                   width="512"
                   height="512"
@@ -304,31 +304,23 @@ const wallpaper = dock.map((entry, index) => `--w${index + 1}:${entry.app.primar
   }
 
   .sb-icon {
-    width: clamp(3.25rem, 14cqi, 4.25rem);
+    width: clamp(3.75rem, 16.5cqi, 5.25rem);
     height: auto;
     aspect-ratio: 1;
-    border-radius: 22.5%;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.08),
-      0 6px 16px -8px rgb(0 0 0 / 0.6);
+    filter: drop-shadow(0 0.35rem 0.5rem rgb(0 0 0 / 0.4));
     transition:
       transform 0.2s ease,
-      box-shadow 0.2s ease,
       opacity 0.25s ease,
       filter 0.25s ease;
   }
 
   :global(html:not(.dark)) .sb-icon {
-    box-shadow:
-      0 0 0 1px rgb(0 0 0 / 0.08),
-      0 6px 14px -8px rgb(0 0 0 / 0.35);
+    filter: drop-shadow(0 0.35rem 0.45rem rgb(0 0 0 / 0.24));
   }
 
   .sb-link:hover .sb-icon,
   .sb-link:focus-visible .sb-icon {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent),
-      0 10px 28px -10px var(--accent);
+    filter: drop-shadow(0 0.5rem 0.7rem color-mix(in srgb, var(--accent) 75%, transparent));
   }
 
   .sb-name {

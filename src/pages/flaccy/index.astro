@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
+import IconTurn from '@components/landing/IconTurn.astro';
 import HeroRating from '@components/landing/HeroRating.astro';
 import ScrollStrips from '@components/ScrollStrips.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
@@ -26,7 +27,7 @@ const accent = c.accentColor || app.primaryColor;
 
 const LINUX_INSTALL = 'curl -fsSL https://midgarcorp.cc/flaccy/linux.sh | sh';
 
-const OG_REV = '15';
+const OG_REV = '16';
 const ogImage = `/og/flaccy.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
@@ -277,18 +278,12 @@ const siblings = siblingApps(landingApps, 'flaccy');
       <div class="hero-inner">
         <div class="hero-copy">
           <div class="hero-app">
-            {
-              app.iconLocal && (
-                <AppIcon
-                  src={app.iconLocal}
-                  width={56}
-                  height={56}
-                  displayWidths={[48, 56]}
-                  priority
-                  class="hero-icon h-12 w-12 rounded-[0.9rem] object-cover sm:h-14 sm:w-14"
-                />
-              )
-            }
+            <IconTurn
+              app={app}
+              displayWidths={[72, 96]}
+              priority
+              class="h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24"
+            />
             <h1 id="app-name">Flaccy</h1>
             <span>Lossless FLAC Player</span>
           </div>
@@ -959,17 +954,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
         {Array.from({ length: 7 }, (_, i) => <span style={`--i:${i}`} />)}
       </div>
       <div class="scene-inner closing-inner">
-        {
-          app.iconLocal && (
-            <AppIcon
-              src={app.iconLocal}
-              width={72}
-              height={72}
-              displayWidths={[64, 72]}
-              class="hero-icon h-16 w-16 rounded-[1.1rem] object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
-            />
-          )
-        }
+        <IconTurn app={app} displayWidths={[128, 160]} class="h-32 w-32 sm:h-40 sm:w-40" />
         <h2 id="closing-title" class="display scene-title">Your collection, in full quality.</h2>
         <p class="scene-lede">
           On the App Store for iPhone, iPad, Mac, Apple TV and Apple Watch, and free on Linux.
@@ -1004,13 +989,13 @@ const siblings = siblingApps(landingApps, 'flaccy');
               href={`/${s.slug}/`}
               class="group inline-flex items-center gap-2.5 rounded-sm border border-paper-border px-3 py-2 text-sm transition-colors hover:border-paper-border2 dark:border-term-border dark:hover:border-term-border2"
             >
-              {s.iconLocal && (
+              {s.iconSolid && (
                 <AppIcon
-                  src={s.iconLocal}
+                  src={s.iconSolid}
                   width={24}
                   height={24}
                   displayWidths={[24]}
-                  class="h-6 w-6 rounded-md object-cover"
+                  class="h-6 w-6"
                 />
               )}
               <span class="font-medium text-paper-muted group-hover:text-paper-green dark:text-term-muted dark:group-hover:text-term-green">
@@ -1371,10 +1356,6 @@ const siblings = siblingApps(landingApps, 'flaccy');
   .hero-app span {
     color: var(--haze);
     font-weight: 500;
-  }
-
-  .fl :global(.hero-icon) {
-    box-shadow: 0 16px 44px -14px rgb(255 95 134 / 0.6);
   }
 
   .hero-title {

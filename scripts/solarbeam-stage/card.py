@@ -28,7 +28,7 @@ DRESS = """
   html .bar { padding: 2.4rem 3.5rem !important; background: none !important }
   .mark { font-size: 2rem !important }
   .mark a { height: 3.25rem !important }
-  .mark img { width: 3.25rem !important; height: 3.25rem !important; border-radius: 0.8rem !important }
+  .mark img { width: 3.25rem !important; height: 3.25rem !important }
   .set { --phone: 48rem !important }
   .words { top: 10.5rem !important; left: 3.5rem !important; width: 44rem !important }
   .words .headline { font-size: 5.4rem !important; line-height: 1.04 !important }

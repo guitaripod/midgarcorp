@@ -110,7 +110,7 @@ export function openAppFor(slug: string, apps: LandingApp[] = landingApps): Open
     slug,
     name: landing.shortName,
     href: `/${landing.slug}/`,
-    icon: landing.iconLocal ?? null,
+    icon: landing.iconSolid ?? null,
   };
 }
 

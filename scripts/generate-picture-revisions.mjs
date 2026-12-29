@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /// The folders of `public/` whose files are replaced under the same names.
-const FOLDERS = ['screenshots', 'duo'];
+const FOLDERS = ['screenshots', 'duo', 'solid'];
 
 /// Every picture and clip in those folders by its address, with the start of its SHA-256 as its
 /// revision. Downscaled copies (`<name>@<width>.webp`) are left out: they carry their original's.

@@ -31,7 +31,7 @@ const rated = showsRating
   ? { average: app.rating, source: ratingSource(app.ratingCount, app.worldRating) }
   : undefined;
 
-const OG_REV = '17';
+const OG_REV = '18';
 
 /// Where the page stands in the site, for the foot of the page and for a search result.
 const trail = [
@@ -64,8 +64,8 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     <Mark class="mark">
       <a href={home}>
         {
-          app.iconLocal && (
-            <AppIcon src={app.iconLocal} width={32} height={32} displayWidths={[32, 40]} priority />
+          app.iconSolid && (
+            <AppIcon src={app.iconSolid} width={32} height={32} displayWidths={[32, 40]} priority />
           )
         }
         {app.shortName}
@@ -89,8 +89,8 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
         {
           siblings.map((sibling) => (
             <a href={`/${sibling.slug}/`}>
-              {sibling.iconLocal && (
-                <AppIcon src={sibling.iconLocal} width={36} height={36} displayWidths={[36]} />
+              {sibling.iconSolid && (
+                <AppIcon src={sibling.iconSolid} width={36} height={36} displayWidths={[36]} />
               )}
               {sibling.shortName}
             </a>
@@ -349,7 +349,6 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   .mark :global(img) {
     width: var(--icon);
     height: auto;
-    border-radius: 0.5rem;
   }
 
   .bar nav {
@@ -477,7 +476,6 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
 
   .foot .siblings :global(img) {
     width: 2.25rem;
-    border-radius: 0.55rem;
   }
 
   .sheet {

@@ -4,7 +4,7 @@ import path from 'node:path';
 import manifest from '../../src/data/screenshot-variants.json';
 import factsData from '../../src/data/landing-facts.json';
 import revisions from '../../src/data/picture-revisions.json';
-import { landingApps, screenshotUrl } from '../../src/data/landing';
+import { landingApps, screenshotUrl, solidTurn, solidUrl } from '../../src/data/landing';
 import { iconSrcset } from '../../src/lib/icon-srcset';
 import { pictureRevisions } from '../../scripts/generate-picture-revisions.mjs';
 
@@ -111,5 +111,45 @@ describe('picture revisions', () => {
     expect([...icons, ...copies].filter((address) => !revised.test(address))).toEqual([]);
     expect(copies.filter((address) => !onDisk(address.split('?')[0]))).toEqual([]);
     expect(iconSrcset('https://is1-ssl.mzstatic.com/icon.webp')).toBeUndefined();
+  });
+});
+
+/// `tools/icons/build.py site` writes an app's icon and the sheet it turns around with together, and the
+/// pages take each from the revisions: an icon without its sheet stands still, without a word.
+describe('modelled icons', () => {
+  const solid = path.join(PUBLIC, 'solid');
+  const originals = (folder: string) =>
+    fs
+      .readdirSync(folder)
+      .filter((name) => /^[^@]+\.webp$/.test(name))
+      .map((name) => name.replace('.webp', ''));
+  const modelled = originals(solid);
+
+  it('has a sheet to turn with for every app that has an icon', () => {
+    const slugs = landingApps.map(({ slug }) => slug).filter((slug) => modelled.includes(slug));
+    expect(slugs.length).toBeGreaterThan(10);
+    expect(slugs.filter((slug) => !solidTurn(slug))).toEqual([]);
+    expect(originals(path.join(solid, 'turn')).filter((slug) => !slugs.includes(slug))).toEqual([]);
+  });
+
+  it('has the small copies of every icon', () => {
+    const bare = modelled.filter((name) => (variants[`/solid/${name}.webp`] ?? []).length !== 5);
+    expect(bare).toEqual([]);
+  });
+
+  it('shows the store icon of an app that has none', () => {
+    const shown = landingApps.map(({ slug, iconSolid, iconLocal }) =>
+      modelled.includes(slug) ? iconSolid === solidUrl(slug) : iconSolid === iconLocal
+    );
+    expect(shown).not.toContain(false);
+  });
+
+  it('has every logo the links page shows', () => {
+    const page = ['pages/links.astro', 'components/GamerProfile.astro']
+      .map((file) => fs.readFileSync(path.join(process.cwd(), 'src', file), 'utf8'))
+      .join('\n');
+    const logos = [...page.matchAll(/solidUrl\('(\w+)'\)/g)].map((match) => match[1]);
+    expect(logos.length).toBeGreaterThan(8);
+    expect(logos.filter((name) => !solidUrl(name))).toEqual([]);
   });
 });

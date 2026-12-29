@@ -16,9 +16,6 @@ const facts = JSON.parse(await fs.readFile(factsPath, 'utf-8'));
 const workPath = path.join(__dirname, '..', 'src', 'data', 'app-work.json');
 const work = JSON.parse(await fs.readFile(workPath, 'utf-8'));
 
-const localIconByTrack = new Map(
-  facts.apps.filter((a) => a.iconLocal).map((a) => [String(a.trackId), a.iconLocal])
-);
 const factByTrack = new Map(facts.apps.map((a) => [String(a.trackId), a]));
 
 const trackIdFor = (appStoreUrl) => appStoreUrl.match(/id(\d+)/)?.[1] ?? '';
@@ -44,15 +41,21 @@ function platformLine(apps) {
   return `${apps.length} apps for ${list}`;
 }
 
-/// The self-hosted icon is the same artwork with the corner-mask repair applied
-/// (scripts/unmask_icon.py), so prefer it and only reach for the store artwork
-/// when an app has no landing assets yet.
-async function readIcon(app) {
-  const local = localIconByTrack.get(trackIdFor(app.appStoreUrl));
-  if (local) {
-    return fs.readFile(path.join(__dirname, '..', 'public', local.replace(/^\//, '')));
+/// The icon the pages show, modelled by `tools/icons` and clear around its edge. An app that has
+/// none yet is shown by its flat store artwork, with its corners rounded here.
+async function drawIcon(sharp, app, size) {
+  const slug = factByTrack.get(trackIdFor(app.appStoreUrl))?.slug;
+  const solid = path.join(__dirname, '..', 'public', 'solid', `${slug}.webp`);
+  try {
+    return await sharp(solid).resize(size, size).png().toBuffer();
+  } catch {
+    const corners = `<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.225}" fill="#fff"/></svg>`;
+    return sharp(await downloadImage(app.icon))
+      .resize(size, size, { fit: 'cover' })
+      .composite([{ input: Buffer.from(corners), blend: 'dest-in' }])
+      .png()
+      .toBuffer();
   }
-  return downloadImage(app.icon);
 }
 
 function downloadImage(url) {
@@ -75,38 +78,11 @@ async function generateOGGrid(sharp) {
   const apps = [...appsData.apps].sort((a, b) => workScore(b) - workScore(a));
   const rows = apps.length > 5 ? 2 : 1;
   const cols = Math.ceil(apps.length / rows);
-  const padding = 28;
-  const maxGridWidth = ogWidth - 120;
+  const padding = 18;
+  const maxGridWidth = ogWidth - 88;
   const iconSize = Math.min(150, Math.floor((maxGridWidth - (cols - 1) * padding) / cols));
 
-  const icons = await Promise.all(
-    apps.map(async (app) => {
-      const iconBuffer = await readIcon(app);
-      return sharp(iconBuffer)
-        .resize(iconSize, iconSize, { fit: 'cover' })
-        .composite([
-          {
-            input: Buffer.from(
-              `<svg width="${iconSize}" height="${iconSize}">
-                <rect width="${iconSize}" height="${iconSize}" rx="24" fill="#fff"/>
-              </svg>`
-            ),
-            blend: 'dest-in',
-          },
-          {
-            input: Buffer.from(
-              `<svg width="${iconSize}" height="${iconSize}">
-                <rect width="${iconSize}" height="${iconSize}" rx="24" fill="none" stroke="#2d333b" stroke-width="2"/>
-              </svg>`
-            ),
-            top: 0,
-            left: 0,
-          },
-        ])
-        .png()
-        .toBuffer();
-    })
-  );
+  const icons = await Promise.all(apps.map((app) => drawIcon(sharp, app, iconSize)));
 
   const background = await sharp({
     create: {

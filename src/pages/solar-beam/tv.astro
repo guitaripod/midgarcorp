@@ -42,14 +42,14 @@ const steps = [
   <div class="mx-auto max-w-xl pb-16" style={`--accent:${accent}`}>
     <header class="flex items-center gap-4 pb-8 pt-10 sm:pt-14">
       {
-        app.iconLocal && (
+        app.iconSolid && (
           <AppIcon
-            src={app.iconLocal}
-            width={64}
-            height={64}
-            displayWidths={[56, 64]}
+            src={app.iconSolid}
+            width={80}
+            height={80}
+            displayWidths={[64, 80]}
             priority
-            class="h-14 w-14 shrink-0 rounded-[0.9rem] border border-paper-border object-cover dark:border-term-border sm:h-16 sm:w-16"
+            class="h-16 w-16 shrink-0 sm:h-20 sm:w-20"
           />
         )
       }

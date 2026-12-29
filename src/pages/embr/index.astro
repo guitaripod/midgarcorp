@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
+import IconTurn from '@components/landing/IconTurn.astro';
 import SectionHead from '@components/landing/SectionHead.astro';
 import DuoCombo from '@components/landing/DuoCombo.astro';
 import OnScreenVideos from '@components/OnScreenVideos.astro';
@@ -23,7 +24,7 @@ const c = app.content;
 const accent = c.accentColor || app.primaryColor;
 const githubUrl = app.githubUrl ?? 'https://github.com/guitaripod/embr';
 
-const OG_REV = '8';
+const OG_REV = '9';
 const ogImage = `/og/embr.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
@@ -254,18 +255,12 @@ const siblings = siblingApps(landingApps, 'embr');
     >
       <div>
         <div class="mb-5 flex items-center gap-4">
-          {
-            app.iconLocal && (
-              <AppIcon
-                src={app.iconLocal}
-                width={72}
-                height={72}
-                displayWidths={[64, 72]}
-                priority
-                class="hero-icon h-14 w-14 rounded-[1.1rem] border border-paper-border object-cover dark:border-term-border sm:h-[4.5rem] sm:w-[4.5rem]"
-              />
-            )
-          }
+          <IconTurn
+            app={app}
+            displayWidths={[80, 112]}
+            priority
+            class="h-20 w-20 sm:h-28 sm:w-28"
+          />
           <div class="min-w-0">
             <h1
               class="text-xl font-bold tracking-tight text-paper-text dark:text-term-text sm:text-3xl"
@@ -699,17 +694,11 @@ const siblings = siblingApps(landingApps, 'embr');
         <span class="cta-spine absolute inset-y-0 left-0 w-1" aria-hidden="true"></span>
         <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex items-center gap-4">
-            {
-              app.iconLocal && (
-                <AppIcon
-                  src={app.iconLocal}
-                  width={64}
-                  height={64}
-                  displayWidths={[56]}
-                  class="h-14 w-14 rounded-[0.9rem] border border-paper-border object-cover dark:border-term-border"
-                />
-              )
-            }
+            <IconTurn
+              app={app}
+              displayWidths={[72, 96]}
+              class="h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24"
+            />
             <div>
               <h2 class="text-lg font-bold text-paper-text dark:text-term-text sm:text-xl">
                 {c.ctaLine}
@@ -763,13 +752,13 @@ const siblings = siblingApps(landingApps, 'embr');
               href={`/${s.slug}/`}
               class="group inline-flex items-center gap-2.5 rounded-sm border border-paper-border px-3 py-2 text-sm transition-colors hover:border-paper-border2 dark:border-term-border dark:hover:border-term-border2"
             >
-              {s.iconLocal && (
+              {s.iconSolid && (
                 <AppIcon
-                  src={s.iconLocal}
+                  src={s.iconSolid}
                   width={24}
                   height={24}
                   displayWidths={[24]}
-                  class="h-6 w-6 rounded-md object-cover"
+                  class="h-6 w-6"
                 />
               )}
               <span class="font-medium text-paper-muted group-hover:text-paper-green dark:text-term-muted dark:group-hover:text-term-green">
@@ -812,9 +801,6 @@ const siblings = siblingApps(landingApps, 'embr');
   }
   .ember-dot {
     background: linear-gradient(135deg, #ff8a3d, #b070ff);
-  }
-  .hero-icon {
-    box-shadow: 0 14px 40px -12px color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .cta-spine {
     background: linear-gradient(180deg, #ff8a3d, #b070ff);

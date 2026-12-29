@@ -4,6 +4,7 @@ import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
 import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import InstallGuide from '@components/landing/InstallGuide.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
+import IconTurn from '@components/landing/IconTurn.astro';
 import HeroRating from '@components/landing/HeroRating.astro';
 import WorldRatings from '@components/landing/WorldRatings.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
@@ -21,7 +22,7 @@ const accent = c.accentColor || app.primaryColor;
 const githubUrl = app.githubUrl ?? 'https://github.com/guitaripod/Crucible';
 const releasesUrl = app.latestReleaseUrl ?? `${githubUrl}/releases`;
 
-const OG_REV = '14';
+const OG_REV = '15';
 const ogImage = `/og/crucible.png?v=${OG_REV}`;
 
 const variants = screenshotVariants as Record<string, number[]>;
@@ -175,18 +176,12 @@ const siblings = siblingApps(landingApps, 'crucible');
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-app">
-          {
-            app.iconLocal && (
-              <AppIcon
-                src={app.iconLocal}
-                width={56}
-                height={56}
-                displayWidths={[48, 56]}
-                priority
-                class="hero-icon h-12 w-12 rounded-[0.9rem] object-cover sm:h-14 sm:w-14"
-              />
-            )
-          }
+          <IconTurn
+            app={app}
+            displayWidths={[72, 96]}
+            priority
+            class="h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24"
+          />
           <h1 id="app-name">Crucible</h1>
           <span>for Plex</span>
         </div>
@@ -704,17 +699,7 @@ const siblings = siblingApps(landingApps, 'crucible');
 
     <section class="closing bleed" aria-labelledby="closing-title">
       <div class="scene-inner closing-inner">
-        {
-          app.iconLocal && (
-            <AppIcon
-              src={app.iconLocal}
-              width={72}
-              height={72}
-              displayWidths={[64, 72]}
-              class="hero-icon h-16 w-16 rounded-[1.1rem] object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
-            />
-          )
-        }
+        <IconTurn app={app} displayWidths={[128, 160]} class="h-32 w-32 sm:h-40 sm:w-40" />
         <h2 id="closing-title" class="display scene-title">Your library is waiting.</h2>
         <p class="scene-lede">
           A free download for iPhone, iPad and Apple TV, and your first week of playing is free too.
@@ -752,13 +737,13 @@ const siblings = siblingApps(landingApps, 'crucible');
               href={`/${s.slug}/`}
               class="group inline-flex items-center gap-2.5 rounded-sm border border-paper-border px-3 py-2 text-sm transition-colors hover:border-paper-border2 dark:border-term-border dark:hover:border-term-border2"
             >
-              {s.iconLocal && (
+              {s.iconSolid && (
                 <AppIcon
-                  src={s.iconLocal}
+                  src={s.iconSolid}
                   width={24}
                   height={24}
                   displayWidths={[24]}
-                  class="h-6 w-6 rounded-md object-cover"
+                  class="h-6 w-6"
                 />
               )}
               <span class="font-medium text-paper-muted group-hover:text-paper-green dark:text-term-muted dark:group-hover:text-term-green">
@@ -914,10 +899,6 @@ const siblings = siblingApps(landingApps, 'crucible');
     font-weight: 600;
     font-size: 1.05rem;
     color: #f2c78e;
-  }
-
-  .cru :global(.hero-icon) {
-    box-shadow: 0 16px 44px -14px rgb(255 138 28 / 0.6);
   }
 
   .hero-title {
