@@ -236,10 +236,9 @@ function renderFocus(data: ActivitySnapshot, now: Date, pages: PagePaths): strin
   const windowLabel = data.focusWindow === 7 ? 'this week' : 'this month';
   if (!focus) {
     return `
-      <p class="term-label mb-3">now building</p>
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold mb-6 leading-[1.05] tracking-tight ${text}">
-        Between<br /><span class="phosphor cursor-blink">pushes.</span>
-      </h1>
+      <h3 class="text-3xl sm:text-5xl font-bold mb-4 leading-[1.05] tracking-tight ${text}">
+        Between pushes.
+      </h3>
       <p class="text-base sm:text-lg ${muted} max-w-2xl">
         Nothing public landed in the last 30 days. The calendar is what the quiet looks like.
       </p>`;
@@ -258,11 +257,11 @@ function renderFocus(data: ActivitySnapshot, now: Date, pages: PagePaths): strin
   if (focus.release) chips.push(releaseChip(focus, now));
   const link = repoLink(focus, pages);
   return `
-    <p class="term-label mb-3">now building · ${windowLabel}</p>
-    <h1 class="text-4xl sm:text-6xl md:text-7xl 2xl:text-8xl font-bold mb-4 leading-[1.05] tracking-tight break-words">
-      <a href="${esc(link.href)}"${linkTarget(link)} class="phosphor cursor-blink hover:opacity-90 transition-opacity">${esc(focus.name)}</a>
-    </h1>
-    <p class="text-base sm:text-lg 2xl:text-xl ${muted} leading-relaxed max-w-2xl">${esc(focus.description || 'No description yet.')}</p>
+    <p class="text-sm ${muted} mb-2">Most commits ${windowLabel}</p>
+    <h3 class="text-3xl sm:text-5xl font-bold mb-3 leading-[1.05] tracking-tight break-words">
+      <a href="${esc(link.href)}"${linkTarget(link)} class="phosphor hover:opacity-90 transition-opacity">${esc(focus.name)}</a>
+    </h3>
+    <p class="text-base sm:text-lg ${muted} leading-relaxed max-w-2xl">${esc(focus.description || 'No description yet.')}</p>
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-4 text-xs ${muted}">${chips.join('')}</div>
     <div class="mt-6 flex items-end gap-3 text-xs ${faint}">
       ${sparkBars(focus.spark, true)}
@@ -326,27 +325,22 @@ function renderBench(data: ActivitySnapshot, now: Date, pages: PagePaths): strin
     </div>`;
 }
 
+/// When the last push landed, as the dot and words the home page opens with.
+export function renderLastPush(data: Pick<ActivitySnapshot, 'lastPush'>, now: Date): string {
+  if (!data.lastPush) return '';
+  return `<span class="relative flex w-1.5 h-1.5" aria-hidden="true">
+      <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-paper-green dark:bg-term-green opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-paper-green dark:bg-term-green"></span>
+    </span>
+    I last pushed code ${ago(data.lastPush, now)}`;
+}
+
 export function renderActivityBoard(
   data: ActivitySnapshot,
   now: Date,
   pages: PagePaths = {}
 ): string {
-  const lastPush = data.lastPush ? ago(data.lastPush, now) : null;
   return `
-    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-6">
-      <p class="prompt-line">tail -f ~/activity.log</p>
-      ${
-        lastPush
-          ? `<a href="${esc(data.profileUrl)}" target="_blank" rel="noopener noreferrer" class="tap inline-flex items-center gap-2 text-xs text-paper-greendim dark:text-term-greendim ${hoverGreen}">
-              <span class="relative flex w-1.5 h-1.5">
-                <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-paper-green dark:bg-term-green opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-paper-green dark:bg-term-green"></span>
-              </span>
-              last push ${lastPush} · @${esc(data.login)}
-            </a>`
-          : ''
-      }
-    </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start lg:items-stretch">
       <div class="lg:col-span-7 min-w-0 lg:flex lg:flex-col lg:justify-center">${renderFocus(data, now, pages)}</div>
       <div class="lg:col-span-5 min-w-0">${renderCalendarPanel(data, now)}</div>

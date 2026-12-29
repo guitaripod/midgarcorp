@@ -140,5 +140,9 @@
   "trustNote": "Records stay on your device and sync through your own iCloud account. Photos and receipts are read on your iPhone. Apple handles purchases. A random Midgar ID, your Pro purchase records and anonymous usage counts reach my server, never your items; the priced lines of a receipt go to an AI service only when you ask Pro to list them, and are not stored.",
   "hideAbout": true,
   "ctaLine": "Five minutes today can save a claim and a refund later.",
-  "pricingNote": "Free for 15 items. Pro is $4.99 a month, or $24.99 once."
+  "pricingNote": "Free for 15 items. Pro is $4.99 a month, or $24.99 once.",
+  "tile": {
+    "line": "Keep receipts and warranties, and hear before they run out",
+    "focus": 42
+  }
 }

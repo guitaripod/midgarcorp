@@ -36,7 +36,7 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - Pictures are cached for a week. A picture or clip in `public/screenshots` or `public/duo` is cited through `screenshotUrl` (`src/data/landing.ts`), whose `?v=` comes from the file's bytes (`src/data/picture-revisions.json`, written by `scripts/generate-picture-revisions.mjs` in every build), so nothing is raised by hand. A new share card needs a bump of the page's `OG_REV`, and a changed font needs a new filename.
 - Never label Solar Beam's `webb-live` sunshield temperatures as live (frozen commissioning readings).
 - `DuoCombo` copy says only what the picture shows (both displays), never "optimised for iPhone Duo".
-- `generate-linux-og.js`, `generate-page-og.js` and `generate-apps-og-grid.js` repeat `workScore` without the recency term; keep them in step with `src/lib/work.ts`.
+- `generate-linux-og.js`, `generate-page-og.js`, `generate-apps-og-grid.js` and `generate-main-og-image.js` repeat `workScore` without the recency term; keep them in step with `src/lib/work.ts`.
 - Safari color-scheme triad stays in sync: `html`/`html.dark` background in `global.css`, `THEME_COLORS` in `src/utils/theme.ts`, the inline pre-paint script in `BaseHead.astro` that alone applies a theme (`window.paintTheme`).
 - `<body>` carries no background (MatrixRain canvas colour lives on `html`).
 - Cloudflare adapter refuses `node:fs` in bundled code, so components read manifests, not the filesystem. `tests/unit/screenshot-variants.test.ts`, `duo-combos.test.ts` and `linux-data.test.ts` guard those manifests and files.
@@ -58,7 +58,7 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 
 ## Conventions
 - Rank everything with `workScore` in `src/lib/work.ts`; commits and releases decide the order, stars barely count.
-- New app landing page: add to `APPS` in `scripts/fetch-store-assets.py` and run it; author `src/data/landing/<slug>.json` (schema in `src/data/landing.ts`, or `scripts/content-workflow.js`); run `node scripts/generate-app-og.js <slug>`. The route appears once facts and copy exist.
+- New app landing page: add to `APPS` in `scripts/fetch-store-assets.py` and run it; author `src/data/landing/<slug>.json` (schema in `src/data/landing.ts`, or `scripts/content-workflow.js`), its `tile` for the home page included; run `node scripts/generate-app-og.js <slug>`. The route appears once facts and copy exist.
 - Language marks are Simple Icons paths in `src/lib/lang-icons.ts`, rendered by `LanguageMix.astro` (mix) and `LangIcon.astro` (one mark); never hand-draw a logo, and never show a language bare when a mark exists.
 - Language stats count each language once per app, lead or secondary, through `tallyLanguages`/`tallyWithRest` in `src/lib/languages.ts`: the bar fills, similar languages are not listed twice, and the legend stops at five plus "more".
 - New Linux tool: no page edit; use `FORCE_INCLUDE`, `EXCLUDE`, `OVERRIDES`, `SCOPES`, `THEMES` in `scripts/fetch-linux-releases.mjs` only for exceptions; add a `LINUX_SHOWCASE` screenshot to upgrade its tier.

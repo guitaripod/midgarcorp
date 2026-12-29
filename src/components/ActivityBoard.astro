@@ -17,6 +17,7 @@ const embedded = JSON.stringify(snapshot).replace(/</g, '\\u003c');
 <script>
   import {
     renderActivityBoard,
+    renderLastPush,
     type ActivitySnapshot,
     type PagePaths,
   } from '../lib/activity-board';
@@ -35,6 +36,8 @@ const embedded = JSON.stringify(snapshot).replace(/</g, '\\u003c');
 
     const paint = (data: ActivitySnapshot) => {
       root.innerHTML = renderActivityBoard(data, new Date(), pages);
+      const lastPush = document.getElementById('last-push');
+      if (lastPush) lastPush.innerHTML = renderLastPush(data, new Date());
     };
 
     paint(JSON.parse(raw));

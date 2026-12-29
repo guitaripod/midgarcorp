@@ -37,6 +37,12 @@ export interface AppRelease {
   headline: string | null;
 }
 
+export interface AppTile {
+  line: string;
+  shot: Screenshot;
+  focus: number;
+}
+
 export interface AppEntry {
   app: AppCardData;
   slug?: string;
@@ -47,6 +53,7 @@ export interface AppEntry {
   version?: string;
   device: string | null;
   shots: Screenshot[];
+  tile?: AppTile;
   release: AppRelease | null;
   rating?: WorldRating;
   score: number;
@@ -56,6 +63,7 @@ export const APPS_NOW = new Date();
 export const APP_HERO_SCORE = 17;
 export const RECENT_DAYS = 7;
 const SHOT_COUNT = 3;
+const TILE_FOCUS = 46;
 const CARD_TEXT_MAX = 270;
 const CARD_HIGHLIGHT_MAX = 130;
 
@@ -72,6 +80,16 @@ function shotsFor(landing: LandingApp | undefined): { device: string | null; sho
   const device = primaryDevice(landing);
   const all = landing.screenshots[device] ?? [];
   return { device, shots: all.slice(0, LANDSCAPE.has(device) ? 2 : SHOT_COUNT) };
+}
+
+/// The picture and the sentence that stand for an app on the home page: its own `tile` copy, or
+/// the page's headline over the first screenshot until it has one.
+function tileFor(landing: LandingApp | undefined, device: string | null): AppTile | undefined {
+  if (!landing || !device) return undefined;
+  const { tile, heroHeadline } = landing.content;
+  const shot = landing.screenshots[device]?.[tile?.shot ?? 0];
+  if (!shot) return undefined;
+  return { line: tile?.line ?? heroHeadline, shot, focus: tile?.focus ?? TILE_FOCUS };
 }
 
 /// The store's current version, when it shipped and the first line of its What's New.
@@ -98,6 +116,7 @@ function entryFor(app: AppCardData, landing: LandingApp | undefined, now: Date):
     version: landing?.version,
     device,
     shots,
+    tile: tileFor(landing, device),
     release: releaseFor(landing),
     rating: landing?.worldRating,
     score: workScore(

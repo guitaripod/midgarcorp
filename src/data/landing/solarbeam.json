@@ -240,5 +240,9 @@
     ]
   },
   "ctaLine": "The whole of space, on every screen you own.",
-  "pricingNote": "Free on the App Store: the whole Sky, the Timeline's dates and its pages for the coming week, the live asteroids, NASA's Picture of the Day and the three newest Webb pictures. Premium is $4.99 a month, $29.99 a year or $59.99 once, the Planetarium included."
+  "pricingNote": "Free on the App Store: the whole Sky, the Timeline's dates and its pages for the coming week, the live asteroids, NASA's Picture of the Day and the three newest Webb pictures. Premium is $4.99 a month, $29.99 a year or $59.99 once, the Planetarium included.",
+  "tile": {
+    "line": "The night sky over you, the next launches and Webb's pictures",
+    "focus": 61
+  }
 }

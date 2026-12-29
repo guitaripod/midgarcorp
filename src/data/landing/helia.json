@@ -185,5 +185,9 @@
     ],
     "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings. The lifetime unlock never renews."
   },
-  "hideAbout": true
+  "hideAbout": true,
+  "tile": {
+    "line": "How long you can stay in the sun, and when to reapply sunscreen",
+    "focus": 37
+  }
 }

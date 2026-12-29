@@ -173,5 +173,9 @@
     ],
     "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings. The optional AI helpers use one-time credit packs of 30, 110, 300 or 650 credits ($2.99, $9.99, $24.99, $49.99)."
   },
-  "hideAbout": true
+  "hideAbout": true,
+  "tile": {
+    "line": "Write receipts, estimates and invoices in a minute",
+    "focus": 40
+  }
 }

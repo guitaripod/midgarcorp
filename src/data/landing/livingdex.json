@@ -145,5 +145,9 @@
     "footnote": "US prices shown; your local price appears in the App Store. Subscriptions renew automatically until you cancel in your Apple Account settings. Prefer no subscription? Credit packs of 100, 400, 1,200 or 2,600 identifications ($2.99, $9.99, $24.99, $49.99) are one-time purchases."
   },
   "trustNote": "Photos go through Midgar's server to Google's Gemini only to name the organism, and no copy is kept once the answer returns. Your Dex, sightings and photos stay on your iPhone. Location is optional and leaves the phone only rounded, to about 11 km for rarity and a 55 km cell for Nearby. No ads, no tracking.",
-  "requires": null
+  "requires": null,
+  "tile": {
+    "line": "Point your camera at a bug, bird or plant and learn its name",
+    "focus": 36
+  }
 }

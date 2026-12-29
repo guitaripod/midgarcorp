@@ -155,5 +155,9 @@
   "trustNote": "When you ask for a reading, the dream text goes to my server and on to Google's Gemini model to write it, and my server keeps no dream text afterward. Art is made from a short scene summary, never your raw words. A month's letter is written by Anthropic's Claude model from the month's counts, your tags and feelings and one line from each reading, only when you ask, and never from the dreams themselves. Everything else you write stays on your device. There is no account. The app sends anonymous usage counts and crash reports that carry no identifier and nothing you wrote, and Usage Counts in Settings turns them off.",
   "hideAbout": true,
   "ctaLine": "Catch tonight's dream before it fades.",
-  "pricingNote": "The journal is free forever with three free readings a week. Plus is $1.99 a month, $9.99 a year, or $24.99 once."
+  "pricingNote": "The journal is free forever with three free readings a week. Plus is $1.99 a month, $9.99 a year, or $24.99 once.",
+  "tile": {
+    "line": "Say your dream out loud, keep it, and ask what it could mean",
+    "focus": 56
+  }
 }

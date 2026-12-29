@@ -177,5 +177,9 @@
       "src": "/lifestyle/psybeam/pharmacy.webp",
       "caption": "Explain what you need"
     }
-  ]
+  ],
+  "tile": {
+    "line": "Talk with someone in another language, using one phone",
+    "focus": 37
+  }
 }

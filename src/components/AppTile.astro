@@ -1,0 +1,150 @@
+---
+import variantManifest from '@data/screenshot-variants.json';
+import { screenshotUrl } from '@data/landing';
+import type { AppEntry } from '@data/apps';
+import { iconSrcset } from '../lib/icon-srcset';
+import RatingBadge from './RatingBadge.astro';
+
+export interface Props {
+  entry: AppEntry;
+  eager?: boolean;
+}
+
+const { entry, eager = false } = Astro.props;
+const { app, tile } = entry;
+const name = app.displayName ?? app.name;
+const loading = eager ? 'eager' : 'lazy';
+
+const shot = tile?.shot;
+const widths = shot ? ((variantManifest as Record<string, number[]>)[shot.src] ?? []) : [];
+const srcset =
+  shot && widths.length
+    ? [
+        ...widths.map(
+          (width) => `${screenshotUrl(shot.src.replace(/\.webp$/, `@${width}.webp`))} ${width}w`
+        ),
+        `${screenshotUrl(shot.src)} ${shot.w}w`,
+      ].join(', ')
+    : undefined;
+---
+
+<li class="tile group" style={`--accent: ${app.primaryColor}; --focus: ${tile?.focus ?? 0}%`}>
+  <div class:list={['tile__picture', shot?.framed && 'tile__picture--framed']}>
+    {
+      shot && (
+        <img
+          src={screenshotUrl(shot.src)}
+          srcset={srcset}
+          sizes="(min-width: 60rem) 23vw, 46vw"
+          alt=""
+          width={shot.w}
+          height={shot.h}
+          loading={loading}
+          decoding="async"
+        />
+      )
+    }
+  </div>
+
+  <div class="tile__words">
+    <img
+      src={app.icon}
+      srcset={iconSrcset(app.icon)}
+      sizes="44px"
+      alt=""
+      width="512"
+      height="512"
+      class="tile__icon"
+      loading={loading}
+      decoding="async"
+    />
+    <h3
+      class="tile__name font-bold leading-tight text-paper-text dark:text-term-text group-hover:text-paper-green dark:group-hover:text-term-green transition-colors"
+    >
+      <a href={entry.landingHref ?? app.appStoreUrl} class="after:absolute after:inset-0">{name}</a>
+    </h3>
+    <p class="tile__line text-sm leading-snug font-sans text-paper-text dark:text-term-text">
+      {tile?.line ?? app.tagline}
+    </p>
+    <p class="tile__facts text-xs leading-relaxed text-paper-muted dark:text-term-muted">
+      <span class="block">{app.platforms.join(', ')}</span>
+      <RatingBadge world={entry.rating} />
+    </p>
+  </div>
+</li>
+
+<style>
+  .tile {
+    container: tile / inline-size;
+    position: relative;
+    min-width: 0;
+  }
+
+  .tile__picture {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--accent) 34%, theme('colors.term.bg'));
+    outline: 1px solid rgba(128, 128, 128, 0.22);
+    outline-offset: -1px;
+  }
+
+  .tile__picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% var(--focus);
+  }
+
+  .tile__picture--framed img {
+    width: 76%;
+    height: auto;
+    margin: 9% auto 0;
+  }
+
+  .tile:hover .tile__picture {
+    outline-color: var(--accent);
+  }
+
+  .tile__words {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: center;
+    padding-top: 0.75rem;
+  }
+
+  .tile__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.625rem;
+  }
+
+  .tile__line,
+  .tile__facts {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    text-wrap: pretty;
+  }
+
+  .tile__facts {
+    margin-top: 0.25rem;
+  }
+
+  @container tile (max-width: 13rem) {
+    .tile__words {
+      column-gap: 0.5rem;
+    }
+
+    .tile__icon {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+    }
+
+    .tile__name {
+      font-size: 0.875rem;
+    }
+  }
+</style>

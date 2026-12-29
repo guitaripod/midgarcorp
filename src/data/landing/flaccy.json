@@ -325,5 +325,8 @@
     "footnote": "US prices shown; your local price appears in the App Store. One purchase covers iPhone, iPad, Mac, Apple TV and Apple Watch. Flaccy for Linux is free and open source."
   },
   "lifestyle": [],
-  "macAppStoreUrl": "https://apps.apple.com/us/app/flaccy-lossless-flac-player/id6787493695"
+  "macAppStoreUrl": "https://apps.apple.com/us/app/flaccy-lossless-flac-player/id6787493695",
+  "tile": {
+    "line": "Play the music files you own, at full quality"
+  }
 }
