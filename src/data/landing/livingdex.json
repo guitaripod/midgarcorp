@@ -146,8 +146,5 @@
   },
   "trustNote": "Photos go through Midgar's server to Google's Gemini only to name the organism, and no copy is kept once the answer returns. Your Dex, sightings and photos stay on your iPhone. Location is optional and leaves the phone only rounded, to about 11 km for rarity and a 55 km cell for Nearby. No ads, no tracking.",
   "requires": null,
-  "tile": {
-    "line": "Point your camera at a bug, bird or plant and learn its name",
-    "focus": 36
-  }
+  "line": "Point your camera at a bug, bird or plant and learn its name"
 }

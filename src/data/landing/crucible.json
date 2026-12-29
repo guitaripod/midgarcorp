@@ -402,7 +402,5 @@
   "trustNote": "Crucible has no sign-up, no ads and no third-party analytics. It talks to plex.tv and the server you choose, to Trakt, your own Seerr or your own Crucible Server only if you connect them, to the channel playlists and guides you add, and to Crucible's AI only when you ask it for a pick or a recap; Crucible Pro purchases are recorded with an anonymous Midgar ID in Midgar's purchase ledger, and anonymous usage counts and crash reports, which carry no identifier, stop when you turn off Usage Counts. The app contains no third-party SDK.",
   "installLast": true,
   "hideAbout": true,
-  "tile": {
-    "line": "A fast, native app for watching your Plex library"
-  }
+  "line": "A fast, native app for watching your Plex library"
 }

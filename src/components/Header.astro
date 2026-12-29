@@ -6,13 +6,14 @@ const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname.slice(1);
 
 const navItems: { href: string; label: string; section?: string }[] = [
+  { href: '/services/', label: 'services' },
   { href: '/apps/', label: 'apps' },
   { href: '/linux/', label: 'linux' },
-  { href: '/opensource/', label: 'open source' },
-  { href: '/open/', label: 'numbers' },
+  { href: '/opensource/', label: 'oss' },
+  { href: '/open/', label: 'open' },
   { href: '/archive/', label: 'blog', section: 'blog' },
+  { href: '/tags/', label: 'tags' },
   { href: '/links/', label: 'links' },
-  { href: '/services/', label: 'services' },
 ];
 
 /// `page` on the item's own page, `true` on a page inside its section, as a post is in the blog.

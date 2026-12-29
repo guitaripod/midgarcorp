@@ -35,6 +35,8 @@ export interface Props {
   updated?: string;
   anchor?: string;
   wide?: boolean;
+  /// A row of a few cards leaves the highlights out, so no card is much taller than the next.
+  showHighlights?: boolean;
   rating?: WorldRating;
 }
 
@@ -50,6 +52,7 @@ const {
   updated,
   anchor,
   wide = false,
+  showHighlights = true,
   rating,
 } = Astro.props;
 const description = cleanAppStoreDescription(app.description);
@@ -161,7 +164,7 @@ const srcset = iconSrcset(app.icon);
       </p>
 
       {
-        app.features.length > 0 && (
+        showHighlights && app.features.length > 0 && (
           <div class="mt-3 sm:mt-4">
             <ul class="space-y-0.5 sm:space-y-1" aria-label="Highlights">
               {app.features.slice(0, 3).map((feature) => (

@@ -116,17 +116,6 @@ export interface HeroImage {
   alt: string;
 }
 
-/// How an app stands on the home page, beside fifteen others and without a page around it.
-export interface Tile {
-  /// What the app does, in words that need no context.
-  line: string;
-  /// Which screenshot of the first device, counted from zero; the first when absent.
-  shot?: number;
-  /// How far down the screenshot the square crop sits, in percent, so the phone's top edge shows
-  /// under the store caption.
-  focus?: number;
-}
-
 export interface LandingContent {
   seoTitle: string;
   metaDescription: string;
@@ -151,7 +140,8 @@ export interface LandingContent {
   installLast?: boolean;
   macAppStoreUrl?: string;
   heroImage?: HeroImage;
-  tile?: Tile;
+  /// What the app does in one line that needs no context, for a list of apps.
+  line?: string;
   installCta?: string;
   requires?: string;
 }

@@ -11,7 +11,6 @@ import {
 } from '../../src/lib/github-activity.mjs';
 import {
   renderActivityBoard,
-  renderLastPush,
   renderHeatmap,
   repoLink,
   yearCalendar,
@@ -126,9 +125,9 @@ describe('relative time', () => {
 describe('activity board renderer', () => {
   const data = snapshot as ActivitySnapshot;
 
-  it('renders the committed snapshot without a page heading of its own', () => {
+  it('renders the committed snapshot with the focus repo as the h1', () => {
     const html = renderActivityBoard(data, now);
-    expect(html).not.toContain('<h1');
+    expect(html).toContain('<h1');
     expect(html).toContain(data.repos[0].name);
     expect(html).toContain('act-heatmap');
     const shown = data.repos.slice(0, 1 + MAX_REPOS);
@@ -152,11 +151,6 @@ describe('activity board renderer', () => {
     expect(html).not.toContain('<script>');
     expect(html).not.toContain('<img src=x');
     expect(html).toContain('&lt;b&gt;bold&lt;/b&gt; &amp; &quot;quoted&quot;');
-  });
-
-  it('says when the last push landed, and nothing when it is unknown', () => {
-    expect(renderLastPush({ lastPush: now.toISOString() }, now)).toContain('I last pushed code');
-    expect(renderLastPush({ lastPush: null }, now)).toBe('');
   });
 
   it('still renders when nothing was pushed', () => {

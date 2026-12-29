@@ -9,12 +9,9 @@ import WorkWeight from './WorkWeight.astro';
 export interface Props {
   app: LinuxApp;
   now: Date;
-  /// The commit and release bars compare a tool with the rest of the Linux page, so a page that
-  /// shows only a few tools leaves them out.
-  showWork?: boolean;
 }
 
-const { app, now, showWork = true } = Astro.props;
+const { app, now } = Astro.props;
 const showcase = LINUX_SHOWCASE[app.id];
 const style = FRESHNESS_STYLE[freshness(app.latestReleaseDate, now)];
 const targetUrl = app.homepageUrl ?? app.githubUrl;
@@ -93,18 +90,14 @@ const linkClass =
         {showcase.blurb}
       </p>
 
-      {
-        showWork && (
-          <div class="mb-4">
-            <WorkWeight
-              commits={app.commitCount}
-              releases={app.releaseCount}
-              maxCommits={linuxMax.commits}
-              maxReleases={linuxMax.releases}
-            />
-          </div>
-        )
-      }
+      <div class="mb-4">
+        <WorkWeight
+          commits={app.commitCount}
+          releases={app.releaseCount}
+          maxCommits={linuxMax.commits}
+          maxReleases={linuxMax.releases}
+        />
+      </div>
 
       <div class="mt-auto">
         <LinuxInstall name={app.name} channels={app.install.all} />

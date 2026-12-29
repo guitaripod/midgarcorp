@@ -1,44 +1,46 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import AppTile from '@components/AppTile.astro';
+import AppCard from '@components/AppCard.astro';
+import OssRow from '@components/OssRow.astro';
 import LinuxShowcaseCard from '@components/LinuxShowcaseCard.astro';
 import MatrixRain from '@components/MatrixRain.astro';
 import ActivityBoard from '@components/ActivityBoard.astro';
 import CardGrid from '@components/CardGrid.astro';
-import OssRow from '@components/OssRow.astro';
 import SectionHead from '@components/SectionHead.astro';
 import { getCollection } from 'astro:content';
+import appsData from '../data/apps.json';
 import careerData from '../data/career.json';
-import { appEntries, appStats } from '@data/apps';
+import { appEntries } from '@data/apps';
 import { LINUX_NOW, LINUX_SHOWCASE, linuxApps, linuxStats } from '@data/linux';
 import { landingSlugs } from '@data/landing';
 import { OSS_NOW, ossProjects, ossStats } from '@data/oss';
 import activity from '../data/github-activity.json';
-import { renderLastPush, repoLink } from '../lib/activity-board';
-import { formatCount } from '../utils/count';
-import { listed } from '@utils/listed';
+import { repoLink } from '../lib/activity-board';
+import { iconSrcset } from '../lib/icon-srcset';
 import { markdownPath } from '@utils/llms';
 import { absoluteUrl, siteGraph } from '@utils/structured-data';
-
-const TILES_ABOVE_THE_FOLD = 4;
 
 const posts = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 4);
 
-const applePlatforms = appStats.platforms.filter((platform) => platform !== 'Linux');
-const allFree = appEntries.every((entry) => entry.app.price === 'Free');
+const featuredApps = appEntries.filter((entry) => entry.shots.length > 0).slice(0, 3);
+const featuredAppSlugs = new Set(featuredApps.map((entry) => entry.slug));
 
-const appSlugs = new Set(appEntries.map((entry) => entry.slug));
+/// Every other app with a page, so each one is a link away from the home page.
+const moreApps = appEntries.filter(
+  (entry) => entry.landingHref && !featuredAppSlugs.has(entry.slug)
+);
+
 const featuredLinux = linuxApps
-  .filter((app) => app.id in LINUX_SHOWCASE && !appSlugs.has(app.id))
+  .filter((app) => app.id in LINUX_SHOWCASE && !featuredAppSlugs.has(app.id))
   .slice(0, 3);
 
-/// Open source that has no page of its own on this site, so no app or tool above is listed twice.
+/// Open source without a page of its own on this site, so no app or tool above is listed twice.
 const pages = Object.fromEntries(landingSlugs.map((slug) => [slug, `/${slug}/`]));
 const linuxShown = new Set(featuredLinux.map((app) => app.id));
-const libraries = ossProjects
+const featuredOpenSource = ossProjects
   .filter(
     ({ id, name, githubUrl, homepageUrl = null }) =>
       !linuxShown.has(id.toLowerCase()) &&
@@ -47,95 +49,133 @@ const libraries = ossProjects
   )
   .slice(0, 5);
 
-const employers = careerData.entries.slice(0, 3);
-const lastPush = renderLastPush(activity, new Date());
+const languageCount = ossStats.languages.length;
+const stats = [
+  { key: 'apps_live', value: String(appsData.apps.length) },
+  { key: 'oss_repos', value: String(ossStats.repos) },
+  { key: 'commits', value: ossStats.commits.toLocaleString('en-US') },
+  { key: 'releases_cut', value: ossStats.releases.toLocaleString('en-US') },
+  { key: 'contributions_365d', value: activity.totals.contributionsYear.toLocaleString('en-US') },
+  { key: 'languages', value: String(languageCount) },
+];
+
+const engagements = careerData.entries.slice(0, 3);
 
 const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': siteGraph('/apple-touch-icon.png'),
 };
-
-const textLink =
-  'text-paper-greendim dark:text-term-greendim underline decoration-dotted underline-offset-4 hover:text-paper-green dark:hover:text-term-green transition-colors';
 ---
 
 <BaseLayout
   width="wide"
   markdown={markdownPath('')}
   title="Midgar Corp | iPhone, Mac and Linux Apps by guitaripod"
-  description={`${appStats.storeCount} apps for ${listed(applePlatforms)} and ${linuxStats.appCount} apps and tools for Linux, designed, built and supported by one person in Finland.`}
-  image="/og-image.png?v=2"
+  description={`Independent engineer: seven years of production iOS, backend and AI. ${appsData.apps.length} apps on the App Store and ${ossStats.repos} open-source projects with ${ossStats.commits.toLocaleString('en-US')} commits.`}
 >
-  <section class="relative pt-12 sm:pt-20 pb-10 sm:pb-14">
+  <!-- Hero: live GitHub activity board -->
+  <section class="relative pt-10 sm:pt-14 pb-12 sm:pb-20">
     <MatrixRain />
-    <h1
-      class="relative text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-paper-text dark:text-term-text"
-    >
-      I make apps for iPhone,<br class="hidden sm:inline" />
-      Mac and Linux.<span class="cursor" aria-hidden="true"></span>
-    </h1>
-    <p
-      class="relative mt-5 text-base sm:text-lg leading-relaxed text-paper-muted dark:text-term-muted"
-    >
-      I'm guitaripod, and Midgar is my one-person studio in Finland. I design, build and support
-      everything here myself.
-    </p>
-    <a
-      href="#now"
-      id="last-push"
-      class="tap relative mt-4 inline-flex items-center gap-2 text-sm text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors"
-      set:html={lastPush}
-    />
+    <div class="relative">
+      <p class="prompt-line mb-1">whoami</p>
+      <p class="max-w-none text-xs text-paper-muted dark:text-term-muted mb-8 leading-relaxed">
+        <span class="text-paper-text dark:text-term-text font-semibold">guitaripod</span> · independent
+        engineer · Linux · Apple · web · terminal ·
+        <a
+          href="#whoami"
+          class="text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors whitespace-nowrap underline decoration-dotted underline-offset-2"
+          >about ↓</a
+        > ·
+        <a
+          href="/services/"
+          class="text-paper-greendim dark:text-term-greendim hover:text-paper-green dark:hover:text-term-green transition-colors whitespace-nowrap underline decoration-dotted underline-offset-2"
+          >hire →</a
+        >
+      </p>
+      <ActivityBoard />
+    </div>
   </section>
 
   <div class="flow">
-    <section id="apps" class="scroll-mt-20">
-      <SectionHead path="~/apps" href="/apps/" cta="by device">
-        {appStats.storeCount} on the App Store{allFree && ', free to download'}
-      </SectionHead>
-      <div class="tiles">
-        <ul class="tiles__track" role="list">
+    <!-- Featured Apps -->
+    <section class="defer-paint">
+      <SectionHead path="~/apps" href="/apps/" cta="ls apps/">most worked-on</SectionHead>
+      <CardGrid md={1} lg={3}>
+        {
+          featuredApps.map((entry) => (
+            <AppCard
+              app={entry.app}
+              landingHref={entry.landingHref}
+              openSource={entry.openSource}
+              githubUrl={entry.githubUrl}
+              shots={entry.shots}
+              device={entry.device}
+              commits={entry.work?.commitCount}
+              version={entry.version}
+              updated={entry.release?.date}
+              showHighlights={false}
+            />
+          ))
+        }
+      </CardGrid>
+      <div class="term-frame px-4 sm:px-5 pt-4 sm:pt-5 pb-1 mt-6">
+        <p class="prompt-line mb-3">ls ~/apps | tail -{moreApps.length}</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 sm:gap-x-8" role="list">
           {
-            appEntries.map((entry, index) => (
-              <AppTile entry={entry} eager={index < TILES_ABOVE_THE_FOLD} />
+            moreApps.map(({ app, landingHref, line }) => (
+              <li class="min-w-0 border-t border-paper-border dark:border-term-border">
+                <a href={landingHref} class="group/row flex items-start gap-3 py-3">
+                  <img
+                    src={app.icon}
+                    srcset={iconSrcset(app.icon)}
+                    sizes="36px"
+                    alt=""
+                    width="512"
+                    height="512"
+                    class="mt-0.5 h-9 w-9 flex-shrink-0 rounded-lg"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="min-w-0">
+                    <span class="block text-sm font-semibold text-paper-text dark:text-term-text group-hover/row:text-paper-green dark:group-hover/row:text-term-green transition-colors">
+                      {app.displayName ?? app.name}
+                    </span>
+                    <span class="block text-xs leading-relaxed text-paper-muted dark:text-term-muted">
+                      {line}
+                    </span>
+                  </span>
+                </a>
+              </li>
             ))
           }
         </ul>
       </div>
     </section>
 
-    <section id="linux" class="defer-paint scroll-mt-20">
-      <SectionHead path="~/linux" href="/linux/" cta={`all ${linuxStats.appCount}`}>
-        apps and terminal tools
+    <!-- Linux Apps -->
+    <section class="defer-paint">
+      <SectionHead path="~/linux" href="/linux/" cta="ls linux/">
+        apps &amp; tools ·
+        <span class="text-paper-amber dark:text-term-amber"
+          >{linuxStats.commitCount.toLocaleString('en-US')} commits</span
+        >
       </SectionHead>
       <CardGrid md={1} lg={3}>
-        {
-          featuredLinux.map((app) => (
-            <LinuxShowcaseCard app={app} now={LINUX_NOW} showWork={false} />
-          ))
-        }
+        {featuredLinux.map((app) => <LinuxShowcaseCard app={app} now={LINUX_NOW} />)}
       </CardGrid>
     </section>
 
-    <section id="now" class="scroll-mt-20">
-      <SectionHead path="~/now" href="/open/" cta="downloads and sales">
-        what I'm working on
-      </SectionHead>
-      <ActivityBoard />
-    </section>
-
+    <!-- Open Source and Writing -->
     <div class="defer-paint grid gap-x-16 gap-y-12 lg:grid-cols-2">
       <section class="min-w-0">
-        <SectionHead path="~/oss" href="/opensource/" cta={`all ${ossStats.repos}`}>
-          open source
-        </SectionHead>
+        <SectionHead path="~/oss" href="/opensource/" cta="ls oss/">open source</SectionHead>
         <ul role="list">
-          {libraries.map((project) => <OssRow project={project} now={OSS_NOW} />)}
+          {featuredOpenSource.map((project) => <OssRow project={project} now={OSS_NOW} />)}
         </ul>
       </section>
 
       <section class="min-w-0">
-        <SectionHead path="~/blog" href="/archive/" cta="all posts">writing</SectionHead>
+        <SectionHead path="~/blog" href="/archive/" cta="ls blog/">writing</SectionHead>
         <ul role="list">
           {
             posts.map((post) => (
@@ -161,38 +201,64 @@ const textLink =
       </section>
     </div>
 
+    <!-- Who -->
     <section id="whoami" class="scroll-mt-20">
-      <SectionHead path="~/whoami" href="/links/" cta="find me elsewhere">
-        who makes these
-      </SectionHead>
-      <div class="grid gap-x-16 gap-y-8 lg:grid-cols-2">
-        <div class="space-y-4 text-base leading-relaxed text-paper-muted dark:text-term-muted">
-          <p>
-            I've shipped software for {careerData.summary.yearsActive} years. I used to build it for
-            other companies; now I build my own.
-          </p>
-          <p>
-            The code is open where it can be: {formatCount(ossStats.repos)} public projects, {
-              formatCount(ossStats.commits)
-            } commits and {formatCount(ossStats.releases)} releases so far.
-          </p>
-          <p>
-            <a href="/services/" class={textLink}>My background and services</a>
+      <div
+        class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 border-t border-paper-border dark:border-term-border pt-8"
+      >
+        <div class="max-w-2xl">
+          <p class="prompt-line mb-3">whoami --long</p>
+          <h2
+            class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-paper-text dark:text-term-text mb-3"
+          >
+            Engineer who <span class="phosphor">ships.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-paper-muted dark:text-term-muted leading-relaxed">
+            Seven years shipping production software for category-leading consumer products. Now
+            building my own, for Linux, Apple, the web and the terminal.
           </p>
         </div>
 
-        <dl class="text-sm">
+        <div class="flex flex-col items-start lg:items-end gap-4 flex-shrink-0">
+          <p
+            class="inline-flex items-center gap-2 text-xs text-paper-greendim dark:text-term-greendim"
+          >
+            <span class="relative flex w-1.5 h-1.5">
+              <span
+                class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-paper-green dark:bg-term-green opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-1.5 w-1.5 bg-paper-green dark:bg-term-green"
+              ></span>
+            </span>
+            STATUS: available, open to new engagements
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="/services/"
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-paper-green dark:bg-term-green text-paper-bg dark:text-term-bg rounded-sm text-sm font-bold hover:opacity-90 transition-opacity"
+            >
+              ./work-with-me
+            </a>
+            <a
+              href="/apps/"
+              class="inline-flex items-center gap-2 px-5 py-2.5 border border-paper-border2 dark:border-term-border2 text-paper-text dark:text-term-text rounded-sm text-sm font-semibold hover:border-paper-green dark:hover:border-term-green hover:text-paper-green dark:hover:text-term-green transition-colors"
+            >
+              ./see-the-work
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="term-frame p-5 sm:p-6 mt-10">
+        <p class="prompt-line mb-4">midgar --stats</p>
+        <dl class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-4">
           {
-            employers.map((entry) => (
-              <div class="grid gap-x-6 gap-y-0.5 py-3 first:pt-0 border-b last:border-b-0 border-paper-border dark:border-term-border sm:grid-cols-[11.5rem_minmax(0,1fr)]">
-                <dt class="text-paper-muted dark:text-term-muted">{entry.dateRange}</dt>
-                <dd>
-                  <span class="block font-bold text-paper-text dark:text-term-text">
-                    {entry.headline}
-                  </span>
-                  <span class="text-paper-muted dark:text-term-muted">
-                    {entry.role.replaceAll(' · ', ', ')}
-                  </span>
+            stats.map((stat) => (
+              <div class="flex flex-col-reverse justify-end">
+                <dt class="text-xs text-paper-muted dark:text-term-muted mt-1">{stat.key}</dt>
+                <dd class="text-2xl sm:text-3xl font-bold tracking-tight text-paper-text dark:text-term-text">
+                  {stat.value}
                 </dd>
               </div>
             ))
@@ -200,41 +266,40 @@ const textLink =
         </dl>
       </div>
     </section>
+
+    <!-- Selected Engagements -->
+    <section>
+      <a href="/services/#engagements" class="group block term-frame term-frame-hover p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-5">
+          <p class="prompt-line">git log --employers --oneline</p>
+          <span class="whitespace-nowrap text-xs text-paper-greendim dark:text-term-greendim">
+            full timeline →
+          </span>
+        </div>
+
+        <ul class="space-y-3">
+          {
+            engagements.map((entry) => (
+              <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm">
+                <span class="text-paper-amber dark:text-term-amber whitespace-nowrap sm:w-44 shrink-0">
+                  {entry.dateRange.replace(' – ', '→')}
+                </span>
+                <span class="text-paper-text dark:text-term-text font-semibold">
+                  {entry.headline}
+                </span>
+                <span class="text-paper-muted dark:text-term-muted">{entry.role}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-5 text-sm text-paper-muted dark:text-term-muted leading-relaxed">
+          From a multi-billion-dollar wearable health platform to a NASDAQ-listed cybersecurity
+          company to an AI-native health startup: engineering services shipped to category-leading
+          consumer products.
+        </p>
+      </a>
+    </section>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(homeJsonLd)} />
 </BaseLayout>
-
-<style>
-  .cursor {
-    display: inline-block;
-    width: 0.5em;
-    height: 0.78em;
-    margin-left: 0.18em;
-    vertical-align: -0.03em;
-    animation: cursor-blink 1.06s steps(2, jump-none) infinite;
-    @apply bg-paper-green dark:bg-term-green;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cursor {
-      animation: none;
-    }
-  }
-
-  .tiles {
-    container: tiles / inline-size;
-  }
-
-  .tiles__track {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1rem;
-  }
-
-  @container tiles (min-width: 44rem) {
-    .tiles__track {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2.75rem 1.5rem;
-    }
-  }
-</style>
