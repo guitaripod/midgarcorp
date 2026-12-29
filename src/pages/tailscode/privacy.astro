@@ -74,7 +74,9 @@ const sections: Section[] = [
     title: 'What we never collect',
     paragraphs: [
       'Your conversations, prompts, answers, diffs, code and files travel directly between your device and the machines you run, over your own WireGuard-encrypted Tailscale network. They never reach us, except what you put into a bug report yourself (see Report a Bug below)' +
-        (cloudPicturesAreOut ? ' and what you choose to have painted in the cloud (see Cloud pictures below)' : '') +
+        (cloudPicturesAreOut
+          ? ' and what you choose to have painted in the cloud (see Cloud pictures below)'
+          : '') +
         ', and we run no server that sits between you and your machines.',
     ],
     items: [
@@ -211,9 +213,12 @@ const sections: Section[] = [
         > They travel between your device and machines you own. The App Store apps keep one random Midgar
         ID, report your purchases and send anonymous usage counts and crash reports, which you can turn
         off. A bug report comes to us when you send one.
-        {cloudPicturesAreOut && 'A picture you choose to have painted in the cloud is sent for that.'}
-        Nothing is used for tracking, and the Linux
-        app and the direct Mac build create no Midgar ID and send no usage counts.
+        {
+          cloudPicturesAreOut &&
+            'A picture you choose to have painted in the cloud is sent for that.'
+        }
+        Nothing is used for tracking, and the Linux app and the direct Mac build create no Midgar ID
+        and send no usage counts.
       </p>
     </header>
 
