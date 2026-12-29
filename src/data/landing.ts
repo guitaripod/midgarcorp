@@ -220,6 +220,11 @@ export function solidTurn(slug: string): string | undefined {
   return solidUrl(`turn/${slug}`);
 }
 
+/// The same sheet for an icon up to 84 pixels wide, a quarter of the download.
+export function solidSmallTurn(slug: string): string | undefined {
+  return solidUrl(`turn/small/${slug}`);
+}
+
 export const DEVICE_LABELS: Record<string, string> = {
   iphone: 'iPhone',
   ipad: 'iPad',

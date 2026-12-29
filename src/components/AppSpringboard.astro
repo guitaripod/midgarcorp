@@ -1,5 +1,6 @@
 ---
 import { RECENT_DAYS, type AppEntry } from '@data/apps';
+import { solidSmallTurn } from '@data/landing';
 import { shippedWithin } from '../lib/app-release';
 import { iconSrcset } from '../lib/icon-srcset';
 
@@ -33,6 +34,7 @@ const items = (list: AppEntry[]) =>
     platforms: entry.app.platforms.map(platformKey).join(' '),
     fresh: shippedWithin(entry.release?.date, RECENT_DAYS, now),
     srcset: iconSrcset(entry.app.icon),
+    sheet: entry.slug ? solidSmallTurn(entry.slug) : undefined,
   }));
 
 const label = (name: string, fresh: boolean): string =>
@@ -45,7 +47,7 @@ const filterRules = platformCounts
   .map(({ platform }) => {
     const key = platformKey(platform);
     const other = `.sb:has(#sb-p-${key}:checked) .sb-app:not([data-platforms~="${key}"])`;
-    return `${other} .sb-icon{opacity:.18;filter:grayscale(1)}${other} .sb-name{color:var(--sb-dim-text)}${other} .sb-dot{opacity:.3}`;
+    return `${other} :is(.sb-icon,.icon-turn__sheet){opacity:.18;filter:grayscale(1)}${other} .sb-name{color:var(--sb-dim-text)}${other} .sb-dot{opacity:.3}`;
   })
   .join('');
 
@@ -89,14 +91,14 @@ const wallpaper = dock.map((entry, index) => `--w${index + 1}:${entry.app.primar
   <div class="sb-screen" style={wallpaper}>
     <ul class="sb-grid" role="list">
       {
-        items(grid).map(({ entry, name, anchor, platforms, fresh, srcset }) => (
+        items(grid).map(({ entry, name, anchor, platforms, fresh, srcset, sheet }) => (
           <li
             class="sb-app"
             data-platforms={platforms}
             style={`--accent:${entry.app.primaryColor}`}
           >
             <a href={anchor} class="sb-link" aria-label={label(name, fresh)}>
-              <span class="sb-iconwrap">
+              <span class="sb-iconwrap" data-sheet={sheet}>
                 <img
                   src={entry.app.icon}
                   srcset={srcset}
@@ -121,14 +123,14 @@ const wallpaper = dock.map((entry, index) => `--w${index + 1}:${entry.app.primar
 
     <ul class="sb-dock" role="list" aria-label="Dock: the apps with the most work behind them">
       {
-        items(dock).map(({ entry, name, anchor, platforms, fresh, srcset }) => (
+        items(dock).map(({ entry, name, anchor, platforms, fresh, srcset, sheet }) => (
           <li
             class="sb-app"
             data-platforms={platforms}
             style={`--accent:${entry.app.primaryColor}`}
           >
             <a href={anchor} class="sb-link" aria-label={label(name, fresh)} title={name}>
-              <span class="sb-iconwrap">
+              <span class="sb-iconwrap" data-sheet={sheet}>
                 <img
                   src={entry.app.icon}
                   srcset={srcset}
@@ -303,6 +305,26 @@ const wallpaper = dock.map((entry, index) => `--w${index + 1}:${entry.app.primar
     outline-offset: 4px;
   }
 
+  .sb-iconwrap :global(.icon-turn__sheet) {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    background-size: 600% 600%;
+    filter: drop-shadow(0 0.35rem 0.5rem rgb(0 0 0 / 0.4));
+  }
+
+  :global(html:not(.dark)) .sb-iconwrap :global(.icon-turn__sheet) {
+    filter: drop-shadow(0 0.35rem 0.45rem rgb(0 0 0 / 0.24));
+  }
+
+  .sb-iconwrap:global(.is-turned) .sb-icon {
+    visibility: hidden;
+  }
+
+  .sb-iconwrap:global(.is-turned) :global(.icon-turn__sheet) {
+    visibility: visible;
+  }
+
   .sb-icon {
     width: clamp(3.75rem, 16.5cqi, 5.25rem);
     height: auto;
@@ -438,3 +460,33 @@ const wallpaper = dock.map((entry, index) => `--w${index + 1}:${entry.app.primar
     }
   }
 </style>
+
+<script>
+  import { IconTurn, isSavingData, isStill, onceLoaded } from '../lib/icon-turn';
+
+  const BETWEEN_TURNS_MS = 380;
+
+  /// Turns the icons around once, one after another in the order they stand, from the moment the screen
+  /// they stand on is in view.
+  function greet(screen: Element, icons: IconTurn[]) {
+    const seen = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        for (const icon of icons) {
+          await icon.turnOnce();
+          await new Promise((resolve) => setTimeout(resolve, BETWEEN_TURNS_MS));
+        }
+      },
+      { threshold: 0.4 }
+    );
+    seen.observe(screen);
+  }
+
+  const screen = document.querySelector('.sb-screen');
+  if (screen && !isStill()) {
+    const homes = [...screen.querySelectorAll<HTMLElement>('.sb-iconwrap[data-sheet]')];
+    const icons = homes.map((home) => new IconTurn(home, false));
+    if (!isSavingData()) onceLoaded(() => greet(screen, icons));
+  }
+</script>
