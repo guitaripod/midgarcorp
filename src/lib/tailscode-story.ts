@@ -31,6 +31,7 @@ import { Pager } from './tailscode-pager';
 import { empty, fill, reel, type Reel } from './tailscode-reel';
 import { scaleFor, upright, type Glow, type Pane, type View, type Way } from './tailscode-lake';
 import { startStage, type Stage } from './tailscode-stage';
+import { Turning } from './tailscode-turn';
 
 /// Runs the landing page's day: which page the window is on, what the lake looks like on the way from one
 /// to the next, where the phone stands and which film it plays.
@@ -51,7 +52,7 @@ interface Take extends Reel {
   box: HTMLElement;
   dusk: HTMLElement;
   still: HTMLImageElement;
-  plan: Pick<Film, 'name' | 'cues' | 'waits' | 'low'>;
+  plan: Pick<Film, 'name' | 'cues' | 'waits' | 'turns' | 'low'>;
 }
 
 interface Page {
@@ -74,10 +75,16 @@ interface Page {
   shown: number;
   /// Where the phone's screen stands when the page does, from the set's own corner.
   stand?: { x: number; y: number; width: number; height: number };
-  /// Whether the bottom of the screen counts right now, and how much of the way there the phone has gone.
-  low: boolean;
+  /// How much of the way to the bottom of the screen what counts right now is, and how much of it the phone has gone.
+  low: number;
   lift: number;
 }
+
+/// How much of the way to the bottom of the screen what counts at a second of a film is.
+const lowAt = (take: Take | undefined, at: number) => {
+  const { low } = take?.plan ?? {};
+  return low && at >= (low.from ?? 0) && at < (low.until ?? Infinity) ? (low.by ?? 1) : 0;
+};
 
 const takesIn = (section: HTMLElement): Take[] =>
   [...section.querySelectorAll<HTMLVideoElement>('video[data-film]')].map((film) => {
@@ -106,14 +113,19 @@ async function roll(take: Take) {
   }
 }
 
+/// How long a film waits for the visitor, and how long what was turned by hand stands before the film is told again.
+const WAITS = 6500;
+const STANDS = 7000;
+
 /// The films of a page: plays the one that shows, tells the lake what happens in it and stops where the
-/// visitor is asked to press something.
+/// visitor is asked to press or to turn something.
 class Projector {
   private page: Page | undefined;
   private told = new Set<Cue>();
   private timer = 0;
   private pressed = false;
   private watching = 0;
+  private turning: Turning | undefined;
   still = false;
 
   constructor(
@@ -141,10 +153,10 @@ class Projector {
     clearTimeout(this.timer);
     this.told.clear();
     this.pressed = false;
-    this.page?.section.removeAttribute('data-waits');
+    this.unask();
     const { take, page } = this;
     if (!take || !page || this.still) return;
-    this.lower(page, !!take.plan.low);
+    this.lower(page, lowAt(take, 0));
     if (take.film.readyState > 0) take.film.currentTime = 0;
     take.film.onended = () => {
       if (!page.hour.once)
@@ -154,11 +166,28 @@ class Projector {
     this.watch();
   }
 
-  /// Says which half of the screen counts, the lower or the upper one.
-  private lower(page: Page, low: boolean) {
+  /// Says which part of the screen counts.
+  private lower(page: Page, low: number) {
     if (page.low === low) return;
     page.low = low;
     this.moved();
+  }
+
+  /// Takes back what the visitor was asked for.
+  private unask() {
+    this.turning?.stop();
+    this.turning = undefined;
+    this.page?.section.removeAttribute('data-waits');
+    this.page?.section.removeAttribute('data-turns');
+    this.tell(0);
+  }
+
+  /// Says how far what the film shows is turned, in rounds, to whoever does not see it.
+  private tell(share: number) {
+    const slider = this.page?.section.querySelector('[data-turn]');
+    const degrees = Math.round(share * 360) % 360;
+    slider?.setAttribute('aria-valuenow', String(degrees));
+    slider?.setAttribute('aria-valuetext', `${degrees}°`);
   }
 
   /// Lets a film that waits for a press go on.
@@ -182,28 +211,83 @@ class Projector {
       if (cue.does !== 'touch') this.lake()?.send(cue.does === 'answer');
       if (cue.does !== 'answer') this.lake()?.touch(cue.does === 'send' ? 1 : 0.8);
     }
-    if (take.plan.low && at >= take.plan.low) this.lower(page, false);
-    const { waits } = take.plan;
-    if (waits && !this.pressed && at >= waits.at) {
+    this.lower(page, lowAt(take, at));
+    const { waits, turns } = take.plan;
+    const stop = waits?.at ?? turns?.from;
+    if (stop !== undefined && !this.pressed && at >= stop) {
       this.pressed = true;
       take.film.pause();
       page.section.dataset.waits = '';
-      this.timer = window.setTimeout(() => this.press(), 6500);
+      if (turns) page.section.dataset.turns = '';
+      this.timer = window.setTimeout(() => this.press(), WAITS);
     }
-    const left = waits && !this.pressed ? (waits.at - at) * 1000 : Infinity;
+    const left = stop !== undefined && !this.pressed ? (stop - at) * 1000 : Infinity;
     this.watching = window.setTimeout(this.watch, Math.min(Math.max(left, 4), 66));
   };
+
+  /// The hand of the visitor on what the film shows, from when it may be turned.
+  private get hand(): Turning | undefined {
+    const { take, page } = this;
+    if (!take?.plan.turns || !page || this.still || !('turns' in page.section.dataset)) return;
+    this.turning ??= new Turning(take.film, take.plan.turns, (share) => this.tell(share));
+    clearTimeout(this.timer);
+    page.section.removeAttribute('data-waits');
+    take.film.pause();
+    return this.turning;
+  }
+
+  /// Lets a visitor turn what a page's film shows, with a finger, a mouse or the arrow keys.
+  turns(slider: HTMLElement) {
+    let finger: number | undefined;
+    const width = () => slider.getBoundingClientRect().width || 1;
+    const film = () => this.take?.film.currentTime ?? 0;
+    slider.addEventListener('pointerdown', (event) => {
+      if (finger !== undefined || event.button) return;
+      const { hand } = this;
+      if (!hand) return;
+      finger = event.pointerId;
+      slider.setPointerCapture(finger);
+      hand.hold(event.clientX, event.timeStamp, film());
+      this.lake()?.touch(0.8);
+    });
+    slider.addEventListener('pointermove', (event) => {
+      if (event.pointerId === finger) this.hand?.drag(event.clientX, event.timeStamp, width());
+    });
+    const left = (event: PointerEvent) => {
+      if (event.pointerId !== finger) return;
+      finger = undefined;
+      this.hand?.release(event.timeStamp);
+      this.stand();
+    };
+    slider.addEventListener('pointerup', left);
+    slider.addEventListener('pointercancel', left);
+    slider.addEventListener('keydown', (event) => {
+      const way = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!way || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      this.hand?.push(way / 12, film());
+      this.stand();
+    });
+  }
+
+  /// Leaves what was turned as it is for a while, and tells the film again after that.
+  private stand() {
+    clearTimeout(this.timer);
+    const { page } = this;
+    if (page) this.timer = window.setTimeout(() => this.page === page && this.over(page), STANDS);
+  }
 
   /// Stops the film where it is, for a page that is about to be turned.
   hold() {
     clearTimeout(this.timer);
     clearTimeout(this.watching);
+    this.turning?.stop();
     this.take?.film.pause();
   }
 
   close() {
     this.hold();
-    this.page?.section.removeAttribute('data-waits');
+    this.unask();
     this.page = undefined;
   }
 
@@ -211,6 +295,7 @@ class Projector {
     if (still === this.still) return;
     this.still = still;
     if (still) {
+      this.turning?.stop();
       this.take?.film.pause();
       return;
     }
@@ -253,10 +338,10 @@ export function startStory(root = document.documentElement): boolean {
     tall: 0,
     takes: takesIn(section),
     shown: 0,
-    low: false,
+    low: 0,
     lift: 0,
   }));
-  for (const page of pages) page.lift = Number((page.low = !!page.takes[0]?.plan.low));
+  for (const page of pages) page.lift = page.low = lowAt(page.takes[0], 0);
   /// A phone that never hides its top, on its own page or on the way to the next, needs nothing over it.
   const hides = pages.map(({ hour, takes }) => hour.low || takes.some(({ plan }) => plan.low));
   pages.forEach(({ section }, i) =>
@@ -433,19 +518,21 @@ export function startStory(root = document.documentElement): boolean {
     held && lift && tall ? smooth(0, 1, lift) * (height * 0.49 - tall) : 0;
 
   /// Whether the top of a page's phone shows: 1 when it does, 0 when the bottom does.
-  const bareness = ({ hour, lift }: Page) => (hour.low ? 0 : held ? 1 - smooth(0, 1, lift) : 1);
+  /// Halfway more of it is hidden than has gone up, for the words over it.
+  const bareness = ({ hour, lift }: Page) =>
+    hour.low ? 0 : held ? 1 - smooth(0, 1, lift) ** 0.8 : 1;
 
   /// Takes the phones on towards the half of their screen that counts. Says whether one is on its way.
   const lift = (step: number): boolean => {
     let lifting = false;
     for (const page of pages) {
-      const to = Number(page.low);
+      const to = page.low;
       if (page.lift === to) continue;
       page.lift = still
         ? to
-        : to
-          ? Math.min(page.lift + step / 0.9, 1)
-          : Math.max(page.lift - step / 0.9, 0);
+        : page.lift < to
+          ? Math.min(page.lift + step / 0.9, to)
+          : Math.max(page.lift - step / 0.9, to);
       lifting ||= page.lift !== to;
     }
     return lifting;
@@ -1030,6 +1117,8 @@ export function startStory(root = document.documentElement): boolean {
       .querySelectorAll<HTMLButtonElement>('[data-ask]')
       .forEach((button, i) => button.addEventListener('click', () => show(page, i)));
     page.section.querySelector('[data-press]')?.addEventListener('click', () => projector.press());
+    const slider = page.section.querySelector<HTMLElement>('[data-turn]');
+    if (slider) projector.turns(slider);
     page.device?.addEventListener('click', () => {
       const take = page.takes[page.shown];
       if ('refused' in take.box.dataset) void roll(take);

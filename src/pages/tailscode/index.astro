@@ -96,7 +96,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     <h2><span class="whole">It asks.</span> <span class="whole">You tap Approve.</span></h2>
     <p>
       The exact command is on your Lock Screen before it runs. One tap and your Face ID let it
-      through. Try it.
+      through. <span class="moves">Try it.</span>
     </p>
   </Chapter>
 
@@ -143,11 +143,14 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     </p>
   </Chapter>
 
-  <Chapter hour={at.limits}>
-    <h2>Know the limit before you hit it.</h2>
+  <Chapter hour={at.blender}>
+    <h2>
+      <span class="whole">Made in Blender.</span>
+      <span class="whole">Live in the chat.</span>
+    </h2>
     <p>
-      Every plan you pay for, when each window resets, and whether you run out first. One tap
-      further: what the month would have cost through the API.
+      Your agent builds it on your computer. The app draws it in native Metal, under the lights of
+      its own scene. Touch a part and say what to change. <span class="moves">Go on, turn it.</span>
     </p>
   </Chapter>
 
@@ -290,6 +293,10 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 </script>
 
 <style>
+  :global(html:not([data-story])) .moves {
+    display: none;
+  }
+
   .act {
     display: flex;
     flex-wrap: wrap;

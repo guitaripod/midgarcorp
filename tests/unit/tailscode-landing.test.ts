@@ -150,6 +150,19 @@ describe('Tailscode pages', () => {
     expect(films.filter(({ says }) => says.length < 60)).toEqual([]);
   });
 
+  it('have a key frame every few frames where a visitor turns something back and forth', () => {
+    /// How many frames of a film can be shown without another: what its `stss` box counts.
+    const keys = (file: string) => {
+      const film = fs.readFileSync(path.join(ROOT, 'public/screenshots/tailscode/films', file));
+      return film.readUInt32BE(film.indexOf('stss') + 8);
+    };
+    const turned = day.flatMap(({ film }) => (film?.turns ? [{ ...film, ...film.turns }] : []));
+    expect(turned.map(({ name }) => name)).toEqual(['robot']);
+    for (const { name, from, until } of turned)
+      for (const kind of ['.av1.mp4', '.mp4'])
+        expect(keys(name + kind)).toBeGreaterThan(((until - from) * 60) / 7);
+  });
+
   it('have the land and the sky of every hour the lake is seen at', () => {
     const strips = Object.keys(world.strips);
     const files = [

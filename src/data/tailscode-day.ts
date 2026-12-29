@@ -16,8 +16,13 @@ export interface Film {
   /// Where it stops until the visitor presses what it asks for: the second, and the button on the screen in
   /// hundredths of its width and height.
   waits?: { at: number; left: number; top: number; width: number; height: number; label: string };
-  /// Up to which second the bottom of the screen is what counts, which a phone held upright shows until then.
-  low?: number;
+  /// In which seconds of it a thing on the screen goes once all the way round and ends as it began. It stops before
+  /// them, and a hand that goes across the screen turns the thing (`tailscode-turn.ts`).
+  turns?: { from: number; until: number; label: string };
+  /// From which second and up to which the bottom of the screen is what counts, which a phone held upright shows then
+  /// instead of the top: from the first one and to the last where neither is named. `by` says how much of the way there
+  /// it goes, where it is the middle that counts.
+  low?: { from?: number; until?: number; by?: number };
 }
 
 /// One page of the day: where the lake is looked at from, and when. A page with several views goes through
@@ -196,8 +201,8 @@ export const day: Hour[] = [
     },
   },
   {
-    id: 'limits',
-    short: 'Limits',
+    id: 'blender',
+    short: 'Blender',
     top: '#cbcdcf',
     at: [TODAY + 20 * 60 + 10],
     day: true,
@@ -205,8 +210,17 @@ export const day: Hour[] = [
     views: [{ hour: 'sunset', az: 7.5, zoom: 1.02, rise: 0.75, lamp: 0.3 }],
     tall: [{ az: -6, rise: 0.44 }],
     film: {
-      name: 'usage',
-      says: 'The usage screen. A ring shows 62 % of the tightest limit gone and on pace, then come every plan with its windows and when each resets, and what the month would have cost.',
+      name: 'robot',
+      says: 'A chat in the app. “Make me a little robot in Blender.” is sent, and the robot stands under the answer and is turned with a finger. A touch on its head puts Head into the message, “needs cat ears” follows, and it comes back with cat ears. Full screen it waves, and can be turned all the way round.',
+      cues: [
+        { at: 1.3, does: 'send' },
+        { at: 1.6, does: 'answer' },
+        { at: 6, does: 'touch' },
+        { at: 7.55, does: 'send' },
+        { at: 7.7, does: 'answer' },
+      ],
+      turns: { from: 15.08, until: 19.48, label: 'Turn the robot' },
+      low: { from: 10.3, by: 0.5 },
     },
   },
   {
@@ -299,7 +313,7 @@ export const asked: { short: string; film: Film }[] = [
 export const told: Film[] = [
   {
     name: 'voice',
-    low: 4.1,
+    low: { until: 4.1 },
     says: 'A chat in the app. “Why are my two displays mirrored now?” is spoken and lands in the box word by word. The agent finds that both stand at the same spot and puts the TV beside the desk again.',
     cues: [
       { at: 0.4, does: 'touch' },
@@ -336,6 +350,13 @@ export const shelf: { title: string; says: string; topic: string; picture: strin
       topic: 'schedules',
       picture: 'far-d-phone-later',
       alt: 'Ask later on an iPhone: a question about the news, set for weekdays at 7:30.',
+    },
+    {
+      title: 'Know your limits.',
+      says: 'Every plan you pay for, when it resets, and whether you run out first.',
+      topic: 'money',
+      picture: 'far-d-phone-costs',
+      alt: 'The usage screen on an iPhone: 62 % of the tightest limit is gone and it will run out before it resets, with every other window under it.',
     },
     {
       title: 'A workspace on iPad.',

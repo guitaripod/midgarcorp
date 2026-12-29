@@ -38,7 +38,7 @@ SIZES = [
 ]
 
 PLACES = {
-    "/tailscode/": ["", "terminal", "desk", "setup", "get"],
+    "/tailscode/": ["", "terminal", "blender", "desk", "setup", "get"],
     "/tailscode/features/": [""],
     "/tailscode/support/": [""],
     "/tailscode/privacy/": [""],

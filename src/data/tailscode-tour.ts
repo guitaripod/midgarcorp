@@ -286,7 +286,7 @@ export const tour: Topic[] = [
     id: 'blender',
     short: 'Blender',
     title: 'Ask for a model. Turn it in the chat.',
-    lead: 'When your agent makes something in Blender, it stands under the reply on Blender’s own picture of it. Put a finger on it and it turns, lit as the scene is lit.',
+    lead: 'When your agent makes something in Blender, it stands under the reply on Blender’s own picture of it. Put a finger on it and it turns, drawn by a Metal renderer of the app’s own and lit as the scene is lit.',
     points: [
       'Touch a part and its Blender name goes into your message. “Make Handle_L thicker” is one touch and two words.',
       'Open it beside the chat on an iPad, a Mac or Linux and keep it there while the agent works. The new version takes the old one’s place at the same angle.',
@@ -305,7 +305,7 @@ export const tour: Topic[] = [
         says: 'Beside the chat on the iPad, for as long as the work goes on.',
       },
     ],
-    fine: 'On iPhone, iPad, Mac and Linux. The agent’s computer needs Blender. USDZ, GLB, FBX, OBJ, STL and PLY files work too.',
+    fine: 'On iPhone, iPad, Mac and Linux, where OpenGL does the drawing. The agent’s computer needs Blender. USDZ, GLB, FBX, OBJ, STL and PLY files work too.',
   },
   {
     id: 'schedules',

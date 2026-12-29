@@ -15,11 +15,14 @@ export interface Props {
 const { hour, priority = false } = Astro.props;
 const films = Astro.props.films ?? (hour.film ? [hour.film] : []);
 const waits = films.find((film) => film.waits)?.waits;
+const turns = films.find((film) => film.turns)?.turns;
+/// What its film ends on is further down on the screen, and all there is to see of it without the story.
+const ends = films.length === 1 && !!films[0].low && films[0].low.until === undefined;
 ---
 
 <section
   id={hour.id}
-  class:list={['chapter', hour.side, { dark: !hour.day, low: hour.low, close: priority }]}
+  class:list={['chapter', hour.side, { dark: !hour.day, low: hour.low, ends, close: priority }]}
   data-page
 >
   <Backdrop {hour} {priority} />
@@ -41,6 +44,19 @@ const waits = films.find((film) => film.waits)?.waits;
                     data-press
                     style={`left:${waits.left}%;top:${waits.top}%;width:${waits.width}%;height:${waits.height}%`}
                     aria-label={waits.label}
+                  />
+                )}
+                {turns && (
+                  <div
+                    class="turn"
+                    data-turn
+                    role="slider"
+                    tabindex="0"
+                    aria-label={turns.label}
+                    aria-valuemin="0"
+                    aria-valuemax="360"
+                    aria-valuenow="0"
+                    aria-valuetext="0°"
                   />
                 )}
               </Phone>
@@ -187,6 +203,65 @@ const waits = films.find((film) => film.waits)?.waits;
     }
   }
 
+  .turn {
+    position: absolute !important;
+    inset: 0;
+    z-index: 2;
+    border-radius: 15.6% / 7.2%;
+    visibility: hidden;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chapter[data-turns] .turn {
+    visibility: visible;
+  }
+
+  .turn:active {
+    cursor: grabbing;
+  }
+
+  .turn::after {
+    content: '';
+    position: absolute;
+    top: 73%;
+    left: calc(50% - 1.4em);
+    width: 2.8em;
+    height: 2.8em;
+    border-radius: 50%;
+    background: radial-gradient(#ffc46b 30%, rgb(255 196 107 / 0.35) 34% 66%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chapter[data-waits] .turn::after {
+    animation: turn 2.2s 0.15s infinite cubic-bezier(0.45, 0, 0.35, 1);
+  }
+
+  @keyframes turn {
+    0% {
+      opacity: 0;
+      transform: translateX(-4.6em) scale(1.35);
+    }
+    18% {
+      opacity: 1;
+      transform: translateX(-4.6em);
+    }
+    72% {
+      opacity: 1;
+      transform: translateX(4.6em);
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: translateX(4.6em) scale(1.35);
+    }
+  }
+
   @media (max-height: 32rem) {
     .set {
       --rail-in: var(--side-in);
@@ -282,6 +357,19 @@ const waits = films.find((film) => film.waits)?.waits;
 
     .low .device {
       top: calc(97svh - var(--phone));
+    }
+
+    :global(html:not([data-story])) .ends .veil {
+      mask-image: linear-gradient(transparent 24.7%, #000 35.065%);
+      transform: translateY(-14.93%);
+    }
+
+    :global(html:not([data-story])) .ends .body {
+      transform: translateY(23%);
+    }
+
+    :global(html:not([data-story])) .ends .device {
+      top: calc(72.5svh - var(--phone) * 0.5);
     }
   }
 

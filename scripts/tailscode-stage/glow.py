@@ -22,7 +22,7 @@ FILMS = SITE / "public/screenshots/tailscode/films"
 GLOW = SITE / "public/screenshots/tailscode/stage/glow.webp"
 PLAN = SITE / "src/data/tailscode-glow.json"
 WIDE, HIGH, ACROSS, DOWN = 8, 16, 32, 16
-EVERY = 0.27
+EVERY = 0.3
 
 
 def tiles(film: Path) -> np.ndarray:
