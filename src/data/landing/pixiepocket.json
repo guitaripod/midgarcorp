@@ -102,7 +102,7 @@
     },
     {
       "q": "Which AI models does it use?",
-      "a": "Standard runs on Google's Nano Banana 3 and Max on OpenAI's GPT Image 2.6. If one model is busy or declines a request, another takes over."
+      "a": "Standard runs on Google's Nano Banana 3 and Max on OpenAI's GPT Image 2.6. If one model is busy, or declines a request without naming a rule, another takes over. Every request and every picture is checked against the content rules first, and nothing that breaks them is made."
     },
     {
       "q": "What happens to my prompts and photos?",
