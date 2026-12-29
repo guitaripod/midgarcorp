@@ -1,6 +1,6 @@
 {
   "seoTitle": "Crucible for Plex: native Plex for iPhone, iPad and Apple TV",
-  "metaDescription": "An open-source Plex client for iPhone, iPad and Apple TV: find a scene in your own words, skip filler and intros, download for offline. First week free.",
+  "metaDescription": "An open-source Plex client for iPhone, iPad and Apple TV: find a scene in your own words, skip filler, dim it all for bedtime. First week free.",
   "accentColor": "#F97316",
   "keywords": [
     "crucible for plex",
@@ -64,18 +64,24 @@
     "xmltv apple tv",
     "hide ratings plex",
     "plex blur spoilers",
+    "plex night mode",
+    "plex blue light filter",
+    "apple tv blue light filter",
+    "apple tv night mode",
+    "dim plex at bedtime",
     "plex translate subtitles",
     "plex client linux",
     "plex app mac",
     "share plex movie link"
   ],
   "heroHeadline": "Plex, done right on iPhone, iPad and Apple TV",
-  "heroSubhead": "A fast, native Plex client for iPhone, iPad and Apple TV. Search in your own words and it finds the scene, skip the filler, the recaps and the intros, blur what would spoil it, ask what to watch from your own library, and pick up on any screen at the second you left. A free download with your first week of playing free, open source, with a built-in demo if you have no server to hand.",
+  "heroSubhead": "A fast, native Plex client for iPhone, iPad and Apple TV. Search in your own words and it finds the scene, skip the filler, the recaps and the intros, blur what would spoil it, dim it all to a warm light at bedtime, ask what to watch from your own library, and pick up on any screen at the second you left. A free download with your first week of playing free, open source, with a built-in demo if you have no server to hand.",
   "highlights": [
     "A free download for iPhone, iPad and Apple TV: play anything for a week, then one Crucible Pro covers all three; it runs on a Mac with Apple silicon too, and Linux has an app of its own",
     "Search in your own words: describe a scene, a plot or half a title, and Crucible finds the episode, says why and plays it from there, with the free Crucible Server and a model on your own network",
     "Essentials skips the anime-only episodes of long shows (Dragon Ball Super: 110 of 131), and every show and movie can keep its own rules for intros, recaps, previews and credits",
     "Spoilers & Scores blurs ratings, comments, synopses and an episode's title, story and picture until you want to see them",
+    "Eye Comfort puts a warm, dimmer light over the whole app and its video: Evening is mild, Bedtime is very dark, and on Apple TV holding Play/Pause goes between them",
     "What to Watch picks from your own library with a reason for each, and Previously On catches you up before you press play",
     "Instant Start has the picture ready as you press Play, and your place holds through sleep, dropped streams and a change of device",
     "Trakt built in, with a Discover tab, scores, reviews and comments, and requests through your own Seerr",
@@ -100,13 +106,18 @@
       "glyph": "◌"
     },
     {
+      "title": "Easy on your eyes at night",
+      "body": "Eye Comfort lays a warm, dimmer light over the whole app and its video. There are two, one press apart: Evening is mild, and Bedtime takes nearly all the blue out and is very dark, for falling asleep to. Each keeps its own warmth and brightness on each device. On Apple TV, hold Play/Pause anywhere to switch, then left and right change the light and up and down its brightness. On iPhone and iPad it's in the player's menu, on You and under a held You tab. Bedtime can come on by itself when you set the Sleep Timer. It's free.",
+      "glyph": "☾"
+    },
+    {
       "title": "Ask what to watch",
       "body": "Say what you feel like, typed or dictated, and What to Watch picks from your own library with a reason for each; only titles you have can come back. On a show's page, Previously On catches you up before you press play: read the last episodes' descriptions for free, or have a recap of them written. Both are part of Crucible Pro, give one real answer before they ask for it, run only when you ask, and work in the demo.",
       "glyph": "✦"
     },
     {
       "title": "A player that respects your time",
-      "body": "Instant Start has the picture ready as you press Play, scrubbing shows a preview the moment you point at it, and Up Next comes as the credits start. Rate & Comments sits beside Skip Credits, so you can rate what you just watched and read what people say while the credits play. Files your device can play are played as they are, and your server converts the rest. Picture in Picture, background audio and a mini player come along on iPhone and iPad, and Picture First (Beta) is a player where nothing covers the picture. Eye Comfort puts a warm, dimmer light over the app and its video: a mild one for the evening and a very heavy one for falling asleep, one press apart.",
+      "body": "Instant Start has the picture ready as you press Play, scrubbing shows a preview the moment you point at it, and Up Next comes as the credits start. Rate & Comments sits beside Skip Credits, so you can rate what you just watched and read what people say while the credits play. Files your device can play are played as they are, and your server converts the rest. Picture in Picture, background audio and a mini player come along on iPhone and iPad, and Picture First (Beta) is a player where nothing covers the picture.",
       "glyph": "◉"
     },
     {
@@ -116,7 +127,7 @@
     },
     {
       "title": "Made for the couch",
-      "body": "On Apple TV a full-screen backdrop follows focus, with Continue Watching, Up Next and Recently Added under it. Select opens, Play/Pause plays, a long press opens the menu, and you choose what the sides of the remote do. Hold Play/Pause anywhere to switch Eye Comfort between Evening and Bedtime. Top Shelf puts what's next on the Home Screen with Crucible Pro. Liquid Glass on tvOS 26, the same layout on older systems.",
+      "body": "On Apple TV a full-screen backdrop follows focus, with Continue Watching, Up Next and Recently Added under it. Select opens, Play/Pause plays, a long press opens the menu, and you choose what the sides of the remote do. Top Shelf puts what's next on the Home Screen with Crucible Pro. Liquid Glass on tvOS 26, the same layout on older systems.",
       "glyph": "▣"
     },
     {
@@ -215,6 +226,10 @@
     {
       "q": "Can I hide scores and spoilers?",
       "a": "Yes, for free. Spoilers & Scores in Settings blurs ratings, comments, synopses and an episode's title, story and picture, always or until you've watched. Pick a ready mix or set each one yourself, and give any show or movie its own answer from its menu. What's blurred shows with one tap."
+    },
+    {
+      "q": "Is there a night mode for watching in bed?",
+      "a": "Yes, for free. Eye Comfort puts a warm, dimmer light over everything Crucible shows, the video included, on iPhone, iPad, Apple TV, Mac and Linux. Evening is mild and Bedtime is very dark, with next to no blue left, and you can set the warmth and brightness of each. On Apple TV, hold Play/Pause anywhere to go from one to the other. It changes only Crucible's own picture, never your TV's settings."
     },
     {
       "q": "Which shows does Essentials cover?",
@@ -353,8 +368,9 @@
         "Browsing, search and trailers on iPhone, iPad and Apple TV",
         "Search in your own words, with the free Crucible Server",
         "Spoilers & Scores and share links",
+        "Eye Comfort, with both of its lights",
         "Discover, Trakt with each title's top comments, and requests through your Seerr",
-                "The last week of Statistics",
+        "The last week of Statistics",
         "The built-in demo, with everything unlocked"
       ]
     },

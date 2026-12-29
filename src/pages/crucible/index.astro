@@ -50,6 +50,12 @@ const watch = phone('what-to-watch');
 const community = { pad: pad('community') };
 const covered = phone('covered');
 const couch = tv('own-words');
+/// One film on Apple TV in Eye Comfort's three states, each a capture of its own, from the untouched picture to the darkest light.
+const lights = [
+  { id: 'off', name: 'Off', picture: tv('light-off') },
+  { id: 'evening', name: 'Evening', picture: tv('light-evening') },
+  { id: 'bedtime', name: 'Bedtime', picture: tv('light-bedtime') },
+];
 const liveTV = tv('livetv');
 const viewing = { stats: phone('stats'), poster: phone('share-preview') };
 const ipad = pad('library');
@@ -413,6 +419,61 @@ const siblings = siblingApps(landingApps, 'crucible');
             Built for the Siri Remote: a Home that follows focus, a tab for every library, and the
             same search in your own words, typed or dictated. The system player brings Skip Intro
             and Up Next, and Crucible Pro adds Top Shelf.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene couch light bleed" aria-labelledby="light-title">
+      <div class="scene-inner">
+        <div class="light-stage">
+          {
+            lights.map((light) => (
+              <img
+                class={`couch-tv light-${light.id}`}
+                src={light.picture.src}
+                srcset={light.picture.srcset}
+                sizes="(min-width: 1280px) 76vw, 100vw"
+                width={light.picture.w}
+                height={light.picture.h}
+                alt={
+                  light.id === 'evening'
+                    ? 'A film on Apple TV under Eye Comfort’s warm Evening light, with the switch between Off, Evening and Bedtime over it'
+                    : ''
+                }
+                loading="lazy"
+                decoding="async"
+              />
+            ))
+          }
+        </div>
+        <fieldset class="light-switch">
+          <legend class="sr-only">See the film in each light</legend>
+          {
+            lights.map((light) => (
+              <label>
+                <input
+                  type="radio"
+                  name="light"
+                  value={light.id}
+                  checked={light.id === 'evening'}
+                  class="sr-only"
+                />
+                <span>{light.name}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <div class="couch-text">
+          <h2 id="light-title" class="display scene-title">Easy on your eyes at night.</h2>
+          <p class="scene-lede">
+            Eye Comfort lays a warm, dimmer light over the whole app and the film in it. Evening is
+            mild. Bedtime is very dark, for falling asleep to. On Apple TV, hold Play/Pause anywhere
+            to go from one to the other.
+          </p>
+          <p class="aside">
+            Free, on iPhone, iPad and Linux too. Each light keeps its own warmth and brightness, and
+            Bedtime can come on with the Sleep Timer.
           </p>
         </div>
       </div>
@@ -1105,6 +1166,98 @@ const siblings = siblingApps(landingApps, 'crucible');
     margin-inline: auto;
     max-width: 100%;
     filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.6));
+  }
+
+  .light {
+    --spread: 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+    transition: background-color var(--spread);
+  }
+
+  .light-stage {
+    position: relative;
+    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.6));
+  }
+
+  .light-stage img {
+    filter: none;
+    transition: clip-path var(--spread);
+  }
+
+  .light-evening,
+  .light-bedtime {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(0% at 50% 14%);
+  }
+
+  .light:not(:has(input[value='off']:checked)) .light-evening,
+  .light:has(input[value='bedtime']:checked) .light-bedtime {
+    clip-path: circle(100% at 50% 14%);
+  }
+
+  .light-switch {
+    position: relative;
+    display: flex;
+    width: min(100%, 26rem);
+    margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+    padding: 0.3rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+  }
+
+  .light-switch label {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .light-switch span {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--room-muted);
+    transition:
+      background-color var(--spread),
+      color var(--spread);
+  }
+
+  .light-switch input:checked + span {
+    background: #f2c78e;
+    color: #1a0f06;
+  }
+
+  .light-switch input:focus-visible + span {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .light .scene-title,
+  .light .scene-lede,
+  .light .aside {
+    transition: color var(--spread);
+  }
+
+  .light:has(input[value='bedtime']:checked) {
+    background: #000;
+  }
+
+  .light:has(input[value='bedtime']:checked) .scene-title,
+  .light:has(input[value='bedtime']:checked) .scene-lede,
+  .light:has(input[value='bedtime']:checked) .aside,
+  .light:has(input[value='bedtime']:checked) .light-switch span {
+    color: #b8703c;
+  }
+
+  .light:has(input[value='bedtime']:checked) .light-switch input:checked + span {
+    background: #8a4a1c;
+    color: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .light {
+      --spread: 0s;
+    }
   }
 
   .couch-text {

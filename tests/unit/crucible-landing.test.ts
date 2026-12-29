@@ -41,6 +41,13 @@ describe('Crucible landing page', () => {
     }
   });
 
+  it('shows the film in each of Eye Comfort’s lights, one of them picked before anyone touches the switch', () => {
+    for (const light of ['off', 'evening', 'bedtime']) {
+      expect(onDisk(`/screenshots/crucible/web-tv-light-${light}.webp`), light).toBe(true);
+    }
+    expect(page).toContain("checked={light.id === 'evening'}");
+  });
+
   it('serves the display face it declares', () => {
     expect(page).toContain("url('/fonts/archivo-600-800-latin.woff2')");
     expect(onDisk('/fonts/archivo-600-800-latin.woff2')).toBe(true);
