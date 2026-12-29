@@ -4,6 +4,7 @@
     python3 scripts/page-turns/turns.py walk             turn every page to the end and back, and count the frames
     python3 scripts/page-turns/turns.py rest             how fast the picture is drawn while each page stands
     python3 scripts/page-turns/turns.py way              the same at each tenth of the way between two pages
+    python3 scripts/page-turns/turns.py hand             turn what a film lets a visitor turn, and count its pictures
     python3 scripts/page-turns/turns.py cost             what each part of Solar Beam's sky costs, in milliseconds
 
 `--page /tailscode/` measures another page than `/solarbeam/`; what a run left lies in the folder `--out` names. The
@@ -230,6 +231,12 @@ def way(given):
         print(f"{place + 1:>5.1f}  {pace:>3}  {'#' * (pace // 2)}")
 
 
+def hand(given):
+    env = {"TURN_ASKS": "1", "TURN_HAND": "1"}
+    for end, degrees, pace, longest, av1 in said(launch(given, "hand", env, ["hand.js"])):
+        print(f"{end} at {degrees} degrees: {pace} pictures a second, the longest {longest} ms, {'AV1' if av1 else 'H.264'}")
+
+
 def cost(given):
     given.page = "/cost/"
     found = said(launch(given, "cost", {"TURN_ASKS": "1"}, []))
@@ -241,14 +248,14 @@ def cost(given):
 
 def main():
     asked = argparse.ArgumentParser(description="Measures how a page of the site turns on a real iPhone.")
-    asked.add_argument("what", choices=["build", "walk", "rest", "way", "cost"])
+    asked.add_argument("what", choices=["build", "walk", "rest", "way", "hand", "cost"])
     asked.add_argument("dist", nargs="?", default=SITE / "dist")
     asked.add_argument("--page", default="/solarbeam/")
     asked.add_argument("--out", type=Path, default=Path(tempfile.gettempdir()) / "page-turns")
     asked.add_argument("--wait", type=float, default=8, help="seconds before the first turn")
     asked.add_argument("--rest", type=float, default=1.6, help="seconds a page stands before the next turn")
     given = asked.parse_args()
-    {"build": build, "walk": walk, "rest": rest, "way": way, "cost": cost}[given.what](given)
+    {"build": build, "walk": walk, "rest": rest, "way": way, "hand": hand, "cost": cost}[given.what](given)
 
 
 if __name__ == "__main__":

@@ -41,12 +41,13 @@ JSON.stringify({
 private let canvas = "JSON.stringify((({ width, height }) => [width, height])(document.querySelector('canvas') ?? {}))"
 
 /// Opens one page of the site, turns it page by page to the end and back with a finger, and leaves what it saw in
-/// `Documents/turns.json`. A page that measures itself (`TURN_ASKS`) is only waited for.
+/// `Documents/turns.json`. A page that measures itself (`TURN_ASKS`) is only waited for, after a finger has gone across what
+/// it lets a visitor turn when that is asked for (`TURN_HAND`).
 final class Turner: UIViewController, WKNavigationDelegate {
     private let web: WKWebView
     private var serve: Serve?
     private var finger: Finger?
-    private var from = 0.0, way = 0.0, began = 0.0
+    private var from = CGPoint.zero, way = CGVector.zero, began = 0.0, takes = 0.0
     private var over: CheckedContinuation<Void, Never>?
 
     init() {
@@ -78,7 +79,11 @@ final class Turner: UIViewController, WKNavigationDelegate {
         serve = try? Serve(port: 8099)
         let page = env["TURN_PAGE"] ?? "/"
         web.load(URLRequest(url: URL(string: page.hasPrefix("http") ? page : "http://127.0.0.1:8099\(page)")!))
-        Task { env["TURN_ASKS"] == nil ? await walk() : await wait() }
+        Task {
+            guard env["TURN_ASKS"] != nil else { return await walk() }
+            if env["TURN_HAND"] != nil { await hand() }
+            await wait()
+        }
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { leave("FAIL the page's process ended") }
@@ -144,12 +149,30 @@ final class Turner: UIViewController, WKNavigationDelegate {
 
     /// One page on or back: a finger that crosses a third of the screen in an eighth of a second and lets go.
     private func flick(on: Bool) async {
+        let high = view.bounds.height
+        await draw(from: CGPoint(x: view.bounds.midX, y: high * (on ? 0.72 : 0.38)), by: CGVector(dx: 0, dy: high * (on ? -0.3 : 0.3)), for: 0.13)
+    }
+
+    /// Waits until a film lets the visitor turn what it shows, and goes across it to one side and back.
+    private func hand() async {
+        for _ in 0..<500 {
+            if await ask("document.querySelector('[data-waits][data-turns]') ? 'yes' : null") != nil { break }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        let (wide, high) = (view.bounds.width, view.bounds.height * 0.75)
+        for (start, way) in [(0.2, 0.6), (0.8, -0.6)] {
+            await draw(from: CGPoint(x: wide * start, y: high), by: CGVector(dx: wide * way, dy: 0), for: 1.2)
+            try? await Task.sleep(for: .seconds(1.5))
+        }
+    }
+
+    /// Takes one finger from a place on the screen to another.
+    private func draw(from start: CGPoint, by way: CGVector, for seconds: Double) async {
         guard let window = view.window else { return }
-        let high = Double(view.bounds.height)
-        (from, way) = on ? (high * 0.72, high * -0.3) : (high * 0.38, high * 0.3)
+        (from, self.way, takes) = (start, way, seconds)
         began = CACurrentMediaTime()
         finger = Finger()
-        finger?.press(CGPoint(x: view.bounds.midX, y: from), in: window)
+        finger?.press(start, in: window)
         let link = CADisplayLink(target: self, selector: #selector(step))
         link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
         link.add(to: .main, forMode: .common)
@@ -157,8 +180,8 @@ final class Turner: UIViewController, WKNavigationDelegate {
     }
 
     @objc private func step(_ link: CADisplayLink) {
-        let part = min(1, max(0, (link.timestamp - began) / 0.13))
-        let point = CGPoint(x: view.bounds.midX, y: from + way * part)
+        let part = min(1, max(0, (link.timestamp - began) / takes))
+        let point = CGPoint(x: from.x + way.dx * part, y: from.y + way.dy * part)
         guard part >= 1 else { finger?.move(point); return }
         finger?.lift(point)
         link.invalidate()
