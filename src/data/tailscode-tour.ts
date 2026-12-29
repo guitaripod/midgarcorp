@@ -350,6 +350,7 @@ export const tour: Topic[] = [
     points: [
       'Every conversation priced, every month totalled across your machines, by model, project and tool.',
       'Plan limits and quotas per provider and account, with the pace and turns left, on Home and in widgets: walls first.',
+      'Count it in anything: percent, money, gold, coffees or a unit you make up. Say how many a full week holds, and your limits and what each chat costs are told in it on every device.',
       'Always marked an estimate: a subscription bills a flat fee, so the figure is what the same work costs through the API, never a bill.',
     ],
     shots: [
@@ -357,6 +358,11 @@ export const tour: Topic[] = [
         name: 'phone-costs',
         alt: 'The month on an iPhone: what it cost across machines, by model and by project.',
         says: 'The month, across every machine.',
+      },
+      {
+        name: 'phone-unit',
+        alt: 'Choosing what limits and costs are counted in on an iPhone: this week reads 3,400 of 10,000 gold.',
+        says: 'A week, counted in gold.',
       },
     ],
   },
