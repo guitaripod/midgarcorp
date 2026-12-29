@@ -3,6 +3,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { iconLayers } from './og-icons.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -117,7 +118,13 @@ try {
       `<svg width="${win.w}" height="${win.h}" xmlns="http://www.w3.org/2000/svg"><rect width="${win.w}" height="${win.h}" rx="${RADIUS}" fill="#fff"/></svg>`
     );
 
-  const layers = [];
+  const layers = await iconLayers(['tailscode', 'flaccy', 'unrager'], {
+    x: 314,
+    y: 170,
+    side: 62,
+    gap: 14,
+    across: 3,
+  });
   for (const win of WINDOWS) {
     const shot = await sharp(path.join(ROOT, win.file))
       .resize(win.w, win.h, { fit: 'cover', position: 'top' })

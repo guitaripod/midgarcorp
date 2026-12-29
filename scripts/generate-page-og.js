@@ -3,6 +3,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { EVERY_APP, iconLayers } from './og-icons.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -108,6 +109,33 @@ async function latestPosts(limit) {
   return { posts: posts.slice(0, limit), total: posts.length };
 }
 
+/// The models that stand on each card: whose code is open, what I ship, where I am, and what the posts are about.
+const ICONS = {
+  opensource: [
+    ['github', 'tailscode', 'flaccy', 'crucible', 'embr', 'unrager'],
+    { x: 686, y: 180, side: 130, gap: 22, across: 3 },
+  ],
+  services: [EVERY_APP, { x: 712, y: 126, side: 88, gap: 14, across: 4 }],
+  links: [
+    [
+      'github',
+      'x',
+      'twitch',
+      'shorts',
+      'appstore',
+      'lastfm',
+      'steam',
+      'trakt',
+      'retroachievements',
+    ],
+    { x: 716, y: 128, side: 118, gap: 18, across: 3 },
+  ],
+  archive: [
+    ['appofthedead', 'pixiepocket', 'dreameater', 'psywave', 'solarbeam'],
+    { x: 580, y: 176, side: 96, gap: 15, across: 5 },
+  ],
+};
+
 async function buildCards() {
   const oss = (await readJson('src/data/opensource.json')).projects;
   const apps = (await readJson('src/data/apps.json')).apps;
@@ -182,7 +210,10 @@ try {
   const outDir = path.join(ROOT, 'public', 'og');
   await fs.mkdir(outDir, { recursive: true });
   for (const [name, svg] of Object.entries(await buildCards())) {
-    const png = await sharp(Buffer.from(svg)).png().toBuffer();
+    const png = await sharp(Buffer.from(svg))
+      .composite(await iconLayers(...ICONS[name]))
+      .png()
+      .toBuffer();
     await fs.writeFile(path.join(outDir, `${name}.png`), png);
     console.log(`✓ ${name} OG image generated at: public/og/${name}.png (${W}x${H})`);
   }

@@ -41,7 +41,7 @@ const leaderIds = new Set(leaders.map((project) => project.id));
 const anchorFor = (id: string): string | undefined => (leaderIds.has(id) ? undefined : id);
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} image="/og/opensource.png">
+<BaseLayout title={pageTitle} description={pageDescription} image="/og/opensource.png?v=2">
   <header class="pt-10 sm:pt-14 mb-8 sm:mb-10">
     <p class="prompt-line mb-4">gh repo list guitaripod --limit 100</p>
     <h1

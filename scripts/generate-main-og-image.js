@@ -2,6 +2,8 @@ import { createCanvas } from 'canvas';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sharp from 'sharp';
+import { EVERY_APP, iconLayers } from './og-icons.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -104,7 +106,10 @@ ctx.textAlign = 'right';
 ctx.fillText('exit 0', termX + termW - 40, termY + termH - 26);
 ctx.textAlign = 'left';
 
-const buffer = canvas.toBuffer('image/png');
+const buffer = await sharp(canvas.toBuffer('image/png'))
+  .composite(await iconLayers(EVERY_APP, { x: 762, y: 156, side: 70, gap: 12, across: 4 }))
+  .png()
+  .toBuffer();
 const outputPath = path.join(__dirname, '..', 'public', 'og-image.png');
 fs.writeFileSync(outputPath, buffer);
 console.log('✓ Generated og-image.png');
