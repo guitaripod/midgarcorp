@@ -283,6 +283,31 @@ export const tour: Topic[] = [
     fine: 'The Studio is in alpha on iPhone, iPad, Mac and Linux. It needs ComfyUI on a machine in your tailnet: Qwen-Image or FLUX 3 Klein for pictures, LTX for clips. The files stay in that machine’s own output folder.',
   },
   {
+    id: 'blender',
+    short: 'Blender',
+    title: 'Ask for a model. Turn it in the chat.',
+    lead: 'When your agent makes something in Blender, it stands under the reply on Blender’s own picture of it. Put a finger on it and it turns, lit as the scene is lit.',
+    points: [
+      'Touch a part and its Blender name goes into your message. “Make Handle_L thicker” is one touch and two words.',
+      'Open it beside the chat on an iPad, a Mac or Linux and keep it there while the agent works. The new version takes the old one’s place at the same angle.',
+      'On an iPhone or iPad, stand it in your room at its real size.',
+      'An older answer keeps the model as it was then, also after the agent has saved over it.',
+    ],
+    shots: [
+      {
+        name: 'phone-blender',
+        alt: 'A chat on an iPhone: a red teapot on a wooden table under the agent’s reply, its brass handle lit up and the handle’s name in the message box.',
+        says: 'One touch on the handle, and its name is in the message.',
+      },
+      {
+        name: 'pad-blender',
+        alt: 'A chat on an iPad with the teapot open beside it, turned to one side, with buttons to play it, see it in your room and turn it back.',
+        says: 'Beside the chat on the iPad, for as long as the work goes on.',
+      },
+    ],
+    fine: 'On iPhone, iPad, Mac and Linux. The agent’s computer needs Blender. USDZ, GLB, FBX, OBJ, STL and PLY files work too.',
+  },
+  {
     id: 'schedules',
     short: 'Schedules',
     title: 'Ask every morning. Your machine does.',

@@ -48,6 +48,11 @@
     "h": 1207,
     "day": true
   },
+  "pad-blender": {
+    "w": 1800,
+    "h": 1379,
+    "day": true
+  },
   "pad-live": {
     "w": 1800,
     "h": 1379,
@@ -69,6 +74,11 @@
     "day": true
   },
   "phone-approval": {
+    "w": 900,
+    "h": 1865,
+    "day": true
+  },
+  "phone-blender": {
     "w": 900,
     "h": 1865,
     "day": true
