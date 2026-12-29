@@ -70,3 +70,7 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 
 ## More in docs/agent-notes.md
 Common Commands; Content Management; Core Features (search, bionic reading); Build Process; Data Freshness (GitHub activity board detail, curation rules); App Landing Pages (facts and copy split, icon unmasking, responsive variants, iPhone Duo picture, Solar Beam panel); Ranking by Work (/opensource, /apps, homepage tiers); Linux Apps Page (auto-discovery, install channels, ranking tiers, ship log, screenshots); Standalone Product Pages (/blackwall data-driven page); Layout System; Design System (PHOSPHOR tokens); Testing Strategy; Key Patterns; Pre-deployment Checklist.
+
+## Share cards
+
+Cards that show icons place the models of `public/solid` with `scripts/og-icons.mjs`. `og/unrager.png` has no generator: it was put together by hand.
