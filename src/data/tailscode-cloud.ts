@@ -51,7 +51,7 @@ export const cloudRules: Told[] = [
   {
     title: 'What is sent, and to whom',
     paragraphs: [
-      'The words and the pictures you attach, scaled down and without what the camera stored in them. They go through Midgar’s server to OpenAI, which checks them, and to Google, which paints, or to OpenAI when Google is down. Neither trains its models on them. Google keeps a record for up to 55 days and OpenAI for up to 30 to find abuse; for the check alone OpenAI keeps nothing.',
+      'The words and the pictures you attach, scaled down and without what the camera stored in them. They go through Midgar’s server to OpenAI, which checks them, and to Google or OpenAI, whichever paints: OpenAI makes the ones in Max and Google the rest, each with the other behind it when it is down. Neither trains its models on them. Google keeps a record for up to 55 days and OpenAI for up to 30 to find abuse; for the check alone OpenAI keeps nothing.',
       'Nothing else in Tailscode goes this way. Your chats, code and files still travel only between your own devices.',
     ],
   },
@@ -75,7 +75,8 @@ export const cloudRules: Told[] = [
   {
     title: 'What a picture counts as',
     items: [
-      'One at the standard size, two at 2K and four at 4K.',
+      'One at the standard size, two at 2K, four at 4K and five in Max, which is the best quality there is.',
+      'The first one in Max is free, once for each person, and counts as none.',
       'One that failed or was refused counts as none.',
       'What Pro brings each month is used first, then the free ones, then the ones you bought, which never expire.',
       'If Apple asks me about a refund, I tell them how many of a pack’s pictures were used. What was used of a refunded pack is taken from the next one.',
@@ -87,7 +88,7 @@ export const cloudRules: Told[] = [
 export const cloudPolicy: Told = {
   title: 'Cloud pictures',
   paragraphs: [
-    'The Studio paints on your own computer, and nothing of that reaches Midgar. If you choose Cloud and agree to it on the sheet that asks, the words you write and the pictures you attach for that one picture go to api.midgarcorp.cc and on to OpenAI, whose moderation model checks them, and to Google, which paints, or to OpenAI when Google is down. OpenAI also checks the finished picture. They are used only to make and check your picture and not to train models. Google keeps a record for up to 55 days and OpenAI for up to 30 to find abuse, and OpenAI keeps nothing of the checks. When OpenAI paints, it is also given a one-way hash of your Midgar ID, so that it can tell one person’s requests from another’s.',
+    'The Studio paints on your own computer, and nothing of that reaches Midgar. If you choose Cloud and agree to it on the sheet that asks, the words you write and the pictures you attach for that one picture go to api.midgarcorp.cc and on to OpenAI, whose moderation model checks them, and to Google or OpenAI, whichever paints: OpenAI makes the ones in Max and Google the rest, each with the other behind it when it is down. OpenAI also checks the finished picture. They are used only to make and check your picture and not to train models. Google keeps a record for up to 55 days and OpenAI for up to 30 to find abuse, and OpenAI keeps nothing of the checks. When OpenAI paints, it is also given a one-way hash of your Midgar ID, so that it can tell one person’s requests from another’s.',
     'Midgar’s server keeps the finished picture until the app has it and never longer than a day, and never keeps your words. For 90 days it keeps that a picture was made (your Midgar ID, the time, the size, the model and what it counted for) and that one was refused (your Midgar ID, the time and which rule it was, never the words or the picture). How many pictures you have left is kept with your Midgar ID until that ID is deleted.',
     'Before the free pictures are given, the server asks Apple’s App Attest service how many keys this device has made for the app in the last 30 days. For the rules, the app sends a DeviceCheck token, with which the server asks Apple whether the device was closed for sexual content involving a child. That one yes or no is all Apple keeps with the device for this. If you ask Apple for a refund of a pack and agreed to it on the packs’ page, the server tells Apple how many of its pictures were used.',
     'You can take your agreement back in Settings at any time, and Cloud then sends nothing until you agree again.',
