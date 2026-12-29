@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { cloudCollected, cloudPicturesAreOut, cloudPolicy } from '@data/tailscode-cloud';
 import { sharedParagraphs } from '@utils/shared-policy';
 
 const accent = '#546BFF';
@@ -59,6 +60,7 @@ const collected = [
     detail: 'Linked to you · App Functionality',
     body: 'From the same version: the facts that go along with a report, which the app shows you before you send it and which are listed under Report a Bug below.',
   },
+  ...(cloudPicturesAreOut ? cloudCollected : []),
 ];
 
 const sections: Section[] = [
@@ -71,10 +73,13 @@ const sections: Section[] = [
   {
     title: 'What we never collect',
     paragraphs: [
-      'Your conversations, prompts, answers, diffs, code and files travel directly between your device and the machines you run, over your own WireGuard-encrypted Tailscale network. They never reach us, except what you put into a bug report yourself (see Report a Bug below), and we run no server that sits between you and your machines.',
+      'Your conversations, prompts, answers, diffs, code and files travel directly between your device and the machines you run, over your own WireGuard-encrypted Tailscale network. They never reach us, except what you put into a bug report yourself (see Report a Bug below)' +
+        (cloudPicturesAreOut ? ' and what you choose to have painted in the cloud (see Cloud pictures below)' : '') +
+        ', and we run no server that sits between you and your machines.',
     ],
     items: [
-      'No chats, prompts, code, files, pictures or clips, except what you write or attach in Report a Bug.',
+      'No chats, prompts, code, files, pictures or clips, except what you write or attach in Report a Bug' +
+        (cloudPicturesAreOut ? ' or for a cloud picture.' : '.'),
       'No server addresses, passwords or API keys: they stay in the Keychain on your device and are sent only to the servers you configure.',
       'No location, contacts, browsing or search history, health data or financial information.',
       'No diagnostics beyond the crash reports, the performance numbers and the facts that go along with a bug report, all listed above: the log and Apple’s full MetricKit reports stay on your device (see Diagnostics below). The app contains no third-party analytics or crash-reporting software.',
@@ -117,6 +122,7 @@ const sections: Section[] = [
       'Midgar may publish aggregate statistics built from anonymous counts, such as weekly active installs, which never identify a person.',
     ],
   },
+  ...(cloudPicturesAreOut ? [cloudPolicy] : []),
   {
     title: 'Your servers and your network',
     paragraphs: [
@@ -161,7 +167,9 @@ const sections: Section[] = [
   {
     title: 'Your rights',
     paragraphs: [
-      'Where privacy law, such as the GDPR, gives you rights to access, correct, erase, restrict or move information about you, or to object to its use, contact us and we will help. We process the Midgar ID, the App Attest key details and the purchase records to provide, account for and support the purchases you make and to recognise Pro on your devices, and the anonymous counts and crash reports in our legitimate interest in measuring our own promotion and keeping the app working. Processing takes place in the European Union and the United States, by Cloudflare as our hosting provider, by GitHub, which keeps a copy of the bug reports, and by Anthropic for the reports you let the helper read. You may complain to your local data protection authority; in Finland that is the Office of the Data Protection Ombudsman (tietosuoja.fi).',
+      'Where privacy law, such as the GDPR, gives you rights to access, correct, erase, restrict or move information about you, or to object to its use, contact us and we will help. We process the Midgar ID, the App Attest key details and the purchase records to provide, account for and support the purchases you make and to recognise Pro on your devices, and the anonymous counts and crash reports in our legitimate interest in measuring our own promotion and keeping the app working. Processing takes place in the European Union and the United States, by Cloudflare as our hosting provider, by GitHub, which keeps a copy of the bug reports, ' +
+        (cloudPicturesAreOut ? 'by Google and OpenAI for cloud pictures, ' : '') +
+        'and by Anthropic for the reports you let the helper read. You may complain to your local data protection authority; in Finland that is the Office of the Data Protection Ombudsman (tietosuoja.fi).',
     ],
   },
   {
@@ -202,7 +210,9 @@ const sections: Section[] = [
           >your chats, prompts, code and files never reach us.</span
         > They travel between your device and machines you own. The App Store apps keep one random Midgar
         ID, report your purchases and send anonymous usage counts and crash reports, which you can turn
-        off. A bug report comes to us when you send one. Nothing is used for tracking, and the Linux
+        off. A bug report comes to us when you send one.
+        {cloudPicturesAreOut && 'A picture you choose to have painted in the cloud is sent for that.'}
+        Nothing is used for tracking, and the Linux
         app and the direct Mac build create no Midgar ID and send no usage counts.
       </p>
     </header>
