@@ -7,7 +7,7 @@ import GetTailscode from '@components/tailscode/GetTailscode.astro';
 import Shelf from '@components/tailscode/Shelf.astro';
 import Shell from '@components/tailscode/Shell.astro';
 import Stage from '@components/tailscode/Stage.astro';
-import { landingApps, type LandingApp } from '@data/landing';
+import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import appWork from '@data/app-work.json';
 import { after, asked, day, neighbours, told, type Hour } from '@data/tailscode-day';
 import { tour } from '@data/tailscode-tour';
@@ -23,6 +23,8 @@ const releaseUrl = app.latestReleaseUrl ?? githubUrl;
 const macStoreUrl = c.macAppStoreUrl ?? app.appStoreUrl;
 const tourUrl = '/tailscode/features/';
 const topics = [...tour.map(({ id }) => id), 'ratings'].join(' ');
+/// The page's own pictures, cached a week by their bytes through `screenshotUrl`.
+const shot = (name: string) => screenshotUrl(`/screenshots/tailscode/${name}`);
 
 const installLine =
   'curl -fsSL https://raw.githubusercontent.com/guitaripod/tailscode-server/master/install.sh | bash';
@@ -212,6 +214,23 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 
       <section id="more" class="more">
         <div class="band"><h2>And a good deal more.</h2></div>
+        <p class="band lead">The Studio on all four screens at once.</p>
+        <figure class="band group">
+          <picture>
+            <source
+              srcset={`${shot('studio-group-small.avif')} 1600w, ${shot('studio-group.avif')} 2880w`}
+              sizes="(min-width: 78rem) 77.5rem, 100vw"
+            />
+            <img
+              src={shot('studio-group-small.avif')}
+              width="1600"
+              height="506"
+              alt="The Studio on four framed screens at once: a fjord at sunrise taking shape on an iPhone, a finished aurora over a cabin on an iPad, a red fox in a birch forest on an iPhone Duo and a lighthouse at dusk on a Mac."
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
         <Shelf />
         <div class="band on">
           <a href={tourUrl} data-topics={topics}>See everything it does</a>
@@ -515,6 +534,22 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   .more {
     padding: 7rem 0 0;
     overflow: clip;
+  }
+
+  .lead {
+    margin: 1.2rem auto 0;
+    font-size: 1.125rem;
+  }
+
+  .group {
+    margin: 1.6rem auto 0;
+  }
+
+  .group img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.25rem;
   }
 
   .on {
