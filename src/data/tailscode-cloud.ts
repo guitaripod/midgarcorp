@@ -2,7 +2,7 @@
 
 /// Whether a version of Tailscode that offers cloud pictures can be had. The policy says nothing of them and the page of
 /// rules stays out of search until this is true, so it is turned on in the push that goes with that version.
-export const cloudPicturesAreOut: boolean = false;
+export const cloudPicturesAreOut: boolean = true;
 
 export interface Told {
   title: string;
