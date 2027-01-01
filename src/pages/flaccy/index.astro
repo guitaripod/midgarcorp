@@ -1301,6 +1301,11 @@ const siblings = siblingApps(landingApps, 'flaccy');
     background-image: linear-gradient(100deg, #fda4af, var(--rose));
   }
 
+  :global(html[data-darkreader-scheme]) .glow {
+    background: none;
+    color: var(--rose);
+  }
+
   .kicker {
     font-size: 0.8rem;
     font-weight: 800;

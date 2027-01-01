@@ -799,6 +799,10 @@ const siblings = siblingApps(landingApps, 'embr');
     background-clip: text;
     color: transparent;
   }
+  :global(html[data-darkreader-scheme]) .ember-text {
+    background: none;
+    color: #ff8a3d;
+  }
   .ember-dot {
     background: linear-gradient(135deg, #ff8a3d, #b070ff);
   }
