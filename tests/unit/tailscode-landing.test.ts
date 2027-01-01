@@ -41,7 +41,7 @@ const idsOf = (source: string) => [...source.matchAll(/<section\s+id="([^"]+)"/g
 
 describe('Tailscode pages', () => {
   it('name the app the way the store does', () => {
-    expect(facts.name).toBe('Tailscode: AI Terminal Remote');
+    expect(facts.name).toBe('Tailscode: AI Coding Agents');
     expect(
       facts.description.startsWith(
         'Send a sentence from your phone and your coding agent does the work on your own computer'
