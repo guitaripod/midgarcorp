@@ -124,6 +124,13 @@ const sections: Section[] = [
       'Midgar may publish aggregate statistics built from anonymous counts, such as weekly active installs, which never identify a person.',
     ],
   },
+  {
+    title: 'What the app downloads when you first use it',
+    paragraphs: [
+      'From the first version released after 2 January 2027, two things are not part of the app and are downloaded once, when they are first needed. The pack that turns your speech into text in your language comes from Hugging Face; the listening itself happens on your device. On iPhone and iPad, the pictures and music of the raid in the Colosseum come from storage we run on Cloudflare.',
+      'Each request asks for a file that is the same for everybody and carries no Midgar ID and nothing about you, your chats or your machines. As with any web request, the server sees your IP address.',
+    ],
+  },
   ...(cloudPicturesAreOut ? [cloudPolicy] : []),
   {
     title: 'Your servers and your network',
@@ -206,7 +213,7 @@ const sections: Section[] = [
       >
         Tailscode Privacy Policy
       </h1>
-      <p class="text-xs text-paper-faint dark:text-term-faint">Last updated: 22 December 2026</p>
+      <p class="text-xs text-paper-faint dark:text-term-faint">Last updated: 2 January 2027</p>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-paper-muted dark:text-term-muted">
         The short version: <span class="font-semibold text-paper-text dark:text-term-text"
           >your chats, prompts, code and files never reach us.</span
