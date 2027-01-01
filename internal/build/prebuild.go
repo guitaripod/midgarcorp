@@ -29,6 +29,7 @@ func PreBuild() error {
 		"scripts/fetch-github-activity.mjs",
 		"scripts/fetch-app-work.mjs",
 		"scripts/fetch-webb-live.mjs",
+		"scripts/fetch-crucible-guides.mjs",
 		"scripts/fetch-passes.mjs",
 		"scripts/fetch-launches.mjs",
 		"scripts/fetch-blackwall.mjs",

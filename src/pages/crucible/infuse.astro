@@ -1,0 +1,181 @@
+---
+import GuideCard from '@components/crucible/GuideCard.astro';
+import GuidePage from '@components/crucible/GuidePage.astro';
+
+export const prerender = true;
+
+const rows: { what: string; crucible: string; infuse: string }[] = [
+  {
+    what: 'Plays from',
+    crucible: 'Plex',
+    infuse: 'Plex, Emby, Jellyfin, folders on a Mac, PC or NAS, and cloud services',
+  },
+  {
+    what: 'Your files',
+    crucible:
+      'What the device can play goes straight to it. Your Plex server repackages or converts the rest, most MKV files among them',
+    infuse: 'Nearly every format, played by the app itself, so the server has nothing to convert',
+  },
+  {
+    what: 'Runs on',
+    crucible: 'iPhone, iPad, Mac with Apple silicon, Apple TV, and Linux',
+    infuse: 'iPhone, iPad, Mac, Apple TV and Apple Vision Pro',
+  },
+  {
+    what: 'Oldest system',
+    crucible: 'iOS 17 and tvOS 17',
+    infuse: 'iOS 18 and tvOS 18.5',
+  },
+  {
+    what: 'Free',
+    crucible: 'Everything for a week from the first thing you play, then browsing and search',
+    infuse: 'A free version with fewer formats and no sync between devices',
+  },
+  {
+    what: 'Price in the US',
+    crucible: '$2.99 a month, $14.99 a year or $39.99 once',
+    infuse: '$1.99 a month, $16.99 a year or $99.99 once',
+  },
+  {
+    what: 'Source',
+    crucible: 'Open, GPL-3.0',
+    infuse: 'Closed',
+  },
+];
+---
+
+<GuidePage
+  seoTitle="Crucible or Infuse for Plex: which one to get"
+  description="An honest comparison by the person who makes Crucible: what Infuse does better, what Crucible does that Infuse doesn’t list, and what each costs."
+  heading="Crucible or Infuse?"
+  file="crucible/INFUSE.md"
+  trail={[{ name: 'infuse', path: '/crucible/infuse/' }]}
+  closing="Crucible is a free download and your first week of playing is free, so the quickest answer is to play the same film in both. No server at hand? Open it and choose Try the demo."
+>
+  <Fragment slot="lead">
+    <p>
+      I make Crucible, so read this with that in mind. Infuse is the best known player for Apple
+      devices and has earned it.
+    </p>
+    <p>
+      <strong class="text-paper-text dark:text-term-text">
+        Get Infuse if your videos are in folders, in the cloud or on Jellyfin or Emby, or if your
+        server is too small to convert anything. Get Crucible if Plex is where your library lives
+        and you want an app that knows what’s in it.
+      </strong>
+    </p>
+  </Fragment>
+
+  <GuideCard title="Side by side">
+    <div>
+      <table class="guide-table compare">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Crucible</th><th scope="col">Infuse</th></tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">{row.what}</th>
+                <td data-in="Crucible">{row.crucible}</td>
+                <td data-in="Infuse">{row.infuse}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </GuideCard>
+
+  <GuideCard title="What Infuse does better">
+    <ul>
+      <li>
+        It opens the file itself. MKV, TrueHD, DTS-HD and picture subtitles play without your server
+        doing any work, which matters on a small NAS and with large 4K files.
+      </li>
+      <li>It reaches everything: several kinds of server, plain folders and cloud storage.</li>
+      <li>It has been at it for more than ten years, and it shows.</li>
+    </ul>
+  </GuideCard>
+
+  <GuideCard title="What Crucible does that Infuse’s store page doesn’t list">
+    <ul>
+      <li>
+        <strong>Finds a scene you describe.</strong> Type what you remember and it plays the episode
+        from there. This needs Crucible Server, which is free, and a model on your own network.
+      </li>
+      <li>
+        <strong>Leaves out the filler.</strong> Dragon Ball Super goes from 131 episodes to 110. <a
+          class="guide-link"
+          href="/crucible/filler/">See the lists</a
+        >.
+      </li>
+      <li>
+        <strong>Covers what would spoil it.</strong> Scores, synopses and an episode’s title and picture
+        stay blurred until you want them.
+      </li>
+      <li>
+        <strong>Live TV.</strong> Plex’s free channels, your server’s tuner and your own playlists in
+        one guide.
+      </li>
+      <li>
+        <strong>Eye Comfort.</strong> A warm, dim light over the whole app and the video, for watching
+        in bed.
+      </li>
+      <li>
+        <strong>Plex itself.</strong> Shared servers, Plex Home profiles, collections, playlists, requests
+        through Seerr, and for owners the artwork, the matching and the server’s dashboard.
+      </li>
+    </ul>
+  </GuideCard>
+
+  <GuideCard title="The same in both">
+    <p>
+      Both sync what you watched with Trakt and send ratings and comments there, both have Picture
+      in Picture and downloads, and away from home both need <a
+        class="guide-link"
+        href="/crucible/away-from-home/">a pass from Plex</a
+      > when they play from a Plex server.
+    </p>
+  </GuideCard>
+
+  <p class="text-xs text-paper-faint dark:text-term-faint">
+    Checked on 1 January 2027 against <a
+      class="guide-link"
+      href="https://apps.apple.com/us/app/infuse/id1136220934"
+      rel="noopener">Infuse’s page on the App Store</a
+    >. Something wrong? <a
+      class="guide-link"
+      href="https://github.com/guitaripod/Crucible/issues"
+      rel="noopener">Tell me</a
+    > and I’ll correct it. Infuse is made by Firecore, which has nothing to do with this page.
+  </p>
+</GuidePage>
+
+<style>
+  .compare th[scope='row'] {
+    font-weight: 600;
+    width: 7.5rem;
+  }
+  .compare td {
+    width: 44%;
+  }
+  @media (max-width: 40rem) {
+    .compare thead {
+      display: none;
+    }
+    .compare tr {
+      display: grid;
+      padding: 0.75rem 0;
+    }
+    .compare th[scope='row'],
+    .compare td {
+      padding: 0.15rem 0;
+      width: auto;
+    }
+    .compare td::before {
+      content: attr(data-in) ': ';
+      font-weight: 600;
+    }
+  }
+</style>

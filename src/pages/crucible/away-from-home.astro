@@ -1,0 +1,128 @@
+---
+import GuideCard from '@components/crucible/GuideCard.astro';
+import GuidePage from '@components/crucible/GuidePage.astro';
+
+export const prerender = true;
+---
+
+<GuidePage
+  seoTitle="Plex away from home: who needs a pass, and what works without one"
+  description="Plex asks for a Plex Pass or a Remote Watch Pass to play your own videos away from home, in every app. Who needs which, and how to watch without one."
+  heading="Watching Plex away from home"
+  file="crucible/AWAY.md"
+  trail={[{ name: 'away from home', path: '/crucible/away-from-home/' }]}
+  closing="Crucible plays your Plex library on iPhone, iPad, Mac, Apple TV and Linux, at home and away. When a server refuses to play away from home, it says that the pass is what’s missing, not that something went wrong."
+>
+  <Fragment slot="lead">
+    <p>
+      <strong class="text-paper-text dark:text-term-text"
+        >Playing your own videos away from home needs a pass from Plex. At home, and with downloads,
+        it needs none.</strong
+      >
+    </p>
+    <p>
+      The rule came to Plex’s own apps in April 2025 and to other players, Crucible and Infuse among
+      them, in September 2026. No app can lift it: it’s your Plex server that asks for the pass.
+    </p>
+  </Fragment>
+
+  <GuideCard title="Who needs which">
+    <div class="scroller">
+      <table class="guide-table">
+        <thead>
+          <tr><th scope="col">You are</th><th scope="col">What is enough</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The owner, and you share the server</td>
+            <td>Plex Pass on your account. Everyone you share with can then watch from anywhere.</td
+            >
+          </tr>
+          <tr>
+            <td>The owner, and only you watch away from home</td>
+            <td>Remote Watch Pass on your account, which is cheaper and covers only you.</td>
+          </tr>
+          <tr>
+            <td>A guest on someone’s server</td>
+            <td>
+              Nothing, if the owner has Plex Pass. If not, Plex Pass or Remote Watch Pass on your
+              own account.
+            </td>
+          </tr>
+          <tr>
+            <td>Only listening to music or looking at photos</td>
+            <td>Nothing. The rule is for video.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4">
+      From Plex’s own pages: <a
+        class="guide-link"
+        href="https://support.plex.tv/articles/requirements-for-remote-playback-of-personal-media/"
+        rel="noopener">the requirements</a
+      > and <a class="guide-link" href="https://www.plex.tv/plans/" rel="noopener"
+        >what the passes cost</a
+      >.
+    </p>
+  </GuideCard>
+
+  <GuideCard title="Without a pass: take it with you">
+    <p>
+      A download made at home is a file on your device. It plays on a plane, in a tent and in a
+      hotel, and no pass comes into it.
+    </p>
+    <ul>
+      <li>
+        In Crucible on iPhone and iPad, open Downloads and choose Pack for a Trip. Say how long you
+        will be offline, and it fills that time with what you have started and what comes next.
+      </li>
+      <li>Downloads wait for Wi-Fi by default and go on in the background.</li>
+      <li>
+        What you watched offline is told to your server when you are back, so your place is right on
+        every device.
+      </li>
+    </ul>
+    <p>
+      Downloads are free in your first week with Crucible, one title at a time, and part of Crucible
+      Pro after it.
+    </p>
+  </GuideCard>
+
+  <GuideCard title="What about Tailscale?">
+    <p>
+      A private network such as Tailscale gets you to your server without opening a port on your
+      router, and Crucible finds the server on it by itself. It is not a pass: Plex counts as home
+      only what is on the same local network, and names VPNs among the things that make a connection
+      count as away.
+    </p>
+  </GuideCard>
+
+  <GuideCard title="When it stutters">
+    <ul>
+      <li>
+        Set Quality Away from Home and Quality on Cellular in Crucible’s settings, apart from the
+        quality at home. A lower one asks your server to make the stream smaller.
+      </li>
+      <li>
+        The upload speed of your home line is the limit, not the download speed where you are. A 4K
+        film can need 50 to 80 Mbps.
+      </li>
+      <li>
+        If your server cannot be reached directly, Plex sends the stream through its own relay,
+        which is slow. Turning on Remote Access on the server, with a port that works, avoids it.
+      </li>
+    </ul>
+  </GuideCard>
+
+  <p class="text-xs text-paper-faint dark:text-term-faint">
+    Checked on 1 January 2027. Plex changes its rules and prices; its own pages have the last word.
+    Crucible is an independent app, not made by, endorsed by or affiliated with Plex, Inc.
+  </p>
+</GuidePage>
+
+<style>
+  .scroller {
+    overflow-x: auto;
+  }
+</style>

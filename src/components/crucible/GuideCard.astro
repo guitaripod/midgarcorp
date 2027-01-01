@@ -1,0 +1,13 @@
+---
+export interface Props {
+  title: string;
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<div class="guide-card term-frame p-5 text-paper-muted dark:text-term-muted sm:p-6" id={id}>
+  <h2 class="accent-text mb-3 text-xs font-bold uppercase tracking-[0.16em]">{title}</h2>
+  <slot />
+</div>

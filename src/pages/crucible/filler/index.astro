@@ -1,0 +1,64 @@
+---
+import GuideCard from '@components/crucible/GuideCard.astro';
+import GuidePage from '@components/crucible/GuidePage.astro';
+import { generated, left, runs, shows, toSkip } from '../../../lib/crucible-filler';
+
+export const prerender = true;
+---
+
+<GuidePage
+  seoTitle="Dragon Ball filler lists: what the anime made up"
+  description="The anime-only episodes of Dragon Ball, Dragon Ball Z and Dragon Ball Super, each backed by two separate signals, and how many episodes are left."
+  heading="Dragon Ball filler, show by show"
+  file="crucible/filler/README.md"
+  trail={[{ name: 'filler', path: '/crucible/filler/' }]}
+  closing="Crucible plays these shows from your own Plex server and can leave the anime-only episodes out for you: in the season, in Up Next and when one episode follows another."
+>
+  <Fragment slot="lead">
+    <p>
+      These are the episodes the anime made up, with no chapter of the manga behind them. Every one
+      listed has two separate signals for it, so the lists are short and nothing you would miss is
+      on them.
+    </p>
+  </Fragment>
+  {
+    shows.map((show) => {
+      const skip = toSkip(show);
+      const { episodes, filmsSeen } = left(show);
+      return (
+        <GuideCard title={show.title}>
+          <p>
+            <strong>Leave out {skip.length}:</strong> {runs(skip)}.
+          </p>
+          <p>
+            {`${episodes} of ${show.episodes.length} episodes are left${filmsSeen ? `, or ${filmsSeen} if you have seen the films it opens by retelling` : ''}.`}
+          </p>
+          <p>
+            <a class="guide-link tap" href={`/crucible/filler/${show.slug}/`}>
+              Every episode of {show.title} →
+            </a>
+          </p>
+        </GuideCard>
+      );
+    })
+  }
+  <GuideCard title="Where this comes from">
+    <p>
+      I keep the lists as an open dataset, <a
+        class="guide-link"
+        href="https://github.com/guitaripod/crucible-guides"
+        rel="noopener">Crucible Guides</a
+      >, rebuilt every week from the <a
+        class="guide-link"
+        href="https://dragonball.fandom.com/"
+        rel="noopener">Dragon Ball Wiki</a
+      > and <a class="guide-link" href="https://en.wikipedia.org/" rel="noopener">Wikipedia</a>.
+      Both are CC BY-SA, and so are these lists. This copy is of {generated}.
+    </p>
+    <p>
+      Naruto, One Piece and Fairy Tail wait: their wikis say which chapter an episode adapts, but
+      nothing yet that confirms a whole episode was made up, and I won’t hide an episode on one
+      signal.
+    </p>
+  </GuideCard>
+</GuidePage>

@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
+import { landingApps, type LandingApp } from '@data/landing';
+import { breadcrumbList } from '@utils/structured-data';
+
+export interface Props {
+  seoTitle: string;
+  description: string;
+  heading: string;
+  /** The page's own file, as the prompt line above the heading reads it. */
+  file: string;
+  /** The steps from Crucible's page down to this one, this one last. */
+  trail: { name: string; path: string }[];
+  /** What the page says about the app under its last card. */
+  closing: string;
+}
+
+const { seoTitle, description, heading, file, trail, closing } = Astro.props;
+const app = landingApps.find((a) => a.slug === 'crucible') as LandingApp;
+const steps = [{ name: 'home', path: '/' }, { name: 'crucible', path: '/crucible/' }, ...trail];
+---
+
+<BaseLayout title={seoTitle} description={description}>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({ '@context': 'https://schema.org', ...breadcrumbList(steps) })}
+  />
+  <div style="--accent:#F97316">
+    <nav aria-label="Breadcrumb" class="pt-8 text-xs text-paper-faint dark:text-term-faint">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        {
+          steps.map((step, index) => (
+            <>
+              {index > 0 && <li aria-hidden="true">/</li>}
+              {index < steps.length - 1 ? (
+                <li>
+                  <a href={step.path} class="hover:text-paper-green dark:hover:text-term-green">
+                    {step.name}
+                  </a>
+                </li>
+              ) : (
+                <li class="text-paper-muted dark:text-term-muted" aria-current="page">
+                  {step.name}
+                </li>
+              )}
+            </>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <header class="py-10 sm:py-14">
+      <p class="prompt-line mb-5">cat {file}</p>
+      <h1
+        class="mb-3 text-3xl font-bold tracking-tight text-paper-text dark:text-term-text sm:text-4xl"
+      >
+        {heading}
+      </h1>
+      <div
+        class="mt-6 grid max-w-2xl gap-4 text-base leading-relaxed text-paper-muted dark:text-term-muted"
+      >
+        <slot name="lead" />
+      </div>
+    </header>
+
+    <section class="border-t border-paper-border pb-12 pt-10 dark:border-term-border">
+      <div class="guide grid gap-5"><slot /></div>
+      <div class="term-frame mt-5 p-5 sm:p-6">
+        <p class="mb-5 max-w-2xl text-sm leading-relaxed text-paper-muted dark:text-term-muted">
+          {closing}
+        </p>
+        <AppStoreBadge href={app.appStoreUrl} platform="ios" />
+      </div>
+      <p class="mt-8 text-xs text-paper-faint dark:text-term-faint">
+        <a href="/crucible/" class="tap hover:text-paper-green dark:hover:text-term-green"
+          >← back to Crucible</a
+        >
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .guide > * {
+    min-width: 0;
+  }
+  .guide .guide-card p,
+  .guide .guide-card li {
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  .guide .guide-card p + p,
+  .guide .guide-card p + ul,
+  .guide .guide-card ul + p {
+    margin-top: 0.75rem;
+  }
+  .guide .guide-card ul {
+    display: grid;
+    gap: 0.5rem;
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .guide-link {
+    color: color-mix(in srgb, var(--accent), #000 30%);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dark .guide-link {
+    color: color-mix(in srgb, var(--accent), #fff 20%);
+  }
+  .guide-table {
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    width: 100%;
+  }
+  .guide-table th,
+  .guide-table td {
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .guide-table tr + tr,
+  .guide-table tbody tr:first-child {
+    border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+</style>

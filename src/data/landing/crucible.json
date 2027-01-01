@@ -86,6 +86,7 @@
     "Instant Start has the picture ready as you press Play, and your place holds through sleep, dropped streams and a change of device",
     "Trakt built in, with a Discover tab, scores, reviews and comments, and requests through your own Seerr",
     "Live TV, in beta: Plex's free channels, your server's tuner with recordings and your own channel playlists in one guide you can search",
+    "Your library as channels: films by decade and genre and the shows you pick, always on, in the same guide on every device",
     "Offline downloads, Picture in Picture and background audio on iPhone and iPad, and a cinematic Home with Top Shelf on Apple TV",
     "Open source under GPL-3.0, with no sign-up, no ads and no third-party analytics"
   ],
@@ -134,6 +135,11 @@
       "title": "Live TV, with a real guide",
       "body": "Plex's free channels, the antenna or cable tuner on your Plex server and the channel playlists (M3U with their XMLTV guide) of a TV provider you subscribe to, in one guide: channels down the side, airings across the evening, a line at now. Search channels and shows, keep favourites, record on your server's DVR (with Plex Pass on the server), and change channel from the remote, the player or the lock screen. A channel that several sources carry shows up once and plays the best copy. In beta, and Crucible brings no channels of its own.",
       "glyph": "📺"
+    },
+    {
+      "title": "Your library as channels",
+      "body": "Films by decade and genre, shows by genre, and any show or collection you pick become channels in the same guide. They run on the clock, so something is always on and you join in the middle, and every device shows the same thing at the same minute. What you watch there leaves no history and no resume point, the next title is ready before this one ends, and Watch from the Start turns what's on into an ordinary title. On iPhone, iPad, Mac, Apple TV and Linux, from version 2.23, with nothing to set up and nothing to install on your server.",
+      "glyph": "▤"
     },
     {
       "title": "Made for iPad",

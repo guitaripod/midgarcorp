@@ -1,0 +1,145 @@
+---
+import GuideCard from '@components/crucible/GuideCard.astro';
+import GuidePage from '@components/crucible/GuidePage.astro';
+import {
+  generated,
+  KIND_LABELS,
+  left,
+  runs,
+  shows,
+  toSkip,
+  type Show,
+} from '../../../lib/crucible-filler';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return shows.map((show) => ({ params: { show: show.slug }, props: { show } }));
+}
+
+const { show } = Astro.props as { show: Show };
+const skip = toSkip(show);
+const skipped = show.episodes.filter((episode) => skip.includes(episode.n));
+const mixed = show.episodes.filter((episode) => episode.kind === 'mixed').length;
+const unclear = show.episodes.filter((episode) => episode.kind === 'unknown').map(({ n }) => n);
+const { episodes, filmsSeen } = left(show);
+const path = `/crucible/filler/${show.slug}/`;
+---
+
+<GuidePage
+  seoTitle={`${show.title} filler list: the ${skip.length} episodes to skip`}
+  description={`${show.title} without filler: leave out episodes ${runs(skip)}. ${episodes} of ${show.episodes.length} are left.`}
+  heading={`${show.title} filler list`}
+  file={`crucible/filler/${show.slug}.md`}
+  trail={[
+    { name: 'filler', path: '/crucible/filler/' },
+    { name: show.title, path },
+  ]}
+  closing={`Crucible plays ${show.title} from your own Plex server and can leave these episodes out for you: in the season, in Up Next and when one episode follows another. Any of them comes back with a long press.`}
+>
+  <Fragment slot="lead">
+    <p>
+      <strong class="text-paper-text dark:text-term-text"
+        >Leave out {skip.length} of {show.episodes.length} episodes: {runs(skip)}.</strong
+      >
+    </p>
+    <p>
+      The anime made these up, with no chapter of the manga behind them. {episodes} episodes are left{
+        filmsSeen ? `, or ${filmsSeen} if you have seen the films it opens by retelling` : ''
+      }.
+    </p>
+  </Fragment>
+
+  {
+    show.retold.map(({ from, to, retells }) => (
+      <GuideCard title="Seen the films?">
+        <p>
+          Episodes {from}-{to} tell {retells.join(' and ')} again, at the length of a season. If you
+          have seen them, start at episode {to + 1}. If you haven’t, watch either the films or these
+          episodes, not both.
+        </p>
+      </GuideCard>
+    ))
+  }
+
+  <GuideCard title="The episodes to leave out">
+    <div class="scroller">
+      <table class="guide-table">
+        <thead>
+          <tr
+            ><th scope="col">No.</th><th scope="col">Episode</th><th scope="col">First aired</th
+            ></tr
+          >
+        </thead>
+        <tbody>
+          {
+            skipped.map((episode) => (
+              <tr>
+                <td>{episode.n}</td>
+                <td>{episode.title}</td>
+                <td class="aired">{episode.aired}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </GuideCard>
+
+  <GuideCard title="How an episode gets on the list">
+    <p>
+      Two things have to agree, both read from the show’s wiki: the episode names no chapter of the
+      manga, and its page says the whole episode is exclusive to the anime. With only one of them it
+      stays off the list. {mixed} episodes mix scenes from the manga with new ones, so they stay too{
+        unclear.length ? `, and so do ${runs(unclear)}, where the sources disagree` : ''
+      }.
+    </p>
+    <p>
+      The list is part of <a
+        class="guide-link"
+        href="https://github.com/guitaripod/crucible-guides"
+        rel="noopener">Crucible Guides</a
+      >, an open dataset I rebuild every week from the <a
+        class="guide-link"
+        href="https://dragonball.fandom.com/"
+        rel="noopener">Dragon Ball Wiki</a
+      > and <a class="guide-link" href="https://en.wikipedia.org/" rel="noopener">Wikipedia</a>, CC
+      BY-SA like both of them. This copy is of {generated}.
+    </p>
+  </GuideCard>
+
+  <GuideCard title={`All ${show.episodes.length} episodes`}>
+    <details>
+      <summary class="tap cursor-pointer text-sm"
+        >Show every episode and where it comes from</summary
+      >
+      <div class="scroller mt-4">
+        <table class="guide-table">
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Episode</th><th scope="col">Story</th></tr>
+          </thead>
+          <tbody>
+            {
+              show.episodes.map((episode) => (
+                <tr>
+                  <td>{episode.n}</td>
+                  <td>{episode.title}</td>
+                  <td>{KIND_LABELS[episode.kind]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </GuideCard>
+</GuidePage>
+
+<style>
+  .scroller {
+    overflow-x: auto;
+  }
+  .aired {
+    white-space: nowrap;
+  }
+</style>
