@@ -465,6 +465,15 @@ body[data-shell='wide'] {
   }
 }
 
+@supports (-webkit-touch-callout: none) and (not (dynamic-range-limit: standard)) {
+  img:not([class*='invert'], .sb-icon),
+  video,
+  .icon-turn,
+  .light-stage {
+    filter: none !important;
+  }
+}
+
 .astro-code span[style*='#768390'] {
   color: #8b949e !important;
 }

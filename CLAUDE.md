@@ -39,6 +39,7 @@ Astro static site (blog, app landing pages, /apps, /linux, /opensource, /open, /
 - `generate-linux-og.js`, `generate-page-og.js` and `generate-apps-og-grid.js` repeat `workScore` without the recency term; keep them in step with `src/lib/work.ts`.
 - Safari color-scheme triad stays in sync: `html`/`html.dark` background in `global.css`, `THEME_COLORS` in `src/utils/theme.ts`, the inline pre-paint script in `BaseHead.astro` that alone applies a theme (`window.paintTheme`).
 - `<body>` carries no background (MatrixRain canvas colour lives on `html`).
+- Safari on iOS 18 paints a black block into the page's top left corner for an element with a `filter` (a shadow on a cut-out phone), so the `@supports` rule in `global.css` leaves those shadows out there: it covers pictures and films, and a filter on a wrapper has to be added to its list (`.icon-turn`, `.light-stage`). Chromium and the iOS 27 simulator never show it, only a real phone on iOS 18 does. The extension Dark Reader turns a word coloured by a gradient (`background-clip: text`) black on black: give it a plain colour under `html[data-darkreader-scheme]`, as Flaccy's and Embr's titles have.
 - Cloudflare adapter refuses `node:fs` in bundled code, so components read manifests, not the filesystem. `tests/unit/screenshot-variants.test.ts`, `duo-combos.test.ts` and `linux-data.test.ts` guard those manifests and files.
 - `/cli-tools` is retired. Standalone product pages stay out of the nav; set the repo's GitHub homepage to the page.
 
