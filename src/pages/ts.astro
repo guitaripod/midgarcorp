@@ -77,17 +77,24 @@ const image = new URL('/og/tailscode.png?v=21', Astro.site);
           </li>
           <li>
             <h2>Paste it into a terminal</h2>
-            <p data-os="mac">
-              Press <kbd>⌘</kbd>
-              <kbd>space</kbd>, type <b>Terminal</b> and press <kbd>return</kbd>. Then <kbd>⌘</kbd>
-              <kbd>V</kbd> and <kbd>return</kbd>.
-            </p>
-            <p data-os="linux">
-              Open your terminal, then <kbd>ctrl</kbd>
-              <kbd>shift</kbd>
-              <kbd>V</kbd> and
-              <kbd>enter</kbd>.
-            </p>
+            <div class="desk" data-os="mac">
+              <h3 data-os-name>On a Mac</h3>
+              <p>
+                Open Terminal: press <span class="keys"><kbd>⌘</kbd><kbd>space</kbd></span> and type
+                <b>Terminal</b>, then press Return.
+              </p>
+              <p>
+                Paste with <span class="keys"><kbd>⌘</kbd><kbd>V</kbd></span> and press Return.
+              </p>
+            </div>
+            <div class="desk" data-os="linux">
+              <h3 data-os-name>On Linux</h3>
+              <p>Open your terminal.</p>
+              <p>
+                Paste with <span class="keys"><kbd>ctrl</kbd><kbd>shift</kbd><kbd>V</kbd></span> and
+                press Enter.
+              </p>
+            </div>
             <p data-os="windows" hidden>
               It runs on macOS and Linux. Open this page on the Mac or Linux computer your agents
               are on.
@@ -206,8 +213,26 @@ const image = new URL('/og/tailscode.png?v=21', Astro.site);
     text-wrap: pretty;
   }
 
-  [data-os] {
-    text-wrap: balance;
+  h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .desk {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .desk:not([hidden]) + .desk {
+    margin-top: 1.5rem;
+  }
+
+  .keys {
+    display: inline-flex;
+    gap: 0.25rem;
+    white-space: nowrap;
   }
 
   .lead {

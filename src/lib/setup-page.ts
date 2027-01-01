@@ -15,11 +15,12 @@ export const deskOf = (agent: string, touchPoints: number): Desk | undefined => 
 const one = <Found extends HTMLElement>(selector: string) =>
   document.querySelector<Found>(selector);
 
-/// A page in a browser whose system is not told apart keeps the words for both.
+/// A page in a browser whose system is not told apart, or on a phone, keeps the words for both, each under its name.
 const speakFor = (desk: Desk | undefined): void => {
   if (!desk || desk === 'phone') return;
   for (const words of document.querySelectorAll<HTMLElement>('[data-os]'))
     words.hidden = words.dataset.os !== desk;
+  for (const name of document.querySelectorAll<HTMLElement>('[data-os-name]')) name.hidden = true;
 };
 
 const offerToCopy = (): void => {
