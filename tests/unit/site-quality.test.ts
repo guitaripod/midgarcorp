@@ -144,12 +144,13 @@ describe.skipIf(!built)('built site', () => {
 
   /// Addresses that moved to a sibling Midgar site: Solar Beam's shared Flybys went to its own
   /// web app, solarbeam.midgarcorp.cc, which serves them from the nasa service. The installers of
-  /// Flaccy for Linux and of Flaccy Server for Windows are read from the repository, beside what
-  /// they install.
+  /// Flaccy for Linux, of Flaccy Server for Windows and of tailscode-server are read from their
+  /// repositories, beside what they install.
   const siblings = [
     'https://solarbeam.midgarcorp.cc/',
     'https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/get-flaccy.sh',
     'https://raw.githubusercontent.com/guitaripod/flaccy/master/linux/server/packaging/',
+    'https://raw.githubusercontent.com/guitaripod/tailscode-server/master/install.sh',
   ];
 
   it('redirects only to canonical pages and files the site serves, or to a sibling site', () => {

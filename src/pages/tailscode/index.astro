@@ -26,8 +26,7 @@ const topics = [...tour.map(({ id }) => id), 'ratings'].join(' ');
 /// The page's own pictures, cached a week by their bytes through `screenshotUrl`.
 const shot = (name: string) => screenshotUrl(`/screenshots/tailscode/${name}`);
 
-const installLine =
-  'curl -fsSL https://raw.githubusercontent.com/guitaripod/tailscode-server/master/install.sh | bash';
+const installLine = 'curl -fsSL https://midgarcorp.cc/ts.sh | bash';
 
 const [yearly, once, monthly] = c.pricing?.tiers ?? [];
 const at = Object.fromEntries(day.map((hour) => [hour.id, hour])) as Record<string, Hour>;
