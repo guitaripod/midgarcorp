@@ -5,6 +5,7 @@ import FaqAccordion from '@components/landing/FaqAccordion.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import IconTurn from '@components/landing/IconTurn.astro';
 import HeroRating from '@components/landing/HeroRating.astro';
+import OnScreenVideos from '@components/OnScreenVideos.astro';
 import ScrollStrips from '@components/ScrollStrips.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
@@ -52,6 +53,7 @@ const themePhone = (name: string) =>
 
 const shots = {
   nowPlaying: phone('now-playing'),
+  water: phone('water'),
   album: phone('album'),
   lyrics: phone('lyrics'),
   share: phone('lyric-share'),
@@ -151,6 +153,26 @@ const releaseQuestions = [
   ...(isTwoFour ? [playOnQuestion] : []),
 ];
 const faq = [...c.faq.slice(0, 2), ...releaseQuestions, ...c.faq.slice(2)];
+
+/// What the player's water is made of, in the words of 2.7's release notes.
+const waterPoints = [
+  {
+    title: 'Every note has its ring',
+    text: 'Low notes make long waves and high ones fine ripples, the left channel to the left and the right one to the right. A kick bends the cover like a wet sheet, a snare rings finer, and a hi-hat falls like rain.',
+  },
+  {
+    title: 'The sound is not touched',
+    text: 'Flaccy reads the song’s own file a moment before you hear it. So the water is in time with the beat, and the music reaches your ears bit for bit as before.',
+  },
+  {
+    title: 'As smooth as your screen',
+    text: 'Up to 120 pictures a second. Lyrics and the queue lie on the same water, calmer there so you can read.',
+  },
+  {
+    title: 'Touch the water',
+    text: 'Your finger leaves rings of its own. Pause, and the water settles until the cover lies mirrored in it. Rather keep the player still? React to the Music turns it off.',
+  },
+];
 
 /// What Discover is made of, in the words of 2.5's release notes.
 const discoverPoints = [
@@ -322,6 +344,50 @@ const siblings = siblingApps(landingApps, 'flaccy');
           fetchpriority="high"
           decoding="async"
         />
+      </div>
+    </section>
+
+    <section id="water" class="scene water bleed" aria-labelledby="water-title">
+      <div class="scene-inner water-grid">
+        <div class="water-head">
+          <p class="kicker kicker-rose">{newIn('2.7', app.version) ?? 'Now Playing'}</p>
+          <h2 id="water-title" class="display scene-title">
+            See what you <span class="glow">hear.</span>
+          </h2>
+          <p class="scene-lede">
+            On iPhone and iPad the cover floats on dark water, and your music moves it. Every note
+            rings out from under the cover, every kick sends a wave through the picture, the words
+            and the buttons, and the progress bar is a string that plays along.
+          </p>
+        </div>
+        <video
+          class="hero-phone"
+          data-on-screen
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={shots.water.src}
+          width={shots.water.w}
+          height={shots.water.h}
+          aria-label="Now Playing in Flaccy on iPhone while a song plays: rings run over dark water from under the cover, the cover and the buttons bend as each wave passes, a finger leaves rings of its own, and at a pause the water settles until the cover is mirrored in it"
+        >
+          <source
+            src={screenshotUrl('/screenshots/flaccy/water.mov')}
+            type='video/mp4; codecs="hvc1"'
+          />
+          <source src={screenshotUrl('/screenshots/flaccy/water.webm')} type="video/webm" />
+        </video>
+        <dl class="platforms">
+          {
+            waterPoints.map((point) => (
+              <div>
+                <dt>{point.title}</dt>
+                <dd>{point.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </section>
 
@@ -1015,6 +1081,7 @@ const siblings = siblingApps(landingApps, 'flaccy');
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <ScrollStrips />
+  <OnScreenVideos />
 </BaseLayout>
 
 <script>
@@ -1456,6 +1523,21 @@ const siblings = siblingApps(landingApps, 'flaccy');
     height: auto;
     justify-self: center;
     filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.6));
+  }
+
+  .water {
+    background:
+      radial-gradient(45% 60% at 80% 45%, rgb(109 40 217 / 0.26), transparent 70%),
+      radial-gradient(50% 45% at 8% 90%, rgb(255 95 134 / 0.1), transparent 70%), var(--night);
+  }
+
+  .water-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .water .platforms {
+    margin-top: 0;
   }
 
   .discover {
@@ -2290,6 +2372,28 @@ const siblings = siblingApps(landingApps, 'flaccy');
       align-items: center;
     }
 
+    .water-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      grid-template-areas:
+        'head phone'
+        'points phone';
+    }
+
+    .water-head {
+      grid-area: head;
+      align-self: end;
+    }
+
+    .water .hero-phone {
+      grid-area: phone;
+      align-self: center;
+    }
+
+    .water .platforms {
+      grid-area: points;
+      align-self: start;
+    }
+
     .eq-grid {
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       align-items: center;
@@ -2338,6 +2442,10 @@ const siblings = siblingApps(landingApps, 'flaccy');
 
     .platforms {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .water .platforms {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .everywhere-head {
