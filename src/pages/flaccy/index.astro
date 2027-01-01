@@ -166,11 +166,11 @@ const waterPoints = [
   },
   {
     title: 'As smooth as your screen',
-    text: 'Up to 120 pictures a second. Lyrics and the queue lie on the same water, calmer there so you can read.',
+    text: 'The graphics chip draws the whole player with Metal, up to 120 pictures a second. Lyrics and the queue lie on the same water, calmer there so you can read.',
   },
   {
     title: 'Touch the water',
-    text: 'Your finger leaves rings of its own. Pause, and the water settles until the cover lies mirrored in it. Rather keep the player still? React to the Music turns it off.',
+    text: 'Your finger leaves rings of its own. Pause, and the water settles until the cover lies mirrored in it. Turn it on under Player Effect in Settings or in the player’s ••• menu.',
   },
 ];
 
@@ -350,14 +350,15 @@ const siblings = siblingApps(landingApps, 'flaccy');
     <section id="water" class="scene water bleed" aria-labelledby="water-title">
       <div class="scene-inner water-grid">
         <div class="water-head">
-          <p class="kicker kicker-rose">{newIn('2.7', app.version) ?? 'Now Playing'}</p>
+          <p class="kicker kicker-rose">{newIn('2.7', app.version) ?? 'Now Playing'} · Beta</p>
           <h2 id="water-title" class="display scene-title">
             See what you <span class="glow">hear.</span>
           </h2>
           <p class="scene-lede">
-            On iPhone and iPad the cover floats on dark water, and your music moves it. Every note
-            rings out from under the cover, every kick sends a wave through the picture, the words
-            and the buttons, and the progress bar is a string that plays along.
+            Water is the first Player Effect on iPhone and iPad. The cover floats on dark water, and
+            your music moves it: every note rings out from under the cover, every kick sends a wave
+            through the picture, the words and the buttons, and the progress bar is a string that
+            plays along. It is a beta, and off until you choose it.
           </p>
         </div>
         <video

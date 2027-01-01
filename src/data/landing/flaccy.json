@@ -54,7 +54,7 @@
     },
     {
       "title": "A player that moves with your music",
-      "body": "On iPhone and iPad the cover floats on dark water, and the song moves it: every note rings out from under the cover, every kick sends a wave through the picture, the words and the buttons, and the progress bar is a string that plays along. It is drawn from the song's own file, up to 120 times a second, so the sound is not touched. Put a finger on the water and it leaves rings of its own. React to the Music in Settings turns it off.",
+      "body": "Player Effects are a beta on iPhone and iPad, off until you choose one. With Water the cover floats on dark water, and the song moves it: every note rings out from under the cover, every kick sends a wave through the picture, the words and the buttons, and the progress bar is a string that plays along. The graphics chip draws it with Metal, up to 120 times a second, from the song's own file, so the sound is not touched. Put a finger on the water and it leaves rings of its own.",
       "glyph": "≈"
     },
     {
