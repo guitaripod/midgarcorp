@@ -13,5 +13,6 @@
       "@data/*": ["src/data/*"]
     },
     "types": ["astro/client"]
-  }
+  },
+  "exclude": ["node_modules", "**/*.timestamp-*"]
 }
