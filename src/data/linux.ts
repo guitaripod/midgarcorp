@@ -100,7 +100,7 @@ export interface LinuxShowcase {
 export const LINUX_SHOWCASE: Record<string, LinuxShowcase> = {
   tailscode: {
     blurb:
-      'A native remote for Claude Code, Oh My Pi and opencode on your own machines, over your own tailnet with no relay and no account. The Linux client is a GTK4 / libadwaita app written in Swift: live transcript, file tree, quota gauges, tiled splits, and terminal, video and browser panes.',
+      'A native remote for Claude Code, Oh My Pi and OpenCode on your own machines, over your own tailnet with no relay and no account. The Linux client is a GTK4 / libadwaita app written in Swift: live transcript, file tree, quota gauges, tiled splits, and terminal, video and browser panes.',
     accent: '#546BFF',
     shot: {
       src: '/screenshots/tailscode/far-n-desk-terminal.webp',
@@ -182,13 +182,13 @@ export const LINUX_SHOWCASE: Record<string, LinuxShowcase> = {
   },
   tokenmaxxing: {
     blurb:
-      'Usage dashboards for your LLM subscriptions: live quota for Claude, Grok and opencode, local history and a value-for-money readout. The KDE build lives in the system tray.',
+      'Usage dashboards for your LLM subscriptions: live quota for Claude, Grok and OpenCode, local history and a value-for-money readout. The KDE build lives in the system tray.',
     accent: '#d97757',
     shot: {
       src: '/screenshots/linux/tokenmaxxing.webp',
       w: 1120,
       h: 1108,
-      alt: 'tokenmaxxing on KDE: quota rings for Claude, Grok and opencode',
+      alt: 'tokenmaxxing on KDE: quota rings for Claude, Grok and OpenCode',
       widths: [480, 960],
     },
     more: [],

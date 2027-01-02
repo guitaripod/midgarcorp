@@ -84,7 +84,7 @@ export const tour: Topic[] = [
     id: 'agents',
     short: 'The Colosseum',
     title: 'Every agent. One board.',
-    lead: 'Claude Code, Codex, Hermes, opencode and any ACP agent, on your own computers. One screen answers who needs you, what is working and what finished.',
+    lead: 'Claude Code, Codex, Hermes, OpenCode and any ACP agent, on your own computers. One screen answers who needs you, what is working and what finished.',
     points: [
       'The Colosseum puts every running agent on one live stage: what it is doing, how much context it has left, and an approval or a question you answer right there.',
       'Leave it on a screen of its own, or look in on one agent without opening its chat: its step, its last moves, its helpers.',
