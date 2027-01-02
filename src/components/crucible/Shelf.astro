@@ -3,13 +3,20 @@ import { screenshotUrl } from '@data/landing';
 import screenshotVariants from '@data/screenshot-variants.json';
 import { shelf } from '@data/crucible-tour';
 
+export interface Props {
+  /** Whether the store has Crucible 3. */
+  three: boolean;
+}
+
 /// What the evening had no time for: the devices stand on one line, each with a thing the app also does, and each leads to
 /// its part of the tour. It is pushed sideways by a finger, a trackpad or a mouse that takes hold of it, and by the two
 /// buttons, which lead round from either end to the other.
+const { three } = Astro.props;
+
 const variants = screenshotVariants as Record<string, number[]>;
 const sizes = { phone: '15rem', pad: '36rem', tv: '40rem' };
 
-const stand = shelf.map(({ picture, width, height, alt, ...words }) => {
+const stand = shelf(three).map(({ picture, width, height, alt, ...words }) => {
   const src = `/screenshots/crucible/web-${picture}.webp`;
   const srcset = [
     ...(variants[src] ?? []).map(

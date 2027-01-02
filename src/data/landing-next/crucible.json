@@ -1,0 +1,461 @@
+{
+  "from": "3.0",
+  "submitted": false,
+  "content": {
+    "seoTitle": "Crucible: a native Plex, Jellyfin and Emby player for Apple",
+    "metaDescription": "Open-source player for Plex, Jellyfin and Emby on iPhone, iPad, Mac and Apple TV: MKV and DTS as they are, films together, and playing is free for good.",
+    "keywords": [
+      "plex client",
+      "jellyfin client",
+      "emby client",
+      "jellyfin iphone app",
+      "jellyfin apple tv app",
+      "jellyfin client ios",
+      "jellyfin ipad app",
+      "emby iphone app",
+      "emby apple tv app",
+      "plex jellyfin emby one app",
+      "media server player",
+      "mkv player apple tv",
+      "mkv player iphone",
+      "dts player iphone",
+      "truehd iphone",
+      "pgs subtitles apple tv",
+      "play mkv without transcoding",
+      "plex without transcoding",
+      "jellyfin syncplay iphone",
+      "plex watch together alternative",
+      "shareplay plex",
+      "move from plex to jellyfin",
+      "plex to jellyfin watch history",
+      "crucible for plex",
+      "plex apple tv app store",
+      "plex client app store",
+      "plex client ios",
+      "plex iphone app",
+      "open source plex client",
+      "plex natural language search",
+      "find a movie by describing it",
+      "find episode by scene",
+      "plex search by description",
+      "plex ai search",
+      "local ai plex",
+      "plex skip intro",
+      "plex picture in picture",
+      "plex offline download",
+      "plex download ios",
+      "native plex player",
+      "plex year in review",
+      "plex statistics app",
+      "plex apple tv app",
+      "plex client apple tv",
+      "plex tvos client",
+      "plex siri remote",
+      "plex top shelf",
+      "native plex player apple tv",
+      "open source plex apple tv",
+      "plex ipad app",
+      "plex client ipad",
+      "native plex player ipad",
+      "plex ipad multiple windows",
+      "plex ipad keyboard shortcuts",
+      "plex resume where you left off",
+      "plex skip filler",
+      "plex anime filler",
+      "skip anime filler episodes",
+      "plex skip recap",
+      "plex skip preview",
+      "anime filler guide",
+      "plex spoiler free",
+      "plex trakt",
+      "plex trakt scrobble",
+      "trakt apple tv",
+      "jellyseerr ios",
+      "plex request movies",
+      "trakt comments",
+      "trakt reviews app",
+      "plex trakt reviews",
+      "plex what to watch",
+      "plex recap",
+      "plex live tv",
+      "plex live tv apple tv",
+      "plex dvr app",
+      "plex free channels",
+      "iptv player apple tv",
+      "m3u player iphone",
+      "iptv epg guide",
+      "xmltv apple tv",
+      "hide ratings plex",
+      "plex blur spoilers",
+      "plex night mode",
+      "plex blue light filter",
+      "apple tv blue light filter",
+      "apple tv night mode",
+      "dim plex at bedtime",
+      "plex translate subtitles",
+      "plex client linux",
+      "plex app mac",
+      "share plex movie link"
+    ],
+    "heroHeadline": "Plex, Jellyfin and Emby, done right on iPhone, iPad, Mac and Apple TV",
+    "heroSubhead": "One fast, native app for every media server you run. Plex, Jellyfin and Emby share one Home, one Continue Watching and one search; MKV, DTS and TrueHD open on your device as they are, and your server converts nothing. Search in your own words and it finds the scene, watch a film together from different homes, skip the filler, and dim it all to a warm light at bedtime. Playing from your server is free, for good. Open source, with a built-in demo if you have no server to hand.",
+    "line": "A fast, native app for watching your Plex, Jellyfin or Emby library",
+    "pricingNote": "Free to download, free to play from your server for good, and open source under GPL-3.0. Crucible Pro adds to it. The built-in demo needs no server.",
+    "requires": "iOS 17.4+ · iPadOS 17.4+ · tvOS 17.4+ · macOS 14.4+ with Apple silicon",
+    "trustNote": "Crucible has no sign-up, no ads and no third-party analytics. It talks to the servers you choose (and to plex.tv, if one of them is Plex), to Trakt, your own Seerr or your own Crucible Server only if you connect them, to the channel playlists and guides you add, and to Crucible's AI only when you ask it for a pick, a recap or a scene; Crucible Pro purchases are recorded with an anonymous Midgar ID in Midgar's purchase ledger, and anonymous usage counts and crash reports, which carry no identifier, stop when you turn off Usage Counts.",
+    "howItWorks": [
+      {
+        "step": "Get it on the App Store",
+        "body": "Crucible is one free download for iPhone, iPad, Mac and Apple TV. No server yet? Open it and choose Try the demo."
+      },
+      {
+        "step": "Sign in to your server",
+        "body": "Plex, Jellyfin or Emby, and as many of them as you have. Crucible finds the ones on your network; on Apple TV a code on the screen and your phone do the typing."
+      },
+      {
+        "step": "Press play",
+        "body": "Pick up where you left off, or type what you remember. Skip the intro, send it to Picture in Picture, and let Up Next roll the next episode."
+      }
+    ],
+    "highlights": [
+      "Plex, Jellyfin and Emby side by side: one Home, one Continue Watching and one search, and a title that is on two servers plays from the better copy",
+      "Playing from your server is free, for good; Crucible Pro adds to it, and one purchase covers iPhone, iPad, Mac and Apple TV",
+      "Original Files opens MKV, DTS, TrueHD and Blu-ray subtitles on your device with the picture untouched, and your server converts nothing",
+      "Watch Together: everyone at home on their own device, and a pause is a pause for all, in a FaceTime call or a group on a Jellyfin server",
+      "Search in your own words: describe a scene, a plot or half a title, and Crucible finds the episode, says why and plays it from there, with Crucible's AI or a model on your own network",
+      "Essentials skips the anime-only episodes of long shows (Dragon Ball Super: 110 of 131), and every show and movie can keep its own rules for intros, recaps, previews and credits",
+      "Spoilers & Scores blurs ratings, comments, synopses and an episode's title, story and picture until you want to see them",
+      "Eye Comfort puts a warm, dimmer light over the whole app and its video: Evening is mild, Bedtime is very dark, and on Apple TV holding Play/Pause goes between them",
+      "What to Watch picks from your own library with a reason for each, and Previously On catches you up before you press play",
+      "Keep in Step tells each server what you watched on the other, and Move House takes what you watched, your stars and your lists to a new one",
+      "Instant Start has the picture ready as you press Play, and your place holds through sleep, dropped streams and a change of device",
+      "Trakt built in, with a Discover tab, scores, reviews and comments, and requests through your own Seerr",
+      "Live TV, in beta: Plex's free channels, the tuner on your server with its recordings and your own channel playlists in one guide you can search",
+      "Your library as channels: films by decade and genre and the shows you pick, always on, in the same guide on every device",
+      "Downloads of the original file, with every language and subtitle in it, Picture in Picture and a Continue Watching widget on iPhone and iPad, and a cinematic Home with Top Shelf on Apple TV",
+      "Siri, Shortcuts, Spotlight, the Action button and Control Center all know \"Resume on Crucible\"",
+      "Open source under GPL-3.0, with no sign-up, no ads and no third-party analytics"
+    ],
+    "features": [
+      {
+        "title": "All your servers, one Home",
+        "glyph": "⧉",
+        "body": "Plex, Jellyfin and Emby side by side, as many as you have: one Home, one Continue Watching and one search. A title that is on two of them shows up once and plays from the better copy. Keep in Step tells each server what you watched on the other, and Move House takes what you watched, where you stopped, your stars and your lists from one to another; the old server is only read. One server of any kind is free, and several in one Home is Crucible Pro."
+      },
+      {
+        "title": "Your files as they are",
+        "glyph": "▶",
+        "body": "Original Files opens MKV, DTS, TrueHD and Blu-ray subtitles right on your iPhone, iPad, Mac or Apple TV, with the picture untouched. Your server sends the file and converts nothing, so a small computer is enough for everybody at home. It's part of Crucible Pro; without it those files play as your server converts them."
+      },
+      {
+        "title": "Watch together",
+        "glyph": "⚭",
+        "body": "Start a film for everyone, each at home on their own device, and a pause is a pause for all. In a FaceTime call it works with a title of any server, and everyone plays their own copy; on a Jellyfin server a group also takes in Jellyfin's own apps, and Linux. Starting a group is Crucible Pro, and joining is free."
+      },
+      {
+        "title": "Search in your own words",
+        "body": "Type what you remember: a scene, the plot, a line someone says, an actor, a title spelt wrong, in any language. When no title matches the words, Crucible works out what you mean: the film or episode comes up with one sentence on why it fits and a button that plays it from the scene, then what else it could be and more like it. A film you describe that isn't on your server is named, and with Seerr connected you can request it. With the free Crucible Server beside your Plex and a model on your own network it's free, and your words and your library never leave your home. Without it, press Find the Scene and Crucible's AI works it out: the first answer is free, and it's Crucible Pro after that. Hidden and adult libraries are never read.",
+        "glyph": "⌕"
+      },
+      {
+        "title": "Skip what doesn't matter",
+        "body": "Essentials hides the anime-only episodes of long shows, the ones that adapt no chapter of the manga: Dragon Ball Super goes from 131 episodes to 110, or 83 if you've seen the two films it opens by retelling, and Up Next follows. Any episode comes back with a long press. The guides come from Crucible Guides, an open dataset built from fan wikis (CC BY-SA) and checked every week. Skip Intro and Skip Credits come from Plex markers, Skip Recap, Preview and Ending from your files' own chapters, and each show or movie can have its own rule: a button, automatic, or off.",
+        "glyph": "⏭"
+      },
+      {
+        "title": "Blur it until you want it",
+        "body": "Spoilers & Scores blurs ratings, how the votes spread, what people say, comments, synopses, and an episode's title, story and picture, always or until you've watched, everywhere they show. Start from one of four ready mixes, such as No Spoilers or My Own Opinion First, or set each one yourself. One tap shows what's blurred, any show or movie can have its own answer, and Crucible Server keeps it the same on all of your devices.",
+        "glyph": "◌"
+      },
+      {
+        "title": "Easy on your eyes at night",
+        "body": "Eye Comfort lays a warm, dimmer light over the whole app and its video. There are two, one press apart: Evening is mild, and Bedtime takes nearly all the blue out and is very dark, for falling asleep to. Each keeps its own warmth and brightness on each device. On Apple TV, hold Play/Pause anywhere to switch, then left and right change the light and up and down its brightness. On iPhone and iPad it's in the player's menu, on You and under a held You tab. Bedtime can come on by itself when you set the Sleep Timer. It's free.",
+        "glyph": "☾"
+      },
+      {
+        "title": "Ask what to watch",
+        "body": "Say what you feel like, typed or dictated, and What to Watch picks from your own library with a reason for each; only titles you have can come back. On a show's page, Previously On catches you up before you press play: read the last episodes' descriptions for free, or have a recap of them written. Both are part of Crucible Pro, give one real answer before they ask for it, run only when you ask, and work in the demo.",
+        "glyph": "✦"
+      },
+      {
+        "title": "A player that respects your time",
+        "body": "Instant Start has the picture ready as you press Play, scrubbing shows a preview the moment you point at it, and Up Next comes as the credits start. Rate & Comments sits beside Skip Credits, so you can rate what you just watched and read what people say while the credits play. Files your device can play are played as they are, and your server converts the rest. Picture in Picture, background audio and a mini player come along on iPhone and iPad, and Picture First (Beta) is a player where nothing covers the picture.",
+        "glyph": "◉"
+      },
+      {
+        "title": "Keeps your place",
+        "body": "Crucible puts you back at the exact moment you left, after sleep, a dropped stream or on another device, and rewinds a few seconds after a break. After a few episodes in a row it asks Still watching?, so a season doesn't play on while you sleep. When you leave the player, the show's page stands at the episode you got to.",
+        "glyph": "↺"
+      },
+      {
+        "title": "Made for the couch",
+        "body": "On Apple TV a full-screen backdrop follows focus, with Continue Watching, Up Next and Recently Added under it. Select opens, Play/Pause plays, a long press opens the menu, and you choose what the sides of the remote do. Top Shelf puts what's next on the Home Screen with Crucible Pro. Liquid Glass on tvOS 26, the same layout on older systems.",
+        "glyph": "▣"
+      },
+      {
+        "title": "Live TV, with a real guide",
+        "body": "Plex's free channels, the antenna or cable tuner on your server and the channel playlists (M3U with their XMLTV guide) of a TV provider you subscribe to, in one guide: channels down the side, airings across the evening, a line at now. Search channels and shows, keep favourites, record on your server's DVR (Plex asks for a Plex Pass), and change channel from the remote, the player or the lock screen. A channel that several sources carry shows up once and plays the best copy. In beta, and Crucible brings no channels of its own.",
+        "glyph": "📺"
+      },
+      {
+        "title": "Your library as channels",
+        "body": "Films by decade and genre, shows by genre, and any show or collection you pick become channels in the same guide. They run on the clock, so something is always on and you join in the middle, and every device shows the same thing at the same minute. What you watch there leaves no history and no resume point, the next title is ready before this one ends, and Watch from the Start turns what's on into an ordinary title. Part of Crucible Pro, with nothing to set up and nothing to install on your server.",
+        "glyph": "▤"
+      },
+      {
+        "title": "Ask for it",
+        "glyph": "◎",
+        "body": "Say \"Resume on Crucible\" to Siri, or put it in a shortcut, on the Action button or in Control Center. Ask for a title by name and it plays from your own server. What you are watching is a widget on your Home Screen and Lock Screen too, where one tap plays it (Crucible Pro)."
+      },
+      {
+        "title": "Make a clip",
+        "glyph": "✂",
+        "body": "The scissors in the player lay the minute around the picture on a timeline. Set where it starts and ends, pick a shape from vertical to widescreen, give it one of six looks, your words or the subtitles, and share it as an ordinary video, on iPhone and iPad. On Apple TV and Linux, Mark for a Clip sends the moment to your phone."
+      },
+      {
+        "title": "Made for iPad",
+        "body": "A sidebar lists your libraries, several windows can be open at once, and a menu bar and keyboard shortcuts cover the rest: Space plays, S skips the intro or credits, N plays the next episode, Command-F searches. Grids and title pages use the room a large window gives them. The same app runs on a Mac with Apple silicon.",
+        "glyph": "▭"
+      },
+      {
+        "title": "Take it offline",
+        "body": "On iPhone and iPad, download movies, whole seasons or single episodes: the original file with every language and subtitle in it, or a smaller copy. An original comes several times faster, because your server only hands it out, and one that was interrupted goes on where it stopped. Downloads stay on Wi-Fi unless you say otherwise, with a Live Activity on the Lock Screen. One title at a time for free; Crucible Pro lifts the limit.",
+        "glyph": "⤓"
+      },
+      {
+        "title": "Know your viewing",
+        "body": "Statistics turns your watch history into watch time, streaks, an activity heatmap, binges and taste, beside a Watch History grouped by day. The last week is free. Crucible Pro adds the month, the year and all time, the library filter, the Year in Review poster and, with Trakt connected, everything you watched elsewhere, counted once.",
+        "glyph": "◐"
+      },
+      {
+        "title": "Trakt and Discover",
+        "body": "Connect Trakt with a code and Crucible records what you watch, downloads included, and sends your ratings, check-ins and watched marks. Every title shows Trakt's score beside IMDb and Rotten Tomatoes, and its community: reviews and comments with their replies and reactions, spoilers hidden until you tap. The Discover tab holds what's trending, popular and picked for you, with charts, search and filters. All of that is free, with each title's top comments; Crucible Pro opens every comment, What People Say, who's watching now and the members behind it.",
+        "glyph": "❝"
+      },
+      {
+        "title": "Ask for what's missing",
+        "body": "Connect the Seerr, Overseerr or Jellyseerr beside your server, and a title it lacks gets Request. Crucible finds Seerr on its own at home and over Tailscale, and follows each title from requested to ready to play. You can also report missing episodes. A step-by-step guide sets Seerr up from nothing, in the app and at midgarcorp.cc/crucible/seerr. Requesting is free; approving everyone's requests is Crucible Pro.",
+        "glyph": "◇"
+      },
+      {
+        "title": "Bring your people in",
+        "glyph": "✉",
+        "body": "One link opens Crucible at the sign-in of your server, for everyone who watches with you. The link holds the server's name and where it answers, and nobody gets in with it alone: they still sign in as themselves."
+      },
+      {
+        "title": "Send it to someone",
+        "body": "Share any movie, show, season, episode, collection, playlist or watchlist as a link. It opens in any browser, with scores, the cast and where to watch it, and in Crucible it opens the copy on your own server. Apple TV shows a code to scan. A share card carries your stars and your words along.",
+        "glyph": "↗"
+      },
+      {
+        "title": "Browse the way you think",
+        "body": "Home leads with what you were watching. Tell it how long you have tonight and it keeps what finishes in time, or flick through Clips, short scenes from your own library that never spoil. Rearrange Home's rows and each library's buttons, sort by what matters to you, set the tile size, and open anyone in the cast for their story and whole filmography, with the titles on your server marked.",
+        "glyph": "⬡"
+      },
+      {
+        "title": "Crucible Server, on your own computer",
+        "body": "A free, optional companion for the computer that runs Plex, paired by scanning one code. With a model on your own network it searches in your own words, writes Previously On from the episodes' subtitles without passing what you've seen, and makes subtitles in your language in about a minute, from the file's own or from its speech. A sports event gets its whole fight card, with photo, record, rank and flag for every fighter and a tale of the tape. With Crucible Pro, Library Research gives the videos Plex has no agent for a real title, date, people and poster, takes it back whenever you ask, and never changes your files. Open source, for Linux and macOS, with a Homebrew formula and an AUR package.",
+        "glyph": "⌂"
+      },
+      {
+        "title": "Yours to run",
+        "body": "For the server's owner, on every device: Fix Match, Edit Details, artwork, refresh and delete, a Server Dashboard that shows who is watching and stops a stream, and a sidebar that says whether the server answers and what it's doing.",
+        "glyph": "⚙"
+      },
+      {
+        "title": "Crucible for Linux",
+        "body": "A desktop app of its own, native on Wayland: HDR video through libmpv, Discover, Seerr requests, Live TV and search in your own words, a page for YouTube, and a couch layout for the Steam Deck. It's free with nothing locked, on the AUR as crucible-plex or as a download from GitHub.",
+        "glyph": "❯"
+      },
+      {
+        "title": "Try it without a server",
+        "body": "No server yet? Choose Try the demo on the welcome screen and explore a fictional library with everything unlocked. A short tour shows each part, and leaving the demo takes you to the real sign-in.",
+        "glyph": "◇"
+      },
+      {
+        "title": "Built in the open",
+        "body": "Swift 6 and UIKit on one shared engine, with Light and Dark, Dynamic Type and VoiceOver throughout. It's free software under GPL-3.0, and you can build it yourself.",
+        "glyph": "▲"
+      }
+    ],
+    "pricing": {
+      "heading": "Playing is free. Crucible Pro adds to it",
+      "free": {
+        "title": "Free",
+        "price": "$0",
+        "items": [
+          "Playing from your Plex, Jellyfin or Emby server, for good",
+          "Live TV: your server's tuner, Plex's free channels and the playlists you add",
+          "Joining when someone starts a film for everyone",
+          "Skips, Essentials, Eye Comfort, and Spoilers & Scores",
+          "Search in your own words, with the free Crucible Server beside Plex",
+          "Discover, Trakt with each title's top comments, and requests through your Seerr",
+          "Siri, Shortcuts and Control Center",
+          "Downloads, one title at a time, and the last week of Statistics",
+          "All of Crucible Pro for a week, from your first play",
+          "The built-in demo, with everything unlocked"
+        ]
+      },
+      "premium": {
+        "title": "Crucible Pro",
+        "price": "$39.99 once · $14.99/yr · $2.99/mo",
+        "items": [
+          "Original Files: MKV, DTS, TrueHD and Blu-ray subtitles as they are, and your server converts nothing",
+          "All of your servers in one Home, kept in step",
+          "Starting a film for everyone with Watch Together",
+          "Channels from your library in the TV guide",
+          "Scene search by Crucible's AI, What to Watch, and written Previously On recaps",
+          "The Continue Watching widget on iPhone and iPad, and Top Shelf on Apple TV",
+          "Every Trakt comment, What People Say, who's watching and the members behind them",
+          "Unlimited offline downloads on iPhone and iPad",
+          "Full Statistics and the Year in Review poster",
+          "Approving, declining and retrying everyone's Seerr requests",
+          "Sidebar Shortcuts on iPhone, and Library Research with Crucible Server",
+          "One purchase for iPhone, iPad, Mac and Apple TV, with Family Sharing"
+        ]
+      },
+      "tiers": [
+        {
+          "name": "Lifetime",
+          "price": "$39.99",
+          "amount": 39.99,
+          "note": "once, never renews"
+        },
+        {
+          "name": "Annual",
+          "price": "$14.99",
+          "amount": 14.99,
+          "period": "P1Y",
+          "note": "per year, auto-renewing"
+        },
+        {
+          "name": "Monthly",
+          "price": "$2.99",
+          "amount": 2.99,
+          "period": "P1M",
+          "note": "per month, auto-renewing"
+        }
+      ],
+      "footnote": "Prices are US dollars and vary by region. The annual or monthly subscription renews automatically until cancelled in your Apple Account settings, at least 24 hours before the end of the period; the lifetime unlock never renews. All three are family-shareable, and any one unlocks Crucible Pro on iPhone, iPad, Mac and Apple TV. A build from source needs none of them. If you had Crucible before version 2.22, lifetime is $14.99 for you."
+    },
+    "faq": [
+      {
+        "q": "What is free, and what is Crucible Pro?",
+        "a": "Playing from your server is free, for good: films, shows and Live TV, with skips, Essentials, Eye Comfort, Spoilers & Scores, search, trailers, Trakt with each title's top comments, requests through your Seerr and joining a group. Crucible Pro is what I add on top: Original Files, several servers in one Home, channels from your library, scene search by Crucible's AI, starting a group, the Continue Watching widget, What to Watch, written Previously On recaps, every Trakt comment, unlimited downloads, full Statistics with the Year in Review poster, approving everyone's Seerr requests, Top Shelf on Apple TV and, with Crucible Server, Library Research. You get a week of all of it from your first play, even if you had one before version 3.0; nothing is charged and nothing renews when it ends, and playing goes on as before. Pay once, yearly or monthly; one purchase covers iPhone, iPad, Mac and Apple TV, and Family Sharing is on. If you had Crucible before version 2.22, a lower lifetime price is kept for you in Settings › Crucible Pro: $14.99, once."
+      },
+      {
+        "q": "Does it work with Jellyfin and Emby?",
+        "a": "Yes, from version 3.0, beside Plex or on their own. Add a server with your name and password there, or with Jellyfin by approving a code, and it gets the same Home, search, skips, downloads, Statistics and player as Plex. A few things are each server's own: Crucible Server works beside Plex, groups that Jellyfin's apps can join need a Jellyfin server, recording on Plex needs a Plex Pass, and Live TV from an Emby server is a pre-alpha you switch on yourself. Crucible is not made by or affiliated with the Jellyfin project or Emby LLC."
+      },
+      {
+        "q": "Can I move from Plex to Jellyfin without starting over?",
+        "a": "Yes, in either direction. Add both servers, then open the old one in Settings and Move House takes what you watched, where you stopped, your stars and your lists to the new one. The old server is only read, so nothing is lost there. If you would rather keep both, Keep in Step tells each of them what you watched on the other."
+      },
+      {
+        "q": "Does it play MKV, DTS and TrueHD without transcoding?",
+        "a": "Yes, with Original Files, which is part of Crucible Pro. Your iPhone, iPad, Mac or Apple TV opens the file itself, with the picture untouched and Blu-ray subtitles drawn over it, and your server only sends it. Without Crucible Pro the same file plays as your server converts it, except from an Emby server, where Crucible opens it for everyone. Crucible for Linux always plays the file as it is."
+      },
+      {
+        "q": "How do two homes watch something together?",
+        "a": "Press Watch Together on the title. In a FaceTime call everyone's Crucible opens it and plays their own copy from a server they can reach, and a pause, a jump or Play counts for all of you. On a Jellyfin server you can also make a group without a call, which people in Jellyfin's own apps and on Linux can join. Joining is free; the one who starts it needs Crucible Pro."
+      },
+      {
+        "q": "How does search in your own words work?",
+        "a": "Type a scene, a plot, a line or half a title. If no title matches, there are two ways to an answer. With Crucible Server on the computer that runs Plex, a model on your own network reads your words beside your titles, their synopses and the subtitles it has read, and answers in a few seconds with the title, the reason and a button that plays it from that scene; it's free, and your words and your library stay in your home. Without it, press Find the Scene and Crucible's AI gets your words and what your library says about its titles, only then; the first answer is free, and after that it's Crucible Pro. Either can guess wrong, so it also shows what else it could be."
+      },
+      {
+        "q": "What is Crucible Server, and do I need it?",
+        "a": "No: the app is complete without it. Crucible Server is a free, optional companion for the computer that runs Plex (Linux or macOS). Paired once by scanning a code, it adds search in your own words on your own model, Previously On written from the episodes' subtitles, subtitles made in your language, fight cards for sports events, and one set of Spoilers & Scores choices on all of your devices; with Crucible Pro, Library Research names the videos Plex has no agent for without changing your files. It answers only your home network and your tailnet, and with a model of your own nothing leaves them. Install it from https://github.com/guitaripod/Crucible/tree/master/server and run crucible-server setup."
+      },
+      {
+        "q": "Can I hide scores and spoilers?",
+        "a": "Yes, for free. Spoilers & Scores in Settings blurs ratings, comments, synopses and an episode's title, story and picture, always or until you've watched. Pick a ready mix or set each one yourself, and give any show or movie its own answer from its menu. What's blurred shows with one tap."
+      },
+      {
+        "q": "Is there a night mode for watching in bed?",
+        "a": "Yes, for free. Eye Comfort puts a warm, dimmer light over everything Crucible shows, the video included, on iPhone, iPad, Apple TV, Mac and Linux. Evening is mild and Bedtime is very dark, with next to no blue left, and you can set the warmth and brightness of each. On Apple TV, hold Play/Pause anywhere to go from one to the other. It changes only Crucible's own picture, never your TV's settings."
+      },
+      {
+        "q": "Which shows does Essentials cover?",
+        "a": "Every show in Crucible Guides, an open dataset at github.com/guitaripod/crucible-guides. It starts with Dragon Ball, Dragon Ball Z and Dragon Ball Super, whose wiki records for every episode the manga chapters it adapts and whether the whole episode is anime-only; an episode is hidden only when both say so. More shows join as their wikis carry both signals, and anyone can add one with a pull request. Skip Recap and Skip Preview work on any show whose files name their chapters."
+      },
+      {
+        "q": "Can I try it without a server?",
+        "a": "Yes. Choose Try the demo on the welcome screen. It runs a fictional library from inside the app, with no account and no network, and everything is unlocked so you can try playback, search, Statistics and, on iPhone and iPad, downloads. A short tour walks you through it, and leaving the demo takes you to the real sign-in."
+      },
+      {
+        "q": "Does it run on iPad, Apple TV, Mac and Linux?",
+        "a": "Yes. One App Store listing covers iPhone, iPad and Apple TV, and the iPad app also runs on a Mac with Apple silicon (macOS 14.4 or later). It needs iOS, iPadOS or tvOS 17.4 or later; Liquid Glass comes with version 26, on Apple TV with a 4K model of the 2nd generation or later. The iPad's library sidebar needs iPadOS 18 and its menu bar iPadOS 26. Linux has a desktop app of its own: yay -S crucible-plex on Arch, or a download from GitHub anywhere else."
+      },
+      {
+        "q": "Does Crucible have Live TV?",
+        "a": "Yes, in beta on iPhone, iPad and Apple TV. It shows Plex's free, ad-supported channels on every Plex account, the channels of a tuner connected to your server (on Plex, recording needs a Plex Pass), and channel playlists you add yourself: an M3U address from a TV provider you subscribe to, with its XMLTV guide. Crucible brings no channels of its own and suggests none, and a playlist's addresses stay in your device's secure storage."
+      },
+      {
+        "q": "Can I download movies and shows to watch offline?",
+        "a": "Yes, on iPhone and iPad: movies, full seasons or single episodes, as the original file with every language and subtitle in it or as a smaller copy. Downloads go on where they stopped after an interruption, stay on Wi-Fi unless you allow cellular, and play in the same player with skips and resume. One title at a time for free; Crucible Pro removes the limit."
+      },
+      {
+        "q": "Does it work with Trakt?",
+        "a": "Yes. Connect Trakt in Settings › Integrations with the code it shows. Scrobbling, plays from downloads, watched marks, ratings, check-ins, scores, the Discover tab, and each title's top comments with writing your own are free. Crucible Pro opens every comment, What People Say, who's watching now and the members behind them, and brings what Trakt recorded elsewhere into Statistics. Nothing goes to Trakt until you connect, and disconnecting revokes Crucible's access. Crucible uses Trakt but is not endorsed or certified by Trakt."
+      },
+      {
+        "q": "Can I request movies and shows that aren't on the server?",
+        "a": "Yes, through a Seerr, Overseerr or Jellyseerr running beside your server. Settings › Integrations › Seerr finds it at home and over Tailscale and signs in with your account there; if you have none yet, Set Up Seerr walks you through it, also on the web at midgarcorp.cc/crucible/seerr. Requesting is free; approving, declining and retrying everyone's requests is Crucible Pro."
+      },
+      {
+        "q": "Do I need Plex Pass?",
+        "a": "Not on your home network, and never with Jellyfin. To stream away from home, Plex asks for a Plex Pass on the server owner's account or a Remote Watch Pass on yours, and Skip Intro and Skip Credits rely on markers that a Plex Pass server detects. Those are Plex's rules, not Crucible's, and they can change. Crucible is an independent app and is not made by, endorsed by or affiliated with Plex, Inc."
+      },
+      {
+        "q": "Does it work away from home?",
+        "a": "Yes. Crucible talks directly to your server and picks the best route it finds, at home or away, and works well over Tailscale. Jellyfin and Emby answer at the address you give them; Plex asks for a Plex Pass on the server or a Remote Watch Pass on your account to stream away from home."
+      },
+      {
+        "q": "Can I leave a library out of Home and my statistics?",
+        "a": "Yes. Settings › Libraries has a switch for each library, and the Statistics screen has the same switches in a filter menu, which is part of Crucible Pro. Libraries you've hidden from Home in Plex start switched off, and at least one library always stays on."
+      },
+      {
+        "q": "Is it really open source, and can I build it myself?",
+        "a": "Yes, under GPL-3.0: read the code, file an issue or fork it on GitHub. The iPhone app builds with xtool on Linux, Windows (WSL) or a Mac and installs over USB with your own Apple ID; a free Apple ID's build stops opening after seven days. The Apple TV app needs a Mac with Xcode 26 or newer and XcodeGen. A build from source has nothing locked, but What to Watch and written recaps use Crucible's hosted model, which only the App Store version reaches. Every step is on the page with everything it does, under Build it yourself."
+      }
+    ],
+    "install": {
+      "title": "Or build it from source,",
+      "time": "about 15 minutes",
+      "intro": "Crucible is open source, so you can build it yourself instead of using the App Store: the iPhone app once with xtool, signed with your own Apple ID, over USB (a free Apple ID is enough); the Apple TV app with Xcode on a Mac. A build from source has no Pro purchase and nothing locked; only What to Watch, Previously On and the scene search that use Crucible's hosted model, stay with the App Store version. You need an iPhone on iOS 17.4 or later, a cable, and a Mac, a Linux PC, or Windows with WSL.",
+      "steps": [
+        {
+          "title": "Install xtool",
+          "body": "xtool builds and installs iOS apps without Xcode's interface. On a Mac, install Xcode 26 or newer from the App Store, open it once, then install xtool.",
+          "code": ["brew install xtool-org/tap/xtool"],
+          "note": "On Linux or Windows (WSL) you install Swift 6.4, usbmuxd, and Xcode's `.xip` from Apple instead; the step-by-step guide below lists each command."
+        },
+        {
+          "title": "Sign in to Apple",
+          "body": "Pick `1: Password` to use any Apple ID, a free one included, then enter the two-factor code. Your credentials go only to Apple. On Linux and Windows it also asks for the path to the `.xip`.",
+          "code": ["xtool setup"]
+        },
+        {
+          "title": "Build it and put it on your phone",
+          "body": "Plug the phone in, unlock it and tap Trust. The script checks your setup, builds Crucible in release mode and installs it. The first build takes several minutes. If it asks for Developer Mode, turn it on in Settings > Privacy & Security, restart the phone and run the script again.",
+          "code": [
+            "git clone https://github.com/guitaripod/Crucible",
+            "cd Crucible && ./scripts/install-ios.sh"
+          ]
+        },
+        {
+          "title": "Trust it and open it",
+          "body": "On the phone: Settings > General > VPN & Device Management > your Apple ID > Trust, then open Crucible and sign in with Plex. A free Apple ID's build stops opening after 7 days; run the script again to renew it."
+        },
+        {
+          "title": "Apple TV, optional",
+          "body": "The Apple TV app is an Xcode project, because xtool doesn't support tvOS. It needs a Mac with Xcode 26 or newer and XcodeGen. Generate the project, open it, choose your signing team and run it on your paired Apple TV; the README and `tv/README.md` cover the details.",
+          "code": ["cd Crucible/tv && xcodegen generate && open CrucibleTV.xcodeproj"],
+          "note": "The Top Shelf extension needs the App Group capability, so it only shows up when your signing setup provides it. tvOS 17 or later; Liquid Glass needs tvOS 26 on an Apple TV 4K (2nd generation) or later."
+        }
+      ],
+      "guideUrl": "https://github.com/guitaripod/Crucible/blob/master/INSTALL.md"
+    }
+  }
+}

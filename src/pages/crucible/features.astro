@@ -5,17 +5,20 @@ import Shell from '@components/crucible/Shell.astro';
 import Topic from '@components/crucible/Topic.astro';
 import WorldRatings from '@components/landing/WorldRatings.astro';
 import CopyLine from '@components/tailscode/CopyLine.astro';
-import { tour } from '@data/crucible-tour';
+import { tour as tourOf } from '@data/crucible-tour';
 import { landingApps, type LandingApp } from '@data/landing';
 import { ratingSource, showsWorld } from '../../lib/rating-words';
 
 export const prerender = true;
 
 const app = landingApps.find((a) => a.slug === 'crucible') as LandingApp;
+const three = app.hasNext;
+const tour = tourOf(three);
 const github = app.githubUrl ?? 'https://github.com/guitaripod/Crucible';
 const title = 'Everything Crucible does';
-const description =
-  'Search in your own words, a player that is ready first, no filler, no spoilers, Live TV, Eye Comfort, Trakt, Statistics and Crucible Server, one thing at a time.';
+const description = three
+  ? 'Plex, Jellyfin and Emby in one Home, files as they are, Watch Together, no filler, no spoilers, Live TV, Eye Comfort, Trakt and Statistics, one thing at a time.'
+  : 'Search in your own words, a player that is ready first, no filler, no spoilers, Live TV, Eye Comfort, Trakt, Statistics and Crucible Server, one thing at a time.';
 
 const { install } = app.content;
 const world = showsWorld(app.worldRating) ? app.worldRating : undefined;
@@ -113,7 +116,7 @@ const withCode = (text: string) =>
 
     <section id="get" class="band last">
       <h2>Your library is waiting.</h2>
-      <GetCrucible url={app.appStoreUrl} {rated} />
+      <GetCrucible url={app.appStoreUrl} {rated} {three} />
     </section>
   </div>
   <OnScreenVideos />

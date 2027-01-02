@@ -113,10 +113,14 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
       </nav>
       <p class="credits">
         Films on the television: Charge, Singularity, Spring and Wing It! by Blender Studio, CC BY
-        4.0. The other titles are made up. Crucible needs a Plex Media Server; Plex requires a Plex
-        Pass or Remote Watch Pass to stream from your server away from home. Crucible is an
-        independent app and is not made by, endorsed by or affiliated with Plex, Inc. Plex is a
-        trademark of Plex, Inc. Crucible uses Trakt but is not endorsed or certified by Trakt.
+        4.0. The other titles are made up. Crucible needs a {
+          app.hasNext ? 'Plex, Jellyfin or Emby server of your own' : 'Plex Media Server'
+        }; Plex requires a Plex Pass or Remote Watch Pass to stream from your server away from home.
+        Crucible is an independent app and is not made by, endorsed by or affiliated with Plex, Inc.
+        {
+          app.hasNext && 'Nor is it from the Jellyfin project or Emby LLC, whose names are theirs. '
+        }Plex is a trademark of Plex, Inc. Crucible uses Trakt but is not endorsed or certified by
+        Trakt.
       </p>
       <nav aria-label="Breadcrumb">
         <ol>
@@ -145,7 +149,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
       >
     </form>
     <h2 id="sheet-title">Get Crucible</h2>
-    <GetCrucible url={app.appStoreUrl} {rated} />
+    <GetCrucible url={app.appStoreUrl} {rated} three={app.hasNext} />
   </dialog>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />
 </BaseLayout>

@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import next from '@data/crucible-privacy-next.json';
+import { landingApps } from '@data/landing';
 import { sharedParagraphs } from '@utils/shared-policy';
 
 const accent = '#F97316';
 const seoTitle = 'Crucible Privacy Policy';
-const metaDescription =
-  'No third-party analytics, ads, tracking or sign-up: Crucible talks to plex.tv, your Plex server and, if you opt in, Tailscale, Trakt or your Seerr.';
+
+/// Whether the policy is the one of 3.0, which is public from the day App Review can read it.
+const three = landingApps.some(({ slug, nextSubmitted }) => slug === 'crucible' && nextSubmitted);
+
+const metaDescription = three
+  ? 'No third-party analytics, ads, tracking or sign-up: Crucible talks to your Plex, Jellyfin or Emby server and, if you opt in, Tailscale, Trakt or your Seerr.'
+  : 'No third-party analytics, ads, tracking or sign-up: Crucible talks to plex.tv, your Plex server and, if you opt in, Tailscale, Trakt or your Seerr.';
 
 type Section = {
   title: string;
@@ -13,7 +20,15 @@ type Section = {
   paragraphs?: string[];
 };
 
-const sections: Section[] = [
+const bugReports = sharedParagraphs('bug-board', { app: 'Crucible', title: 'Report a Bug' });
+
+/// The policy of 3.0, the same text as the app's `docs/privacy-policy.txt`. Its bug reports are the section every app
+/// shares.
+const ofThree: Section[] = next.map((section) =>
+  section.title === 'Report a Bug' ? { ...section, paragraphs: bugReports } : section
+);
+
+const ofTwo: Section[] = [
   {
     title: 'What Crucible is',
     body: 'Crucible is a Plex client for iPhone, iPad and Apple TV made by Midgar Oy. It runs on your device and talks to plex.tv, to sign you in, find your servers, read your watchlist and, from version 2.11, look up in Plex’s own catalogue which seasons and episodes of a show have aired, and to the Plex Media Server you choose. If you are on a Tailscale network it may also ask the computers on that network which one is your server, and only if you opt in does it talk to api.tailscale.com. From version 2.9 you can also connect Trakt and your own Seerr, described below; neither is contacted until you connect it. From version 2.10 you can also ask Crucible’s AI what to watch or for a written recap, described below; nothing is sent to it until you ask.',
@@ -80,7 +95,7 @@ const sections: Section[] = [
   },
   {
     title: 'Report a Bug',
-    paragraphs: sharedParagraphs('bug-board', { app: 'Crucible', title: 'Report a Bug' }),
+    paragraphs: bugReports,
   },
   {
     title: 'Diagnostics',
@@ -95,6 +110,8 @@ const sections: Section[] = [
     body: 'If this policy changes, the new version appears here with its date. Questions go to marcus@midgarcorp.cc. Last updated 26 December 2026.',
   },
 ];
+
+const sections = three ? ofThree : ofTwo;
 ---
 
 <BaseLayout title={seoTitle} description={metaDescription}>
@@ -120,13 +137,17 @@ const sections: Section[] = [
       >
         Crucible Privacy Policy
       </h1>
-      <p class="text-xs text-paper-faint dark:text-term-faint">Effective December 26, 2026</p>
+      <p class="text-xs text-paper-faint dark:text-term-faint">
+        {three ? 'Effective with version 3.0' : 'Effective December 26, 2026'}
+      </p>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-paper-muted dark:text-term-muted">
         The short version: <span class="font-semibold text-paper-text dark:text-term-text"
           >Crucible has no sign-up and no tracking.</span
-        > It talks to plex.tv and your Plex server, Midgar keeps your Crucible Pro purchase with an anonymous
-        ID, and the app sends anonymous usage counts and crash reports you can turn off. A bug report
-        goes to Midgar only when you send one.
+        >
+        {three ? 'It talks to the servers you choose' : 'It talks to plex.tv and your Plex server'},
+        Midgar keeps your Crucible Pro purchase with an anonymous ID, and the app sends anonymous
+        usage counts and crash reports you can turn off. A bug report goes to Midgar only when you
+        send one.
       </p>
     </header>
 

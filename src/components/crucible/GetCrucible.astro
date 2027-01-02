@@ -8,9 +8,11 @@ export interface Props {
   url: string;
   /** What people gave it in the store, and in words where that comes from. */
   rated?: { average: number; source: string };
+  /** Whether the store has Crucible 3. */
+  three: boolean;
 }
 
-const { url, rated } = Astro.props;
+const { url, rated, three } = Astro.props;
 
 const code = QRCore.create(url, { errorCorrectionLevel: 'M' });
 const across = code.modules.size;
@@ -37,8 +39,8 @@ const path = Array.from({ length: across }, (_, y) =>
   <div>
     <AppStoreBadge href={url} platform="ios" />
     <p>
-      One free download for iPhone, iPad and Apple TV. On the television, search the App Store for
-      Crucible. No server yet? Open it and choose Try the demo.
+      One free download for iPhone, iPad{three && ', Mac'} and Apple TV. On the television, search the
+      App Store for Crucible. No server yet? Open it and choose Try the demo.
     </p>
     {
       rated && (

@@ -16,13 +16,14 @@ export const prerender = true;
 
 const app = landingApps.find((a) => a.slug === 'crucible') as LandingApp;
 const c = app.content;
+const three = app.hasNext;
 const tourUrl = '/crucible/features/';
 
 /// The parts the page once had that are on the tour now, so that an old link still leads to them.
 const topics =
   'house essentials watch community covered couch light livetv viewing ipad server ratings source';
 
-const chapters = evening(false);
+const chapters = evening(three);
 const at = Object.fromEntries(chapters.map((one) => [one.id, one])) as Record<string, Told>;
 const [once, yearly, monthly] = c.pricing?.tiers ?? [];
 const lights = ['Off', 'Evening', 'Bedtime'];
@@ -59,16 +60,36 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     says="Crucible’s Home on a television: Charge in large letters over its own picture, and Continue Watching under it, whose titles fill the screen one after another."
     priority
   >
-    <p class="headline">Plex, done&nbsp;right.</p>
-    <p>
-      Your own movies and shows on iPhone, iPad and Apple TV, in an app that is quick, native and
-      open source.
-    </p>
+    {
+      three ? (
+        <>
+          <p class="headline long">Plex, Jellyfin and&nbsp;Emby, done&nbsp;right.</p>
+          <p>
+            All your servers in one Home, on iPhone, iPad, Mac and Apple TV. Quick, native, open
+            source, and free to play, for good.
+          </p>
+        </>
+      ) : (
+        <>
+          <p class="headline">Plex, done&nbsp;right.</p>
+          <p>
+            Your own movies and shows on iPhone, iPad and Apple TV, in an app that is quick, native
+            and open source.
+          </p>
+        </>
+      )
+    }
     <p class="act">
       <a class="get large" href="#get" data-get>Get Crucible</a>
       <span class="terms">
-        Your first week of playing is free.
-        <a href="#pricing">Then from {monthly.price} a month, or {once.price} once.</a>
+        {
+          three
+            ? 'Everything in Crucible Pro is open for a week.'
+            : 'Your first week of playing is free.'
+        }
+        <a href="#pricing"
+          >{three ? 'Then it is' : 'Then'} from {monthly.price} a month, or {once.price} once.</a
+        >
       </span>
     </p>
     <a slot="beside" class="get large pin" href="#get" data-get data-fades>Get Crucible</a>
@@ -85,7 +106,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     </p>
     <p class="small" data-under>
       Free, with <a href={`${tourUrl}#server`}>Crucible Server</a> beside your Plex. Your words stay
-      at home.
+      at home.{three && ' Without it, Crucible’s AI finds the scene when you ask.'}
     </p>
   </Chapter>
 
@@ -95,9 +116,19 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   >
     <h2>Press Play. It’s already playing.</h2>
     <p>
-      Instant Start has the picture ready before you ask, at the second you left it. Point anywhere
-      along the film and you see what is there.
+      Instant Start has the picture ready before you ask, at the second you left it. {
+        three
+          ? 'MKV, DTS and TrueHD open on your own device, and your server converts nothing.'
+          : 'Point anywhere along the film and you see what is there.'
+      }
     </p>
+    {
+      three && (
+        <p class="small" data-under>
+          <a href={`${tourUrl}#original`}>Original Files</a> is part of Crucible Pro.
+        </p>
+      )
+    }
   </Chapter>
 
   <Chapter
@@ -201,8 +232,10 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   <div class="plain">
     <div class="pulp" data-sheet-of-paper>
       <section id="more" class="more">
-        <div class="band"><h2>And the rest of a good Plex app.</h2></div>
-        <Shelf />
+        <div class="band">
+          <h2>{three ? 'And there is more.' : 'And the rest of a good Plex app.'}</h2>
+        </div>
+        <Shelf {three} />
         <div class="band on">
           <a href={tourUrl} data-topics={topics}>See everything it does</a>
         </div>
@@ -212,8 +245,9 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
         <h2>Yours, in the open.</h2>
         <p>
           Crucible is free software under GPL-3.0, and I build it in the open. No sign-up, no ads,
-          no third-party analytics. It talks to plex.tv and to the server you choose, and to
-          anything else only once you connect it. <a href="/crucible/privacy/"
+          no third-party analytics. It talks to {
+            three ? 'the servers you choose' : 'plex.tv and to the server you choose'
+          }, and to anything else only once you connect it. <a href="/crucible/privacy/"
             >Read the privacy policy</a
           >, or <a href={app.githubUrl} rel="noopener">read the code</a>.
         </p>
@@ -222,12 +256,16 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
       {
         c.pricing && (
           <section id="pricing" class="band pricing">
-            <h2>A week of playing free. Then Crucible Pro.</h2>
+            <h2>{c.pricing.heading}.</h2>
             <div class="plans">
               <div>
                 <h3>{c.pricing.free.title}</h3>
                 <p class="price">{c.pricing.free.price}</p>
-                <p class="term">Nothing is charged when the week ends.</p>
+                <p class="term">
+                  {three
+                    ? 'No trial, no limit, no card.'
+                    : 'Nothing is charged when the week ends.'}
+                </p>
                 <ul>
                   {c.pricing.free.items.map((item) => (
                     <li>{set(item)}</li>
@@ -292,7 +330,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
       </div>
       <div class="ways">
         <h2>Your library is waiting.</h2>
-        <GetCrucible url={app.appStoreUrl} {rated} />
+        <GetCrucible url={app.appStoreUrl} {rated} {three} />
       </div>
     </section>
   </div>

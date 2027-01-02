@@ -4,7 +4,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 import copy from '../../src/data/landing/crucible.json';
 import { evening, tracks } from '../../src/data/crucible-evening';
-import { shelf, tour } from '../../src/data/crucible-tour';
+import next from '../../src/data/landing-next/crucible.json';
+import { shelf as shelfOf, tour as tourOf } from '../../src/data/crucible-tour';
 import manifest from '../../src/data/screenshot-variants.json';
 
 const ROOT = process.cwd();
@@ -17,7 +18,9 @@ const landing = read('src/pages/crucible/index.astro');
 const tourPage = read('src/pages/crucible/features.astro');
 const shell = read('src/components/crucible/Shell.astro');
 const chapters = evening(false);
-const words = JSON.stringify([copy, tour, shelf, chapters]);
+const tour = tourOf(true);
+const shelf = shelfOf(true);
+const words = JSON.stringify([copy, next, tour, shelf, chapters]);
 const pages = [landing, tourPage, shell].map(markup).join('');
 const variants = manifest as Record<string, number[]>;
 
@@ -29,8 +32,10 @@ describe('Crucible pages', () => {
   });
 
   it('keep the head tags inside what a result page shows', () => {
-    expect(copy.seoTitle.length).toBeLessThanOrEqual(65);
-    expect(copy.metaDescription.length).toBeLessThanOrEqual(165);
+    for (const { seoTitle, metaDescription } of [copy, next.content]) {
+      expect(seoTitle.length).toBeLessThanOrEqual(65);
+      expect(metaDescription.length).toBeLessThanOrEqual(165);
+    }
   });
 
   it('give a visitor a way to the app at the top, in the header and at the end', () => {
@@ -92,6 +97,14 @@ describe('Crucible pages', () => {
     }
   });
 
+  it('tell of Crucible 3 only once the store has it', () => {
+    const today = JSON.stringify([copy, tourOf(false), shelfOf(false)]);
+    expect(today).not.toMatch(/Jellyfin(?! or Jellyseerr)|Emby|Original Files|Watch Together/);
+    expect(words).toMatch(/Watch Together/);
+    expect(tour.length).toBe(tourOf(false).length + 3);
+    expect(landing).toContain('const three = app.hasNext;');
+  });
+
   it('send everything on the shelf to its part of the tour', () => {
     const topics = tour.map(({ id }) => id);
     expect(shelf.filter(({ topic }) => !topics.includes(topic))).toEqual([]);
@@ -108,9 +121,11 @@ describe('Crucible pages', () => {
 
   it('state what Crucible Pro costs and that its subscriptions renew', () => {
     expect(landing).toContain('c.pricing.footnote');
-    const tiers = copy.pricing.tiers.map(({ price }) => price);
-    expect(tiers).toEqual(expect.arrayContaining(['$39.99', '$14.99', '$2.99']));
-    expect(copy.pricing.footnote).toMatch(/renews automatically/);
+    for (const { pricing } of [copy, next.content]) {
+      const tiers = pricing.tiers.map(({ price }) => price);
+      expect(tiers).toEqual(expect.arrayContaining(['$39.99', '$14.99', '$2.99']));
+      expect(pricing.footnote).toMatch(/renews automatically/);
+    }
   });
 
   it('speak as the developer, never as a company', () => {

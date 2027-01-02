@@ -2,6 +2,7 @@ import factsData from './landing-facts.json';
 import liveData from './landing-live.json';
 import pictureRevisions from './picture-revisions.json';
 import ratingsData from './ratings.json';
+import { versionAtLeast } from '../lib/app-release';
 import { withWorldRating, type WorldRating } from '../lib/world-ratings.mjs';
 import { withoutTrialOffers } from '../utils/app-description';
 
@@ -151,7 +152,24 @@ export interface LandingContent {
 
 /// `rating` and `ratingCount` are worldwide when `worldRating` says where they came from, and the
 /// American storefront's own without it.
-export type LandingApp = LandingFacts & { content: LandingContent; worldRating?: WorldRating };
+export type LandingApp = LandingFacts & {
+  content: LandingContent;
+  worldRating?: WorldRating;
+  /// Whether the store has the version `landing-next/<slug>.json` was written for, so that the page
+  /// may tell of what it brings.
+  hasNext: boolean;
+  /// Whether that version is with App Review, which reads the privacy policy before anybody has it.
+  nextSubmitted: boolean;
+};
+
+/// What an app's page says once the store has a version that is not out yet. What it leaves out
+/// stays as it is in `landing/<slug>.json`. The page turns to it by itself: every build asks the
+/// store for the version. `LANDING_NEXT=<slug>` in the environment shows it before.
+interface NextLanding {
+  from: string;
+  submitted: boolean;
+  content: Partial<LandingContent>;
+}
 
 const contentModules = import.meta.glob<{ default: LandingContent }>('./landing/*.json', {
   eager: true,
@@ -163,6 +181,12 @@ for (const [path, mod] of Object.entries(contentModules)) {
   contentBySlug[slug] = ((mod as { default?: LandingContent }).default ??
     (mod as unknown as LandingContent)) as LandingContent;
 }
+
+const nextBySlug: Record<string, NextLanding> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<NextLanding>('./landing-next/*.json', { eager: true, import: 'default' })
+  ).map(([path, next]) => [path.split('/').pop()!.replace('.json', ''), next])
+);
 
 const facts = (factsData as unknown as { apps: LandingFacts[] }).apps;
 
@@ -177,12 +201,18 @@ function landingAppFrom(committed: LandingFacts): LandingApp {
     { ...committed, ...liveByTrack[String(committed.trackId)] },
     ratingsData
   );
+  const next = nextBySlug[committed.slug];
+  const hasNext =
+    next !== undefined &&
+    (versionAtLeast(current.version, next.from) || process.env.LANDING_NEXT === committed.slug);
   return {
     ...current,
     iconLocal: current.iconLocal && screenshotUrl(current.iconLocal),
     iconSolid: solidUrl(current.slug) ?? (current.iconLocal && screenshotUrl(current.iconLocal)),
     description: withoutTrialOffers(current.description),
-    content: contentBySlug[committed.slug],
+    content: { ...contentBySlug[committed.slug], ...(hasNext ? next.content : {}) },
+    hasNext,
+    nextSubmitted: hasNext || next?.submitted === true,
   };
 }
 

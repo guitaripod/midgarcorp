@@ -26,9 +26,9 @@ export interface Topic {
   fine?: string;
 }
 
-/// Everything Crucible does, a topic for each thing, in the order of an evening: getting to a film, playing it, and all
+/// Everything Crucible 2 does, a topic for each thing, in the order of an evening: getting to a film, playing it, and all
 /// that is around it. What is new in the app gets its topic here; the landing page stays as short as it is.
-export const tour: Topic[] = [
+const two: Topic[] = [
   {
     id: 'house',
     short: 'Every screen',
@@ -365,8 +365,204 @@ export const tour: Topic[] = [
   },
 ];
 
-/// What the landing page shows of all that in one row, each thing leading to its topic.
-export const shelf: {
+/// What Crucible 3 says differently, by topic.
+const changed: Record<string, Partial<Topic>> = {
+  house: {
+    lead: 'iPhone, iPad, Mac and Apple TV share one App Store listing, one engine and one Crucible Pro purchase. Each opens on what you were watching.',
+    points: [
+      {
+        head: 'Keeps your place',
+        body: 'Back at the exact moment after sleep, a dropped stream or on another device, with a short rewind after a break.',
+      },
+      {
+        head: 'Ask for it',
+        body: '“Resume on Crucible” works with Siri, Shortcuts, the Action button and Control Center, and a title plays by its name.',
+      },
+      {
+        head: 'On your Home Screen',
+        body: 'What you are watching as a widget, there and on the Lock Screen. One tap and it plays. Crucible Pro.',
+      },
+      {
+        head: 'Something for tonight',
+        body: 'Say how long you have and Home keeps what finishes in time, or flick through Clips: short scenes from your own library that never spoil.',
+      },
+      {
+        head: 'Arranged your way',
+        body: 'Hold a library’s buttons or Home’s rows and drag them into order, sort by what matters to you, and pick the size of the tiles.',
+      },
+      {
+        head: 'On a Mac and on Linux',
+        body: 'The iPad app runs on a Mac with Apple silicon, and Linux has an app of its own.',
+      },
+    ],
+  },
+  words: {
+    fine: 'With Crucible Server beside your Plex it is free, and your words and your library stay at home. Without it, Find the Scene asks Crucible’s AI, only when you press it: the first answer is free, and then it is Crucible Pro.',
+  },
+  player: {
+    points: [
+      {
+        head: 'Skips what you’ve seen',
+        body: 'Intro, recap, preview and credits, from your server’s markers and your files’ own chapters: as a button, on their own, or not at all, for each show.',
+      },
+      {
+        head: 'Make a clip',
+        body: 'The scissors lay the minute around the picture on a timeline. Set its ends, pick a shape, and share it. On iPhone and iPad.',
+      },
+      {
+        head: 'Rate it while the credits play',
+        body: 'Rate & Comments comes up beside Skip Credits: your stars and what people say about it, with the picture playing on in its corner.',
+      },
+      {
+        head: 'Still watching?',
+        body: 'It asks before a season plays on to an empty room, and a Sleep Timer stops it for you.',
+      },
+    ],
+  },
+  livetv: {
+    lead: 'The tuner on your server with its recordings, Plex’s free channels, and the channel playlists of a TV provider you subscribe to, in one guide you can search.',
+    points: [
+      {
+        head: 'No tuner?',
+        body: 'Your own library fills the guide: films by decade and genre, and the shows you pick, always on and the same on every device. Crucible Pro.',
+      },
+      {
+        head: 'Zap as you used to',
+        body: 'Keep favourites, and change channel from the remote or the Lock Screen.',
+      },
+    ],
+  },
+  ipad: {
+    points: [
+      { head: 'With a keyboard', body: 'Space plays, S skips the intro, Command-F searches.' },
+      {
+        head: 'Offline downloads',
+        body: 'The original file, with every language and subtitle in it, or a smaller copy, on iPhone and iPad. One that was interrupted goes on where it stopped. Crucible Pro takes as many as you like.',
+      },
+    ],
+  },
+  viewing: {
+    lead: 'Statistics turns what you watched into watch time, streaks, an activity heatmap, binges and taste. The year ends in a poster to share as a Story or a Square.',
+  },
+  requests: {
+    points: [
+      {
+        head: 'Invite someone',
+        body: 'One link opens Crucible at the sign-in of your server, for everyone who watches with you. Nobody gets in with it alone.',
+      },
+      {
+        head: 'Send it to someone',
+        body: 'Any title, collection, playlist or watchlist is a link that opens in any browser. In Crucible it opens the copy on your own server.',
+      },
+      {
+        head: 'Yours to run',
+        body: 'For the server’s owner: Fix Match, artwork, Edit Details, a dashboard of who is watching, and Stop Stream, on every device.',
+      },
+      {
+        head: 'Everyone’s requests',
+        body: 'Approving, declining and retrying what others asked for is Crucible Pro.',
+      },
+    ],
+  },
+  server: { fine: 'Everything else in Crucible works without it, and with Jellyfin and Emby.' },
+};
+
+/// What only Crucible 3 does, each after the topic it follows.
+const added: { after: string; topic: Topic }[] = [
+  {
+    after: 'house',
+    topic: {
+      id: 'servers',
+      short: 'Every server',
+      title: 'All your servers, one Home.',
+      lead: 'Plex, Jellyfin and Emby side by side, as many as you have: one Home, one Continue Watching, one search. A title that two of them have plays from the better copy.',
+      shots: [
+        {
+          name: 'phone-servers',
+          alt: 'Crucible’s sidebar on iPhone with the libraries of two servers, Nimbus and Harbor, beside Home',
+          says: 'A Plex server and a Jellyfin server, one app.',
+        },
+      ],
+      points: [
+        {
+          head: 'Keep in Step',
+          body: 'Tells each server what you watched on the other, so both know where you are.',
+        },
+        {
+          head: 'Move House',
+          body: 'Takes what you watched, where you stopped, your stars and your lists from one server to another. The old one is only read.',
+        },
+      ],
+      fine: 'One server of any kind is free. Several in one Home is Crucible Pro.',
+    },
+  },
+  {
+    after: 'player',
+    topic: {
+      id: 'original',
+      short: 'Your files',
+      title: 'Your files as they are.',
+      lead: 'Original Files opens MKV, DTS, TrueHD and Blu-ray subtitles right on your device, with the picture untouched. Your server sends the file and converts nothing.',
+      shots: [
+        {
+          name: 'phone-original',
+          alt: 'Low Tide playing on iPhone with its stream’s details: original file, opened here, 4K HDR10, MKV, TrueHD 7.1, Blu-ray subtitles',
+          says: 'A disc’s own file, opened by the phone.',
+        },
+      ],
+      points: [
+        {
+          head: 'A small server is enough',
+          body: 'It only hands the file out, so a box that could never convert 4K can serve the whole house.',
+        },
+        {
+          head: 'Downloads too',
+          body: 'The same file, every language and every subtitle, and faster, because nothing is converted first.',
+        },
+      ],
+      fine: 'Crucible Pro. Without it those files play as your server converts them.',
+    },
+  },
+  {
+    after: 'original',
+    topic: {
+      id: 'together',
+      short: 'Together',
+      title: 'Watch it together.',
+      lead: 'Start a film for everyone, each at home on their own device. A pause is a pause for all, and a jump takes everybody along.',
+      shots: [
+        {
+          name: 'phone-together',
+          alt: 'Home on iPhone with an invitation: Watch Together, Deep Field, with Noor, and a button to join',
+          says: 'Noor is watching. Join, and you are at the same second.',
+        },
+      ],
+      points: [
+        {
+          head: 'In a FaceTime call',
+          body: 'With a title of any server. Everyone plays their own copy from a server they can reach.',
+        },
+        {
+          head: 'In a group on Jellyfin',
+          body: 'No call needed, and people in Jellyfin’s own apps and on Linux can join.',
+        },
+      ],
+      fine: 'Joining is free. Starting a group is Crucible Pro.',
+    },
+  },
+];
+
+/// The tour of the version the store has.
+export const tour = (three: boolean): Topic[] =>
+  three
+    ? added.reduce(
+        (topics, { after, topic }) =>
+          topics.toSpliced(topics.findIndex(({ id }) => id === after) + 1, 0, topic),
+        two.map((topic) => ({ ...topic, ...changed[topic.id] }))
+      )
+    : two;
+
+export interface Stand {
   topic: string;
   title: string;
   says: string;
@@ -375,7 +571,10 @@ export const shelf: {
   width: number;
   height: number;
   alt: string;
-}[] = [
+}
+
+/// What the landing page shows of all that in one row, each thing leading to its topic.
+const shelfOfTwo: Stand[] = [
   {
     topic: 'watch',
     title: 'Say what you feel like',
@@ -437,3 +636,41 @@ export const shelf: {
     alt: 'Paper Lanterns on iPhone, offering to skip its 11 anime-only episodes',
   },
 ];
+
+/// What Crucible 3 puts in front of it.
+const newOnTheShelf: Stand[] = [
+  {
+    topic: 'servers',
+    title: 'All your servers',
+    says: 'Plex, Jellyfin and Emby in one Home, and kept in step.',
+    kind: 'phone',
+    picture: 'phone-servers',
+    width: 724,
+    height: 1500,
+    alt: 'The sidebar on iPhone with the libraries of a Plex server and a Jellyfin server',
+  },
+  {
+    topic: 'original',
+    title: 'Your files as they are',
+    says: 'MKV, DTS and TrueHD, opened by your own device.',
+    kind: 'phone',
+    picture: 'phone-original',
+    width: 724,
+    height: 1500,
+    alt: 'Low Tide on iPhone over its stream’s details: original file, opened here',
+  },
+  {
+    topic: 'together',
+    title: 'Watch it together',
+    says: 'Each on their own device, and a pause is for everyone.',
+    kind: 'phone',
+    picture: 'phone-together',
+    width: 724,
+    height: 1500,
+    alt: 'An invitation on Home: Watch Together, Deep Field, with Noor',
+  },
+];
+
+/// The shelf of the version the store has.
+export const shelf = (three: boolean): Stand[] =>
+  three ? [...newOnTheShelf, ...shelfOfTwo] : shelfOfTwo;
