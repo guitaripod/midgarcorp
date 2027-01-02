@@ -38,6 +38,11 @@
       "glyph": "◆"
     },
     {
+      "title": "Edit or Create",
+      "body": "The home page has two sides. Edit starts with your photo: one-tap edits, twelve styles and ideas that fit it. Create starts with words: fourteen ideas to begin from, the same twelve styles, and touches for light, camera and mood. A style goes with whatever you ask for next, and each one is shown on the same red fox, so you see the look before you pick it.",
+      "glyph": "◐"
+    },
+    {
       "title": "One-tap edits",
       "body": "Pro headshot, a four-shot headshot pack, old-photo restore, 3D figurine, natural retouch, white background, anime style, magazine cover, new outfit or hairstyle, travel photo, royal pet portrait, a holiday card and a Halloween costume.",
       "glyph": "◈"
@@ -54,7 +59,7 @@
     },
     {
       "title": "Before and after",
-      "body": "Save results to Photos, or share the original and the edit side by side in one tap.",
+      "body": "Hold a finger on a result to see the original, let go to see the edit. Save it to Photos, or share both side by side in one tap.",
       "glyph": "⌗"
     },
     {
@@ -131,10 +136,10 @@
       "Tap a panel to reshoot it, then make a video",
       "A selfie turned into a pro headshot",
       "One-tap edits, and ideas that fit your photo",
+      "Or start with words: pick an idea, then a style",
       "An old photo restored, scratches out and color in",
       "You as a boxed 3D figurine",
       "Refine the latest image by chat",
-      "Four headshots in one go",
       "Your pet in a royal portrait",
       "Every picture you make, in one gallery"
     ],
@@ -143,10 +148,10 @@
       "Tap a panel to reshoot it, then make a video",
       "A selfie turned into a pro headshot",
       "One-tap edits, and ideas that fit your photo",
+      "Or start with words: pick an idea, then a style",
       "An old photo restored, scratches out and color in",
       "You as a boxed 3D figurine",
       "Refine the latest image by chat",
-      "Four headshots in one go",
       "Your pet in a royal portrait",
       "Every picture you make, in one gallery"
     ]
@@ -204,7 +209,7 @@
   "video": {
     "src": "/screenshots/pixiepocket/promo.mp4",
     "poster": "/screenshots/pixiepocket/promo-poster.webp",
-    "caption": "A 24-second tour: one-tap edits, a movie poster painting itself, the gallery, and the iPhone Duo's two displays."
+    "caption": "A 28-second tour: the opening, an old photo restored in one tap, a picture started from words, and a movie poster painting itself."
   },
   "line": "Turn a photo into a movie poster, a headshot or a restored old print"
 }
