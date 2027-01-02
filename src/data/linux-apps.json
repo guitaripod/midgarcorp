@@ -128,7 +128,7 @@
       ],
       "description": "Ranks open models on one NVIDIA RTX PRO 6000 Blackwell: speed and answer quality for everything llama-swap serves, built into one leaderboard you can follow.",
       "stars": 1,
-      "commitCount": 169,
+      "commitCount": 170,
       "releaseCount": 23,
       "releaseDates": [
         "2026-09-12T19:21:36Z",
@@ -295,43 +295,14 @@
         {
           "lang": "swift",
           "label": "Swift",
-          "share": 0.979
+          "share": 0.973
         }
       ],
       "description": "Runs Claude Code headlessly and serves it as structured HTTP sessions with streaming, subagents, spend and git, as a systemd user service.",
       "stars": 1,
-      "commitCount": 417,
+      "commitCount": 483,
       "releaseCount": 100,
       "releaseDates": [
-        "2026-11-04T17:46:08Z",
-        "2026-11-06T08:37:26Z",
-        "2026-11-06T17:42:42Z",
-        "2026-11-08T12:48:16Z",
-        "2026-11-09T16:28:51Z",
-        "2026-11-09T18:38:30Z",
-        "2026-11-13T00:04:39Z",
-        "2026-11-14T13:43:15Z",
-        "2026-11-14T22:22:01Z",
-        "2026-11-15T09:16:46Z",
-        "2026-11-15T10:38:08Z",
-        "2026-11-15T14:07:22Z",
-        "2026-11-16T07:23:41Z",
-        "2026-11-16T08:50:19Z",
-        "2026-11-16T09:42:14Z",
-        "2026-11-16T12:20:18Z",
-        "2026-11-16T13:09:04Z",
-        "2026-11-16T14:22:08Z",
-        "2026-11-16T15:21:05Z",
-        "2026-11-16T16:12:36Z",
-        "2026-11-20T04:38:43Z",
-        "2026-11-20T14:40:47Z",
-        "2026-11-20T16:19:38Z",
-        "2026-11-21T08:38:25Z",
-        "2026-11-21T09:08:34Z",
-        "2026-11-27T08:19:26Z",
-        "2026-11-27T10:14:55Z",
-        "2026-11-27T17:49:11Z",
-        "2026-11-28T05:50:21Z",
         "2026-11-29T05:15:33Z",
         "2026-11-29T11:25:53Z",
         "2026-11-29T12:22:58Z",
@@ -402,25 +373,60 @@
         "2026-12-24T22:22:59Z",
         "2026-12-26T01:07:27Z",
         "2026-12-26T11:47:38Z",
-        "2026-12-26T12:20:17Z"
+        "2026-12-26T12:20:17Z",
+        "2026-12-26T17:23:23Z",
+        "2026-12-27T05:12:55Z",
+        "2026-12-27T06:02:38Z",
+        "2026-12-27T07:11:36Z",
+        "2026-12-27T09:41:31Z",
+        "2026-12-27T09:56:58Z",
+        "2026-12-27T11:00:58Z",
+        "2026-12-27T12:23:03Z",
+        "2026-12-27T18:11:38Z",
+        "2026-12-28T07:49:16Z",
+        "2026-12-29T02:06:01Z",
+        "2026-12-29T03:05:45Z",
+        "2026-12-29T03:26:26Z",
+        "2026-12-29T04:50:55Z",
+        "2026-12-29T05:39:56Z",
+        "2026-12-29T06:46:31Z",
+        "2026-12-29T07:44:19Z",
+        "2026-12-29T12:08:24Z",
+        "2026-12-29T15:10:25Z",
+        "2026-12-30T04:13:32Z",
+        "2026-12-30T17:37:29Z",
+        "2026-12-31T00:39:06Z",
+        "2026-12-31T03:16:01Z",
+        "2026-12-31T22:01:19Z",
+        "2027-01-01T01:59:39Z",
+        "2027-01-01T03:13:37Z",
+        "2027-01-01T07:20:28Z",
+        "2027-01-01T23:09:00Z",
+        "2027-01-02T03:07:26Z"
       ],
       "githubUrl": "https://github.com/guitaripod/tailscode-server",
       "homepageUrl": "https://midgarcorp.cc/tailscode/",
       "topics": [
         "acp",
+        "agent-client-protocol",
         "ai-agents",
+        "antigravity",
         "claude-code",
+        "codex",
+        "coding-agents",
+        "gemini-cli",
+        "hermes-agent",
         "oh-my-pi",
         "opencode",
         "swift",
         "tailscale",
         "tailscode"
       ],
-      "latestVersion": "1.91.1",
-      "latestReleaseDate": "2026-12-26T12:20:17Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/tailscode-server/releases/tag/1.91.1",
+      "latestVersion": "1.110.0",
+      "latestReleaseDate": "2027-01-02T03:07:26Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/tailscode-server/releases/tag/1.110.0",
       "hasLinuxBinary": true,
-      "linuxBinaryUrl": "https://github.com/guitaripod/tailscode-server/releases/download/1.91.1/claude-bridge-1.91.1-linux-x86_64.tar.gz",
+      "linuxBinaryUrl": "https://github.com/guitaripod/tailscode-server/releases/download/1.110.0/claude-bridge-1.110.0-linux-x86_64.tar.gz",
       "note": null,
       "install": {
         "primary": {
@@ -509,12 +515,12 @@
         {
           "lang": "swift",
           "label": "Swift",
-          "share": 0.929
+          "share": 0.931
         }
       ],
       "description": "A Plex client in the Apple TV design, with Liquid Glass, HDR video through libmpv and a couch layout for the Steam Deck.",
       "stars": 3,
-      "commitCount": 686,
+      "commitCount": 714,
       "releaseCount": 2,
       "releaseDates": [
         "2026-11-28T08:56:59Z",
@@ -523,8 +529,13 @@
       "githubUrl": "https://github.com/guitaripod/Crucible",
       "homepageUrl": null,
       "topics": [
+        "apple-tv",
+        "ios",
         "linux",
+        "plex",
+        "plex-client",
         "swift",
+        "tvos",
         "uikit",
         "xtool"
       ],
@@ -731,18 +742,18 @@
         {
           "lang": "rust",
           "label": "Rust",
-          "share": 0.417
+          "share": 0.412
         },
         {
           "lang": "swift",
           "label": "Swift",
-          "share": 0.575
+          "share": 0.581
         }
       ],
       "description": "A lossless music player with gapless playback, a real equalizer and Last.fm scrobbling — a native GTK4/libadwaita desktop app.",
-      "stars": 7,
-      "commitCount": 560,
-      "releaseCount": 49,
+      "stars": 8,
+      "commitCount": 576,
+      "releaseCount": 50,
       "releaseDates": [
         "2026-07-10T13:46:58Z",
         "2026-07-10T13:57:33Z",
@@ -792,7 +803,8 @@
         "2026-12-19T23:32:59Z",
         "2026-12-23T06:14:34Z",
         "2026-12-24T23:12:52Z",
-        "2026-12-25T12:37:05Z"
+        "2026-12-25T12:37:05Z",
+        "2027-01-02T08:21:24Z"
       ],
       "githubUrl": "https://github.com/guitaripod/flaccy",
       "homepageUrl": null,
@@ -817,11 +829,11 @@
         "self-hosted",
         "subsonic"
       ],
-      "latestVersion": "2.6.0",
-      "latestReleaseDate": "2026-12-25T12:37:05Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v2.6.0",
+      "latestVersion": "2.7.0",
+      "latestReleaseDate": "2027-01-02T08:21:24Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/flaccy/releases/tag/linux-v2.7.0",
       "hasLinuxBinary": true,
-      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v2.6.0/flaccy-linux-x86_64.tar.gz",
+      "linuxBinaryUrl": "https://github.com/guitaripod/flaccy/releases/download/linux-v2.7.0/flaccy-linux-x86_64.tar.gz",
       "note": "GTK4 / libadwaita",
       "install": {
         "primary": {
@@ -1025,17 +1037,17 @@
         {
           "lang": "rust",
           "label": "Rust",
-          "share": 0.874
+          "share": 0.908
         },
         {
           "lang": "python",
           "label": "Python",
-          "share": 0.126
+          "share": 0.092
         }
       ],
       "description": "Fast screenshots for KDE Plasma Wayland",
       "stars": 0,
-      "commitCount": 17,
+      "commitCount": 21,
       "releaseCount": 5,
       "releaseDates": [
         "2026-12-02T10:27:55Z",
@@ -1625,7 +1637,7 @@
       ],
       "description": "GPU-accelerated review window for screen recordings",
       "stars": 2,
-      "commitCount": 14,
+      "commitCount": 16,
       "releaseCount": 2,
       "releaseDates": [
         "2026-08-09T13:26:08Z",
@@ -1685,14 +1697,16 @@
           "share": 1
         }
       ],
-      "description": "Stream games from KDE Plasma at the client's resolution and refresh rate: Steam Remote Play and Sunshine sessions run on a dummy plug",
-      "stars": 6,
-      "commitCount": 31,
-      "releaseCount": 3,
+      "description": "Stream games from KDE Plasma at the client's resolution and refresh rate",
+      "stars": 9,
+      "commitCount": 42,
+      "releaseCount": 5,
       "releaseDates": [
         "2026-07-26T22:19:58Z",
         "2026-07-27T10:34:30Z",
-        "2026-12-26T03:10:34Z"
+        "2026-12-26T03:10:34Z",
+        "2026-12-28T23:21:30Z",
+        "2026-12-29T23:16:32Z"
       ],
       "githubUrl": "https://github.com/guitaripod/remoteplay-display",
       "homepageUrl": null,
@@ -1709,9 +1723,9 @@
         "sunshine",
         "wayland"
       ],
-      "latestVersion": "2.0.0",
-      "latestReleaseDate": "2026-12-26T03:10:34Z",
-      "latestReleaseUrl": "https://github.com/guitaripod/remoteplay-display/releases/tag/2.0.0",
+      "latestVersion": "2.2.0",
+      "latestReleaseDate": "2026-12-29T23:16:32Z",
+      "latestReleaseUrl": "https://github.com/guitaripod/remoteplay-display/releases/tag/2.2.0",
       "hasLinuxBinary": false,
       "linuxBinaryUrl": null,
       "note": "KDE Plasma 6 / Wayland",
@@ -1968,7 +1982,7 @@
       ],
       "description": "Serves the folders you choose to the rest of your tailnet: a daemon and CLI with a per-machine ledger, resumable transfers, conflict copies and a 30-day trash.",
       "stars": 0,
-      "commitCount": 25,
+      "commitCount": 27,
       "releaseCount": 2,
       "releaseDates": [
         "2026-12-08T09:43:33Z",
@@ -2017,12 +2031,12 @@
         {
           "lang": "swift",
           "label": "Swift",
-          "share": 0.97
+          "share": 0.955
         }
       ],
       "description": "Your AI agents, anywhere: a native GTK4 client for Claude Code, Oh My Pi and opencode running on your own machines, over your own tailnet.",
       "stars": 22,
-      "commitCount": 1120,
+      "commitCount": 1212,
       "releaseCount": 61,
       "releaseDates": [
         "2026-07-29T19:44:13Z",
@@ -2091,15 +2105,23 @@
       "homepageUrl": "https://midgarcorp.cc/tailscode/",
       "topics": [
         "acp",
+        "agent-client-protocol",
         "ai-agents",
+        "antigravity",
         "claude-code",
+        "codex",
+        "coding-agents",
+        "gemini-cli",
         "gtk4",
+        "hermes-agent",
         "ios",
         "ipad",
+        "iphone",
         "linux",
         "macos",
         "oh-my-pi",
         "opencode",
+        "remote-control",
         "swift",
         "tailscale"
       ],
@@ -2301,17 +2323,17 @@
         {
           "lang": "rust",
           "label": "Rust",
-          "share": 0.434
+          "share": 0.438
         },
         {
           "lang": "swift",
           "label": "Swift",
-          "share": 0.56
+          "share": 0.556
         }
       ],
       "description": "Takes the rage out of your x.com timeline with a model on your own computer: a terminal client, a CLI and a browser extension.",
       "stars": 15,
-      "commitCount": 391,
+      "commitCount": 392,
       "releaseCount": 71,
       "releaseDates": [
         "2026-04-12T09:06:40Z",
