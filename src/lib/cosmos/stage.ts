@@ -1,3 +1,4 @@
+import { lacksChip } from '../graphics-chip';
 import { direction, look, wanderers, type Turn } from './almanac';
 import { ball } from './ball';
 import { cliffs } from './cliffs';
@@ -165,13 +166,6 @@ const AFAR = 540;
 
 /// The sky behind the journey: fixed, so the Milky Way always rises where the pages leave room for it.
 const ROUTE = { when: new Date('2026-12-28T00:00:00Z'), lat: 26, lon: -70, az: 285, alt: 10 };
-
-/// Whether the browser has no graphics chip and draws on the processor, which would leave the page nothing to run on.
-function lacksChip(gl: WebGL2RenderingContext): boolean {
-  const info = gl.getExtension('WEBGL_debug_renderer_info');
-  const chip = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip);
-}
 
 /// A canvas as it stands on its page.
 const standing = (canvas: HTMLCanvasElement): Window => ({
