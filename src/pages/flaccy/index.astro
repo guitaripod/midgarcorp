@@ -51,6 +51,9 @@ const tv = (name: string, w: number, h: number) =>
 const themePhone = (name: string) =>
   figure(`/screenshots/flaccy/web-phone-theme-${name}.webp`, 735, 1523);
 
+const lookPhone = (name: string) =>
+  figure(`/screenshots/flaccy/web-phone-look-${name}.webp`, 735, 1515);
+
 const shots = {
   nowPlaying: phone('now-playing'),
   water: phone('water'),
@@ -102,6 +105,40 @@ const themes = [
     alt: 'Albums in Flaccy under the Marquee theme: a carousel with one large cover in the middle and the next beside it',
   },
 ].map((theme) => ({ ...theme, shot: themePhone(theme.id) }));
+
+/// The five looks Now Playing comes with, by the names the app gives them.
+const looks = [
+  {
+    id: 'immersive',
+    name: 'Immersive',
+    line: 'The cover edge to edge, with the line being sung.',
+    alt: 'Now Playing in Flaccy on iPhone: the cover fills the top of the screen and fades into the player, with the line being sung over a large title',
+  },
+  {
+    id: 'record',
+    name: 'Record',
+    line: 'Your cover pressed into a record, turning as it plays.',
+    alt: 'Now Playing in Flaccy with the cover as a round, grooved record over centered titles',
+  },
+  {
+    id: 'minimal',
+    name: 'Minimal',
+    line: 'Three buttons and the music.',
+    alt: 'Now Playing in Flaccy with the cover edge to edge, a thin progress bar and only previous, play and next',
+  },
+  {
+    id: 'night',
+    name: 'Night',
+    line: 'Black all around, for late hours.',
+    alt: 'Now Playing in Flaccy with a smaller cover and every control on plain black',
+  },
+  {
+    id: 'classic',
+    name: 'Classic',
+    line: 'The player as it was, down to the last button.',
+    alt: 'Now Playing in Flaccy as it was before: the cover as a card over its own colors, with every control under it',
+  },
+].map((look) => ({ ...look, shot: lookPhone(look.id) }));
 
 const formats = [
   { codec: 'AAC', depth: '16', rate: '44.1', note: 'lossy, from a store or a rip', level: 1 },
@@ -389,6 +426,48 @@ const siblings = siblingApps(landingApps, 'flaccy');
             ))
           }
         </dl>
+      </div>
+    </section>
+
+    <section id="looks" class="scene themes bleed" aria-labelledby="looks-title">
+      <div class="scene-inner">
+        <div class="themes-head">
+          <p class="kicker kicker-violet">Now Playing</p>
+          <h2 id="looks-title" class="display scene-title">
+            The cover, <span class="glow">edge to edge.</span>
+          </h2>
+          <p class="scene-lede">
+            On iPhone and iPad the cover fills the top of the screen and runs out into the player.
+            Start from one of five looks, then change any part: the cover, what lies behind it, the
+            text, which of sixteen buttons you keep and in what order, and what a tap on the cover
+            does.
+          </p>
+          <p class="themes-fine">
+            You change it in the player itself and see it at once. Choose Customize Player in the
+            player’s ••• menu.
+          </p>
+        </div>
+        <ul class="theme-strip" data-strip aria-label="The five looks of Now Playing">
+          {
+            looks.map((look) => (
+              <li>
+                <img
+                  class="theme-phone"
+                  src={look.shot.src}
+                  srcset={look.shot.srcset}
+                  sizes="(min-width: 1024px) min(17vw, 300px), 60vw"
+                  width={look.shot.w}
+                  height={look.shot.h}
+                  alt={look.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>{look.name}</h3>
+                <p>{look.line}</p>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
