@@ -1,0 +1,193 @@
+---
+import type { Topic } from '@data/crucible-tour';
+import { figure } from '../../lib/tailscode-figure';
+import Scene from './Scene.astro';
+
+/// One topic of the tour: its words, its pictures or the television with its film, and what it comes down to.
+export type Props = Topic;
+
+const { id, title, lead, points = [], shots = [], screen, fine } = Astro.props;
+
+const sizes = { phone: [724, 1500, '17rem'], ipad: [1500, 1149, '46rem'] } as const;
+const pictures = shots.map(({ name, alt, says }) => {
+  const device = name.startsWith('ipad') ? 'ipad' : 'phone';
+  const [width, height, across] = sizes[device];
+  return {
+    says,
+    device,
+    across,
+    img: figure(`/screenshots/crucible/web-${name}.webp`, width, height, alt),
+  };
+});
+---
+
+<section
+  {id}
+  class:list={['topic', { beside: pictures.length === 1 && pictures[0].device === 'phone' }]}
+>
+  <div class="words">
+    <h2>{title}</h2>
+    <p class="lead">{lead}</p>
+  </div>
+  {screen && <Scene {...screen} />}
+  {
+    pictures.length > 0 && (
+      <div class="row" role="group" aria-label="Pictures" data-row>
+        {pictures.map(({ img, says, across, device }) => (
+          <figure class={device} style={`--across:${across}`}>
+            <img {...img} sizes={`(min-width: 50rem) ${across}, 90vw`} />
+            <figcaption>{says}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
+  {
+    points.length > 0 && (
+      <ul class="points">
+        {points.map(({ head, body }) => (
+          <li>
+            <h3>{head}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {fine && <p class="fine">{fine}</p>}
+  <slot />
+</section>
+
+<style>
+  .topic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-bottom: 8.5rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .topic h2 {
+    max-width: 15em;
+    font-size: min(clamp(2rem, 1.4rem + 2vw, 3.125rem), 9.6vw);
+  }
+
+  .lead {
+    max-width: 44rem;
+    margin: 1.2rem 0 0;
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+    line-height: 1.45;
+    color: var(--soft-ink);
+  }
+
+  @media (min-width: 50rem) {
+    .beside {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .beside > * {
+      grid-column: 1;
+    }
+
+    .beside > .row {
+      grid-area: 1 / 2 / -1 / 3;
+    }
+
+    .beside .words {
+      padding-top: 2.5rem;
+    }
+
+    .beside .points {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    }
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+
+  figure {
+    flex: 0 1 auto;
+    width: min(var(--across), 86vw);
+    margin: 0;
+  }
+
+  .phone {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 50rem) {
+    .row {
+      flex-wrap: wrap;
+      gap: 2rem 1rem;
+    }
+
+    .phone {
+      width: min(17rem, 75vw);
+    }
+
+    .phone:has(+ .phone),
+    .phone + .phone {
+      width: calc(50% - 0.5rem);
+    }
+
+    figure:not(.phone) {
+      width: 100%;
+    }
+  }
+
+  .row img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    color: var(--soft-ink);
+    text-align: center;
+  }
+
+  .points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.75rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .points li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .points h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 108%;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .points p {
+    margin: 0.4rem 0 0;
+    color: var(--soft-ink);
+  }
+
+  .fine {
+    max-width: 46rem;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--soft-ink);
+  }
+</style>

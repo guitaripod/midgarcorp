@@ -1,0 +1,88 @@
+---
+import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
+import QRCore from 'qrcode/lib/core/qrcode.js';
+
+/// The way to the app: one purchase and one address for every device, by a button on the one in the hand and by a code
+/// for the phone beside a larger screen.
+export interface Props {
+  url: string;
+  /** What people gave it in the store, and in words where that comes from. */
+  rated?: { average: number; source: string };
+}
+
+const { url, rated } = Astro.props;
+
+const code = QRCore.create(url, { errorCorrectionLevel: 'M' });
+const across = code.modules.size;
+const dark = Array.from(code.modules.data, (square) => (square ? 'x' : ' ')).join('');
+const path = Array.from({ length: across }, (_, y) =>
+  [...dark.slice(y * across, (y + 1) * across).matchAll(/x+/g)]
+    .map(({ index, 0: run }) => `M${index} ${y}h${run.length}v1h-${run.length}z`)
+    .join('')
+).join('');
+---
+
+<div class="ways">
+  <a class="qr" href={url} rel="noopener">
+    <svg
+      viewBox={`-2 -2 ${across + 4} ${across + 4}`}
+      shape-rendering="crispEdges"
+      role="img"
+      aria-label="Scan to get Crucible on the App Store"
+    >
+      <rect x="-2" y="-2" width={across + 4} height={across + 4} fill="#fff"></rect>
+      <path d={path} fill="#1c140e"></path>
+    </svg>
+  </a>
+  <div>
+    <AppStoreBadge href={url} platform="ios" />
+    <p>
+      One free download for iPhone, iPad and Apple TV. On the television, search the App Store for
+      Crucible. No server yet? Open it and choose Try the demo.
+    </p>
+    {
+      rated && (
+        <p>
+          <span role="img" aria-label={`Rated ${rated.average.toFixed(1)} out of 5`}>
+            {rated.average.toFixed(1)} of 5
+          </span>{' '}
+          in the App Store, {rated.source}
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .ways {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  p {
+    max-width: 24rem;
+    margin: 0.9rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.42;
+    color: var(--ways, var(--soft-ink));
+  }
+
+  .qr {
+    display: none;
+    flex: none;
+    width: 9rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+
+  .qr svg {
+    display: block;
+  }
+
+  @media (hover: hover) and (min-width: 640px) {
+    .qr {
+      display: block;
+    }
+  }
+</style>

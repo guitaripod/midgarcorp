@@ -1,0 +1,119 @@
+---
+import { screenshotUrl } from '@data/landing';
+import type { Screen } from '@data/crucible-tour';
+
+/// The living room with a film on its television, as a picture of the tour. The film plays while it is in view.
+export type Props = Screen;
+
+const { film, light, says } = Astro.props;
+const file = (kind: string) => screenshotUrl(`/screenshots/crucible/films/${film}${kind}`);
+---
+
+<figure class="scene">
+  <div class="room">
+    <img
+      class="plate"
+      src={screenshotUrl(`/screenshots/crucible/stage/still/${light}-wide.avif`)}
+      alt=""
+      width="2565"
+      height="1620"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class:list={['tv', { warm: film === 'comfort' }]}>
+      <img
+        src={file('-told.webp')}
+        alt={says}
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+      <video
+        data-on-screen
+        muted
+        loop
+        playsinline
+        disablepictureinpicture
+        preload="none"
+        width="1280"
+        height="720"
+        aria-hidden="true"
+      >
+        <source type='video/mp4; codecs="av01.0.08M.08"' src={file('.av1.mp4')} />
+        <source type="video/mp4" src={file('.mp4')} />
+      </video>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .scene {
+    position: relative;
+    aspect-ratio: 16 / 9.4;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--dark);
+    container-type: inline-size;
+  }
+
+  .room {
+    --tv: 66cqw;
+    position: absolute;
+    top: calc(25cqw - 0.74 * var(--tv));
+    left: calc(50cqw - 2 * var(--tv));
+    width: calc(3.8 * var(--tv));
+    height: calc(2.4 * var(--tv));
+  }
+
+  .plate {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  .tv {
+    position: absolute;
+    left: calc(1.5 * var(--tv));
+    top: calc(0.45875 * var(--tv));
+    width: var(--tv);
+    height: calc(0.5625 * var(--tv));
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+  }
+
+  .tv :is(img, video) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .warm::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(242 193 151);
+    mix-blend-mode: multiply;
+  }
+
+  @media (max-width: 43.74em) {
+    .scene {
+      aspect-ratio: 16 / 12;
+      margin-inline: calc(-1 * var(--side));
+      border-radius: 0;
+    }
+
+    .room {
+      --tv: 94cqw;
+      top: calc(34cqw - 0.74 * var(--tv));
+    }
+  }
+</style>

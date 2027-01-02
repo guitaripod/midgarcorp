@@ -1,0 +1,80 @@
+---
+import { screenshotUrl } from '@data/landing';
+
+/// What a screen shows: a film of the app over the still it starts from, or a still alone. Whoever asks for less motion
+/// gets a still from further into the film instead, which tells more of it, and so does a browser without scripts.
+export interface Props {
+  film: string;
+  says: string;
+  priority?: boolean;
+  /** A still has nothing to play. */
+  stands?: boolean;
+  upright?: boolean;
+}
+
+const { film, says, priority = false, upright = false } = Astro.props;
+const stands = Astro.props.stands ?? film === 'covered';
+const file = (kind: string) => screenshotUrl(`/screenshots/crucible/films/${film}${kind}`);
+const size = upright
+  ? { width: 880, height: 1914 }
+  : stands
+    ? { width: 1600, height: 900 }
+    : { width: 1280, height: 720 };
+---
+
+<picture class="take">
+  {
+    !stands && (
+      <source
+        media="(prefers-reduced-motion: reduce), (scripting: none)"
+        srcset={file('-told.webp')}
+      />
+    )
+  }
+  <img
+    src={file('.webp')}
+    data-told={stands ? undefined : file('-told.webp')}
+    alt={stands ? says : ''}
+    {...size}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>
+{
+  !stands && (
+    <video
+      class="take"
+      muted
+      playsinline
+      disablepictureinpicture
+      disableremoteplayback
+      preload="none"
+      {...size}
+      aria-label={says}
+      data-film
+    >
+      <source type='video/mp4; codecs="av01.0.08M.08"' src={file('.av1.mp4')} />
+      <source type="video/mp4" src={file('.mp4')} />
+    </video>
+  )
+}
+
+<style>
+  .take,
+  .take img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  @media (scripting: none) {
+    video.take {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "home",
+    "clock": 1171,
+    "short": "Home",
+    "wide": {
+      "size": 0.5,
+      "x": 0.675,
+      "y": 0.415
+    },
+    "tall": {
+      "size": 0.95,
+      "x": 0.5,
+      "y": 0.575
+    },
+    "room": {
+      "lamp": 0.35,
+      "dusk": 1,
+      "sun": 1
+    },
+    "film": "home"
+  },
+  {
+    "id": "words",
+    "clock": 1174,
+    "short": "Your own words",
+    "wide": {
+      "size": 0.53,
+      "x": 0.675,
+      "y": 0.425
+    },
+    "tall": {
+      "size": 0.98,
+      "x": 0.5,
+      "y": 0.575
+    },
+    "room": {
+      "lamp": 1,
+      "dusk": 0.7,
+      "sun": 0.3
+    },
+    "film": "words"
+  },
+  {
+    "id": "play",
+    "clock": 1176,
+    "short": "Press Play",
+    "wide": {
+      "size": 0.6,
+      "x": 0.665,
+      "y": 0.44
+    },
+    "tall": {
+      "size": 1.0,
+      "x": 0.5,
+      "y": 0.575
+    },
+    "room": {
+      "lamp": 1,
+      "dusk": 0.45,
+      "sun": 0
+    },
+    "dims": 1.4,
+    "film": "play"
+  },
+  {
+    "id": "filler",
+    "clock": 1204,
+    "short": "No filler",
+    "wide": {
+      "size": 0.54,
+      "x": 0.675,
+      "y": 0.43
+    },
+    "tall": {
+      "size": 0.98,
+      "x": 0.5,
+      "y": 0.575
+    },
+    "room": {
+      "lamp": 0,
+      "dusk": 0.3,
+      "sun": 0
+    },
+    "film": "intro"
+  },
+  {
+    "id": "unspoiled",
+    "clock": 1237,
+    "short": "Unspoiled",
+    "wide": {
+      "size": 0.54,
+      "x": 0.675,
+      "y": 0.43
+    },
+    "tall": {
+      "size": 0.98,
+      "x": 0.5,
+      "y": 0.575
+    },
+    "room": {
+      "lamp": 0.25,
+      "dusk": 0.22,
+      "sun": 0
+    },
+    "film": "covered"
+  },
+  {
+    "id": "live",
+    "clock": 1290,
+    "short": "Live TV",
+    "wide": {
+      "size": 0.54,
+      "x": 0.675,
+      "y": 0.43
+    },
+    "tall": {
+      "size": 0.98,
+      "x": 0.5,
+      "y": 0.575
+    },
+    "room": {
+      "lamp": 0.4,
+      "dusk": 0.12,
+      "sun": 0
+    },
+    "film": "live"
+  },
+  {
+    "id": "comfort",
+    "clock": 1365,
+    "short": "Eye Comfort",
+    "wide": {
+      "size": 0.46,
+      "x": 0.68,
+      "y": 0.4
+    },
+    "tall": {
+      "size": 0.92,
+      "x": 0.5,
+      "y": 0.575
+    },
+    "room": {
+      "lamp": 0,
+      "dusk": 0.1,
+      "sun": 0
+    },
+    "film": "comfort"
+  },
+  {
+    "id": "screens",
+    "clock": 1402,
+    "short": "Anywhere",
+    "wide": {
+      "size": 0.5,
+      "x": 0.65,
+      "y": 0.4
+    },
+    "tall": {
+      "size": 0.94,
+      "x": 0.5,
+      "y": 0.5
+    },
+    "room": {
+      "lamp": 0.15,
+      "dusk": 0.1,
+      "sun": 0
+    },
+    "film": "screens"
+  }
+]

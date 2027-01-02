@@ -1,1629 +1,858 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import AppStoreBadge from '@components/landing/AppStoreBadge.astro';
-import FaqAccordion from '@components/landing/FaqAccordion.astro';
-import InstallGuide from '@components/landing/InstallGuide.astro';
-import AppIcon from '@components/landing/AppIcon.astro';
-import IconTurn from '@components/landing/IconTurn.astro';
-import HeroRating from '@components/landing/HeroRating.astro';
-import WorldRatings from '@components/landing/WorldRatings.astro';
+import Chapter from '@components/crucible/Chapter.astro';
+import GetCrucible from '@components/crucible/GetCrucible.astro';
+import Room from '@components/crucible/Room.astro';
+import Shelf from '@components/crucible/Shelf.astro';
+import Shell from '@components/crucible/Shell.astro';
+import Stage from '@components/crucible/Stage.astro';
+import Take from '@components/crucible/Take.astro';
+import Phone from '@components/tailscode/Phone.astro';
+import { evening, type Chapter as Told } from '@data/crucible-evening';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
-import screenshotVariants from '@data/screenshot-variants.json';
-import { siblingApps } from '@utils/sibling-apps';
 import { appPageJsonLd } from '@utils/structured-data';
-import { markdownPath } from '@utils/llms';
-import { showsWorld } from '../../lib/rating-words';
+import { ratingSource } from '../../lib/rating-words';
 
 export const prerender = true;
 
 const app = landingApps.find((a) => a.slug === 'crucible') as LandingApp;
 const c = app.content;
-const accent = c.accentColor || app.primaryColor;
-const githubUrl = app.githubUrl ?? 'https://github.com/guitaripod/Crucible';
-const releasesUrl = app.latestReleaseUrl ?? `${githubUrl}/releases`;
+const tourUrl = '/crucible/features/';
 
-const OG_REV = '15';
-const ogImage = `/og/crucible.png?v=${OG_REV}`;
+/// The parts the page once had that are on the tour now, so that an old link still leads to them.
+const topics =
+  'house essentials watch community covered couch light livetv viewing ipad server ratings source';
 
-const variants = screenshotVariants as Record<string, number[]>;
+const chapters = evening(false);
+const at = Object.fromEntries(chapters.map((one) => [one.id, one])) as Record<string, Told>;
+const [once, yearly, monthly] = c.pricing?.tiers ?? [];
+const lights = ['Off', 'Evening', 'Bedtime'];
 
-/// A figure of the page: a capture of the demo library from the build of the day it was added, device-framed by the frames CLI, with the
-/// widths the variants script wrote beside it.
-const figure = (name: string, w: number, h: number) => {
-  const src = `/screenshots/crucible/web-${name}.webp`;
-  const srcset = [
-    ...(variants[src] ?? []).map(
-      (wide) => `${screenshotUrl(src.replace(/\.webp$/, `@${wide}.webp`))} ${wide}w`
-    ),
-    `${screenshotUrl(src)} ${w}w`,
-  ].join(', ');
-  return { src: screenshotUrl(src), srcset, w, h };
-};
-const phone = (name: string) => figure(`phone-${name}`, 724, 1500);
-const pad = (name: string) => figure(`ipad-${name}`, 1500, 1150);
-const tv = (name: string) => figure(`tv-${name}`, 2400, 1374);
+/// The questions in two halves, a column each on a wide page. CSS columns will not do: WebKit counts the answers
+/// folded away and leaves every question in the first.
+const half = Math.ceil(c.faq.length / 2);
+const columns = [c.faq.slice(0, half), c.faq.slice(half)];
 
-const heroArt = figure('hero-salt-road', 1920, 1080);
-const house = { tv: tv('01'), pad: pad('home'), phone: phone('home') };
-const words = phone('own-words');
-const essentials = phone('essentials-offer');
-const watch = phone('what-to-watch');
-const community = { pad: pad('community') };
-const covered = phone('covered');
-const couch = tv('own-words');
-/// One film on Apple TV in Eye Comfort's three states, each a capture of its own, from the untouched picture to the darkest light.
-const lights = [
-  { id: 'off', name: 'Off', picture: tv('light-off') },
-  { id: 'evening', name: 'Evening', picture: tv('light-evening') },
-  { id: 'bedtime', name: 'Bedtime', picture: tv('light-bedtime') },
-];
-const liveTV = tv('livetv');
-const viewing = { stats: phone('stats'), poster: phone('share-preview') };
-const ipad = pad('library');
-
-/// The rest of the app, one sentence each: what the scenes above leave out.
-const more = [
-  {
-    term: 'A player that’s ready first',
-    body: 'Instant Start has the picture there as you press Play, scrubbing shows a preview the moment you point at it, and every show can keep its own skip rules. Picture First, in beta, puts nothing over the picture.',
-  },
-  {
-    term: 'Keeps your place',
-    body: 'Back at the exact moment after sleep, a dropped stream or on another device, a short rewind after a break, and Still watching? before a season plays on.',
-  },
-  {
-    term: 'Rate it while the credits play',
-    body: 'Rate & Comments comes up beside Skip Credits: your stars and what people say about it, with the picture playing on in its corner.',
-  },
-  {
-    term: 'Discover what’s next',
-    body: 'What’s trending, popular and picked for you on Trakt, with charts, search and filters. Every title opens on Crucible’s own page, with where to watch it.',
-  },
-  {
-    term: 'Requests through your Seerr',
-    body: 'Ask for what your server lacks, from Seerr, Overseerr or Jellyseerr, watch it arrive, then play it. Approving everyone’s requests is Crucible Pro.',
-  },
-  {
-    term: 'Send it to someone',
-    body: 'Any title, collection, playlist or watchlist is a link that opens in any browser. In Crucible it opens the copy on your own server.',
-  },
-  {
-    term: 'Offline downloads',
-    body: 'Movies, whole seasons or single episodes on iPhone and iPad, in the background, at the quality you pick. Crucible Pro takes as many as you like.',
-  },
-  {
-    term: 'Something for tonight',
-    body: 'Say how long you have and Home keeps what finishes in time, or flick through Clips: short scenes from your own library that never spoil.',
-  },
-  {
-    term: 'Arranged your way',
-    body: 'Hold a library’s buttons or Home’s rows and drag them into order, sort by what matters to you, and pick the size of the tiles.',
-  },
-  {
-    term: 'Everyone in the cast',
-    body: 'Anyone in the cast or crew opens on their portrait, their story and their whole filmography, with the titles on your server marked.',
-  },
-  {
-    term: 'Fight night, the whole card',
-    body: 'Every bout with both fighters’ photo, record, rank and flag, and a tale of the tape behind each one, with the free Crucible Server.',
-  },
-  {
-    term: 'Yours to run',
-    body: 'For the server’s owner: Fix Match, artwork, Edit Details, a dashboard of who is watching, and Stop Stream, on every device.',
-  },
-];
-
-/// What the companion on the Plex computer adds, in the order most people meet it.
-const serverGives = [
-  { term: 'Search in your own words', body: 'The scene you remember, found and played.' },
-  {
-    term: 'Previously On',
-    body: 'Written from the subtitles of the episodes you’ve seen, and never past them.',
-  },
-  {
-    term: 'Subtitles in your language',
-    body: 'Made in about a minute, from the file’s own or from its speech.',
-  },
-  { term: 'Fight cards', body: 'The whole card of a sports event, bout by bout.' },
-  {
-    term: 'Library Research',
-    body: 'A real title, date, people and poster for the videos Plex can’t name. Crucible Pro.',
-  },
-];
-
-const versionLabel = app.version ? `Version ${app.version}` : null;
-const requires = 'iOS, iPadOS or tvOS 17 or later';
+/// An apostrophe as it is printed.
+const set = (text: string) => text.replace(/(\w)'(?=\w)/g, '$1’').replace(/s' /g, 's’ ');
 
 const showsRating = app.ratingCount >= 5;
+const rated = showsRating
+  ? { average: app.rating, source: ratingSource(app.ratingCount, app.worldRating) }
+  : undefined;
 const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
-const siblings = siblingApps(landingApps, 'crucible');
 ---
 
-<BaseLayout
-  title={c.seoTitle}
-  description={c.metaDescription}
-  image={ogImage}
-  markdown={markdownPath(app.slug)}
-  appStoreId={app.trackId > 0 ? app.trackId : undefined}
-  fonts={['archivo-600-800-latin']}
->
-  <div class="cru" style={`--accent:${accent}`}>
-    <nav
-      aria-label="Breadcrumb"
-      class="hidden pb-5 pt-8 text-xs text-paper-faint dark:text-term-faint sm:block"
-    >
-      <ol class="flex flex-wrap items-center gap-1.5 font-mono">
-        <li><a href="/" class="hover:text-paper-green dark:hover:text-term-green">home</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href="/apps/" class="hover:text-paper-green dark:hover:text-term-green">apps</a></li>
-        <li aria-hidden="true">/</li>
-        <li class="text-paper-muted dark:text-term-muted" aria-current="page">crucible</li>
-      </ol>
-    </nav>
+<Shell title={c.seoTitle} description={c.metaDescription} page="landing" {jsonLd}>
+  <script is:inline>
+    if (
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      innerHeight >= 340 &&
+      CSS.supports('translate: 0') &&
+      CSS.supports('height: 1svh')
+    )
+      document.documentElement.dataset.story = '';
+  </script>
+  <Stage {chapters} />
 
-    <section class="hero bleed" aria-labelledby="app-name">
-      <img
-        class="hero-art"
-        src={heroArt.src}
-        srcset={heroArt.srcset}
-        sizes="100vw"
-        width={heroArt.w}
-        height={heroArt.h}
-        alt=""
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-app">
-          <IconTurn
-            app={app}
-            displayWidths={[72, 96]}
-            priority
-            class="h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24"
-          />
-          <h1 id="app-name">Crucible</h1>
-          <span>for Plex</span>
-        </div>
-        <p class="display hero-title">Plex, done right.</p>
-        <p class="hero-sub">
-          A native client for your own Plex server on iPhone, iPad and Apple TV. Your first week of
-          playing is free, it is open source, and a built-in demo is there if you have no server
-          yet.
-        </p>
-        <div class="hero-actions">
-          <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="ghost-btn">
-            <img src="/icons/github.svg" alt="" width="18" height="18" class="invert" />
-            Source on GitHub<span class="sr-only"> (opens in a new tab)</span>
-          </a>
-        </div>
-        {
-          showsRating && (
-            <p class="mt-6">
-              <HeroRating rating={app.rating} count={app.ratingCount} world={app.worldRating} />
-            </p>
-          )
-        }
-        <figure class="hero-now">
-          <div class="hero-now-bar" aria-hidden="true"><span></span></div>
-          <figcaption>
-            The Salt Road, season 2, episode 4, with 17 minutes left: the Home hero of the built-in
-            demo.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+  <Chapter
+    chapter={at.home}
+    says="Crucible’s Home on a television: Charge in large letters over its own picture, and Continue Watching under it, whose titles fill the screen one after another."
+    priority
+  >
+    <p class="headline">Plex, done&nbsp;right.</p>
+    <p>
+      Your own movies and shows on iPhone, iPad and Apple TV, in an app that is quick, native and
+      open source.
+    </p>
+    <p class="act">
+      <a class="get large" href="#get" data-get>Get Crucible</a>
+      <span class="terms">
+        Your first week of playing is free.
+        <a href="#pricing">Then from {monthly.price} a month, or {once.price} once.</a>
+      </span>
+    </p>
+    <a slot="beside" class="get large pin" href="#get" data-get data-fades>Get Crucible</a>
+  </Chapter>
 
-    <section class="scene house bleed" aria-labelledby="house-title">
-      <div class="scene-inner">
-        <h2 id="house-title" class="display scene-title">One app for the whole house.</h2>
-        <p class="scene-lede">
-          iPhone, iPad and Apple TV share one App Store listing, one engine and one Crucible Pro
-          purchase. Each opens on what you were watching. The iPad app runs on a Mac with Apple
-          silicon, and Linux has <a href="/linux/">an app of its own</a>.
+  <Chapter
+    chapter={at.words}
+    says="A search on the television for map hidden in a lighthouse. The answer is an episode of The Salt Road, with the reason it fits, and a button plays the very scene."
+  >
+    <h2>Search for what you remember.</h2>
+    <p>
+      A scene, a plot, half a title. Crucible finds it, says why it fits, and plays it from that
+      very scene.
+    </p>
+    <p class="small" data-under>
+      Free, with <a href={`${tourUrl}#server`}>Crucible Server</a> beside your Plex. Your words stay
+      at home.
+    </p>
+  </Chapter>
+
+  <Chapter
+    chapter={at.play}
+    says="Singularity is chosen on Home and plays at once, full screen, from where it was left."
+  >
+    <h2>Press Play. It’s already playing.</h2>
+    <p>
+      Instant Start has the picture ready before you ask, at the second you left it. Point anywhere
+      along the film and you see what is there.
+    </p>
+  </Chapter>
+
+  <Chapter
+    chapter={at.filler}
+    says="The opening titles of Wing It! on the television. Skip Intro is pressed, and the story goes on."
+  >
+    <h2>Skip the filler.</h2>
+    <p class="count"><s>131</s><span>110</span></p>
+    <p>
+      Essentials leaves out what a long anime made up on the way: Dragon Ball Super, without its
+      filler. Intros, recaps and credits skip themselves.
+    </p>
+  </Chapter>
+
+  <Chapter
+    chapter={at.unspoiled}
+    says="The second season of Kestrel Row on the television. The two episodes that were watched show everything; the titles, stories and pictures of those to come are blurred, and so are the scores."
+  >
+    <h2>Keep it unspoiled.</h2>
+    <p>
+      Scores, stories, titles and pictures stay blurred until you’ve watched. Choose which of them,
+      and for which shows.
+    </p>
+    <button type="button" class="uncover" data-under data-uncover aria-pressed="false">
+      <span>Show what’s blurred</span><span>Blur it again</span>
+    </button>
+    <img
+      slot="screen"
+      class="bare"
+      src={screenshotUrl('/screenshots/crucible/films/clear.webp')}
+      alt=""
+      width="1600"
+      height="900"
+      loading="lazy"
+      decoding="async"
+      data-bare
+    />
+  </Chapter>
+
+  <Chapter
+    chapter={at.live}
+    says="The guide of Live TV: channels down the side and what is on them across the evening. One is chosen, and plays."
+  >
+    <h2>Live TV, with a real guide.</h2>
+    <p>
+      Plex’s free channels, your server’s tuner and your own playlists in one guide. No tuner? Your
+      library fills it, with channels that are always on.
+    </p>
+    <p class="small" data-under>In beta. Crucible brings no channels of its own.</p>
+  </Chapter>
+
+  <Chapter
+    chapter={at.comfort}
+    says="Singularity plays in cold blue light, which Eye Comfort turns warm and then very dark."
+  >
+    <h2>Easy on your eyes at night.</h2>
+    <p>
+      Eye Comfort lays a warm, dimmer light over the film and everything around it. Bedtime is dark
+      enough to fall asleep to.
+    </p>
+    <fieldset class="lights" data-under data-comfort>
+      <legend class="sr-only">See the film in each light</legend>
+      {
+        lights.map((light) => (
+          <label>
+            <input
+              type="radio"
+              name="light"
+              value={light.toLowerCase()}
+              checked={light === 'Evening'}
+              class="sr-only"
+            />
+            <span>{light}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <i slot="screen" class="tint" data-tint></i>
+  </Chapter>
+
+  <Chapter
+    chapter={at.screens}
+    says="Charge is paused on the television at one minute and ten seconds."
+  >
+    <h2>Pick it&nbsp;up anywhere.</h2>
+    <p>
+      Pause on the television, and the phone goes on from the same second. One purchase covers every
+      screen.
+    </p>
+    <div slot="hand" class="hand">
+      <Phone>
+        <Take
+          film="phone"
+          upright
+          says="Crucible on iPhone with Charge on Home. Resume is pressed, and the film goes on where the television stopped."
+        />
+      </Phone>
+    </div>
+  </Chapter>
+
+  <div class="plain">
+    <div class="pulp" data-sheet-of-paper>
+      <section id="more" class="more">
+        <div class="band"><h2>And the rest of a good Plex app.</h2></div>
+        <Shelf />
+        <div class="band on">
+          <a href={tourUrl} data-topics={topics}>See everything it does</a>
+        </div>
+      </section>
+
+      <section id="trust" class="band trust">
+        <h2>Yours, in the open.</h2>
+        <p>
+          Crucible is free software under GPL-3.0, and I build it in the open. No sign-up, no ads,
+          no third-party analytics. It talks to plex.tv and to the server you choose, and to
+          anything else only once you connect it. <a href="/crucible/privacy/"
+            >Read the privacy policy</a
+          >, or <a href={app.githubUrl} rel="noopener">read the code</a>.
         </p>
-        <div class="lineup">
+      </section>
+
+      {
+        c.pricing && (
+          <section id="pricing" class="band pricing">
+            <h2>A week of playing free. Then Crucible Pro.</h2>
+            <div class="plans">
+              <div>
+                <h3>{c.pricing.free.title}</h3>
+                <p class="price">{c.pricing.free.price}</p>
+                <p class="term">Nothing is charged when the week ends.</p>
+                <ul>
+                  {c.pricing.free.items.map((item) => (
+                    <li>{set(item)}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>{c.pricing.premium.title}</h3>
+                <p class="price">
+                  {once.price}
+                  <span> once</span>
+                </p>
+                <p class="term">
+                  Or {yearly.price} a year, or {monthly.price} a month.
+                </p>
+                <ul>
+                  {c.pricing.premium.items.map((item) => (
+                    <li>{set(item)}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p class="fine">{c.pricing.footnote}</p>
+          </section>
+        )
+      }
+
+      <section id="faq" class="band questions">
+        <h2>Questions</h2>
+        <div>
+          {
+            columns.map((questions) => (
+              <div>
+                {questions.map(({ q, a }) => (
+                  <details>
+                    <summary>
+                      <h3>{set(q)}</h3>
+                    </summary>
+                    <p>{set(a)}</p>
+                  </details>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <section id="get" class="last" data-end>
+      <div class="set still">
+        <Room id="end">
           <img
-            class="lineup-tv"
-            src={house.tv.src}
-            srcset={house.tv.srcset}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            width={house.tv.w}
-            height={house.tv.h}
-            alt="Crucible on Apple TV: Home with The Salt Road in the hero and Continue Watching under it"
+            class="mark"
+            src={screenshotUrl('/solid/crucible.webp')}
+            alt=""
+            width="640"
+            height="640"
             loading="lazy"
             decoding="async"
           />
-          <div class="lineup-small">
-            <img
-              class="lineup-pad"
-              src={house.pad.src}
-              srcset={house.pad.srcset}
-              sizes="(min-width: 1024px) 24vw, 60vw"
-              width={house.pad.w}
-              height={house.pad.h}
-              alt="Crucible on iPad: Home beside the library sidebar"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="lineup-phone"
-              src={house.phone.src}
-              srcset={house.phone.srcset}
-              sizes="(min-width: 1024px) 10vw, 30vw"
-              width={house.phone.w}
-              height={house.phone.h}
-              alt="Crucible on iPhone: Home with The Salt Road and Continue Watching"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
+        </Room>
       </div>
-    </section>
-
-    <section class="feature" aria-labelledby="words-title">
-      <div class="feature-text">
-        <p class="ask" aria-hidden="true">map hidden in a lighthouse</p>
-        <h2 id="words-title" class="display feature-title">Search for what you remember.</h2>
-        <p>
-          A scene, a plot, half a title, spelt any way you like. Crucible finds the film or the
-          episode, says why it fits, and plays it from that scene. Not on your server? It names the
-          title, and your Seerr can fetch it.
-        </p>
-        <p class="aside">
-          Free, on every device, with <a href="#server">Crucible Server</a> and a model on your own network.
-          Your words and your library stay there.
-        </p>
-      </div>
-      <img
-        class="feature-phone"
-        src={words.src}
-        srcset={words.srcset}
-        sizes="(min-width: 768px) clamp(300px, 15vw, 520px), 70vw"
-        width={words.w}
-        height={words.h}
-        alt="Search on iPhone for map hidden in a lighthouse: the top result is The Salt Road, season 1, episode 3, with the reason it fits and a button that plays the scene"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section class="feature feature-flip" aria-labelledby="essentials-title">
-      <div class="feature-text">
-        <p class="figure-num" aria-hidden="true"><s>131</s><span>110</span></p>
-        <h2 id="essentials-title" class="display feature-title">Skip the filler.</h2>
-        <p>
-          Essentials hides the anime-only episodes of long shows, the ones that adapt no chapter of
-          the manga: Dragon Ball Super goes from 131 episodes to 110, and Up Next follows. Any
-          episode comes back with a long press.
-        </p>
-        <p>
-          Skip Intro, Recap, Preview and Credits come from Plex markers and your files’ own
-          chapters, as a button, on their own, or not at all, for each show.
-        </p>
-      </div>
-      <img
-        class="feature-phone"
-        src={essentials.src}
-        srcset={essentials.srcset}
-        sizes="(min-width: 768px) clamp(300px, 15vw, 520px), 70vw"
-        width={essentials.w}
-        height={essentials.h}
-        alt="Paper Lanterns in Crucible on iPhone, offering to skip its 11 anime-only episodes"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section class="feature" aria-labelledby="watch-title">
-      <div class="feature-text">
-        <p class="ask" aria-hidden="true">Something light for tonight</p>
-        <h2 id="watch-title" class="display feature-title">Say what you feel like.</h2>
-        <p>
-          What to Watch picks from your own library, with a reason for each, and only titles you
-          have can come back. Previously On catches you up on a show before you press play.
-        </p>
-        <p class="aside">
-          Both are Crucible Pro, after one real answer each to try them, and run only when you ask.
-        </p>
-      </div>
-      <img
-        class="feature-phone"
-        src={watch.src}
-        srcset={watch.srcset}
-        sizes="(min-width: 768px) clamp(300px, 15vw, 520px), 70vw"
-        width={watch.w}
-        height={watch.h}
-        alt="What to Watch on iPhone: five picks from the library for Something light for tonight, each with a reason"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section class="feature feature-wide feature-flip" aria-labelledby="community-title">
-      <div class="feature-text">
-        <p class="new">With Trakt</p>
-        <h2 id="community-title" class="display feature-title">See what people say.</h2>
-        <p>
-          Every movie, show and episode has its community: the score and how the votes spread, and
-          the reviews and comments people wrote. Write your own, reply and react. What you watch is
-          recorded on Trakt as you watch it.
-        </p>
-        <p class="aside">
-          The score, scrobbling and the top comments are free. Crucible Pro opens every comment,
-          What People Say, who is watching right now and the members behind it all.
-        </p>
-      </div>
-      <img
-        class="feature-pad"
-        src={community.pad.src}
-        srcset={community.pad.srcset}
-        sizes="(min-width: 1024px) 640px, (min-width: 768px) 58vw, 100vw"
-        width={community.pad.w}
-        height={community.pad.h}
-        alt="Cold Meridian’s Trakt community on iPad: a 79% score with its vote histogram, what people loved and didn’t, and review cards"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section class="feature" aria-labelledby="covered-title">
-      <div class="feature-text">
-        <h2 id="covered-title" class="display feature-title">Keep it unspoiled.</h2>
-        <p>
-          Spoilers & Scores blurs ratings, comments, synopses, and an episode’s title, story and
-          picture until you’ve watched. Start from a ready mix, such as No Spoilers or My Own
-          Opinion First, or choose each one yourself. A tap shows what’s under the blur.
-        </p>
-        <p class="aside">
-          Free. Any show or movie can have its own answer, and Crucible Server keeps it the same on
-          all of your devices.
-        </p>
-      </div>
-      <img
-        class="feature-phone"
-        src={covered.src}
-        srcset={covered.srcset}
-        sizes="(min-width: 768px) clamp(300px, 15vw, 520px), 70vw"
-        width={covered.w}
-        height={covered.h}
-        alt="Ironwood on iPhone with its scores, its synopsis and the pictures and stories of season 3 blurred"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section class="scene couch bleed" aria-labelledby="couch-title">
-      <div class="scene-inner">
-        <img
-          class="couch-tv"
-          src={couch.src}
-          srcset={couch.srcset}
-          sizes="(min-width: 1280px) 76vw, 100vw"
-          width={couch.w}
-          height={couch.h}
-          alt="Search on Apple TV for map hidden in a lighthouse: The Salt Road, season 1, episode 3, with the reason it fits, Play and Play Scene"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="couch-text">
-          <h2 id="couch-title" class="display scene-title">Made for the couch.</h2>
-          <p class="scene-lede">
-            Built for the Siri Remote: a Home that follows focus, a tab for every library, and the
-            same search in your own words, typed or dictated. The system player brings Skip Intro
-            and Up Next, and Crucible Pro adds Top Shelf.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene couch light bleed" aria-labelledby="light-title">
-      <div class="scene-inner">
-        <div class="light-stage">
-          {
-            lights.map((light) => (
-              <img
-                class={`couch-tv light-${light.id}`}
-                src={light.picture.src}
-                srcset={light.picture.srcset}
-                sizes="(min-width: 1280px) 76vw, 100vw"
-                width={light.picture.w}
-                height={light.picture.h}
-                alt={
-                  light.id === 'evening'
-                    ? 'A film on Apple TV under Eye Comfort’s warm Evening light, with the switch between Off, Evening and Bedtime over it'
-                    : ''
-                }
-                loading="lazy"
-                decoding="async"
-              />
-            ))
-          }
-        </div>
-        <fieldset class="light-switch">
-          <legend class="sr-only">See the film in each light</legend>
-          {
-            lights.map((light) => (
-              <label>
-                <input
-                  type="radio"
-                  name="light"
-                  value={light.id}
-                  checked={light.id === 'evening'}
-                  class="sr-only"
-                />
-                <span>{light.name}</span>
-              </label>
-            ))
-          }
-        </fieldset>
-        <div class="couch-text">
-          <h2 id="light-title" class="display scene-title">Easy on your eyes at night.</h2>
-          <p class="scene-lede">
-            Eye Comfort lays a warm, dimmer light over the whole app and the film in it. Evening is
-            mild. Bedtime is very dark, for falling asleep to. On Apple TV, hold Play/Pause anywhere
-            to go from one to the other.
-          </p>
-          <p class="aside">
-            Free, on iPhone, iPad and Linux too. Each light keeps its own warmth and brightness, and
-            Bedtime can come on with the Sleep Timer.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene couch bleed" aria-labelledby="livetv-title">
-      <div class="scene-inner">
-        <img
-          class="couch-tv"
-          src={liveTV.src}
-          srcset={liveTV.srcset}
-          sizes="(min-width: 1280px) 76vw, 100vw"
-          width={liveTV.w}
-          height={liveTV.h}
-          alt="Live TV on Apple TV: the guide with four antenna channels down the side, their airings across the evening and a line at now, with The Keeper on Vale Four focused and its synopsis above"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="couch-text">
-          <h2 id="livetv-title" class="display scene-title">Live TV, with a real guide.</h2>
-          <p class="scene-lede">
-            Plex’s free channels, the tuner on your Plex server with its recordings, and the channel
-            playlists of a TV provider you subscribe to, in one guide you can search. Keep
-            favourites, and change channel from the remote or the lock screen. In beta.
-          </p>
-          <p class="scene-lede">
-            No tuner? Your own library fills the guide: films by decade and genre, and the shows you
-            pick, always on and the same on every device. New in 2.23.
-          </p>
-          <p class="aside">
-            Crucible brings no channels of its own: it plays what you already have.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature" aria-labelledby="viewing-title">
-      <div class="feature-text">
-        <p class="figure-num" aria-hidden="true">
-          <span>588</span><small>hours in the demo’s year</small>
-        </p>
-        <h2 id="viewing-title" class="display feature-title">Know your viewing.</h2>
-        <p>
-          Statistics turns your Plex history into watch time, streaks, an activity heatmap, binges
-          and taste, and with Trakt connected it counts everything you watched elsewhere too. The
-          year ends in a poster to share as a Story or a Square.
-        </p>
-        <p class="aside">The last week is free; every range and the poster are Crucible Pro.</p>
-      </div>
-      <div class="feature-pair">
-        <img
-          src={viewing.stats.src}
-          srcset={viewing.stats.srcset}
-          sizes="(min-width: 768px) 240px, 45vw"
-          width={viewing.stats.w}
-          height={viewing.stats.h}
-          alt="Statistics on iPhone: 588 hours watched in 2026, days active, a streak and the longest binge"
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          src={viewing.poster.src}
-          srcset={viewing.poster.srcset}
-          sizes="(min-width: 768px) 240px, 45vw"
-          width={viewing.poster.w}
-          height={viewing.poster.h}
-          alt="The Year in Review poster on iPhone, ready to share"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </section>
-
-    <section class="feature feature-wide feature-flip" aria-labelledby="ipad-title">
-      <div class="feature-text">
-        <h2 id="ipad-title" class="display feature-title">Made for iPad.</h2>
-        <p>
-          A sidebar with every library, grids that grow with the window, several windows at once,
-          and a menu bar with keyboard shortcuts: Space plays, S skips the intro, Command-F
-          searches.
-        </p>
-      </div>
-      <img
-        class="feature-pad"
-        src={ipad.src}
-        srcset={ipad.srcset}
-        sizes="(min-width: 1024px) 640px, (min-width: 768px) 58vw, 100vw"
-        width={ipad.w}
-        height={ipad.h}
-        alt="The Movies library on iPad with the sidebar, a Continue banner and Recently Watched"
-        loading="lazy"
-        decoding="async"
-      />
-    </section>
-
-    <section id="server" class="band" aria-labelledby="server-title">
-      <h2 id="server-title" class="display band-title">Crucible Server, if you want it.</h2>
-      <p class="band-lede">
-        A free companion for the computer that runs Plex, Linux or macOS. Start it, scan one code
-        with Crucible, and it works with a model on your own network, so nothing leaves your home.
-        Everything else in Crucible works without it.
-      </p>
-      <dl class="more">
-        {
-          serverGives.map((item) => (
-            <div>
-              <dt>{item.term}</dt>
-              <dd>{item.body}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <p class="band-link">
-        <a
-          href={`${githubUrl}/tree/master/server#readme`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Set up Crucible Server<span class="sr-only"> (opens in a new tab)</span>
-        </a>
-      </p>
-    </section>
-
-    <section class="band" aria-labelledby="more-title">
-      <h2 id="more-title" class="display band-title">And the rest of a good Plex app.</h2>
-      <dl class="more">
-        {
-          more.map((item) => (
-            <div>
-              <dt>{item.term}</dt>
-              <dd>{item.body}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-
-    {
-      showsWorld(app.worldRating) && (
-        <section id="ratings" class="band" aria-labelledby="ratings-title">
-          <h2 id="ratings-title" class="display band-title">
-            Rated in {app.worldRating.countries.length} countries.
-          </h2>
-          <WorldRatings world={app.worldRating} />
-        </section>
-      )
-    }
-
-    {
-      c.pricing && (
-        <section class="band" aria-labelledby="pricing-title">
-          <h2 id="pricing-title" class="display band-title">
-            A week of playing free. Then Crucible Pro.
-          </h2>
-          <div class="plans">
-            <div class="plan">
-              <h3>
-                {c.pricing.free.title}
-                <span>{c.pricing.free.price}</span>
-              </h3>
-              <ul>
-                {c.pricing.free.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="plan plan-pro">
-              <h3>{c.pricing.premium.title}</h3>
-              <p class="tiers">
-                {c.pricing.tiers.map((tier) => (
-                  <span>
-                    <strong>{tier.price}</strong> {tier.name.toLowerCase()}
-                    {tier.note && <small>{tier.note}</small>}
-                  </span>
-                ))}
-              </p>
-              <ul>
-                {c.pricing.premium.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p class="fine">{c.pricing.footnote}</p>
-        </section>
-      )
-    }
-
-    <section class="band trust" aria-labelledby="trust-title">
-      <h2 id="trust-title" class="display band-title">Yours, in the open.</h2>
-      <p>
-        Crucible is free software under GPL-3.0 and I build it in the open: no sign-up, no ads, no
-        third-party analytics and no third-party SDK. It talks to plex.tv and the server you choose,
-        reaches Trakt, your Seerr and Crucible Server only once you connect them, and Crucible’s AI
-        only when you ask it for a pick or a recap. Midgar gets your Crucible Pro purchase under an
-        anonymous ID, and usage counts and crash reports that name nobody and that you can turn off.
-        <a href="/crucible/privacy/">Read the privacy policy</a>.
-      </p>
-    </section>
-
-    <section class="band" aria-labelledby="faq-title">
-      <div class="faq-layout">
-        <h2 id="faq-title" class="display band-title">Questions.</h2>
-        <div class="faq">
-          <FaqAccordion faq={c.faq} accent={accent} />
-        </div>
-      </div>
-    </section>
-
-    {
-      c.install && (
-        <section class="band" aria-labelledby="source-title">
-          <details class="source">
-            <summary>
-              <div>
-                <h2 id="source-title" class="display band-title">
-                  Build it from source.
-                </h2>
-                <span>
-                  {c.install.time}, for the iPhone app with xtool or the Apple TV app with Xcode
-                </span>
-              </div>
-              <span class="toggle" aria-hidden="true" />
-            </summary>
-            <div class="source-body">
-              <InstallGuide install={c.install} prompt="./crucible --install" accent={accent} />
-            </div>
-          </details>
-        </section>
-      )
-    }
-
-    <section class="closing bleed" aria-labelledby="closing-title">
-      <div class="scene-inner closing-inner">
-        <IconTurn app={app} displayWidths={[128, 160]} class="h-32 w-32 sm:h-40 sm:w-40" />
-        <h2 id="closing-title" class="display scene-title">Your library is waiting.</h2>
-        <p class="scene-lede">
-          A free download for iPhone, iPad and Apple TV, and your first week of playing is free too.
-          No server yet? Open it and choose Try the demo.
-        </p>
-        <div class="hero-actions">
-          <AppStoreBadge href={app.appStoreUrl} platform="ios" />
-          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="ghost-btn">
-            Release notes<span class="sr-only"> (opens in a new tab)</span>
-          </a>
-        </div>
-        <ul class="meta">
-          {versionLabel && <li>{versionLabel}</li>}
-          <li>Requires {requires}</li>
-          <li><a href="/crucible/support/">Support</a></li>
-          <li><a href="/crucible/privacy/">Privacy</a></li>
-          <li><a href="/crucible/seerr/">Seerr setup guide</a></li>
-          <li><a href="/crucible/away-from-home/">Watching away from home</a></li>
-          <li><a href="/crucible/infuse/">Crucible or Infuse?</a></li>
-          <li><a href="/crucible/filler/">Dragon Ball filler lists</a></li>
-          <li>By {app.sellerName ?? 'Midgar Oy'}</li>
-        </ul>
-        <p class="legal">
-          Crucible needs a Plex Media Server; Plex requires a Plex Pass or Remote Watch Pass to
-          stream from your server away from home. Crucible is an independent app and is not made by,
-          endorsed by or affiliated with Plex, Inc. Plex is a trademark of Plex, Inc. Crucible uses
-          Trakt but is not endorsed or certified by Trakt.
-        </p>
-      </div>
-    </section>
-
-    <section class="border-t border-paper-border py-10 font-mono dark:border-term-border">
-      <p class="prompt-line mb-5">ls ~/apps</p>
-      <div class="flex flex-wrap gap-3">
-        {
-          siblings.map((s) => (
-            <a
-              href={`/${s.slug}/`}
-              class="group inline-flex items-center gap-2.5 rounded-sm border border-paper-border px-3 py-2 text-sm transition-colors hover:border-paper-border2 dark:border-term-border dark:hover:border-term-border2"
-            >
-              {s.iconSolid && (
-                <AppIcon
-                  src={s.iconSolid}
-                  width={24}
-                  height={24}
-                  displayWidths={[24]}
-                  class="h-6 w-6"
-                />
-              )}
-              <span class="font-medium text-paper-muted group-hover:text-paper-green dark:text-term-muted dark:group-hover:text-term-green">
-                {s.shortName}
-              </span>
-            </a>
-          ))
-        }
-        <a
-          href="/apps/"
-          class="inline-flex items-center gap-2 rounded-sm border border-paper-border px-3 py-2 text-sm font-medium text-paper-muted transition-colors hover:border-paper-border2 hover:text-paper-green dark:border-term-border dark:text-term-muted dark:hover:border-term-border2 dark:hover:text-term-green"
-        >
-          all apps
-        </a>
+      <div class="ways">
+        <h2>Your library is waiting.</h2>
+        <GetCrucible url={app.appStoreUrl} {rated} />
       </div>
     </section>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-</BaseLayout>
+</Shell>
+
+<script>
+  import { startStory, startTakes } from '../../lib/crucible-story';
+  import { followOldLink } from '../../lib/tailscode-shell';
+  followOldLink();
+  if (!startStory()) startTakes();
+</script>
 
 <style>
-  @font-face {
-    font-family: 'Archivo';
-    font-style: normal;
-    font-weight: 600 800;
-    font-stretch: 100% 125%;
-    font-display: swap;
-    src: url('/fonts/archivo-600-800-latin.woff2') format('woff2');
-  }
-
-  @font-face {
-    font-family: 'Arial as Archivo';
-    font-weight: 600 800;
-    src:
-      local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
-      local('LiberationSans-Bold');
-    size-adjust: 121.4%;
-    ascent-override: 72.3%;
-    descent-override: 17.3%;
-    line-gap-override: 0%;
-  }
-
-  :global(body) {
-    overflow-x: clip;
-  }
-
-  .cru {
-    --display: 'Archivo', 'Arial as Archivo', system-ui, sans-serif;
-    --room: #090807;
-    --room-ink: #fff7ee;
-    --room-muted: #b3a593;
-    --ember: #f97316;
-    --glow: #ff8a1c;
-    --ink: #073642;
-    --body: #34505a;
-    --soft: #52676d;
-    --rule: #dcd3b8;
-    --link: #a3400a;
-    --focus: #a3400a;
-    font-family:
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      sans-serif;
-  }
-
-  :global(.dark) .cru {
-    --ink: #f3ece4;
-    --body: #c9c0b5;
-    --soft: #9a9186;
-    --rule: #2d333b;
-    --link: #ff9f4a;
-    --focus: #ff8a1c;
-  }
-
-  .display {
-    font-family: var(--display);
-    font-stretch: 118%;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 0.98;
-    text-wrap: balance;
-  }
-
-  .bleed {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-  }
-
-  .hero,
-  .scene,
-  .closing {
-    --focus: var(--glow);
-  }
-
-  .hero {
-    position: relative;
-    isolation: isolate;
-    min-height: min(92svh, 54rem);
-    display: flex;
-    align-items: flex-end;
-    background: var(--room);
-    color: var(--room-ink);
-    overflow: hidden;
-  }
-
-  .hero-art {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 22% 40%;
-    transform: scaleX(-1);
-    z-index: -2;
-  }
-
-  .hero-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(90deg, rgb(9 8 7 / 0.92) 0%, rgb(9 8 7 / 0.7) 38%, rgb(9 8 7 / 0.05) 72%),
-      linear-gradient(0deg, rgb(9 8 7 / 0.95) 0%, rgb(9 8 7 / 0) 45%);
-  }
-
-  .hero-inner,
-  .scene-inner {
-    width: 100%;
-    max-width: var(--shell-max);
-    margin-inline: auto;
-    padding-inline: var(--shell-gutter);
-  }
-
-  .hero-inner {
-    padding-block: clamp(5rem, 12vh, 9rem) clamp(2rem, 5vh, 3.5rem);
-  }
-
-  .hero-app h1 {
-    font: inherit;
-    margin-right: -0.55rem;
-  }
-
-  .hero-app {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-    font-size: 1.05rem;
-    color: #f2c78e;
-  }
-
-  .hero-title {
-    font-size: clamp(3rem, 9.5vw, 7.5rem);
-    max-width: 11ch;
-    margin-bottom: 1.25rem;
-  }
-
-  .hero-sub {
-    max-width: 34rem;
-    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
-    line-height: 1.5;
-    color: #e9ded1;
-    margin-bottom: 2rem;
-  }
-
-  .hero-actions {
+  .act {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.9rem 1.1rem;
+    gap: 1.1em 1.4em;
+    margin: 1.9em 0 0;
   }
 
-  .ghost-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 3rem;
-    padding: 0 1.15rem;
-    border-radius: 999px;
-    border: 1px solid rgb(255 247 238 / 0.35);
-    color: var(--room-ink);
-    font-weight: 600;
-    font-size: 0.95rem;
-    background: rgb(255 247 238 / 0.06);
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease;
+  .get.large {
+    min-height: 3.1em;
+    padding: 0 1.6em;
+    font-size: 1.15em;
   }
 
-  .ghost-btn:hover {
-    background: rgb(255 247 238 / 0.14);
-    border-color: rgb(255 247 238 / 0.6);
+  .terms {
+    line-height: 1.4;
+    color: var(--dim);
   }
 
-  .hero-now {
-    margin-top: clamp(2.5rem, 8vh, 4.5rem);
-    max-width: 30rem;
-  }
-
-  .hero-now-bar {
-    height: 4px;
-    border-radius: 999px;
-    background: rgb(255 247 238 / 0.22);
-    overflow: hidden;
-    margin-bottom: 0.7rem;
-  }
-
-  .hero-now-bar span {
+  .terms a {
     display: block;
-    width: 64%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--glow);
+    width: fit-content;
   }
 
-  .hero-now figcaption {
-    font-size: 0.82rem;
-    line-height: 1.45;
-    color: var(--room-muted);
+  :is(.terms, .small, .trust) a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.25em;
   }
 
-  .scene {
-    background: var(--room);
-    color: var(--room-ink);
-    padding-block: clamp(4rem, 9vw, 7.5rem);
+  :is(.terms, .small, .trust) a:hover {
+    text-decoration-color: currentColor;
   }
 
-  .scene-title {
-    font-size: clamp(2.2rem, 5.4vw, 4.4rem);
-    max-width: 16ch;
-    margin-bottom: 1rem;
+  .get.pin {
+    display: none;
   }
 
-  .scene-lede {
-    max-width: 38rem;
-    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
-    line-height: 1.6;
-    color: var(--room-muted);
+  .small {
+    max-width: 27em;
+    margin: 1.3em 0 0;
+    color: var(--dim);
   }
 
-  .house {
-    background:
-      radial-gradient(70% 55% at 45% 78%, rgb(255 138 28 / 0.16), transparent 70%),
-      linear-gradient(180deg, #0b0806 0%, var(--room) 100%);
-  }
-
-  .lineup {
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
-    display: grid;
-    gap: clamp(1rem, 3vw, 2.5rem);
-    align-items: end;
-  }
-
-  .lineup img {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.55));
-  }
-
-  .lineup-small {
-    display: grid;
-    grid-template-columns: 1fr 0.42fr;
-    gap: clamp(1rem, 3vw, 2rem);
-    align-items: end;
-  }
-
-  .feature {
-    display: grid;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-    padding-block: clamp(4rem, 8vw, 6.5rem);
-    border-top: 1px solid var(--rule);
-    color: var(--body);
-  }
-
-  .feature-text {
-    max-width: 36rem;
-  }
-
-  .feature-text p {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    margin-bottom: 1rem;
-  }
-
-  .feature-title {
-    font-size: clamp(2rem, 4.6vw, 3.6rem);
-    color: var(--ink);
-    margin-bottom: 1.25rem;
-  }
-
-  .feature .aside,
-  .couch-text .aside {
-    color: var(--soft);
-    font-size: 0.95rem;
-  }
-
-  .feature-phone {
-    width: min(70vw, clamp(18.75rem, 15vw, 26rem));
-    height: auto;
-    justify-self: center;
-    filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
-  }
-
-  .feature-pad {
-    width: 100%;
-    max-width: clamp(40rem, 34vw, 60rem);
-    height: auto;
-    justify-self: center;
-    filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
-  }
-
-  .feature-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    justify-self: center;
-    width: min(100%, clamp(31.25rem, 28vw, 44rem));
-  }
-
-  .feature-pair img {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
-  }
-
-  .feature-text .figure-num {
-    font-family: var(--display);
-    font-stretch: 125%;
-    font-weight: 800;
-    font-size: clamp(3.5rem, 9vw, 6.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    color: var(--ink);
+  .count {
     display: flex;
     align-items: baseline;
-    gap: 0.35em;
-    margin-bottom: 1.5rem;
+    gap: 0.28em;
+    margin: 0.35em 0 -0.25em;
+    font-size: 6em;
+    font-weight: 750;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    line-height: 1;
   }
 
-  .figure-num s {
-    color: var(--soft);
-    font-size: 0.55em;
-    text-decoration-thickness: 0.08em;
-    text-decoration-color: var(--ember);
-  }
-
-  .figure-num small {
-    font-size: 0.32em;
-    font-stretch: 100%;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-wrap: balance;
-    color: var(--soft);
-  }
-
-  .feature-text .ask {
-    display: inline-block;
-    font-family: var(--display);
-    font-stretch: 110%;
-    font-weight: 600;
-    font-size: clamp(1.15rem, 0.9rem + 1vw, 1.5rem);
-    color: var(--ink);
-    padding: 0.7rem 1.1rem;
-    border-radius: 0.9rem;
-    border: 1px solid var(--rule);
-    margin-bottom: 1.75rem;
-  }
-
-  .ask::after {
-    content: '';
-    display: inline-block;
-    width: 2px;
-    height: 1.05em;
-    margin-left: 3px;
-    vertical-align: -0.12em;
-    background: var(--ember);
-  }
-
-  .feature-text .new {
-    color: var(--link);
-    font-weight: 700;
-    font-size: 0.95rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .couch {
-    padding-top: clamp(3rem, 6vw, 5rem);
-  }
-
-  .couch-tv {
-    width: 100%;
-    height: auto;
-    display: block;
-    margin-inline: auto;
-    max-width: 100%;
-    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.6));
-  }
-
-  .light {
-    --spread: 0.5s cubic-bezier(0.3, 0, 0.2, 1);
-    transition: background-color var(--spread);
-  }
-
-  .light-stage {
+  .count s {
     position: relative;
-    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.6));
+    font-size: 0.5em;
+    color: #a89a89;
+    text-decoration: none;
   }
 
-  .light-stage img {
-    filter: none;
-    transition: clip-path var(--spread);
+  .count s::after {
+    content: '';
+    position: absolute;
+    inset: 50% -0.12em auto;
+    height: 0.07em;
+    background: var(--ember);
+    rotate: -9deg;
   }
 
-  .light-evening,
-  .light-bedtime {
+  .uncover,
+  .lights span {
+    min-height: 2.75rem;
+    padding: 0.55em 1.3em;
+    border-radius: 0.8rem;
+    font-size: 1.1em;
+    font-weight: 600;
+  }
+
+  .uncover {
+    display: inline-grid;
+    margin-top: 1.7em;
+    align-items: center;
+    background: var(--cream);
+    color: var(--ink);
+    transition: background-color 0.15s;
+  }
+
+  .uncover:hover {
+    background: #fff;
+  }
+
+  .uncover span {
+    grid-area: 1 / 1;
+  }
+
+  .uncover[aria-pressed='false'] span:last-child,
+  .uncover[aria-pressed='true'] span:first-child {
+    visibility: hidden;
+  }
+
+  .bare {
     position: absolute;
     inset: 0;
-    clip-path: circle(0% at 50% 14%);
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s;
   }
 
-  .light:not(:has(input[value='off']:checked)) .light-evening,
-  .light:has(input[value='bedtime']:checked) .light-bedtime {
-    clip-path: circle(100% at 50% 14%);
+  .bare[data-shown] {
+    opacity: 1;
   }
 
-  .light-switch {
-    position: relative;
-    display: flex;
-    width: min(100%, 26rem);
-    margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+  .lights {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin: 1.7em 0 0;
     padding: 0.3rem;
-    border: 1px solid rgb(255 255 255 / 0.16);
-    border-radius: 999px;
+    border: 0;
+    border-radius: 1.05rem;
+    background: rgb(255 247 238 / 0.13);
   }
 
-  .light-switch label {
-    flex: 1;
-    cursor: pointer;
-  }
-
-  .light-switch span {
+  .lights span {
     display: grid;
-    place-items: center;
-    min-height: 2.75rem;
-    border-radius: 999px;
-    font-weight: 600;
-    color: var(--room-muted);
+    align-items: center;
+    cursor: pointer;
     transition:
-      background-color var(--spread),
-      color var(--spread);
+      background-color 0.25s,
+      color 0.25s;
   }
 
-  .light-switch input:checked + span {
-    background: #f2c78e;
-    color: #1a0f06;
+  .lights label:hover span {
+    background: rgb(255 247 238 / 0.12);
   }
 
-  .light-switch input:focus-visible + span {
-    outline: 2px solid var(--focus);
+  .lights input:checked + span {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .lights input:focus-visible + span {
+    outline: 3px solid var(--ring);
     outline-offset: 2px;
   }
 
-  .light .scene-title,
-  .light .scene-lede,
-  .light .aside {
-    transition: color var(--spread);
+  .tint {
+    position: absolute;
+    inset: 0;
+    background: rgb(242 193 151);
+    mix-blend-mode: multiply;
+    transition: background-color 1.4s;
   }
 
-  .light:has(input[value='bedtime']:checked) {
-    background: #000;
-  }
-
-  .light:has(input[value='bedtime']:checked) .scene-title,
-  .light:has(input[value='bedtime']:checked) .scene-lede,
-  .light:has(input[value='bedtime']:checked) .aside,
-  .light:has(input[value='bedtime']:checked) .light-switch span {
-    color: #b8703c;
-  }
-
-  .light:has(input[value='bedtime']:checked) .light-switch input:checked + span {
-    background: #8a4a1c;
-    color: #000;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .light {
-      --spread: 0s;
+  @media (scripting: none) {
+    :is(.uncover, .lights) {
+      display: none;
     }
   }
 
-  .couch-text {
-    margin-top: clamp(2rem, 4vw, 3rem);
+  .hand {
+    --phone: min(70svh, 60rem);
+    position: absolute;
+    z-index: 2;
+    right: max(1.5rem, calc((1 - var(--x)) * 100vw - var(--size) / 2 - var(--phone) * 0.24));
+    bottom: 11svh;
+    filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.6));
   }
 
-  .couch-text .aside {
-    margin-top: 1rem;
-    color: var(--room-muted);
+  @media (max-aspect-ratio: 9/10) {
+    .act {
+      display: none;
+    }
+
+    .get.pin {
+      position: absolute;
+      z-index: 4;
+      left: var(--side-in);
+      right: var(--side-in);
+      top: calc(var(--y) * 100svh + 0.44 * var(--size));
+      display: flex;
+      max-width: 26rem;
+      min-height: 3.5rem;
+      margin-inline: auto;
+      font-size: 1.25rem;
+    }
+
+    .small {
+      font-size: 1em;
+      line-height: 1.4;
+    }
+
+    .count {
+      margin: 0.12em 0 -0.12em;
+      font-size: 3em;
+    }
+
+    .hand {
+      --phone: 44svh;
+      right: max(0.5rem, 50vw - 18rem);
+      bottom: auto;
+      top: 43svh;
+    }
   }
 
-  .band {
-    padding-block: clamp(3.5rem, 7vw, 5.5rem);
-    border-top: 1px solid var(--rule);
-    color: var(--body);
+  @media (max-height: 32rem) {
+    .act {
+      margin-top: 1.1em;
+    }
+
+    .count {
+      font-size: 3em;
+    }
+
+    .uncover,
+    .lights {
+      margin-top: 0.9em;
+    }
+
+    .small {
+      margin-top: 0.7em;
+    }
   }
 
-  .band-title {
-    font-size: clamp(1.9rem, 4vw, 3rem);
+  .plain {
+    position: relative;
+    z-index: 4;
+  }
+
+  .pulp {
+    --hole: 1.5rem;
+    position: relative;
+    background: var(--paper);
     color: var(--ink);
-    margin-bottom: 2rem;
-    max-width: 20ch;
+  }
+
+  .pulp::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--hole) * -0.5) 0 auto;
+    height: calc(var(--hole) * 0.5 + 1px);
+    background: radial-gradient(
+        circle at 50% 0,
+        transparent calc(var(--hole) * 0.3),
+        var(--paper) calc(var(--hole) * 0.3 + 0.5px)
+      )
+      50% 0 / var(--hole) 100%;
+  }
+
+  .pulp h3 {
+    margin: 0;
+    font-size: 1.3125rem;
+    font-weight: 700;
+    font-stretch: 108%;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .pulp p {
+    color: var(--soft-ink);
   }
 
   .more {
-    display: grid;
-    gap: 1.75rem 3rem;
+    padding: 8rem 0 0;
+    overflow: clip;
   }
 
-  .more dt {
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 0.35rem;
-    font-size: 1.05rem;
+  .on {
+    margin-top: 0.5rem;
   }
 
-  .more dd {
-    line-height: 1.6;
-    max-width: 34rem;
+  .on a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 0.8rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 650;
+    transition: background-color 0.2s;
+  }
+
+  .on a:hover {
+    background: #45301f;
+  }
+
+  .trust {
+    padding: 8rem 0;
+  }
+
+  .trust p {
+    max-width: 54rem;
+    margin: 1.3rem 0 0;
+    font-size: clamp(1.3125rem, 1.05rem + 0.9vw, 1.6875rem);
+    line-height: 1.42;
+  }
+
+  .pricing {
+    padding-bottom: 8rem;
+  }
+
+  .pricing h2 {
+    max-width: 14em;
   }
 
   .plans {
     display: grid;
-    gap: 2.5rem 3rem;
+    gap: 3rem;
+    margin: 2.75rem 0 2rem;
   }
 
-  .plan h3 {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    font-family: var(--display);
+  .plans .price {
+    margin: 0.4rem 0 0;
+    font-size: 3.5rem;
+    font-weight: 750;
     font-stretch: 112%;
-    font-weight: 800;
-    font-size: 1.6rem;
-    color: var(--ink);
-    margin-bottom: 1rem;
-  }
-
-  .plan h3 span {
-    font-size: 1.1rem;
-    color: var(--soft);
-    font-weight: 600;
-  }
-
-  .plan ul {
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .plan li {
-    position: relative;
-    padding-left: 1.4rem;
-    line-height: 1.5;
-  }
-
-  .plan li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    border: 2px solid var(--soft);
-  }
-
-  .plan-pro li::before {
-    border-color: var(--ember);
-    background: var(--ember);
-  }
-
-  .tiers {
-    display: grid;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
     color: var(--ink);
   }
 
-  .tiers strong {
-    font-size: 1.35rem;
-    font-weight: 800;
+  .plans .price span {
+    font-size: 1.375rem;
+    font-weight: 500;
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
   }
 
-  .tiers small {
-    display: block;
-    color: var(--soft);
-    font-size: 0.85rem;
-    line-height: 1.45;
+  .plans .term {
+    margin: 0.5rem 0 1.5rem;
   }
 
-  .band-lede {
-    max-width: 42rem;
-    margin: -0.75rem 0 2rem;
-    font-size: 1.1rem;
-    line-height: 1.7;
+  .plans ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .band-link {
-    margin-top: 2rem;
+  .plans li {
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--rule);
   }
 
   .fine {
-    margin-top: 2rem;
-    max-width: 48rem;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--soft);
+    max-width: 60rem;
+    margin: 0;
+    font-size: 1rem;
   }
 
-  .trust p {
-    max-width: 42rem;
-    font-size: 1.1rem;
-    line-height: 1.7;
+  .questions {
+    padding-bottom: 8rem;
   }
 
-  .trust a,
-  .band-link a,
-  .feature .aside a,
-  .fine a {
-    color: var(--link);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  .faq-layout {
+  .questions > div {
     display: grid;
-    gap: 0 4rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: start;
+    column-gap: 3.5rem;
+    margin-top: 2.5rem;
   }
 
-  .faq-layout > h2 {
-    align-self: start;
+  .questions details {
+    border-top: 1px solid var(--rule);
   }
 
-  .source summary {
+  .questions summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
     cursor: pointer;
     list-style: none;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.5rem;
   }
 
-  .source summary::-webkit-details-marker {
+  .questions summary::-webkit-details-marker {
     display: none;
   }
 
-  .source summary .band-title {
-    margin-bottom: 0.5rem;
+  .questions summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #8a7156;
   }
 
-  .source summary span:not(.toggle) {
-    display: block;
-    margin-top: 0.75rem;
-    color: var(--soft);
+  .questions [open] summary::after {
+    content: '−';
   }
 
-  .toggle {
+  .questions h3 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: -0.005em;
+  }
+
+  .questions p {
+    margin: 0 0 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .last {
+    --ways: var(--dim);
     position: relative;
-    flex: none;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-top: 0.25rem;
-    border-radius: 999px;
-    border: 1px solid var(--rule);
+    isolation: isolate;
+    height: 100svh;
+    min-height: 40rem;
+    overflow: clip;
+    background: var(--dark);
+    color: var(--cream);
+    --tall: max(100svh, 40rem);
   }
 
-  .toggle::before,
-  .toggle::after {
-    content: '';
+  .still {
+    --s: 0.5;
+    --x: 0.675;
+    --y: 0.415;
+    --fit: calc(var(--s) * 1.75 * var(--tall));
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 1rem;
-    height: 2px;
-    margin: -1px 0 0 -0.5rem;
-    background: var(--ember);
-    transition: transform 200ms ease;
+    inset: 0;
+    z-index: -1;
   }
 
-  .toggle::after {
-    transform: rotate(90deg);
+  .mark {
+    position: absolute;
+    inset: 0;
+    width: 30%;
+    height: auto;
+    margin: auto;
+    filter: drop-shadow(0 0 3rem rgb(255 110 20 / 0.55));
   }
 
-  .source[open] .toggle::after {
-    transform: rotate(0deg);
+  .last :global(.tv) {
+    background: radial-gradient(ellipse at 50% 50%, #5a2408, #1a0b04 62%, #080504);
   }
 
-  .source-body {
-    margin-top: 2rem;
+  .last .ways {
+    position: absolute;
+    top: 21svh;
+    left: max(var(--side), 50vw - max(41rem, 74svh));
+    width: min(31rem, 100vw - 2 * var(--side));
   }
 
-  .closing {
-    background:
-      radial-gradient(60% 70% at 50% 0%, rgb(46 26 10 / 0.9), transparent 70%), var(--room);
-    color: var(--room-ink);
-    padding-block: clamp(4.5rem, 9vw, 7rem);
-    text-align: center;
+  .last h2 {
+    max-width: 7em;
+    margin-bottom: 2.25rem;
+    font-size: min(clamp(2.75rem, 1.2rem + 3.6vw, 5rem), 12vw);
   }
 
-  .closing-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .closing .scene-title {
-    margin-top: 1.75rem;
-  }
-
-  .closing .scene-lede {
-    margin-bottom: 2rem;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.5rem 1.5rem;
-    margin-top: 2.5rem;
-    font-size: 0.85rem;
-    color: var(--room-muted);
-  }
-
-  .meta a {
-    display: inline-block;
-    padding-block: 0.3rem;
-    color: #f2c78e;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  .legal {
-    max-width: 44rem;
-    margin-top: 1.75rem;
-    font-size: 0.78rem;
-    line-height: 1.6;
-    color: #8c8276;
-  }
-
-  .cru :global(:focus-visible) {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  @media (min-width: 768px) {
-    .feature {
-      grid-template-columns: 1.1fr 0.9fr;
+  @media (max-aspect-ratio: 9/10) {
+    .still {
+      --s: 0.95;
+      --x: 0.5;
+      --y: 0.72;
+      --fit: calc(var(--s) * 0.66 * var(--tall));
     }
 
-    .feature-flip .feature-text {
-      order: 2;
+    .last .ways {
+      top: 6rem;
+      left: max(var(--side), 50vw - 21rem);
     }
+  }
 
-    .feature-wide {
-      grid-template-columns: 0.8fr 1.2fr;
-    }
-
-    .feature-wide.feature-flip {
-      grid-template-columns: 1.2fr 0.8fr;
-    }
-
-    .more {
-      grid-template-columns: 1fr 1fr;
-    }
-
+  @media (min-width: 56.25em) {
     .plans {
       grid-template-columns: 1fr 1fr;
+      gap: 5rem;
     }
   }
 
-  @media (min-width: 1024px) {
-    .lineup {
-      grid-template-columns: 1.55fr 1fr;
-    }
-
-    .faq-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-    }
-
-    .faq-layout > h2 {
-      position: sticky;
-      top: 6rem;
-    }
-
-    .more {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  :global(html[data-story]) .plain {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
-  @media (max-width: 640px) {
-    .hero {
-      min-height: auto;
-    }
-
-    .hero-art {
-      object-position: 22% 30%;
-      height: 62%;
-    }
-
-    .hero-scrim {
-      background: linear-gradient(
-        0deg,
-        var(--room) 42%,
-        rgb(9 8 7 / 0.55) 62%,
-        rgb(9 8 7 / 0.1) 100%
-      );
-    }
-
-    .hero-inner {
-      padding-top: 13rem;
-    }
+  :global(html[data-story]) .plain::after {
+    content: '';
+    display: block;
+    height: var(--foot, 0px);
+    background: var(--paper);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-art {
-      animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
+  .pulp section[id] {
+    scroll-margin-top: 5rem;
+  }
+</style>
 
-    .hero-inner > * {
-      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-delay: 0.25s;
-    }
-
-    .hero-now-bar span {
-      animation: grow 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-delay: 0.6s;
-    }
+<style is:global>
+  html:has([data-page]) {
+    scroll-padding-top: 0;
   }
 
-  @keyframes settle {
-    from {
-      transform: scaleX(-1) scale(1.06);
-      opacity: 0.4;
-    }
-    to {
-      transform: scaleX(-1) scale(1);
-      opacity: 1;
-    }
+  html[data-story]:has([data-page]) {
+    scroll-snap-type: y mandatory;
   }
 
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+  html[data-story] .page {
+    margin-bottom: calc(var(--foot, 0px) * -1);
   }
 
-  @keyframes grow {
-    from {
-      width: 0;
+  html[data-story] .foot {
+    position: relative;
+    z-index: 4;
+  }
+
+  html[data-story] body {
+    overflow-x: clip;
+  }
+
+  .edge {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 21;
+    height: 12px;
+    mask-image: linear-gradient(#000, transparent);
+  }
+
+  html:has([data-page]) .bar {
+    --edge: max(var(--side), 50vw - max(41rem, 74svh));
+    padding-inline: var(--edge);
+  }
+
+  html[data-story] .bar {
+    font-size: clamp(1rem, 1.85svh, 1.25rem);
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      padding 0.5s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  html:has([data-page]) .bar[data-over='paper'] {
+    --edge: max(var(--side), 50vw - 38.75rem);
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    html:has([data-page]) .bar:not([data-over='paper']) {
+      --edge: max(var(--side), 50vw - 21rem);
     }
   }
 </style>

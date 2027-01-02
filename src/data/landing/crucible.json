@@ -279,7 +279,7 @@
     },
     {
       "q": "Is it really open source, and can I build it myself?",
-      "a": "Yes, under GPL-3.0: read the code, file an issue or fork it on GitHub. The iPhone app builds with xtool on Linux, Windows (WSL) or a Mac and installs over USB with your own Apple ID; a free Apple ID's build stops opening after seven days. The Apple TV app needs a Mac with Xcode 26 or newer and XcodeGen. A build from source has nothing locked, but What to Watch and written recaps use Crucible's hosted model, which only the App Store version reaches. The steps are below."
+      "a": "Yes, under GPL-3.0: read the code, file an issue or fork it on GitHub. The iPhone app builds with xtool on Linux, Windows (WSL) or a Mac and installs over USB with your own Apple ID; a free Apple ID's build stops opening after seven days. The Apple TV app needs a Mac with Xcode 26 or newer and XcodeGen. A build from source has nothing locked, but What to Watch and written recaps use Crucible's hosted model, which only the App Store version reaches. Every step is on the page with everything it does, under Build it yourself."
     }
   ],
   "screenshotCaptions": {

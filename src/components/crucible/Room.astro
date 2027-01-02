@@ -1,0 +1,101 @@
+---
+import { screenshotUrl } from '@data/landing';
+import Take from './Take.astro';
+
+/// The living room, standing still, with the television's own picture over it. The still is what there is until the live
+/// room is drawn, and all there is where it cannot be (`scripts/crucible-stage/stills.py`).
+///
+/// Everything is measured in widths of the television (`--size`): the picture begins `--left` of them to the left of its
+/// middle and ends `--right` to the right, `--up` above and `--down` below. An upright window has a picture of its own.
+/// The television is never so small that the picture would end inside the window.
+export interface Props {
+  id: string;
+  film?: string;
+  says?: string;
+  priority?: boolean;
+}
+
+const { id, film, says = '', priority = false } = Astro.props;
+const still = (shape: 'wide' | 'tall') =>
+  screenshotUrl(`/screenshots/crucible/stage/still/${id}-${shape}.avif`);
+---
+
+<div class="room">
+  <picture class="plate">
+    <source media="(max-aspect-ratio: 9/10)" srcset={still('tall')} width="1080" height="2275" />
+    <img
+      src={still('wide')}
+      alt=""
+      width="2565"
+      height="1620"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding="async"
+    />
+  </picture>
+  <div class="tv">
+    {film && <Take {film} {says} {priority} />}
+    <slot />
+  </div>
+</div>
+
+<style>
+  :global(.set) {
+    --left: 2;
+    --right: 1.8;
+    --up: 0.74;
+    --down: 1.66;
+    --size: max(
+      min(var(--s) * 100vw, var(--fit)),
+      var(--x) * 100vw / var(--left),
+      (1 - var(--x)) * 100vw / var(--right),
+      var(--y) * var(--tall, 100svh) / var(--up),
+      (1.14 - var(--y)) * var(--tall, 100svh) / var(--down)
+    );
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    :global(.set) {
+      --left: 0.75;
+      --right: 0.75;
+      --up: 1.5;
+    }
+  }
+
+  .room {
+    position: absolute;
+    top: calc(var(--y) * var(--tall, 100svh) - var(--up) * var(--size));
+    left: calc(var(--x) * 100vw - var(--left) * var(--size));
+    width: calc((var(--left) + var(--right)) * var(--size));
+    height: calc((var(--up) + var(--down)) * var(--size));
+    transform-origin: 0 0;
+  }
+
+  .plate img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  .tv {
+    position: absolute;
+    left: calc((var(--left) - 0.5) * var(--size));
+    top: calc((var(--up) - 0.28125) * var(--size));
+    width: var(--size);
+    height: calc(0.5625 * var(--size));
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+  }
+
+  :global(html[data-story]) :is(.room, .tv) {
+    will-change: transform, opacity;
+  }
+
+  :global(html[data-live] [data-page]) .plate {
+    visibility: hidden;
+  }
+</style>

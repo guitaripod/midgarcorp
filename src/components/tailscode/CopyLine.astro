@@ -1,5 +1,6 @@
 ---
-/// A command as it is typed, with a button that takes it. Without JavaScript it is there to select.
+/// A command as it is typed, with a button that takes it. Without JavaScript it is there to select. A page of another
+/// app gives it its own colours in `--copy-ground` and `--copy-mark`.
 export interface Props {
   line: string;
 }
@@ -28,7 +29,7 @@ const { line } = Astro.props;
 
 <style>
   .line {
-    --ring: var(--lamp);
+    --ring: var(--lamp, var(--copy-mark));
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -36,7 +37,7 @@ const { line } = Astro.props;
     max-width: 100%;
     padding: 0.4rem 0.4rem 0.4rem 1.1rem;
     border-radius: 0.875rem;
-    background: #100d2b;
+    background: var(--copy-ground, #100d2b);
     color: #f3f2ff;
   }
 
@@ -59,7 +60,7 @@ const { line } = Astro.props;
     min-width: min(5.2rem, 26vw);
     padding: 0.55rem 0.9rem;
     border-radius: 0.6rem;
-    background: #ffc46b;
+    background: var(--copy-mark, #ffc46b);
     color: #23160a;
     font-size: 0.9375rem;
     font-weight: 500;
@@ -70,6 +71,6 @@ const { line } = Astro.props;
   }
 
   button:hover {
-    background: #ffd595;
+    background: color-mix(in srgb, var(--copy-mark, #ffc46b), #fff 30%);
   }
 </style>

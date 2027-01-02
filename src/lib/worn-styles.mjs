@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 /// The pages whose visitors mostly come from elsewhere and see only that one, for whom a stylesheet of its own is one
 /// more way to the server and back before anything shows.
-const PAGES = ['solarbeam/index.html'];
+const PAGES = ['solarbeam/index.html', 'crucible/index.html'];
 
 const SHEET = /<link\b[^>]*\brel="stylesheet"[^>]*>/g;
 const HREF = /\bhref="(\/_astro\/[^"]+\.css)"/;

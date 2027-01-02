@@ -1,0 +1,306 @@
+---
+import OnScreenVideos from '@components/OnScreenVideos.astro';
+import GetCrucible from '@components/crucible/GetCrucible.astro';
+import Shell from '@components/crucible/Shell.astro';
+import Topic from '@components/crucible/Topic.astro';
+import WorldRatings from '@components/landing/WorldRatings.astro';
+import CopyLine from '@components/tailscode/CopyLine.astro';
+import { tour } from '@data/crucible-tour';
+import { landingApps, type LandingApp } from '@data/landing';
+import { ratingSource, showsWorld } from '../../lib/rating-words';
+
+export const prerender = true;
+
+const app = landingApps.find((a) => a.slug === 'crucible') as LandingApp;
+const github = app.githubUrl ?? 'https://github.com/guitaripod/Crucible';
+const title = 'Everything Crucible does';
+const description =
+  'Search in your own words, a player that is ready first, no filler, no spoilers, Live TV, Eye Comfort, Trakt, Statistics and Crucible Server, one thing at a time.';
+
+const { install } = app.content;
+const world = showsWorld(app.worldRating) ? app.worldRating : undefined;
+const rated =
+  app.ratingCount >= 5
+    ? { average: app.rating, source: ratingSource(app.ratingCount, app.worldRating) }
+    : undefined;
+const list = [
+  ...tour.map(({ id, short }) => ({ id, short })),
+  ...(world ? [{ id: 'ratings', short: 'Ratings' }] : []),
+  ...(install ? [{ id: 'source', short: 'Build it yourself' }] : []),
+];
+
+const withCode = (text: string) =>
+  text.replace(/`([^`]+)`/g, (_, code: string) => `<code>${code}</code>`);
+---
+
+<Shell {title} {description} page="tour">
+  <div class="tour">
+    <div class="band open">
+      <h1 class="headline">Everything it does.</h1>
+      <p>One thing at a time, from finding a film to falling asleep to it.</p>
+    </div>
+
+    <div class="band rows">
+      <nav class="list" aria-label="On this page" data-list>
+        {list.map(({ id, short }) => <a href={`#${id}`}>{short}</a>)}
+      </nav>
+      <div class="topics">
+        {
+          tour.map((topic) => (
+            <Topic {...topic}>
+              {topic.id === 'server' && (
+                <p class="go">
+                  <a href={`${github}/tree/master/server#readme`} rel="noopener">
+                    Set up Crucible Server
+                  </a>
+                </p>
+              )}
+              {topic.id === 'essentials' && (
+                <p class="go">
+                  <a href="/crucible/filler/">See the Dragon Ball lists</a>
+                </p>
+              )}
+              {topic.id === 'requests' && (
+                <p class="go">
+                  <a href="/crucible/seerr/">Set up Seerr</a>
+                </p>
+              )}
+              {topic.id === 'house' && (
+                <p class="go">
+                  <a href="/linux/">Crucible for Linux</a>
+                </p>
+              )}
+            </Topic>
+          ))
+        }
+        {
+          world && (
+            <section id="ratings" class="ratings">
+              <h2>Rated in {world.countries.length} countries.</h2>
+              <WorldRatings {world} />
+            </section>
+          )
+        }
+        {
+          install && (
+            <section id="source" class="source">
+              <h2>Build it yourself.</h2>
+              <p class="lead">{install.intro}</p>
+              <ol>
+                {install.steps.map((step) => (
+                  <li>
+                    <h3>{step.title}</h3>
+                    <p set:html={withCode(step.body)} />
+                    {step.code?.map((line) => (
+                      <CopyLine {line} />
+                    ))}
+                    {step.note && <p class="fine" set:html={withCode(step.note)} />}
+                  </li>
+                ))}
+              </ol>
+              {install.guideUrl && (
+                <p class="go">
+                  <a href={install.guideUrl} rel="noopener">
+                    The whole guide
+                  </a>
+                </p>
+              )}
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    <section id="get" class="band last">
+      <h2>Your library is waiting.</h2>
+      <GetCrucible url={app.appStoreUrl} {rated} />
+    </section>
+  </div>
+  <OnScreenVideos />
+</Shell>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-list] a')];
+  const parts = links.map((link) => document.getElementById(link.hash.slice(1)) as HTMLElement);
+
+  /// Says in the list which topic is being read: the last one whose beginning is above the middle of the window.
+  const point = () => {
+    const at = parts.findLastIndex((part) => part.getBoundingClientRect().top < innerHeight * 0.5);
+    links.forEach((link, i) =>
+      i === at ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')
+    );
+  };
+  let waits = 0;
+  addEventListener(
+    'scroll',
+    () => (waits ||= requestAnimationFrame(() => ((waits = 0), point()))),
+    {
+      passive: true,
+    }
+  );
+  point();
+</script>
+
+<style>
+  .tour {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .open {
+    padding: 9rem 0 5rem;
+  }
+
+  .open p {
+    margin: 1.2rem 0 0;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    color: var(--soft-ink);
+  }
+
+  .rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .list a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--soft-ink);
+  }
+
+  .list a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (min-width: 68.75em) {
+    .rows {
+      grid-template-columns: 13rem minmax(0, 1fr);
+    }
+
+    .list {
+      position: sticky;
+      top: 6rem;
+      flex-direction: column;
+      align-self: start;
+      flex-wrap: nowrap;
+    }
+
+    .list a {
+      min-height: 2.1rem;
+      padding-left: 0.9rem;
+      border-left: 3px solid var(--rule);
+    }
+
+    .list a[aria-current] {
+      border-color: #d95f00;
+      color: var(--ink);
+      font-weight: 650;
+    }
+  }
+
+  @media (min-width: 68.75em) and (max-height: 44rem) {
+    .list a {
+      min-height: 1.7rem;
+      font-size: 1rem;
+    }
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .go {
+    margin: 0;
+  }
+
+  .go a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 0.8rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 650;
+    transition: background-color 0.2s;
+  }
+
+  .go a:hover {
+    background: #45301f;
+  }
+
+  :is(.ratings, .source) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: 8.5rem;
+    scroll-margin-top: 1rem;
+  }
+
+  :is(.ratings, .source) h2 {
+    font-size: min(clamp(2rem, 1.4rem + 2vw, 3.125rem), 9.6vw);
+  }
+
+  .source .lead,
+  .source .fine {
+    color: var(--soft-ink);
+  }
+
+  .source :global(p) {
+    max-width: 46rem;
+    margin: 0;
+  }
+
+  .source ol {
+    display: grid;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .source li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .source h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 108%;
+  }
+
+  .source :global(code) {
+    font-size: 0.92em;
+  }
+
+  .source .fine {
+    font-size: 1rem;
+  }
+
+  .last {
+    padding: 5rem 0 7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .last h2 {
+    margin-bottom: 2.25rem;
+  }
+</style>

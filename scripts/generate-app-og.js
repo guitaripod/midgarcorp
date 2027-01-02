@@ -356,9 +356,8 @@ async function generate(app) {
   console.log(`✓ og/${app.slug}.png`);
 }
 
-/// The apps whose card is a photograph of their own page: `tailscode-stage/card.py` and `solarbeam-stage/card.py` take
-/// them.
-const PHOTOGRAPHED = ['tailscode', 'solarbeam'];
+/// The apps whose card is a photograph of their own page, which the `card.py` of each one's `scripts/<app>-stage` takes.
+const PHOTOGRAPHED = ['tailscode', 'solarbeam', 'crucible'];
 
 const only = process.argv.slice(2);
 for (const app of facts) {

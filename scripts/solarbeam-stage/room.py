@@ -54,13 +54,14 @@ class Room:
 
     @staticmethod
     def stuff(name, grey, smooth, metal=0.0, rough=None, sheen=0.0, boards=False):
-        """A grey material, since the colour in this room is the television's: `smooth` is its roughness, `rough` how strongly
-        and how finely its surface is uneven."""
+        """A material, grey where the colour in the room is the television's and else a colour: `smooth` is its roughness,
+        `rough` how strongly and how finely its surface is uneven."""
         made = bpy.data.materials.new(name)
         made.use_nodes = True
         tree = made.node_tree
         skin, place = tree.nodes["Principled BSDF"], tree.nodes.new("ShaderNodeTexCoord")
-        skin.inputs["Base Color"].default_value = (grey, grey, grey, 1)
+        shade = grey if isinstance(grey, tuple) else (grey, grey, grey)
+        skin.inputs["Base Color"].default_value = (*shade, 1)
         skin.inputs["Roughness"].default_value, skin.inputs["Metallic"].default_value = smooth, metal
         skin.inputs["Sheen Weight"].default_value = sheen
         if boards:
@@ -68,8 +69,8 @@ class Room:
             turned.inputs["Rotation"].default_value = (0, 0, math.pi / 2)
             for told, value in (("Scale", 1.0), ("Brick Width", 1.9), ("Row Height", 0.17), ("Mortar Size", 0.0022)):
                 plank.inputs[told].default_value = value
-            for told, value in (("Color1", grey * 1.2), ("Color2", grey * 0.66), ("Mortar", 0.01)):
-                plank.inputs[told].default_value = (value, value, value, 1)
+            for told, much in (("Color1", 1.2), ("Color2", 0.66), ("Mortar", 0.05)):
+                plank.inputs[told].default_value = (*(value * much for value in shade), 1)
             tree.links.new(place.outputs["Object"], turned.inputs[0])
             tree.links.new(turned.outputs[0], plank.inputs[0])
             tree.links.new(plank.outputs[0], skin.inputs["Base Color"])

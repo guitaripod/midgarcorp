@@ -1,0 +1,213 @@
+---
+import type { Chapter } from '@data/crucible-evening';
+import Room from './Room.astro';
+
+/// One thing that happens in the evening: its words on the wall, and the room with what the television shows then. What
+/// stands in front of the television, such as a phone, goes into `hand`.
+export interface Props {
+  chapter: Chapter;
+  /** What the film shows, for whoever cannot see it. */
+  says: string;
+  priority?: boolean;
+}
+
+const { chapter, says, priority = false } = Astro.props;
+const { wide, tall } = chapter;
+const stand = [
+  ['ws', wide.size],
+  ['wx', wide.x],
+  ['wy', wide.y],
+  ['ts', tall.size],
+  ['tx', tall.x],
+  ['ty', tall.y],
+]
+  .map(([name, value]) => `--${name}:${value}`)
+  .join(';');
+---
+
+<section id={chapter.id} class:list={['chapter', { close: priority }]} data-page>
+  <div class:list={['set', { near: priority, here: priority }]} style={stand}>
+    <Room id={chapter.id} film={chapter.film} {says} {priority}><slot name="screen" /></Room>
+    <div class="words"><slot /></div>
+    <slot name="hand" />
+    <slot name="beside" />
+  </div>
+</section>
+
+<style>
+  .chapter {
+    position: relative;
+    isolation: isolate;
+    height: var(--tall);
+    overflow: clip;
+    color: var(--cream);
+    --tall: max(100svh, 36rem);
+  }
+
+  .set {
+    --side-in: max(var(--side), 50vw - max(41rem, 74svh));
+    --s: var(--ws);
+    --x: var(--wx);
+    --y: var(--wy);
+    --fit: calc(var(--s) * 1.75 * var(--tall, 100svh));
+    position: absolute;
+    inset: 0;
+    font-size: clamp(1rem, min(2.05svh, 1.28vw), 1.9rem);
+  }
+
+  .words {
+    position: absolute;
+    z-index: 2;
+    top: 21svh;
+    left: var(--side-in);
+    width: var(--col);
+    --col: calc(var(--x) * 100vw - var(--size) / 2 - var(--side-in) - 3.2em);
+  }
+
+  .words::before {
+    content: '';
+    position: absolute;
+    inset: -9em -7em -9em -16em;
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      rgb(9 8 7 / 0.72),
+      rgb(9 8 7 / 0.55) 55%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .words > :global(:is(h2, .headline)) {
+    font-size: 3.35em;
+  }
+
+  .words > :global(.headline) {
+    font-size: min(4.3em, var(--col) / 5.7);
+  }
+
+  .words > :global(p:not([class])) {
+    max-width: 23em;
+    margin: 1.15em 0 0;
+    font-size: 1.22em;
+    line-height: 1.45;
+  }
+
+  :global(html:not([data-story])) .chapter + .chapter {
+    border-top: 1px solid rgb(255 247 238 / 0.08);
+  }
+
+  @media (max-height: 32rem) {
+    .words {
+      top: 4.2rem;
+    }
+
+    .words > :global(:is(h2, .headline)) {
+      font-size: 2.1em;
+    }
+
+    .words > :global(p:not([class])) {
+      margin-top: 0.7em;
+      font-size: 1em;
+      line-height: 1.38;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .set {
+      --side-in: max(var(--side), 50vw - 21rem);
+      --s: var(--ts);
+      --x: var(--tx);
+      --y: var(--ty);
+      --fit: calc(var(--s) * 0.66 * var(--tall, 100svh));
+      font-size: clamp(1rem, 2.05svh, 1.6rem);
+    }
+
+    .words {
+      top: calc(4rem + 1.6svh);
+      left: var(--side-in);
+      right: var(--side-in);
+      width: auto;
+    }
+
+    .words::before {
+      inset: -9em calc(var(--side-in) * -1) -4em;
+      background: linear-gradient(
+        rgb(9 8 7 / 0.75),
+        rgb(9 8 7 / 0.55) calc(100% - 8em),
+        transparent
+      );
+    }
+
+    .words > :global(:is(h2, .headline)) {
+      font-size: min(2.3em, 9.6vw);
+    }
+
+    .words > :global(.headline) {
+      font-size: min(2.9em, 12vw);
+    }
+
+    .words > :global(p:not([class])) {
+      max-width: 27em;
+      margin-top: 0.75em;
+      font-size: 1.09em;
+      line-height: 1.4;
+    }
+
+    .words > :global([data-under]) {
+      position: absolute;
+      top: calc(
+        (var(--y) * var(--tall, 100svh) + 0.28125 * var(--size)) - 4rem - 1.6svh + 0.16 *
+          var(--size)
+      );
+      margin: 0;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) and (max-height: 42rem) {
+    .set {
+      --y: 0.59;
+      --fit: calc(var(--s) * 0.48 * var(--tall, 100svh));
+    }
+  }
+
+  :global(html[data-story]) .chapter {
+    --tall: 100svh;
+    overflow: visible;
+    isolation: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  :global(html[data-story]) .set {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 100lvh;
+    overflow: clip;
+    pointer-events: none;
+    translate: 0 600lvh;
+    content-visibility: auto;
+  }
+
+  :global(html[data-story]) .set:is(.near, .by) {
+    translate: none;
+    content-visibility: visible;
+  }
+
+  :global(html[data-story]) .set.by:not(.near) {
+    opacity: 0;
+  }
+
+  :global(html[data-story]) .set.here {
+    pointer-events: auto;
+  }
+
+  :global(html[data-story]) .words {
+    will-change: opacity;
+  }
+
+  :global(html[data-story]:not([data-plain])) .words > :global(*) {
+    will-change: translate;
+  }
+</style>
