@@ -1,0 +1,83 @@
+---
+import AgentLinks from '@components/tailscode/AgentLinks.astro';
+import DayPage from '@components/tailscode/DayPage.astro';
+import Questions from '@components/tailscode/Questions.astro';
+import Steps from '@components/tailscode/Steps.astro';
+import { agentsPage, agentsTrail, stepsTo } from '@data/tailscode-agents';
+import { markdownPath } from '@utils/llms';
+import { faqPage } from '@utils/structured-data';
+import { pictureOf } from '../../lib/tailscode-figure';
+
+export const prerender = true;
+
+const { img, says } = pictureOf(agentsPage.shot);
+---
+
+<DayPage
+  title={agentsPage.title}
+  description={agentsPage.description}
+  heading={agentsPage.heading}
+  lead={agentsPage.lead}
+  trail={[agentsTrail]}
+  markdown={markdownPath(agentsTrail.path)}
+  graph={[faqPage(agentsPage.faq)]}
+  asksFirst
+>
+  <figure slot="below">
+    <img {...img} sizes="(min-width: 66rem) 62rem, 94vw" loading="eager" fetchpriority="high" />
+    <figcaption>{says}</figcaption>
+  </figure>
+
+  <section id="agents" class="band part">
+    <AgentLinks />
+    <p class="others">{agentsPage.others}</p>
+  </section>
+
+  <section id="setup" class="band part">
+    <h2>Set up in one line.</h2>
+    <Steps steps={stepsTo(agentsPage.found)} />
+  </section>
+
+  <section id="faq" class="band part">
+    <h2>Questions</h2>
+    <Questions faq={agentsPage.faq} />
+    <p class="small">{agentsPage.makers}</p>
+  </section>
+</DayPage>
+
+<style>
+  .part {
+    padding-bottom: 7rem;
+  }
+
+  .others {
+    max-width: 40rem;
+    margin: 3.5rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 320;
+    line-height: 1.45;
+  }
+
+  figure {
+    width: min(62rem, 100%);
+    margin: 0 auto 5rem;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .small {
+    max-width: 46rem;
+    margin: 3rem 0 0;
+    font-size: 1rem;
+    color: var(--soft-ink);
+  }
+</style>

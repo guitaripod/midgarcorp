@@ -40,6 +40,8 @@ SIZES = [
 PLACES = {
     "/tailscode/": ["", "terminal", "blender", "desk", "setup", "get"],
     "/tailscode/features/": [""],
+    "/tailscode/agents/": [""],
+    "/tailscode/claude-code/": [""],
     "/tailscode/support/": [""],
     "/tailscode/privacy/": [""],
     "/solarbeam/": ["", "webb", "time", "screens", "pricing", "get"],

@@ -1,0 +1,77 @@
+---
+import { agentPages, agentPath, agentsPage, agentsTrail } from '@data/tailscode-agents';
+
+/// Every agent with a page of its own, each with what the page says of it in one line. On the page of
+/// one of them the page that lists them all takes its place.
+export interface Props {
+  except?: string;
+}
+
+const { except } = Astro.props;
+const links = [
+  ...agentPages
+    .filter(({ slug }) => slug !== except)
+    .map(({ slug, name, short }) => ({ path: agentPath(slug), name, short })),
+  ...(except ? [{ path: agentsTrail.path, name: 'All of them', short: agentsPage.short }] : []),
+];
+---
+
+<ul>
+  {
+    links.map(({ path, name, short }) => (
+      <li>
+        <h3>
+          <a href={path}>{name}</a>
+        </h3>
+        <p>{short}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem 2.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: #8a7fb5;
+    text-underline-offset: 0.2em;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover a {
+    text-decoration-color: currentColor;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--soft-ink);
+  }
+</style>

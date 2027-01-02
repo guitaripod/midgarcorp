@@ -1,0 +1,124 @@
+---
+import type { GetStaticPaths } from 'astro';
+import AgentLinks from '@components/tailscode/AgentLinks.astro';
+import DayPage from '@components/tailscode/DayPage.astro';
+import Questions from '@components/tailscode/Questions.astro';
+import Steps from '@components/tailscode/Steps.astro';
+import Topic from '@components/tailscode/Topic.astro';
+import {
+  agentPages,
+  agentPath,
+  agentsTrail,
+  stepsTo,
+  type AgentPage,
+} from '@data/tailscode-agents';
+import { markdownPath } from '@utils/llms';
+import { faqPage } from '@utils/structured-data';
+import { pictureOf } from '../../lib/tailscode-figure';
+
+export const prerender = true;
+
+export const getStaticPaths = (() =>
+  agentPages.map((page) => ({
+    params: { agent: page.slug },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: AgentPage };
+const path = agentPath(page.slug);
+const { img, says } = pictureOf(page.shot);
+---
+
+<DayPage
+  title={page.title}
+  description={page.description}
+  heading={page.heading}
+  lead={page.lead}
+  trail={[agentsTrail, { name: page.name, path }]}
+  markdown={markdownPath(path)}
+  graph={[faqPage(page.faq)]}
+  asksFirst
+>
+  <figure slot="beside">
+    <img {...img} sizes="17rem" loading="eager" fetchpriority="high" />
+    <figcaption>{says}</figcaption>
+  </figure>
+
+  <div class="band topics">
+    {page.topics.map((topic) => <Topic {...topic} />)}
+  </div>
+
+  <section id="setup" class="band part">
+    <h2>Set up in one line.</h2>
+    <Steps steps={stepsTo(page.found)} />
+  </section>
+
+  <section id="faq" class="band part">
+    <h2>Questions</h2>
+    <Questions faq={page.faq} />
+  </section>
+
+  <section id="others" class="band part">
+    <h2>What else it runs.</h2>
+    <AgentLinks except={page.slug} />
+    <p class="small">
+      {page.makers}
+      {
+        page.source && (
+          <Fragment>
+            What I say about their own app I read in{' '}
+            <a href={page.source.url} rel="noopener" set:text={page.source.name} /> on{' '}
+            {page.source.read}. If it is wrong, <a href="/tailscode/support/">tell me</a> and I’ll
+            correct it.
+          </Fragment>
+        )
+      }
+    </p>
+  </section>
+</DayPage>
+
+<style>
+  figure {
+    width: min(17rem, 100%);
+    margin: 0 auto;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .topics {
+    padding-top: 9rem;
+  }
+
+  @media (min-width: 56.25em) {
+    .topics :global(.points:has(> :nth-child(4))) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .part {
+    padding-bottom: 7rem;
+  }
+
+  .small {
+    max-width: 46rem;
+    margin: 2.5rem 0 0;
+    font-size: 1rem;
+    color: var(--soft-ink);
+  }
+
+  .small a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

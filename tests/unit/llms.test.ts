@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   MARKDOWN_TWIN,
+  agentMarkdown,
+  agentsMarkdown,
   appMarkdown,
   llmsFull,
   llmsIndex,
@@ -12,6 +14,8 @@ import { landingApps } from '../../src/data/landing';
 import { linuxApps } from '../../src/data/linux';
 import { ossProjects } from '../../src/data/oss';
 import { PRODUCT_PAGES } from '../../src/data/product-pages';
+import { agentPages, agentsPage } from '../../src/data/tailscode-agents';
+import { installLine } from '../../src/data/tailscode-steps';
 
 const post = {
   slug: 'building-clis-in-go',
@@ -29,8 +33,11 @@ const site = {
   products: PRODUCT_PAGES,
   linux: linuxApps,
   oss: ossProjects,
+  agents: agentPages,
   posts: [post],
 };
+
+const tailscode = landingApps.find(({ slug }) => slug === 'tailscode')!;
 
 describe('llms', () => {
   it('puts each Markdown twin at the page URL plus index.html.md', () => {
@@ -54,6 +61,9 @@ describe('llms', () => {
     for (const product of PRODUCT_PAGES) {
       expect(index).toContain(`(https://midgarcorp.cc/${product.slug}/)`);
     }
+    for (const slug of ['agents', ...agentPages.map((page) => page.slug)]) {
+      expect(index).toContain(`(https://midgarcorp.cc/tailscode/${slug}/index.html.md)`);
+    }
     expect(index).not.toContain('](https://midgarcorp.cc/):');
     expect(lines[2]).not.toContain('Linux,');
   });
@@ -76,6 +86,32 @@ describe('llms', () => {
       expect(md).toContain('## FAQ');
       for (const f of app.content.faq) expect(md).toContain(`### ${f.q}`);
     }
+  });
+
+  it('says of a coding agent how to get it on a phone, what it answers and whose it is', () => {
+    for (const page of agentPages) {
+      const md = agentMarkdown(page, tailscode);
+      expect(md.startsWith(`# ${page.title}\n`)).toBe(true);
+      expect(md).toContain(`- Page: https://midgarcorp.cc/tailscode/${page.slug}/\n`);
+      expect(md).toContain(`- App Store: ${tailscode.appStoreUrl}\n`);
+      expect(md).toContain(`\n\`\`\`sh\n${installLine}\n\`\`\`\n`);
+      expect(md).toContain(page.makers);
+      for (const { title } of page.topics) expect(md).toContain(`\n## ${title}\n`);
+      for (const { q, a } of page.faq) expect(md).toContain(`### ${q}\n\n${a}\n`);
+      if (page.source) expect(md).toContain(`](${page.source.url}) on ${page.source.read}.`);
+      expect(md).not.toMatch(/undefined|\n{3}/);
+    }
+  });
+
+  it('lists the coding agents on one page, with the others named', () => {
+    const md = agentsMarkdown(agentPages, tailscode);
+    expect(md).toContain('- Page: https://midgarcorp.cc/tailscode/agents/\n');
+    for (const { name, slug } of agentPages)
+      expect(md).toContain(
+        `- [${name} in Tailscode](https://midgarcorp.cc/tailscode/${slug}/index.html.md): `
+      );
+    expect(md).toContain(agentsPage.others);
+    expect(md).not.toMatch(/undefined|\n{3}/);
   });
 
   it('prices a free app with paid tiers by its tiers, not only the free download', () => {
@@ -102,5 +138,6 @@ describe('llms', () => {
     const full = llmsFull(site);
     expect(full.startsWith(llmsIndex(site))).toBe(true);
     for (const app of landingApps) expect(full).toContain(appMarkdown(app));
+    for (const page of agentPages) expect(full).toContain(agentMarkdown(page, tailscode));
   });
 });

@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import AppIcon from '@components/landing/AppIcon.astro';
 import GetTailscode from './GetTailscode.astro';
 import { landingApps, type LandingApp } from '@data/landing';
+import { agentsTrail } from '@data/tailscode-agents';
 import { siblingApps } from '@utils/sibling-apps';
 import { markdownPath } from '@utils/llms';
 import { breadcrumbList } from '@utils/structured-data';
@@ -84,6 +85,7 @@ const structured = jsonLd ?? {
     </Mark>
     <nav aria-label="Tailscode">
       <a href={`${home}features/`}>Everything it does</a>
+      <a href={agentsTrail.path}>Agents</a>
       <a href={`${home}#setup`}>Set up</a>
       <a href={`${home}#pricing`}>Pricing</a>
       <a href={`${home}#faq`}>Questions</a>
@@ -112,6 +114,7 @@ const structured = jsonLd ?? {
       </nav>
       <nav aria-label="More about Tailscode">
         <a href={`${home}features/`}>Everything it does</a>
+        <a href={agentsTrail.path}>{agentsTrail.name}</a>
         <a href={app.githubUrl} rel="noopener">GitHub</a>
         <a href="/linux/">Linux app</a>
         <a href={`${home}support/`}>Support</a>

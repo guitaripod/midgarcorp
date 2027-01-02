@@ -10,6 +10,7 @@ import Stage from '@components/tailscode/Stage.astro';
 import Steps from '@components/tailscode/Steps.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import appWork from '@data/app-work.json';
+import { agentPath, agentsTrail } from '@data/tailscode-agents';
 import { after, asked, day, neighbours, told, type Hour } from '@data/tailscode-day';
 import { installLine, joinStep, type Step } from '@data/tailscode-steps';
 import { tour } from '@data/tailscode-tour';
@@ -147,8 +148,11 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
       <span class="whole">Even on your own GPU.</span>
     </h2>
     <p>
-      Claude Code, Codex, opencode, Hermes, Oh My Pi, Gemini CLI, goose and anything that speaks
-      ACP. Switch in the middle of a chat.
+      <a href={agentPath('claude-code')}>Claude Code</a>, <a href={agentPath('codex')}>Codex</a>,
+      <a href={agentPath('opencode')}>OpenCode</a>, <a href={agentPath('hermes')}>Hermes</a>,
+      <a href={agentPath('oh-my-pi')}>Oh My Pi</a>, <a href={agentPath('antigravity')}>Gemini CLI</a
+      >
+      and <a href={agentsTrail.path}>anything that speaks ACP</a>. Switch in the middle of a chat.
     </p>
   </Chapter>
 

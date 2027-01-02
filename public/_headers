@@ -79,5 +79,8 @@ https://:project.pages.dev/*
 /:page/index.html.md
   Link: <https://midgarcorp.cc/:page/>; rel="canonical"
 
+/tailscode/:agent/index.html.md
+  Link: <https://midgarcorp.cc/tailscode/:agent/>; rel="canonical"
+
 /blog/:slug/index.html.md
   Link: <https://midgarcorp.cc/blog/:slug/>; rel="canonical"

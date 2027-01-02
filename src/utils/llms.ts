@@ -1,7 +1,14 @@
-import type { LandingApp } from '../data/landing';
+import type { Faq, LandingApp } from '../data/landing';
 import type { LinuxApp } from '../data/linux';
 import type { OssProject } from '../data/oss';
 import type { ProductPage } from '../data/product-pages';
+import {
+  agentPath,
+  agentsPage,
+  agentsTrail,
+  stepsTo,
+  type AgentPage,
+} from '../data/tailscode-agents';
 import { ratingSource } from '../lib/rating-words';
 import { cleanAppStoreDescription } from './app-description';
 import { privacyUrlFor, supportPath, SUPPORT_EMAIL } from './app-links';
@@ -26,6 +33,8 @@ export interface LlmsSite {
   products: ProductPage[];
   linux: LinuxApp[];
   oss: OssProject[];
+  /// The coding agents Tailscode has a page about.
+  agents: AgentPage[];
   posts: LlmsPost[];
 }
 
@@ -80,11 +89,27 @@ function minimumOs(app: LandingApp): string | undefined {
   return os ? `${os} ${app.minimumOsVersion} or later` : undefined;
 }
 
+/// Where an app is to be had, where its source is and who helps with it.
+function whereToGet(app: LandingApp): string[] {
+  const onAppStore = app.trackId > 0 && app.status !== 'review';
+  return [
+    ...bullet('App Store', onAppStore ? app.appStoreUrl : undefined),
+    ...bullet('Mac App Store', app.content.macAppStoreUrl),
+    ...bullet('Source code', app.githubUrl),
+    ...bullet('Support', absoluteUrl(supportPath(app.slug))),
+  ];
+}
+
+const faqLines = (faq: Faq[]): string[] => [
+  '',
+  '## FAQ',
+  ...faq.flatMap(({ q, a }) => ['', `### ${q}`, '', oneLine(a)]),
+];
+
 /// One app's landing page as Markdown: the facts an assistant is asked about first
 /// (what it does, where it runs, what it costs, where to get it), then the page's copy.
 export function appMarkdown(app: LandingApp): string {
   const c = app.content;
-  const onAppStore = app.trackId > 0 && app.status !== 'review';
   const privacy = privacyUrlFor(app.slug);
   const languages = app.languages?.length
     ? [...new Set(app.languages.map((code) => code.toUpperCase()))].join(', ')
@@ -115,10 +140,7 @@ export function appMarkdown(app: LandingApp): string {
     ...bullet('Age rating', app.contentRating),
     ...bullet('Languages', languages),
     ...bullet('First released', day(app.releaseDate)),
-    ...bullet('App Store', onAppStore ? app.appStoreUrl : undefined),
-    ...bullet('Mac App Store', c.macAppStoreUrl),
-    ...bullet('Source code', app.githubUrl),
-    ...bullet('Support', absoluteUrl(supportPath(app.slug))),
+    ...whereToGet(app),
     ...bullet('Privacy policy', privacy),
     '',
     `## ${c.heroHeadline}`,
@@ -172,10 +194,7 @@ export function appMarkdown(app: LandingApp): string {
 
   if (c.trustNote) lines.push('', oneLine(c.trustNote));
 
-  lines.push('', '## FAQ');
-  for (const item of c.faq) {
-    lines.push('', `### ${item.q}`, '', oneLine(item.a));
-  }
+  lines.push(...faqLines(c.faq));
 
   if (app.releaseNotes && app.version) {
     lines.push('', `## What's new in ${app.version}`, '', paragraphs(app.releaseNotes));
@@ -198,6 +217,91 @@ export function appMarkdown(app: LandingApp): string {
   );
 
   return `${lines.join('\n')}\n`;
+}
+
+/// How a page about Tailscode's agents begins as Markdown: what it says in one line, the app it is about
+/// and how to get that, then the page's own first words.
+const agentHead = (
+  page: Pick<AgentPage, 'title' | 'description' | 'lead'>,
+  path: string,
+  app: LandingApp
+): string[] => [
+  `# ${page.title}`,
+  '',
+  `> ${oneLine(page.description)}`,
+  '',
+  `- Page: ${absoluteUrl(path)}`,
+  `- App: [${app.shortName}](${SITE}${markdownPath(app.slug)})`,
+  ...bullet('Platforms', app.platforms.join(', ')),
+  ...bullet('Price', priceSummary(app)),
+  ...whereToGet(app),
+  '',
+  oneLine(page.lead),
+];
+
+/// The three steps from nothing to an agent on the phone, with the line to run as code.
+const setUpLines = (found: string): string[] => [
+  '',
+  '## Set up in one line',
+  ...stepsTo(found).flatMap(({ name, line, says }, index) => [
+    '',
+    `${index + 1}. **${name}**: ${oneLine(says)}`,
+    ...(line ? ['', '```sh', line, '```'] : []),
+  ]),
+];
+
+/// The page about one coding agent in Tailscode as Markdown.
+export function agentMarkdown(page: AgentPage, app: LandingApp): string {
+  const { name, url, read } = page.source ?? {};
+  const topics = page.topics.flatMap(({ title, lead, points = [] }) => [
+    '',
+    `## ${title}`,
+    '',
+    oneLine(lead),
+    '',
+    ...points.map((point) =>
+      typeof point === 'string'
+        ? `- ${oneLine(point)}`
+        : `- **${point.head}**: ${oneLine(point.body)}`
+    ),
+  ]);
+  return [
+    ...agentHead(page, agentPath(page.slug), app),
+    ...topics,
+    ...setUpLines(page.found),
+    ...faqLines(page.faq),
+    '',
+    '## Whose agent it is',
+    '',
+    page.makers,
+    ...(url
+      ? [`What this page says about their own app was read in [${name}](${url}) on ${read}.`]
+      : []),
+    '',
+    `The other agents Tailscode runs: ${SITE}${markdownPath(agentsTrail.path)}`,
+    '',
+  ].join('\n');
+}
+
+const agentLine = (page: AgentPage): string =>
+  `- [${page.name} in Tailscode](${SITE}${markdownPath(agentPath(page.slug))}): ${oneLine(page.description)}`;
+
+/// The page that lists every coding agent Tailscode runs as Markdown.
+export function agentsMarkdown(pages: AgentPage[], app: LandingApp): string {
+  return [
+    ...agentHead(agentsPage, agentsTrail.path, app),
+    '',
+    '## The agents it runs',
+    '',
+    ...pages.map(agentLine),
+    '',
+    oneLine(agentsPage.others),
+    ...setUpLines(agentsPage.found),
+    ...faqLines(agentsPage.faq),
+    '',
+    agentsPage.makers,
+    '',
+  ].join('\n');
 }
 
 /// Links to the site's own pages written out in full, since a Markdown copy is read away from the site.
@@ -268,11 +372,16 @@ export function llmsIndex(site: LlmsSite): string {
     '',
     `> Midgar Corp (legal name Midgar Oy) is an independent software studio in Finland run by the developer guitaripod. It makes ${site.apps.length} apps on the App Store for ${listed(platforms)}, ${site.linux.length} Linux apps and command-line tools, and ${site.oss.length} open-source projects.`,
     '',
-    `Every App Store app has a page at ${SITE}/<app>/ with its features, pricing, FAQ, support and privacy policy; each app and post below links to the Markdown version of its page (the page URL plus \`index.html.md\`). The apps are published on the App Store by Midgar Oy: ${APP_STORE_DEVELOPER_URL}. Support for any app: ${SUPPORT_EMAIL}.`,
+    `Every App Store app has a page at ${SITE}/<app>/ with its features, pricing, FAQ, support and privacy policy; each app, agent and post below links to the Markdown version of its page (the page URL plus \`index.html.md\`). The apps are published on the App Store by Midgar Oy: ${APP_STORE_DEVELOPER_URL}. Support for any app: ${SUPPORT_EMAIL}.`,
     '',
     `## Apps for ${listed(platforms)}`,
     '',
     ...site.apps.map(appLine),
+    '',
+    '## Coding agents from a phone, with Tailscode',
+    '',
+    `- [${agentsTrail.name}](${SITE}${markdownPath(agentsTrail.path)}): ${oneLine(agentsPage.description)}`,
+    ...site.agents.map(agentLine),
     '',
     '## Linux tools and browser extensions',
     '',
@@ -298,9 +407,14 @@ export function llmsIndex(site: LlmsSite): string {
   ].join('\n');
 }
 
-/// /llms-full.txt: the index followed by every app page in full, for an agent that wants
-/// the whole catalogue in one fetch. Blog posts stay as links; they are long and on topic
-/// only when asked about.
+/// /llms-full.txt: the index followed by every app page in full, and by Tailscode's page about each
+/// coding agent, for an agent that wants the whole catalogue in one fetch. Blog posts stay as links;
+/// they are long and on topic only when asked about.
 export function llmsFull(site: LlmsSite): string {
-  return [llmsIndex(site), ...site.apps.map(appMarkdown)].join('\n---\n\n');
+  const tailscode = site.apps.filter(({ slug }) => slug === 'tailscode');
+  return [
+    llmsIndex(site),
+    ...site.apps.map(appMarkdown),
+    ...tailscode.flatMap((app) => site.agents.map((page) => agentMarkdown(page, app))),
+  ].join('\n---\n\n');
 }

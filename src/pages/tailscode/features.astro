@@ -1,4 +1,5 @@
 ---
+import AgentLinks from '@components/tailscode/AgentLinks.astro';
 import DayPage from '@components/tailscode/DayPage.astro';
 import Topic from '@components/tailscode/Topic.astro';
 import WorldRatings from '@components/landing/WorldRatings.astro';
@@ -114,6 +115,7 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
                 decoding="async"
               />
             )}
+            {topic.id === 'any-agent' && <AgentLinks />}
             {topic.id === 'iphone-duo' && duo && (
               <img
                 class="duo"

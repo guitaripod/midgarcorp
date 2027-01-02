@@ -136,6 +136,16 @@ const ends = films.length === 1 && !!films[0].low && films[0].low.until === unde
     line-height: 1.45;
   }
 
+  .words > :global(p:not([class]) a) {
+    text-decoration: underline;
+    text-decoration-color: rgb(from currentColor r g b / 0.4);
+    text-underline-offset: 0.22em;
+  }
+
+  .words > :global(p:not([class]) a:hover) {
+    text-decoration-color: currentColor;
+  }
+
   .device {
     position: absolute;
     top: calc(50svh - var(--phone) / 2 + 1.4rem);

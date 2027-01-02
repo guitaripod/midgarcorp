@@ -4,7 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 const accent = '#546BFF';
 const seoTitle = 'Tailscode Support';
 const metaDescription =
-  'Help with Tailscode on iPhone, iPad, Mac and Linux: write to me in the app, open a GitHub issue, or read the guides for Claude Code, Oh My Pi and opencode.';
+  'Help with Tailscode on iPhone, iPad, Mac and Linux: write to me in the app, open a GitHub issue, or read what Claude Code, Codex, OpenCode and the other agents need.';
 
 const guides = [
   {
@@ -18,9 +18,10 @@ const guides = [
     blurb: 'The one open-source server that runs every coding agent on your machine for Tailscode.',
   },
   {
-    name: 'opencode',
-    href: 'https://opencode.ai',
-    blurb: 'One of the agents tailscode-server runs; install it and it shows up in the app.',
+    name: 'The agents it runs',
+    href: '/tailscode/agents/',
+    blurb:
+      'Claude Code, Codex, OpenCode and the rest: what each does in the app and what it needs.',
   },
   {
     name: 'Tailscale',
@@ -29,6 +30,8 @@ const guides = [
   },
 ];
 
+const elsewhere = { target: '_blank', rel: 'noopener noreferrer' };
+
 const questions = [
   {
     q: 'Can I try the app before setting anything up?',
@@ -36,7 +39,7 @@ const questions = [
   },
   {
     q: 'What do I need to use it for real?',
-    a: 'A machine on your Tailscale network with a coding agent on it (Claude Code, opencode or Oh My Pi) and tailscode-server, the one open-source server that runs them all. It installs with one command and takes minutes to set up.',
+    a: 'A machine on your Tailscale network with a coding agent on it (Claude Code, Codex, OpenCode, Oh My Pi or another) and tailscode-server, the one open-source server that runs them all. It installs with one command and takes minutes to set up.',
   },
   {
     q: 'Which devices does it run on?',
@@ -114,17 +117,16 @@ const questions = [
           </h2>
           <ul class="grid gap-3">
             {
-              guides.map((g) => (
+              guides.map(({ name, href, blurb }) => (
                 <li class="text-sm leading-relaxed">
                   <a
-                    href={g.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={href}
+                    {...(href.startsWith('/') ? {} : elsewhere)}
                     class="font-semibold text-paper-green hover:underline dark:text-term-green"
                   >
-                    {g.name} ↗
+                    {href.startsWith('/') ? name : `${name} ↗`}
                   </a>
-                  <span class="text-paper-muted dark:text-term-muted">: {g.blurb}</span>
+                  <p class="text-paper-muted dark:text-term-muted">{blurb}</p>
                 </li>
               ))
             }
