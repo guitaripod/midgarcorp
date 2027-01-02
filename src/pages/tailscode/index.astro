@@ -1,15 +1,17 @@
 ---
 import Backdrop from '@components/tailscode/Backdrop.astro';
 import Chapter from '@components/tailscode/Chapter.astro';
-import CopyLine from '@components/tailscode/CopyLine.astro';
 import Desk from '@components/tailscode/Desk.astro';
 import GetTailscode from '@components/tailscode/GetTailscode.astro';
+import Questions from '@components/tailscode/Questions.astro';
 import Shelf from '@components/tailscode/Shelf.astro';
 import Shell from '@components/tailscode/Shell.astro';
 import Stage from '@components/tailscode/Stage.astro';
+import Steps from '@components/tailscode/Steps.astro';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
 import appWork from '@data/app-work.json';
 import { after, asked, day, neighbours, told, type Hour } from '@data/tailscode-day';
+import { installLine, joinStep, type Step } from '@data/tailscode-steps';
 import { tour } from '@data/tailscode-tour';
 import { appPageJsonLd } from '@utils/structured-data';
 import { ratingSource } from '../../lib/rating-words';
@@ -26,7 +28,18 @@ const topics = [...tour.map(({ id }) => id), 'ratings'].join(' ');
 /// The page's own pictures, cached a week by their bytes through `screenshotUrl`.
 const shot = (name: string) => screenshotUrl(`/screenshots/tailscode/${name}`);
 
-const installLine = 'curl -fsSL https://midgarcorp.cc/ts.sh | bash';
+const setUp: Step[] = [
+  {
+    name: 'Run this on the computer your agents live on',
+    line: installLine,
+    says: 'It installs one small server for every agent you have, and prints a code.',
+  },
+  joinStep,
+  {
+    name: 'Scan the code',
+    says: 'The app finds your agents, and you can send the first sentence. The built-in demo needs none of this.',
+  },
+];
 
 const [yearly, once, monthly] = c.pricing?.tiers ?? [];
 const at = Object.fromEntries(day.map((hour) => [hour.id, hour])) as Record<string, Hour>;
@@ -37,11 +50,6 @@ const counted =
   work?.commitCount && work?.releaseCount
     ? `, ${work.commitCount.toLocaleString('en-US')} commits and ${work.releaseCount} releases so far`
     : '';
-
-/// The questions in two halves, a column each on a wide page. CSS columns will not do: WebKit counts
-/// the answers folded away and leaves every question in the first.
-const half = Math.ceil(c.faq.length / 2);
-const columns = [c.faq.slice(0, half), c.faq.slice(half)];
 
 const showsRating = app.ratingCount >= 5;
 const rated = showsRating
@@ -188,27 +196,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     <div class="day" data-day>
       <section id="setup" class="band setup">
         <h2>Set up in one line.</h2>
-        <ol>
-          <li>
-            <h3>Run this on the computer your agents live on</h3>
-            <CopyLine line={installLine} />
-            <p>It installs one small server for every agent you have, and prints a code.</p>
-          </li>
-          <li>
-            <h3>Join the two with Tailscale</h3>
-            <p>
-              Sign in to it on the computer and on the phone. It is free for personal use and links
-              them directly.
-            </p>
-          </li>
-          <li>
-            <h3>Scan the code</h3>
-            <p>
-              The app finds your agents, and you can send the first sentence. The built-in demo
-              needs none of this.
-            </p>
-          </li>
-        </ol>
+        <Steps steps={setUp} />
       </section>
 
       <section id="more" class="more">
@@ -268,22 +256,7 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
 
       <section id="faq" class="band questions">
         <h2>Questions</h2>
-        <div>
-          {
-            columns.map((questions) => (
-              <div>
-                {questions.map(({ q, a }) => (
-                  <details>
-                    <summary>
-                      <h3>{q}</h3>
-                    </summary>
-                    <p>{a}</p>
-                  </details>
-                ))}
-              </div>
-            ))
-          }
-        </div>
+        <Questions faq={c.faq} />
       </section>
     </div>
 
@@ -321,13 +294,6 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     align-items: center;
     gap: 1em 1.4em;
     margin: 1.7em 0 0;
-  }
-
-  .get.large {
-    min-height: 3.1em;
-    padding: 0 1.5em;
-    border-radius: 0.9em;
-    font-size: 1.1em;
   }
 
   .terms {
@@ -492,44 +458,6 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     padding: 7rem 0 0;
   }
 
-  .setup ol {
-    display: grid;
-    gap: 2.75rem 3.5rem;
-    margin: 3rem 0 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-  }
-
-  .setup li {
-    display: grid;
-    align-content: start;
-    grid-template-columns: min(3.25rem, 16.25vw) minmax(0, 1fr);
-    counter-increment: step;
-  }
-
-  .setup li::before {
-    content: counter(step);
-    grid-row: span 3;
-    font-size: 2rem;
-    font-weight: 320;
-    line-height: 1.55rem;
-    color: #8a7fb5;
-  }
-
-  .setup li > :global(*) {
-    grid-column: 2;
-  }
-
-  .setup li p {
-    margin: 0.6rem 0 0;
-    max-width: 30rem;
-  }
-
-  .setup li > :global(.line) {
-    margin-top: 1rem;
-  }
-
   .more {
     padding: 7rem 0 0;
     overflow: clip;
@@ -639,54 +567,6 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
     padding-bottom: 7rem;
   }
 
-  .questions > div {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-    align-items: start;
-    column-gap: 3.5rem;
-    margin-top: 2.5rem;
-  }
-
-  .questions details {
-    border-top: 1px solid var(--rule);
-  }
-
-  .questions summary {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.95rem 0;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .questions summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .questions summary::after {
-    content: '+';
-    font-size: 1.4rem;
-    font-weight: 300;
-    line-height: 1;
-    color: #8a7fb5;
-  }
-
-  .questions [open] summary::after {
-    content: '−';
-  }
-
-  .questions h3 {
-    font-size: 1.125rem;
-    font-weight: 440;
-  }
-
-  .questions p {
-    margin: 0 0 1.25rem;
-    font-size: 1.0625rem;
-  }
-
   .last {
     --soft-ink: #3f3a68;
     --ring: #6a4bd0;
@@ -747,14 +627,6 @@ const jsonLd = appPageJsonLd(app, { ratingShown: showsRating });
   }
 
   @media (min-width: 56.25em) {
-    .setup ol {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .setup li:first-child {
-      grid-column: 1 / -1;
-    }
-
     .plans {
       grid-template-columns: 1fr 1fr;
       gap: 5rem;

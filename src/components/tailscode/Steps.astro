@@ -1,0 +1,83 @@
+---
+import CopyLine from './CopyLine.astro';
+import type { Step } from '@data/tailscode-steps';
+
+/// What to do to set Tailscode up, a number for each step. The first has the whole width, since it
+/// is the one with a line to copy.
+export interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol>
+  {
+    steps.map(({ name, line, says }) => (
+      <li>
+        <h3>{name}</h3>
+        {line && <CopyLine {line} />}
+        <p>{says}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    gap: 2.75rem 3.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    grid-template-columns: min(3.25rem, 16.25vw) minmax(0, 1fr);
+    counter-increment: step;
+  }
+
+  li::before {
+    content: counter(step);
+    grid-row: span 3;
+    font-size: 2rem;
+    font-weight: 320;
+    line-height: 1.55rem;
+    color: #8a7fb5;
+  }
+
+  li > :global(*) {
+    grid-column: 2;
+  }
+
+  li > :global(.line) {
+    margin-top: 1rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0.6rem 0 0;
+    max-width: 30rem;
+    color: var(--soft-ink);
+  }
+
+  @media (min-width: 56.25em) {
+    ol {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

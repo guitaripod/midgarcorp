@@ -1,12 +1,9 @@
 ---
-import Backdrop from '@components/tailscode/Backdrop.astro';
-import GetTailscode from '@components/tailscode/GetTailscode.astro';
-import Shell from '@components/tailscode/Shell.astro';
+import DayPage from '@components/tailscode/DayPage.astro';
 import Topic from '@components/tailscode/Topic.astro';
 import WorldRatings from '@components/landing/WorldRatings.astro';
 import { duoCombo } from '@data/duo';
 import { landingApps, screenshotUrl, type LandingApp } from '@data/landing';
-import { after } from '@data/tailscode-day';
 import figureFacts from '@data/tailscode-figures.json';
 import { tour } from '@data/tailscode-tour';
 import { showsWorld } from '../../lib/rating-words';
@@ -17,7 +14,6 @@ export const prerender = true;
 const app = landingApps.find((a) => a.slug === 'tailscode') as LandingApp;
 const c = app.content;
 const githubUrl = app.githubUrl as string;
-const macStoreUrl = c.macAppStoreUrl ?? app.appStoreUrl;
 const shots = '/screenshots/tailscode';
 
 const title = 'Everything Tailscode does';
@@ -81,190 +77,149 @@ const rated = showsWorld(app.worldRating) ? app.worldRating : undefined;
 const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])];
 ---
 
-<Shell {title} {description} page="tour">
-  <div class="tour" data-day>
-    <div class="open">
-      <Backdrop hour={after} priority />
-      <div class="band">
-        <h1 class="headline">Everything it does.</h1>
-        <p>The whole app, one thing at a time.</p>
-      </div>
-    </div>
-
-    <div class="band rows">
-      <nav aria-label="On this page">
-        <ul>
-          {
-            topics.map(({ id, short }) => (
-              <li>
-                <a href={`#${id}`}>{short}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div>
+<DayPage
+  {title}
+  {description}
+  heading="Everything it does."
+  lead="The whole app, one thing at a time."
+  trail={[{ name: 'Everything it does', path: '/tailscode/features/' }]}
+>
+  <div class="band rows">
+    <nav aria-label="On this page">
+      <ul>
         {
-          tour.map((topic) => (
-            <Topic {...topic}>
-              {topic.id === 'cast' && (
-                <img
-                  class="family"
-                  src={screenshotUrl(`${shots}/cast/family.webp`)}
-                  srcset={`${screenshotUrl(`${shots}/cast/family@1200.webp`)} 1200w, ${screenshotUrl(`${shots}/cast/family.webp`)} 2400w`}
-                  sizes="(min-width: 1100px) 60rem, 94vw"
-                  width="2400"
-                  height="729"
-                  alt="All sixty-four characters in one group photograph: a hippo, a viking, a miner, a frog, a wizard, a koala, a knight and a beetle in front, castles, a balloon and a flying saucer at the back."
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              {topic.id === 'iphone-duo' && duo && (
-                <img
-                  class="duo"
-                  src={duo.src}
-                  srcset={duo.srcset}
-                  sizes="(min-width: 768px) 46rem, 100vw"
-                  width={duo.w}
-                  height={duo.h}
-                  alt="A chat stopped at an approval on iPhone Duo: the outer display in front of the open inner display, which shows the list of chats beside it."
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              {topic.id in places && (
-                <Fragment>
-                  <div class="faces">
-                    {places[topic.id].faces.map(({ img, opens }) => (
-                      <a href={opens}>
-                        <img {...img} sizes="(min-width: 1100px) 29rem, 94vw" />
-                      </a>
-                    ))}
-                  </div>
-                  <ul class="signals">
-                    {places[topic.id].signals.map(([colour, name, means]) => (
-                      <li style={`--c:${colour}`}>
-                        <b>{name}</b> {means}
-                      </li>
-                    ))}
-                  </ul>
-                </Fragment>
-              )}
-              {topic.id === 'setup' && (
-                <ol class="steps" slot="words">
-                  {c.howItWorks?.map(({ step, body }) => (
-                    <li>
-                      <h3>{step}</h3>
-                      <p>{body}</p>
-                    </li>
+          topics.map(({ id, short }) => (
+            <li>
+              <a href={`#${id}`}>{short}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      {
+        tour.map((topic) => (
+          <Topic {...topic}>
+            {topic.id === 'cast' && (
+              <img
+                class="family"
+                src={screenshotUrl(`${shots}/cast/family.webp`)}
+                srcset={`${screenshotUrl(`${shots}/cast/family@1200.webp`)} 1200w, ${screenshotUrl(`${shots}/cast/family.webp`)} 2400w`}
+                sizes="(min-width: 1100px) 60rem, 94vw"
+                width="2400"
+                height="729"
+                alt="All sixty-four characters in one group photograph: a hippo, a viking, a miner, a frog, a wizard, a koala, a knight and a beetle in front, castles, a balloon and a flying saucer at the back."
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            {topic.id === 'iphone-duo' && duo && (
+              <img
+                class="duo"
+                src={duo.src}
+                srcset={duo.srcset}
+                sizes="(min-width: 768px) 46rem, 100vw"
+                width={duo.w}
+                height={duo.h}
+                alt="A chat stopped at an approval on iPhone Duo: the outer display in front of the open inner display, which shows the list of chats beside it."
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            {topic.id in places && (
+              <Fragment>
+                <div class="faces">
+                  {places[topic.id].faces.map(({ img, opens }) => (
+                    <a href={opens}>
+                      <img {...img} sizes="(min-width: 1100px) 29rem, 94vw" />
+                    </a>
                   ))}
-                </ol>
-              )}
-              {topic.id === 'trust' && (
-                <Fragment>
-                  <dl>
-                    <div>
-                      <dt>
-                        <code>tailscale status</code>
-                      </dt>
-                      <dd>lists the nodes involved: your phone and your computer, both yours.</dd>
-                    </div>
-                    <div>
-                      <dt>
-                        <code>tailscale ping &lt;computer&gt;</code>
-                      </dt>
-                      <dd>
-                        says whether the path is direct or goes through one of Tailscale’s own
-                        relays.
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>
-                        <code>git clone {githubUrl.replace('https://', '')}</code>
-                      </dt>
-                      <dd>
-                        the app, its engine and the server are <span class="whole">GPL-3.0</span>.
-                        Read what it sends.
-                      </dd>
-                    </div>
-                  </dl>
-                  <p class="small">
-                    And what you should know: Tailscale itself may relay encrypted packets when two
-                    devices cannot reach each other directly, and Tailscode adds no hop of its own.
-                    Your agent still talks to its own model provider. A tailscode-server that holds
-                    an Apple push key sends Lock Screen updates through Apple’s push service,
-                    carrying the conversation’s title, its phase and tool counts. The App Store apps
-                    also keep a random Midgar ID for your Pro purchase and send anonymous More Apps
-                    counts, none of it near your chats or code. It is all in the{' '}
-                    <a href="/tailscode/privacy/">privacy policy</a>.
-                  </p>
-                </Fragment>
-              )}
-              {topic.id === 'features' && (
-                <ul class="rest">
-                  {rest.map((feature) => (
-                    <li>
-                      <h3>{feature.title}</h3>
-                      <p>{feature.body}</p>
+                </div>
+                <ul class="signals">
+                  {places[topic.id].signals.map(([colour, name, means]) => (
+                    <li style={`--c:${colour}`}>
+                      <b>{name}</b> {means}
                     </li>
                   ))}
                 </ul>
-              )}
-            </Topic>
-          ))
-        }
-        {
-          rated && (
-            <section id="ratings" class="ratings">
-              <h2>Rated in {rated.countries.length} countries.</h2>
-              <WorldRatings world={rated} />
-            </section>
-          )
-        }
-      </div>
+              </Fragment>
+            )}
+            {topic.id === 'setup' && (
+              <ol class="steps" slot="words">
+                {c.howItWorks?.map(({ step, body }) => (
+                  <li>
+                    <h3>{step}</h3>
+                    <p>{body}</p>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {topic.id === 'trust' && (
+              <Fragment>
+                <dl>
+                  <div>
+                    <dt>
+                      <code>tailscale status</code>
+                    </dt>
+                    <dd>lists the nodes involved: your phone and your computer, both yours.</dd>
+                  </div>
+                  <div>
+                    <dt>
+                      <code>tailscale ping &lt;computer&gt;</code>
+                    </dt>
+                    <dd>
+                      says whether the path is direct or goes through one of Tailscale’s own relays.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>
+                      <code>git clone {githubUrl.replace('https://', '')}</code>
+                    </dt>
+                    <dd>
+                      the app, its engine and the server are <span class="whole">GPL-3.0</span>.
+                      Read what it sends.
+                    </dd>
+                  </div>
+                </dl>
+                <p class="small">
+                  And what you should know: Tailscale itself may relay encrypted packets when two
+                  devices cannot reach each other directly, and Tailscode adds no hop of its own.
+                  Your agent still talks to its own model provider. A tailscode-server that holds an
+                  Apple push key sends Lock Screen updates through Apple’s push service, carrying
+                  the conversation’s title, its phase and tool counts. The App Store apps also keep
+                  a random Midgar ID for your Pro purchase and send anonymous More Apps counts, none
+                  of it near your chats or code. It is all in the{' '}
+                  <a href="/tailscode/privacy/">privacy policy</a>.
+                </p>
+              </Fragment>
+            )}
+            {topic.id === 'features' && (
+              <ul class="rest">
+                {rest.map((feature) => (
+                  <li>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Topic>
+        ))
+      }
+      {
+        rated && (
+          <section id="ratings" class="ratings">
+            <h2>Rated in {rated.countries.length} countries.</h2>
+            <WorldRatings world={rated} />
+          </section>
+        )
+      }
     </div>
-
-    <section id="get" class="band last">
-      <h2>Get Tailscode</h2>
-      <GetTailscode
-        phoneUrl={app.appStoreUrl}
-        macUrl={macStoreUrl}
-        releaseUrl={app.latestReleaseUrl ?? githubUrl}
-      />
-    </section>
   </div>
-</Shell>
+</DayPage>
 
 <style>
-  .tour {
-    --accent: #6a4bd0;
-    position: relative;
-    background: var(--morning);
-    color: var(--ink);
-  }
-
-  .open {
-    position: relative;
-    isolation: isolate;
-    height: clamp(34rem, 46vw, 52rem);
-    padding-top: 8.5rem;
-    overflow: clip;
-  }
-
-  .open > :global(.back) {
-    z-index: -1;
-    mask-image: linear-gradient(#000 70%, transparent 97%);
-  }
-
-  .open p {
-    margin: 0.9rem 0 0;
-    font-size: 1.375rem;
-    font-weight: 320;
-    color: #3b2c58;
-  }
-
   .rows {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -476,29 +431,6 @@ const topics = [...tour, ...(rated ? [{ id: 'ratings', short: 'Ratings' }] : [])
   @media (min-width: 56.25em) {
     .ratings :global(.world) {
       grid-template-columns: auto minmax(0, 1fr);
-    }
-  }
-
-  .last {
-    padding: 4rem 0 6rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .last h2 {
-    margin-bottom: 2.5rem;
-  }
-
-  @media (min-width: 56.25em) {
-    .last :global(.ways) {
-      grid-template-columns: 1.4fr 1fr 1.3fr;
-      align-items: start;
-    }
-  }
-
-  @media (max-aspect-ratio: 9/10) {
-    .open {
-      height: clamp(32rem, 66svh, 48rem);
-      padding-top: 7rem;
     }
   }
 </style>

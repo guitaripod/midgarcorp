@@ -14,12 +14,22 @@ export interface Props {
   description: string;
   /** The landing page is night and has a large button of its own; the tour is day from its first line. */
   page: 'landing' | 'tour';
+  /** Whether the first screen has a button of its own to get the app, as the landing page does. */
+  asksFirst?: boolean;
+  /** Where the page stands under the landing page. */
+  trail?: { name: string; path: string }[];
+  /** The page's Markdown twin, where it has one. */
+  markdown?: string;
   jsonLd?: Record<string, unknown>;
+  /** What a search result should know of the page besides where it stands. */
+  graph?: Record<string, unknown>[];
 }
 
-const { title, description, page, jsonLd } = Astro.props;
+const { title, description, page, jsonLd, graph = [] } = Astro.props;
 const lands = page === 'landing';
 const Mark = lands ? 'h1' : 'div';
+const asksFirst = Astro.props.asksFirst ?? lands;
+const markdown = Astro.props.markdown;
 
 const app = landingApps.find((a) => a.slug === 'tailscode') as LandingApp;
 const home = '/tailscode/';
@@ -36,9 +46,12 @@ const OG_REV = '21';
 const trail = [
   { name: 'Apps', path: '/apps/' },
   { name: app.shortName, path: home },
-  ...(lands ? [] : [{ name: 'Everything it does', path: `${home}features/` }]),
+  ...(Astro.props.trail ?? []),
 ];
-const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbList(trail) };
+const structured = jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@graph': [breadcrumbList(trail), ...graph],
+};
 ---
 
 <BaseLayout
@@ -46,7 +59,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   {description}
   image={`/og/tailscode.png?v=${OG_REV}`}
   width="full"
-  markdown={lands ? markdownPath(app.slug) : undefined}
+  markdown={markdown ?? (lands ? markdownPath(app.slug) : undefined)}
   appStoreId={app.trackId > 0 ? app.trackId : undefined}
   opensInMono={false}
   fonts={['geologica-300-620-latin']}
@@ -56,7 +69,7 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
     slot="header"
     class="tc bar"
     data-bar
-    data-quiet={lands ? '' : undefined}
+    data-quiet={asksFirst ? '' : undefined}
     data-over={lands ? undefined : 'dawn'}
   >
     <Mark class="mark">
@@ -287,6 +300,13 @@ const structured = jsonLd ?? { '@context': 'https://schema.org', ...breadcrumbLi
   .tc .get:hover {
     background: #ffd595;
     box-shadow: 0 0 2.2rem #ffb04a80;
+  }
+
+  .tc .get.large {
+    min-height: 3.1em;
+    padding: 0 1.5em;
+    border-radius: 0.9em;
+    font-size: 1.1em;
   }
 
   @media (forced-colors: active) {

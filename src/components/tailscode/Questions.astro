@@ -1,0 +1,84 @@
+---
+import type { Faq } from '@data/landing';
+
+/// The questions in two halves, a column each on a wide page. CSS columns will not do: WebKit counts
+/// the answers folded away and leaves every question in the first.
+export interface Props {
+  faq: Faq[];
+}
+
+const { faq } = Astro.props;
+const half = Math.ceil(faq.length / 2);
+const columns = [faq.slice(0, half), faq.slice(half)];
+---
+
+<div class="columns">
+  {
+    columns.map((questions) => (
+      <div>
+        {questions.map(({ q, a }) => (
+          <details>
+            <summary>
+              <h3>{q}</h3>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: start;
+    column-gap: 3.5rem;
+    margin-top: 2.5rem;
+  }
+
+  details {
+    border-top: 1px solid var(--rule);
+  }
+
+  summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #8a7fb5;
+  }
+
+  [open] summary::after {
+    content: '−';
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 440;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+    font-size: 1.0625rem;
+    color: var(--soft-ink);
+  }
+</style>

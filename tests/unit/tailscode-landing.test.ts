@@ -17,6 +17,7 @@ const onDisk = (rel: string) => fs.existsSync(path.join(ROOT, 'public', rel.repl
 
 const landing = read('src/pages/tailscode/index.astro');
 const tourPage = read('src/pages/tailscode/features.astro');
+const dayPage = read('src/components/tailscode/DayPage.astro');
 const shell = read('src/components/tailscode/Shell.astro');
 const said =
   [copy, tour, day, asked, told, shelf].map((words) => JSON.stringify(words)).join('') +
@@ -64,7 +65,8 @@ describe('Tailscode pages', () => {
   it('give a visitor a way to the app at the top, in the header and at the end', () => {
     expect(landing).toMatch(/class="get large" href="#get" data-get/);
     expect(landing).toMatch(/<section id="get"[\s\S]*<GetTailscode/);
-    expect(tourPage).toMatch(/<section id="get"[\s\S]*<GetTailscode/);
+    expect(tourPage).toContain('<DayPage');
+    expect(dayPage).toMatch(/<section id="get"[\s\S]*<GetTailscode/);
     expect(shell).toMatch(/class="get" href="#get" data-get/);
     expect(shell).toMatch(/<dialog[\s\S]*<GetTailscode/);
     expect(landing).toMatch(/The built-in demo\s+needs\s+none/);

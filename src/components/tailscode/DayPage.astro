@@ -1,0 +1,202 @@
+---
+import Backdrop from './Backdrop.astro';
+import GetTailscode from './GetTailscode.astro';
+import Shell, { type Props as ShellProps } from './Shell.astro';
+import { landingApps, type LandingApp } from '@data/landing';
+import { after } from '@data/tailscode-day';
+
+/// A page about Tailscode in plain daylight: what it is about over the lake in the morning, the page
+/// itself, and every way to get the app at its end. A picture stands next to the heading (`beside`) or
+/// under it (`below`), and the heading breaks where it has a comma. The lake is as high as it is so that
+/// the words stand over its trees and the picture's own words on its water. On a window so wide that the
+/// trees reach the price, a mist lies behind that.
+export interface Props extends Omit<ShellProps, 'page'> {
+  heading: string;
+  lead: string;
+}
+
+const { heading, lead, asksFirst = false, ...shell } = Astro.props;
+const beside = Astro.slots.has('beside');
+const below = Astro.slots.has('below');
+const parts = heading.split(/(?<=,) /);
+
+const app = landingApps.find((a) => a.slug === 'tailscode') as LandingApp;
+const [yearly] = app.content.pricing?.tiers ?? [];
+---
+
+<Shell {...shell} page="tour" {asksFirst}>
+  <div class="tour" data-day>
+    <div class:list={['open', { asks: asksFirst, pictured: beside || below, beside }]}>
+      <Backdrop hour={after} priority />
+      <div class="band">
+        <div>
+          <h1 class="headline">
+            {
+              parts.map((part, i) => (
+                <Fragment>
+                  {i > 0 && ' '}
+                  <span>{part}</span>
+                </Fragment>
+              ))
+            }
+          </h1>
+          <p class="lead">{lead}</p>
+          {
+            asksFirst && (
+              <p class="act">
+                <a class="get large" href="#get" data-get>
+                  Get Tailscode
+                </a>
+                <span>
+                  For iPhone, iPad, Mac and Linux.
+                  <a href="/tailscode/#pricing">Free to watch, {yearly.price} a year to send.</a>
+                </span>
+              </p>
+            )
+          }
+        </div>
+        <slot name="beside" />
+        <slot name="below" />
+      </div>
+    </div>
+
+    <slot />
+
+    <section id="get" class="band last">
+      <h2>Get Tailscode</h2>
+      <GetTailscode
+        phoneUrl={app.appStoreUrl}
+        macUrl={app.content.macAppStoreUrl ?? app.appStoreUrl}
+        releaseUrl={app.latestReleaseUrl ?? (app.githubUrl as string)}
+      />
+    </section>
+  </div>
+</Shell>
+
+<style>
+  .tour {
+    --accent: #6a4bd0;
+    position: relative;
+    background: var(--morning);
+    color: var(--ink);
+  }
+
+  .open {
+    --tall: clamp(34rem, 46vw, 52rem);
+    position: relative;
+    isolation: isolate;
+    height: var(--tall);
+    padding-top: 8.5rem;
+    overflow: clip;
+  }
+
+  .open > :global(.back) {
+    z-index: -1;
+    mask-image: linear-gradient(#000 70%, transparent 97%);
+  }
+
+  h1 span {
+    display: inline-block;
+  }
+
+  .lead {
+    max-width: 38rem;
+    margin: 0.9rem 0 0;
+    font-size: 1.375rem;
+    font-weight: 320;
+    color: #3b2c58;
+  }
+
+  .asks {
+    --tall: 58rem;
+  }
+
+  .asks .lead {
+    margin-top: 1.4rem;
+    line-height: 1.45;
+  }
+
+  .pictured {
+    height: auto;
+    overflow: visible;
+  }
+
+  .pictured > :global(.back) {
+    bottom: auto;
+    height: var(--tall);
+  }
+
+  .pictured > .band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem 5rem;
+  }
+
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin: 2rem 0 0;
+  }
+
+  .act span {
+    position: relative;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: #3b2c58;
+  }
+
+  .act span::before {
+    content: '';
+    position: absolute;
+    inset: 0.25rem 0;
+    z-index: -1;
+    border-radius: 1rem;
+    background: #f2eef899;
+    box-shadow: 0 0 1.25rem 1.25rem #f2eef899;
+  }
+
+  .act span a {
+    display: block;
+    width: fit-content;
+    text-decoration: underline;
+    text-decoration-color: #3b2c5866;
+    text-underline-offset: 0.25em;
+  }
+
+  .last {
+    padding: 4rem 0 6rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .last h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 56.25em) {
+    .beside > .band {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+    }
+
+    .beside :global(figure) {
+      margin-top: 2.25rem;
+    }
+
+    .last :global(.ways) {
+      grid-template-columns: 1.4fr 1fr 1.3fr;
+      align-items: start;
+    }
+  }
+
+  @media (max-aspect-ratio: 9/10) {
+    .open {
+      --tall: clamp(32rem, 66svh, 48rem);
+      padding-top: 7rem;
+    }
+
+    .asks {
+      --tall: clamp(44rem, 92svh, 60rem);
+    }
+  }
+</style>

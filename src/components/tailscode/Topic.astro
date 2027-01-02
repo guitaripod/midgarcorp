@@ -1,28 +1,15 @@
 ---
-import { screenshotUrl } from '@data/landing';
-import figureFacts from '@data/tailscode-figures.json';
 import type { Topic } from '@data/tailscode-tour';
-import { figure } from '../../lib/tailscode-figure';
+import { pictureOf } from '../../lib/tailscode-figure';
 
-/// One topic of the tour: its words, its pictures in the app's day look and what it comes down to.
+/// One topic of a page: its words, its pictures in the app's day look and what it comes down to.
 /// One phone stands beside the words, two where there is room, and more of them go under. The first wide
 /// picture has the whole width and the rest share theirs.
-export type Props = Topic;
+export type Props = Omit<Topic, 'short'>;
 
 const { id, title, lead, points = [], shots = [], fine } = Astro.props;
 
-const facts = figureFacts as Record<string, { w: number; h: number; full?: boolean }>;
-const base = '/screenshots/tailscode';
-
-const pictures = shots.map(({ name, alt, says }) => {
-  const { w, h, full } = facts[name];
-  return {
-    phone: name.startsWith('phone-'),
-    says,
-    full: full ? screenshotUrl(`${base}/full/far-d-${name}.webp`) : undefined,
-    img: figure(`${base}/far-d-${name}.webp`, w, h, alt),
-  };
-});
+const pictures = shots.map(pictureOf);
 const phones = pictures.filter((picture) => picture.phone);
 const wides = pictures.filter((picture) => !picture.phone);
 const sentences = title.split(/(?<=\.) /);
